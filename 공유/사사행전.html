@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>사사 행전(行傳) · Book of Judges · Acts of the Judges</title>
-<meta name="description" content="사사 시대 열두 사사와 아비멜렉의 행전 — 부친과 지파와 출신지, 혼인과 가족, 압제국과 햇수, 부르심과 사역 방식과 도구, 자손과 뒤의 자취를 개역개정 본문으로 따라간 서고. 순환 구조와 영적 쇠퇴 곡선, 연대기와 지파별 분포, 사사기 17-21장과 룻기에서 왕정으로. 정성헌 목사, 대구선교교회.">
+<meta name="description" content="참 왕이신 여호와의 신정 통치 아래에서 읽는 사사 시대 — 열두 사사와 아비멜렉의 행전. 부친과 지파와 출신지, 혼인과 가족, 압제국과 햇수, 부르심과 사역 방식과 도구, 자손과 그 결말을 개역개정 본문으로 따라간 서고. 순환 구조와 영적 쇠퇴 곡선, 연대기와 지파별 분포, 사사기 17-21장과 룻기에서 왕정으로. 정성헌 목사, 대구선교교회.">
 <style>
 :root{
   --fs:17px;
@@ -172,6 +172,7 @@ table.gt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:n
 table.gt td.c{text-align:center}
 table.gt tfoot td{background:var(--bg2);font-weight:800}
 table.gt.mid td{vertical-align:middle}
+table.gt.fixed{table-layout:fixed}
 table.gt td.rf{white-space:nowrap}
 table.gt th{white-space:nowrap}
 .tnote{margin-top:10px;font-size:.82em;line-height:1.75;color:var(--muted)}
@@ -476,6 +477,70 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   .svghint{display:block}
   .guide .kv{grid-template-columns:1fr;gap:2px}
 }
+/* ── 신정 왕권 강조 박스 ───────────────────────────────── */
+.kingbox{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#FFF8EC;background:linear-gradient(152deg,#2E1222 0%,#4A2036 44%,#6B2F4F 100%);
+  border:1px solid #B8892F;box-shadow:var(--shadow-big)}
+.kingbox::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,180,94,.32),rgba(224,180,94,0) 68%)}
+.kingbox::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#BE8A1C,#F0CD88,#BE8A1C)}
+.kingbox>*{position:relative;z-index:2}
+.kingbox .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F2CE8C;
+  border:1px solid rgba(240,205,136,.5);border-radius:999px;padding:2px 12px}
+.kingbox h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF6E4}
+.kingbox h3{margin-top:11px;font-size:1.18em;line-height:1.44;font-weight:800;letter-spacing:-.02em;color:#FFF6E4}
+.kingbox p{margin-top:11px;font-size:.92em;line-height:1.92;color:#F3E3EA}
+.kingbox p b{color:#FFE9BE}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,136,.28);border-radius:14px;padding:14px 15px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(240,205,136,.35);line-height:1}
+.kbstep b{display:block;font-size:.95em;font-weight:800;color:#FFE9BE}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#EFDDE6}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(20,8,16,.34);border:1px solid rgba(240,205,136,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#FBF1E4}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F2CE8C;letter-spacing:.01em}
+.kingbox ul{margin-top:12px;padding-left:0;list-style:none}
+.kingbox li{position:relative;padding-left:17px;margin-top:8px;font-size:.9em;line-height:1.86;color:#F3E3EA}
+.kingbox li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:2px;background:#D9A845;transform:rotate(45deg)}
+.kingbox li b{color:#FFE9BE}
+.kingbox .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(240,205,136,.3);
+  font-size:.95em;font-weight:800;color:#FFE9BE;letter-spacing:-.01em}
+.kingbox.slim{padding:20px 22px 18px;border-radius:16px}
+.kingbox.slim h3{font-size:1.06em;margin-top:9px}
+.kingbox.slim p{font-size:.88em}
+.kingbox.slim li{font-size:.86em}
+.kingbox .krv-l{color:#F7CE86;border-bottom-color:rgba(247,206,134,.55)}
+.kingbox .krv-l:hover{color:#FFE9BE;background:rgba(240,205,136,.16)}
+.tocgroup a.tj{background:var(--mustard-l);color:var(--mustard-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--mustard-l);color:var(--plum-d)}
+
+/* ── 자손의 결말 카드 ─────────────────────────────────── */
+.lgcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.lgcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  overflow:hidden;display:flex;flex-direction:column}
+.lghead{padding:13px 16px 11px;border-bottom:1px solid var(--line2);background:linear-gradient(180deg,var(--bg2),var(--card))}
+.lghead .nm{display:flex;align-items:center;gap:8px}
+.lghead .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.lghead h4{font-size:1.04em;font-weight:800;color:var(--c,var(--plum))}
+.lghead .hs{margin-top:3px;font-size:.76em;font-weight:700;color:var(--muted)}
+.lghead .kids{margin-top:7px;font-size:.78em;font-weight:800;color:var(--plum-d);background:var(--plum-l);
+  border-radius:8px;padding:3px 9px;display:inline-block}
+.lgbody{padding:13px 16px 15px;flex:1 1 auto}
+.lgbody p{font-size:.87em;line-height:1.86}
+.lgbody p+p{margin-top:8px}
+.lgturn{margin-top:11px;padding:10px 12px;border-left:3px solid var(--mustard);background:var(--mustard-l);
+  border-radius:0 10px 10px 0;font-size:.85em;line-height:1.82;color:var(--ink)}
+.lgturn b{color:var(--mustard-d)}
+.lgrefs{margin-top:10px;font-size:.76em;font-weight:800;color:var(--muted)}
+@media (max-width:640px){
+  .kingbox{padding:20px 16px 18px;border-radius:16px}
+  .kingbox h2{font-size:1.18em}
+  .kingbox h3{font-size:1.04em}
+  .kingbox p{font-size:.88em}
+  .lgcards{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   aside.side,.gopair,.drawer-veil{transition:none}
@@ -510,6 +575,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
       <p class="tk">사사 행전(行傳)</p>
       <div class="tocgroup">
         <h3>여는 자리</h3>
+        <a class="tj" href="#king"><span class="no">👑</span><span>참 왕 — 여호와의 통치</span></a>
         <a href="#overview"><span class="no">1</span><span>사사 시대 한눈에</span></a>
         <a href="#cycle"><span class="no">2</span><span>순환 구조와 쇠퇴 곡선</span></a>
       </div>
@@ -525,7 +591,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
       <div class="tocgroup">
         <h3>가문</h3>
         <a href="#family"><span class="no">5</span><span>가문 연결 도해</span></a>
-        <a href="#sons"><span class="no">6</span><span>자손 한눈에</span></a>
+        <a href="#sons"><span class="no">6</span><span>자손과 그 결말</span></a>
       </div>
       <div class="tocgroup">
         <h3>그 뒤의 시대</h3>
@@ -571,7 +637,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
     <span class="kick">BOOK OF JUDGES · ACTS OF THE JUDGES · 사사기 1–21장 · 룻기</span>
     <h1>사사 행전<span class="hanja">(行傳)</span></h1>
     <p class="sub">여호수아가 죽은 날부터 왕이 세워지기까지 — 열두 사사와 한 시대의 행전</p>
-    <p class="lede">사사기는 사사들의 책이지만, 그 책의 주어는 끝까지 <b>여호와</b>입니다. 여호와께서 사사들을 세우사 노략자의 손에서 이스라엘을 구원하셨습니다. 이 서고는 <b>사사가 주어가 되어</b> 그의 집안과 압제와 부르심과 도구와 자손을 따라갑니다. 옷니엘의 첫 구원에서 삼손의 마지막 기도까지, 그 사이에 놓인 미가의 신상과 단 지파의 이주와 기브아의 밤까지 — 모두 개역개정 본문으로 붙였습니다.</p>
+    <p class="lede">사사기는 사사들의 책이지만, 그 책의 주어는 끝까지 <b>여호와</b>입니다. 여호와께서 사사들을 세우사 노략자의 손에서 이스라엘을 구원하셨습니다. 이 서고는 <b>사사가 주어가 되어</b> 그의 집안과 압제와 부르심과 도구와 자손을 따라갑니다. 그리고 그 모든 자리 위에 <b>여호와께서 왕으로 계셨습니다</b> — 이 시대는 왕이 없던 시대가 아니라, 왕을 버린 시대였습니다. 옷니엘의 첫 구원에서 삼손의 마지막 기도까지, 그 사이에 놓인 미가의 신상과 단 지파의 이주와 기브아의 밤까지 — 모두 개역개정 본문으로 붙였습니다.</p>
     <div class="statrow">
       <div class="stat"><b>13</b><span>사사 12 + 아비멜렉</span></div>
       <div class="stat"><b>111년</b><span>압제의 햇수 합</span></div>
@@ -582,9 +648,26 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   </div>
 </header>
 <div class="wrap">
-  <section class="sect" id="overview">
+<section class="sect" id="king">
+  <div class="kingbox">
+    <p class="kb-kick">👑 여는 관문 — 이 서고의 첫 자리</p>
+    <h2>왕이 없던 시대가 아니라,<br>왕을 버린 시대</h2>
+    <p>사사기는 “이스라엘에 왕이 없으므로”라는 문장으로 그 시대를 규정합니다. 그러나 이스라엘의 출발은 달랐습니다. 이스라엘은 처음부터 <b>하나님이 친히 왕이 되시는 나라</b>, 곧 신정국가였습니다. 사람의 왕좌도 의회도 상비군도 없이, 여호와께서 말씀으로 다스리시고 친히 싸우시고 구원을 이루어 가시는 백성이었습니다. 그 나라에서 사람이 한 일은 그 왕을 자기 소견의 자리로 밀어내는 것이었습니다. 그래서 사사기는 왕이 없던 시대의 기록이 아니라, <b>왕을 버린 시대에도 왕이 되어 백성을 다스리시고 구속사를 이끌어 가신 하나님</b>의 기록입니다.</p>
+    <div class="kbsteps">
+      <div class="kbstep"><span class="n">1</span><b>왕이신 하나님</b><p>출애굽의 노래가 이 나라의 헌장입니다. 홍해를 건진 백성이 부른 노래의 마지막 줄이 “여호와께서 영원무궁 하도록 다스리시도다”였습니다 (출 15:18). 시내 산에서 하나님은 그 백성을 “제사장 나라”로 세우셨습니다 (출 19:6). 이스라엘의 왕은 사람이 아니라 여호와셨습니다.</p></div>
+      <div class="kbstep"><span class="n">2</span><b>왕을 버린 백성</b><p>“그 때에 이스라엘에 왕이 없으므로 사람이 각기 자기의 소견에 옳은 대로 행하였더라” (삿 21:25) — 이 문장은 왕좌가 비었다는 뜻이 아니라 <b>왕이신 하나님을 자기 판단 아래 두었다</b>는 뜻입니다. 사무엘은 그 시대의 병을 이렇게 짚습니다. “이는 그들이 너를 버림이 아니요 나를 버려 자기들의 왕이 되지 못하게 함이니라” (삼상 8:7).</p></div>
+      <div class="kbstep"><span class="n">3</span><b>그래도 다스리신 하나님</b><p>그 어둠 속에서도 여호와는 왕의 자리를 비우지 않으셨습니다. “여호와께서 사사들을 세우사 노략자의 손에서 그들을 구원하게 하셨”고 (삿 2:16), 압제의 햇수를 정하시고 평온의 햇수를 허락하셨습니다. 아비멜렉의 손에 죽은 칠십 명의 피도 그분이 갚으셨습니다 (삿 9:56). 이 통치는 다윗에게 세운 언약을 지나 만왕의 왕으로 오신 그리스도 안에서 완성됩니다 (계 19:16).</p></div>
+    </div>
+    <div class="kbverses">
+      <div class="kbv"><p>“여호와께서 영원무궁 하도록 다스리시도다 하였더라”</p><cite>출애굽기 15:18 — 홍해를 건진 백성의 노래</cite></div>
+      <div class="kbv"><p>“너희가 내게 대하여 제사장 나라가 되며 거룩한 백성이 되리라 너는 이 말을 이스라엘 자손에게 전할지니라”</p><cite>출애굽기 19:6 — 시내 산 언약의 신정 헌장</cite></div>
+      <div class="kbv"><p>“기드온이 그들에게 이르되 내가 너희를 다스리지 아니하겠고 나의 아들도 너희를 다스리지 아니할 것이요 여호와께서 너희를 다스리시리라 하니라”</p><cite>사사기 8:23 — 기드온의 고백 · 사사 시대에 왕은 이미 계셨습니다</cite></div>
+    </div>
+    <p class="kbsig">사사 시대의 질문은 ‘누가 우리를 다스리는가’였습니다. 성경의 답은 한결같습니다 — “여호와께서 너희를 다스리시리라” (삿 8:23).</p>
+  </div>
+</section>  <section class="sect" id="overview">
   <div class="sechead"><h2>사사 시대 한눈에</h2><span class="tag">개관 · 세 부분</span>
-    <p class="lead">여호수아가 죽은 뒤 사울이 왕이 되기까지, 이스라엘은 왕 없이 지파로 흩어져 살았습니다. 그 시대를 이끈 사람들이 사사입니다. 히브리어 <b class="heb">שֹׁפֵט</b>(쇼페트)는 ‘재판하는 자’요, 사사기는 같은 사람들을 <b>‘구원하는 자’</b>로도 부릅니다 — “여호와께서 사사들을 세우사 노략자의 손에서 그들을 구원하게 하셨으나” (삿 2:16).</p></div>
+    <p class="lead">여호수아가 죽은 뒤 사울이 왕이 되기까지, 이스라엘은 왕 없이 지파로 흩어져 살았습니다. 그 시대를 이끈 사람들이 사사입니다. 히브리어 <b class="heb">שֹׁפֵט</b>(쇼페트)는 ‘재판하는 자’요, 사사기는 같은 사람들을 <b>‘구원하는 자’</b>로도 부릅니다 — “여호와께서 사사들을 세우사 노략자의 손에서 그들을 구원하게 하셨으나” (삿 2:16). 그 구원의 주어는 사사가 아니라 <b>왕이신 여호와</b>이십니다. 이 시대는 왕이 비어 있던 시대가 아니라 그 왕을 거부한 시대였고, 그 자리는 위의 <b>여는 관문</b>과 <b>7장</b>의 해설에서 자세히 짚었습니다.</p></div>
 
   <div class="panel">
     <h4>사사기는 세 부분으로 서 있습니다</h4>
@@ -609,7 +692,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   <div class="panel">
     <h4>사사 시대의 세 가지 특징</h4>
     <div class="rolegrid">
-      <div class="role"><h4><span class="ic">⚖️</span>왕이 없는 지파 연합</h4><p>중앙 정부도 상비군도 없이 지파들이 각각 자기 기업을 지켰습니다. 그래서 구원도 전국적이 아니라 <b>압제가 닿은 지역</b>에서 일어났고, 사사들도 서로 다른 지파에서 세워졌습니다.</p></div>
+      <div class="role"><h4><span class="ic">👑</span>왕은 여호와 · 사람의 왕좌는 빈 지파 연합</h4><p>중앙 정부도 상비군도 없이 지파들이 각각 자기 기업을 지켰습니다. 사람의 왕좌는 비어 있었지만 이스라엘의 왕은 여호와셨습니다 (출 15:18). 그래서 구원도 전국적이 아니라 <b>압제가 닿은 지역</b>에서 일어났고, 사사들도 서로 다른 지파에서 세워졌습니다.</p></div>
       <div class="role"><h4><span class="ic">🔥</span>여호와의 영이 세우신 자</h4><p>옷니엘·기드온·입다·삼손에게 <b>여호와의 영이 임하셨다</b>고 적힙니다 (삿 3:10; 6:34; 11:29; 14:6). 사사직은 혈통이나 선거가 아니라 영의 임재로 섰습니다.</p></div>
       <div class="role"><h4><span class="ic">🕯️</span>조용한 사사들의 세대</h4><p>돌라·야일·입산·엘론·압돈은 압제의 기록 없이 햇수와 가문만 남습니다. 그 조용한 세대가 사사 시대의 절반을 채웁니다.</p></div>
       <div class="role"><h4><span class="ic">🏛️</span>성소의 자리</h4><p>실로의 성막 (수 18:1; 삿 18:31), 미스바의 회중 (삿 20:1), 보김의 여호와의 사자 (삿 2:1) — 예배의 자리가 시대의 중심에 있었습니다.</p></div>
@@ -807,7 +890,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   <p>구원이 끝난 뒤 <b>그 땅이 사십 년 동안 평온</b>하였고, 그 평온한 지 사십 년에 옷니엘이 죽었습니다 (삿 3:11).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">9</span>이스라엘 자손이 여호와께 부르짖으매 여호와께서 이스라엘 자손을 위하여 한 구원자를 세워 그들을 구원하게 하시니 그는 곧 갈렙의 아우 그나스의 아들 옷니엘이라 <span class="qn">10</span>여호와의 영이 그에게 임하셨으므로 그가 이스라엘의 사사가 되어 나가서 싸울 때에 여호와께서 메소보다미아 왕 구산 리사다임을 그의 손에 넘겨 주시매 옷니엘의 손이 구산 리사다임을 이기니라 <span class="qn">11</span>그 땅이 평온한 지 사십 년에 그나스의 아들 옷니엘이 죽었더라</p><cite>사사기 3:9-11</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들 <b>하닷</b>이 대상 4:13에 기록되고, 그나스의 집에서 <b>스라야</b>와 <b>요압</b>이 갈라져 나와 요압이 ‘게하라심의 조상’이 되었습니다 (대상 4:13-14). 옷니엘의 집은 유다의 용사 계보 안에 남았고, 그의 이름은 사사기의 첫 구원자로 서 있습니다.</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들 <b>하닷</b>이 기록되고 (대상 4:13), 그 형제 <b>스라야</b>의 갈래에서 <b>요압</b>이 나와 ‘게하라심의 조상’이 되었습니다 — “그들은 공장이었더라” (대상 4:14). 갈렙의 자손 명부 끝에 다시 ‘그나스’의 이름이 서고 (대상 4:15), 옷니엘의 아내 악사가 받은 윗샘과 아랫샘은 그 집안이 유다 남방에서 살아남은 자리가 되었습니다 (수 15:18-19).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>첫 순환의 원형입니다. 배교 → 압제 → 부르짖음 → 여호와께서 세우신 구원자 → 평온. 이 다섯 칸이 사사기 전체의 문법이 되고, 그 문법의 주어는 끝까지 <b>여호와</b>입니다.</div>
   </div>
 </article>
@@ -832,7 +915,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   <p>그는 다락문을 잠그고 <b>스이라</b>로 피하여 에브라임 산지에서 나팔을 불었고, 백성이 그를 따라 내려와 <b>요단 강 나루를 장악</b>하여 모압 사람 <b>약 만 명</b>을 쳤습니다 (삿 3:26-29). 그 날에 모압이 이스라엘 수하에 굴복하고 그 땅이 <b>팔십 년</b> 동안 평온하였습니다 (삿 3:30).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">15</span>이스라엘 자손이 여호와께 부르짖으매 여호와께서 그들을 위하여 한 구원자를 세우셨으니 그는 곧 베냐민 사람 게라의 아들 왼손잡이 에훗이라 이스라엘 자손이 그를 통하여 모압 왕 에글론에게 공물을 바칠 때에</p><cite>사사기 3:15</cite><p><span class="qn">30</span>그 날에 모압이 이스라엘 수하에 굴복하매 그 땅이 팔십 년 동안 평온하였더라</p><cite>사사기 3:30</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀의 이름은 기록되어 있지 않고, <b>에훗 후에 아낫의 아들 삼갈</b>이 이어 섰습니다 (삿 3:31). 대신 그의 지파 베냐민의 자취가 성경에 오래 남았습니다 — 왼손잡이 칠백 명이 물매로 돌을 던져 털끝만큼도 틀리지 않았다는 기록 (삿 20:16), 다윗에게로 와서 좌우 손을 놀려 물매도 던지고 화살도 쏘던 베냐민 사람들 (대상 12:2)입니다.</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀의 이름을 성경은 적어 두지 않고, 그 뒤에 <b>아낫의 아들 삼갈</b>이 이어 섰습니다 (삿 3:31). 대신 그의 지파 베냐민의 자취가 길게 남았습니다 — 물매로 돌을 던져 조금도 틀림이 없던 왼손잡이 칠백 명 (삿 20:16), 다윗에게로 와서 좌우 손을 놀려 물매도 던지고 화살도 쏘던 베냐민 사람들 (대상 12:2)입니다.</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>왼손이라는 약함, 공물을 메는 낮은 자리가 여호와의 구원의 통로가 되었습니다. 사사 시대의 구원은 강한 자의 손이 아니라 <b>여호와께서 세우신 자의 순종</b>에서 시작됩니다.</div>
   </div>
 </article>
@@ -848,7 +931,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
     <li><b>아낫</b> <em>— 부친. 성경은 “아낫의 아들 삼갈”로만 적습니다 (삿 3:31)</em></li>
     <li><b>삼갈</b> <em>— 소를 모는 막대기를 든 자. 지파와 출신지는 표기 [미확정]</em></li>
   </ul></section>
-      <section class="jcbox"><h4>② 압제와 부르짖음</h4><p>블레셋의 압제 아래였습니다. 드보라의 노래가 그 시대를 이렇게 적습니다 — <b>“이스라엘의 큰길이 황폐하고 행인들이 작은 길로 다녔도다”</b> (삿 5:6). 큰길을 지키던 성읍들이 무너지고 사람이 길을 피해 다니던 시대입니다.</p>
+      <section class="jcbox"><h4>② 압제와 부르짖음</h4><p>블레셋의 압제 아래였습니다. 드보라의 노래가 그 시대를 이렇게 적습니다 — <b>“아낫의 아들 삼갈의 날에 또는 야엘의 날에는 대로가 비었고 길의 행인들은 오솔길로 다녔도다”</b> (삿 5:6). 큰길을 지키던 성읍들이 무너지고 사람이 길을 피해 다니던 시대입니다.</p>
   <p>압제의 햇수는 성경에 적혀 있지 않습니다 [미확정].</p></section>
       <section class="jcbox"><h4>③ 부르심과 사역</h4><p>부르심의 장면이 기록되지 않았습니다. 다만 성경은 그가 한 일과 그 결과를 한 절에 함께 적습니다 — <b>“그도 이스라엘을 구원하였더라”</b> (삿 3:31).</p>
   <p>여호와의 영이 임하셨다는 표기도 이 절에는 놓이지 않습니다. 그럼에도 그의 구원이 사사기의 구원의 줄에 함께 놓입니다.</p></section>
@@ -856,7 +939,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   <p>군인의 창이 아니라 농부의 도구였습니다. 그 시대 이스라엘에 철병거를 만들 쇠가 없던 자리에서, 여호와께서는 손에 있던 것을 들게 하셨습니다.</p></section>
     </div>
     <div class="jquote"><p><span class="qn">31</span>에훗 후에는 아낫의 아들 삼갈이 있어 소 모는 막대기로 블레셋 사람 육백 명을 죽였고 그도 이스라엘을 구원하였더라</p><cite>사사기 3:31</cite><p><span class="qn">6</span>아낫의 아들 삼갈의 날에 또는 야엘의 날에는 대로가 비었고 길의 행인들은 오솔길로 다녔도다</p><cite>사사기 5:6</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀와 후손의 기록은 [미확정]입니다. 대신 드보라의 노래가 삼갈의 시대를 이스라엘의 노래 안에 남겼습니다 — “삼갈의 날에 … 이스라엘의 큰길이 황폐하고” (삿 5:6). 그의 이름이 한 시대의 이름으로 노래에 새겨진 것입니다.</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀와 후손의 기록은 [미확정]입니다. 대신 드보라의 노래가 삼갈의 시대를 이스라엘의 노래 안에 남겼습니다 — “아낫의 아들 삼갈의 날에 또는 야엘의 날에는 대로가 비었고 길의 행인들은 오솔길로 다녔도다” (삿 5:6). 그의 이름이 한 시대의 이름으로 새겨진 것입니다.</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>이름도 지파도 길게 남지 않은 한 사람의 하루가 이스라엘을 구원하였습니다. 사사기의 구원은 큰 무대가 아니라 <b>손에 들린 것</b>에서 시작됩니다.</div>
   </div>
 </article>
@@ -875,7 +958,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
     <li><b>바락</b> <em>— 납달리 지파. 납달리 게데스 사람. 히브리서 믿음의 명부에 선 자 (히 11:32)</em></li>
   </ul></section>
       <section class="jcbox"><h4>② 압제와 부르짖음</h4><p>여호와께서 <b>하솔 왕 야빈</b>의 손에 그들을 파시매, 그가 <b>철병거 구백 대</b>를 가진 군대 장관 <b>시스라</b>로 <b>이십 년</b> 동안 이스라엘을 강하게 압제하였습니다 (삿 4:2-3).</p>
-  <p>성경은 그 고통을 “그가 철병거 구백 대를 가졌으므로”로 설명합니다 (삿 4:3). 이스라엘의 부르짖음이 그 앞에 올라갔습니다.</p></section>
+  <p>성경은 그 고통을 “야빈 왕은 철 병거 구백 대가 있어 이십 년 동안 이스라엘 자손을 심히 학대했으므로”로 설명합니다 (삿 4:3). 이스라엘의 부르짖음이 그 앞에 올라갔습니다.</p></section>
       <section class="jcbox"><h4>③ 부르심과 사역</h4><p>여호와께서 <b>여선지자 드보라</b>를 이스라엘의 사사로 세우셨습니다. 그는 종려나무 아래에 앉아 이스라엘 자손의 재판을 하였습니다 (삿 4:4-5).</p>
   <p>그가 사람을 보내어 <b>아비노암의 아들 바락</b>을 납달리 게데스에서 불러 여호와의 명령을 전하였습니다 — “납달리 자손과 스불론 자손 만 명을 거느리고 다볼 산으로 가라” (삿 4:6). 바락이 “당신이 나와 함께 가면 내가 가려니와” 하였고, 드보라는 함께 가되 <b>“여호와께서 시스라를 여인의 손에 파실 것”</b>이라 하였습니다 (삿 4:8-9).</p></section>
       <section class="jcbox"><h4>④ 도구와 평온</h4><p>무대는 <b>다볼 산</b>이요, 적을 끌어들인 자리는 <b>기손 강</b>입니다 (삿 4:7). 바락이 만 명을 거느리고 산에서 내려가니 <b>여호와께서 시스라와 그의 모든 병거와 온 군대를 칼날로 혼란에 빠뜨리셨습니다</b> (삿 4:14-15).</p>
@@ -903,7 +986,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
     <li><b>아비멜렉</b> <em>— 세겜에 있는 첩의 아들 (삿 8:31)</em></li>
   </ul></section>
       <section class="jcbox"><h4>② 압제와 부르짖음</h4><p>이스라엘이 여호와의 눈에 악을 행하매 <b>미디안</b>의 손에 넘겨졌습니다. 미디안이 <b>칠 년</b> 동안 이스라엘을 압제하여, 백성이 산에 구멍과 굴과 산성을 만들고 밀 타작을 포도주 틀에서 하였습니다 (삿 6:1-6).</p>
-  <p>성경은 그들을 “메뚜기 같이” 많다 하였고, “이스라엘이 미디안으로 말미암아 심히 곤란을 당하므로 부르짖었더라”고 적습니다 (삿 6:6-7).</p></section>
+  <p>성경은 그들을 “메뚜기 같이” 많다 하였고, “이스라엘이 미디안으로 말미암아 궁핍함이 심한지라 이에 이스라엘 자손이 여호와께 부르짖었더라”고 적습니다 (삿 6:6).</p></section>
       <section class="jcbox"><h4>③ 부르심과 사역</h4><p>여호와의 사자가 <b>오브라의 상수리나무 아래</b>에 앉았고, 기드온은 미디안 사람에게 알리지 않으려 하여 밀을 포도주 틀에서 타작하고 있었습니다. 사자가 부르기를 <b>“큰 용사여 여호와께서 너와 함께 계시도다”</b> 하였습니다 (삿 6:11-12).</p>
   <p>기드온은 “나의 집은 므낫세 중에 극히 약하고 나는 내 아버지 집에서 가장 작은 자”라 하였고, 여호와께서 이르시되 <b>“내가 반드시 너와 함께 하리니”</b> 하셨습니다 (삿 6:15-16). 그는 바알의 제단을 헐고 <b>여룹바알</b>이라는 이름을 얻었습니다 (삿 6:32).</p></section>
       <section class="jcbox"><h4>④ 도구와 평온</h4><p><b>여호와의 영이 기드온에게 임하시니</b> 그가 나팔을 불매 아비에셀이 그의 뒤를 따랐습니다 (삿 6:34). 모인 백성 삼만 이천 명에서 두려워 떠는 이만 이천 명이 돌아가고, 손으로 움켜 입에 대고 핥은 <b>삼백 명</b>만 남았습니다 (삿 7:3-7).</p>
@@ -911,7 +994,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   <p>그 땅이 <b>사십 년</b> 동안 평온하였습니다 (삿 8:28).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">12</span>여호와의 사자가 기드온에게 나타나 이르되 큰 용사여 여호와께서 너와 함께 계시도다 하매</p><cite>사사기 6:12</cite><p><span class="qn">2</span>여호와께서 기드온에게 이르시되 너를 따르는 백성이 너무 많은즉 내가 그들의 손에 미디안 사람을 넘겨 주지 아니하리니 이는 이스라엘이 나를 거슬러 스스로 자랑하기를 내 손이 나를 구원하였다 할까 함이니라</p><cite>사사기 7:2</cite><p><span class="qn">23</span>기드온이 그들에게 이르되 내가 너희를 다스리지 아니하겠고 나의 아들도 너희를 다스리지 아니할 것이요 여호와께서 너희를 다스리시리라 하니라</p><cite>사사기 8:23</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들이 <b>칠십 명</b>이었고, 세겜의 첩이 낳은 <b>아비멜렉</b>이 그 가운데 있었습니다 (삿 8:30-31). 기드온이 죽은 뒤 아비멜렉이 오브라의 아버지 집으로 가서 형제 칠십 명을 한 바위 위에서 죽였고, 막내 <b>요담</b>만 숨어 살았습니다 (삿 9:5). 요담은 모레 산 위에서 <b>가시나무의 비유</b>를 말하여 세겜 사람들의 배신을 예고하였고 (삿 9:8-20), 그 저주가 삼 년 뒤 아비멜렉과 세겜 위에 응하였습니다 (삿 9:56-57).</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들이 <b>칠십 명</b>이었고, 세겜의 첩이 낳은 <b>아비멜렉</b>이 그 가운데 있었습니다 (삿 8:30-31). 기드온이 죽은 뒤 아비멜렉이 오브라의 아버지 집으로 가서 “자기 형제 칠십 명을 한 바위 위에서 죽였으되 다만 여룹바알의 막내 아들 요담은 스스로 숨었으므로 남으니라” (삿 9:5). 요담은 그리심 산에서 <b>가시나무의 비유</b>로 세겜의 배신을 예고한 뒤 “브엘로 가서 거기에 거주하니라” (삿 9:21). 그 저주는 삼 년 뒤에 응하여, 아비멜렉은 데베스 성루에서 한 여인이 던진 <b>맷돌 위짝</b>에 두개골이 깨져 죽었습니다 (삿 9:53-57).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>여호와께서 백성을 줄이신 이유가 <b>“내 손이 나를 구원하였다”</b>를 막으시는 데 있었습니다. 그리고 기드온이 왕이 되기를 거절하며 한 고백 — “여호와께서 너희를 다스리시리라” (삿 8:23) — 가 사사 시대의 참 왕을 가리킵니다.</div>
   </div>
 </article>
@@ -933,10 +1016,10 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
       <section class="jcbox"><h4>③ 부르심과 사역</h4><p>그는 세겜 사람들에게 <b>“한 사람이 너희를 다스림</b>이 어느 것이 너희에게 나으냐”고 물어 자기 편을 만들었습니다 (삿 9:2). 백성이 그를 왕으로 삼았습니다 — <b>“세겜의 모든 사람과 밀로 모든 족속이 모여서 세겜에 있는 상수리나무 기둥 곁에서 아비멜렉을 왕으로 삼으니라”</b> (삿 9:6).</p>
   <p>그러나 그는 여호와께서 세우신 사사가 아니라 스스로 선 자였습니다. 사사기의 사사 명단에 그는 서지 않고, 성경은 그를 <b>‘왕’</b>으로 부릅니다.</p></section>
       <section class="jcbox"><h4>④ 도구와 평온</h4><p>그의 도구는 <b>칼과 은과 사람</b>이었습니다. 형제 칠십 명을 죽이고 (삿 9:5), 삼 년을 다스렸으며 (삿 9:22), 세겜이 그를 배반하자 그 성읍을 쳐서 무너뜨리고 소금을 뿌렸습니다 (삿 9:45).</p>
-  <p>마지막에 그가 <b>데베스</b>를 에워쌀 때, 한 여인이 <b>맷돌 위짝</b>을 그의 머리 위에 던져 그의 두개골을 깨뜨렸습니다 (삿 9:50-53). 그는 “여자가 나를 죽였다”는 말을 듣지 않으려 하여 자기 무기를 든 자에게 찔려 죽었습니다 (삿 9:54). 성경은 그것이 <b>하나님이 갚으신 것</b>이라 밝힙니다 — “아비멜렉이 그의 형제 칠십 명을 죽여 자기 아버지에게 행한 악행을 하나님이 이같이 갚으셨고” (삿 9:56).</p></section>
+  <p>마지막에 그가 <b>데베스</b>를 에워쌀 때, 한 여인이 <b>맷돌 위짝</b>을 그의 머리 위에 던져 그의 두개골을 깨뜨렸습니다 (삿 9:50-53). 그는 사람들이 “여자가 그를 죽였다” 할까 하여 자기 무기를 든 자에게 칼을 빼어 자기를 찔러 죽이라 하였습니다 (삿 9:54). 성경은 그것이 <b>하나님이 갚으신 것</b>이라 밝힙니다 — “아비멜렉이 그의 형제 칠십 명을 죽여 자기 아버지에게 행한 악행을 하나님이 이같이 갚으셨고” (삿 9:56).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">5</span>오브라에 있는 그의 아버지의 집으로 가서 여룹바알의 아들 곧 자기 형제 칠십 명을 한 바위 위에서 죽였으되 다만 여룹바알의 막내 아들 요담은 스스로 숨었으므로 남으니라 <span class="qn">6</span>세겜의 모든 사람과 밀로 모든 족속이 모여서 세겜에 있는 상수리나무 기둥 곁에서 아비멜렉을 왕으로 삼으니라</p><cite>사사기 9:5-6</cite><p><span class="qn">56</span>아비멜렉이 그의 형제 칠십 명을 죽여 자기 아버지에게 행한 악행을 하나님이 이같이 갚으셨고 <span class="qn">57</span>또 세겜 사람들의 모든 악행을 하나님이 그들의 머리에 갚으셨으니 여룹바알의 아들 요담의 저주가 그들에게 응하니라</p><cite>사사기 9:56-57</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀의 기록은 [미확정]입니다. 그의 이름은 이스라엘의 사사로 계수되지 않고, 요담의 가시나무 비유 안에서 <b>왕이 되려는 자리의 끝</b>으로 남았습니다 (삿 9:8-20).</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀의 기록은 [미확정]입니다. 그의 이름은 이스라엘의 사사로 계수되지 않고, 요담의 가시나무 비유 안에서 <b>왕이 되려는 자리의 끝</b>으로 남았습니다 (삿 9:8-20). 그가 형제 칠십 명에게 행한 악행을 하나님이 그대로 갚으셨고, 요담의 저주가 그에게 응하였습니다 (삿 9:56-57).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>스스로 왕이 된 자리에서 시작된 삼 년이 성경 안에서 <b>언약 백성 위에 참 왕이 세워져야 하는 이유</b>를 드러냅니다. 사사기는 이 어둠을 지나 다윗의 집으로 갑니다.</div>
   </div>
 </article>
@@ -958,7 +1041,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
       <section class="jcbox"><h4>④ 도구와 평온</h4><p>성경은 그의 사역을 <b>“이스라엘을 구원하니라”</b> 한 줄로 적고, <b>이십삼 년</b>을 다스린 뒤 사밀에 장사되었다고 맺습니다 (삿 10:1-2). 긴 세월의 조용한 다스림이 그 사역의 방식이었습니다.</p></section>
     </div>
     <div class="jquote"><p><span class="qn">1</span>아비멜렉의 뒤를 이어서 잇사갈 사람 도도의 손자 부아의 아들 돌라가 일어나서 이스라엘을 구원하니라 그가 에브라임 산지 사밀에 거주하면서 <span class="qn">2</span>이스라엘의 사사가 된 지 이십삼 년 만에 죽으매 사밀에 장사되었더라</p><cite>사사기 10:1-2</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀와 후손의 기록은 [미확정]입니다. 그의 이름은 잇사갈 지파의 계보 안에 남았고 (민 26:23의 돌라 종족), 사사기에서는 <b>아비멜렉의 상처를 이어받은 세대를 스물세 해 동안 지킨 사사</b>로 서 있습니다.</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀와 후손의 기록은 [미확정]입니다. 그의 이름은 잇사갈 지파의 계보에 ‘돌라 종족’으로 남았고 (민 26:23), 사사기에서는 아비멜렉의 상처를 이어받은 세대를 스물세 해 동안 지킨 사사로 서 있으며, 사밀에 장사되었습니다 (삿 10:2).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>요란한 구원 뒤에 오는 <b>조용한 스물세 해</b>가 사사기의 구원입니다. 백성을 지키는 일은 전쟁보다 오래 걸립니다.</div>
   </div>
 </article>
@@ -981,7 +1064,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   <p>그가 죽으매 <b>가몬</b>에 장사되었습니다 (삿 10:5).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">3</span>그 후에 길르앗 사람 야일이 일어나서 이십이 년 동안 이스라엘의 사사가 되니라 <span class="qn">4</span>그에게 아들 삼십 명이 있어 어린 나귀 삼십을 탔고 성읍 삼십을 가졌는데 그 성읍들은 길르앗 땅에 있고 오늘까지 하봇야일이라 부르더라 <span class="qn">5</span>야일이 죽으매 가몬에 장사되었더라</p><cite>사사기 10:3-5</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들 <b>삼십 명</b>이 있고 그들이 성읍 삼십을 맡았습니다 (삿 10:4). 한 집안이 한 시대의 성읍들을 감당한 자리이며, 그 성읍들의 이름이 ‘야일의 마을들’로 남았습니다.</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들 <b>삼십 명</b>이 어린 나귀 삼십을 타고 성읍 삼십을 맡았습니다 (삿 10:4). 그 성읍들은 길르앗 땅에서 “오늘까지 하봇야일이라 부르”렸는데, 그 이름은 정복 시대에 므낫세의 아들 야일이 그 촌락들을 빼앗고 붙인 이름이었습니다 (민 32:41; 신 3:14). 야일이 죽으매 가몬에 장사되었고, 그 뒤에 이스라엘은 다시 악을 행하여 암몬과 블레셋의 압제를 받았습니다 (삿 10:5-7).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>한 집안의 번성이 한 시대의 안식이 되었습니다. 그러나 그 안식은 오래가지 못하고, 이어지는 절에서 이스라엘이 다시 일곱 신을 섬기는 장면이 옵니다 (삿 10:6).</div>
   </div>
 </article>
@@ -1003,13 +1086,13 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   <p>암몬이 요단을 건너 유다와 베냐민과 에브라임과 싸우므로 이스라엘의 곤고가 심하였습니다 (삿 10:9).</p></section>
       <section class="jcbox"><h4>③ 부르심과 사역</h4><p>길르앗 장로들이 <b>돕 땅</b>에 가서 입다를 데려와 자기들의 머리로 삼았습니다 (삿 11:5-8). 그가 미스바에서 여호와 앞에 자기 모든 말을 아뢰었습니다 (삿 11:11).</p>
   <p>그리고 <b>여호와의 영이 입다에게 임하시니</b> 그가 길르앗과 므낫세를 지나 암몬 자손에게로 나아갔습니다 (삿 11:29). 쫓겨난 자가 영을 받아 백성의 앞에 선 자리입니다.</p></section>
-      <section class="jcbox"><h4>④ 도구와 평온</h4><p>그는 먼저 <b>말로</b> 겨루었습니다 — 암몬 왕에게 이스라엘이 아르논에서 요단까지 받은 땅의 내력을 차례로 펴며 “여호와께서 이스라엘 앞에서 쫓아내신 자”를 다시 차지하지 않겠다고 답하였습니다 (삿 11:12-27).</p>
+      <section class="jcbox"><h4>④ 도구와 평온</h4><p>그는 먼저 <b>말로</b> 겨루었습니다 — 암몬 왕에게 이스라엘이 아르논에서 요단까지 받은 땅의 내력을 차례로 펴며 “이스라엘의 하나님 여호와께서 이같이 아모리 족속을 자기 백성 이스라엘 앞에서 쫓아내셨거늘” 하고 답하였습니다 (삿 11:12-27).</p>
   <p>그 뒤 여호와께서 암몬 자손을 그의 손에 넘겨 주시매, 그가 <b>아로엘에서부터 민닛에 이르고 아벨 그라밈까지 이십 성읍</b>을 쳤습니다 (삿 11:32-33).</p>
   <p>그러나 그는 <b>서원</b>을 하였습니다 — “누구든지 내 집 문에서 나와서 나를 영접하는 그는 여호와께 돌릴 것이니” (삿 11:31). 그 서원의 응답으로 외동딸이 소고를 잡고 춤추며 나왔고, 그는 그 딸로 말미암아 참담한 자리에 섰습니다 (삿 11:34-35). 그 뒤 에브라임 사람과 겨루어 <b>“쉽볼렛”</b>을 발음하지 못한 사만 이천 명을 요단 나루에서 쳤습니다 (삿 12:5-6).</p>
   <p>그가 이스라엘의 사사가 된 지 <b>육 년</b>에 죽어 길르앗의 성읍에 장사되었습니다 (삿 12:7).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">29</span>이에 여호와의 영이 입다에게 임하시니 입다가 길르앗과 므낫세를 지나서 길르앗의 미스베에 이르고 길르앗의 미스베에서부터 암몬 자손에게로 나아갈 때에</p><cite>사사기 11:29</cite><p><span class="qn">31</span>내가 암몬 자손에게서 평안히 돌아올 때에 누구든지 내 집 문에서 나와서 나를 영접하는 그는 여호와께 돌릴 것이니 내가 그를 번제물로 드리겠나이다 하니라</p><cite>사사기 11:31</cite><p><span class="qn">7</span>입다가 이스라엘의 사사가 된 지 육 년이라 길르앗 사람 입다가 죽으매 길르앗에 있는 그의 성읍에 장사되었더라</p><cite>사사기 12:7</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀는 <b>무남독녀</b> 하나입니다 (삿 11:34). 그 딸은 이스라엘의 관례가 되어, 해마다 이스라엘의 딸들이 <b>넉 달씩</b> 그를 위하여 애곡하였습니다 (삿 11:39-40). 입다의 서원은 한 집안의 이름을 이스라엘의 노래와 슬픔 안에 남겼습니다.</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀는 <b>무남독녀</b> 하나입니다 (삿 11:34). 그 딸은 두 달 애곡한 뒤 아버지의 서원대로 드려졌고 — “딸이 남자를 알지 못하였더라” (삿 11:39) — 그 뒤로 “이스라엘의 딸들이 해마다 가서 길르앗 사람 입다의 딸을 위하여 나흘씩 애곡”하는 관습이 되었습니다 (삿 11:40). 입다의 집은 그 딸에게서 닫혔고, 그의 이름은 히브리서의 믿음의 명부에 남았습니다 (히 11:32).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>버림받은 자가 여호와의 영을 받아 백성을 구원하였습니다. 그리고 그의 서원은 <b>사람의 입에서 나온 말의 무게</b>를 이스라엘에게 오래 새겼습니다. 히브리서는 그를 믿음의 사람으로 부릅니다 (히 11:32).</div>
   </div>
 </article>
@@ -1031,7 +1114,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   <p>그가 이스라엘의 사사가 된 지 <b>칠 년</b>에 죽어 베들레헴에 장사되었습니다 (삿 12:10).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">8</span>그 뒤를 이어 베들레헴의 입산이 이스라엘의 사사가 되었더라 <span class="qn">9</span>그가 아들 삼십 명과 딸 삼십 명을 두었더니 그가 딸들을 밖으로 시집 보냈고 아들들을 위하여는 밖에서 여자 삼십 명을 데려왔더라 그가 이스라엘의 사사가 된 지 칠 년이라 <span class="qn">10</span>입산이 죽으매 베들레헴에 장사되었더라</p><cite>사사기 12:8-10</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들 <b>삼십 명</b>과 딸 <b>삼십 명</b>이 있었습니다 (삿 12:9). 그 혼인으로 맺어진 겨레의 관계가 그의 칠 년을 채운 사역이었습니다.</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들 <b>삼십 명</b>과 딸 <b>삼십 명</b>이 있었습니다 (삿 12:9). 딸 서른을 밖으로 시집 보내고 아들들을 위하여 밖에서 며느리 서른을 데려와, 베들레헴의 집안이 지파의 울타리를 넘어 혼맥으로 이어졌습니다. 칠 년을 다스린 뒤 베들레헴에 장사되었습니다 (삿 12:10).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>베들레헴에서 칠 년 — 훗날 이 성읍에서 다윗이 나고, 그 다윗의 자손으로 그리스도가 나십니다 (미 5:2; 룻 4:17-22). 사사 시대의 작은 성읍이 메시아의 고향이 됩니다.</div>
   </div>
 </article>
@@ -1052,7 +1135,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
       <section class="jcbox"><h4>④ 도구와 평온</h4><p>그가 스불론 사람 엘론으로서 <b>십 년</b> 동안 이스라엘을 다스렸고, 죽으매 스불론 땅 <b>아얄론</b>에 장사되었습니다 (삿 12:11-12).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">11</span>그 뒤를 이어 스불론 사람 엘론이 이스라엘의 사사가 되어 십 년 동안 이스라엘을 다스렸더라 <span class="qn">12</span>스불론 사람 엘론이 죽으매 스불론 땅 아얄론에 장사되었더라</p><cite>사사기 12:11-12</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀의 기록은 [미확정]입니다. 그의 이름은 스불론 지파의 종족 이름 가운데 하나로 계보에 남아 있고 (민 26:26), 사사기에서는 <b>십 년을 다스린 스불론 사람</b>으로 서 있습니다.</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀의 기록은 [미확정]입니다. 그의 이름은 스불론 지파의 계보에 ‘엘론 종족’으로 남았고 (민 26:26), 사사기에서는 십 년을 다스린 뒤 스불론 땅 아얄론에 장사된 사사로 서 있습니다 (삿 12:11-12).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>열 지파의 이름이 사사기의 어둠 속에서 하나씩 불립니다. 스불론의 십 년은 그 명단의 한 줄입니다.</div>
   </div>
 </article>
@@ -1073,7 +1156,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
       <section class="jcbox"><h4>④ 도구와 평온</h4><p>그의 사역은 <b>아들 사십 명과 손자 삼십 명이 어린 나귀 칠십 마리를 탄</b> 모습으로 요약됩니다 (삿 12:14). 그가 이스라엘의 사사가 된 지 <b>팔 년</b>에 죽어 에브라임 땅 아말렉 사람의 산지 <b>비라돈</b>에 장사되었습니다 (삿 12:15).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">13</span>그 뒤를 이어 비라돈 사람 힐렐의 아들 압돈이 이스라엘의 사사가 되었더라 <span class="qn">14</span>그에게 아들 사십 명과 손자 삼십 명이 있어 어린 나귀 칠십 마리를 탔더라 압돈이 이스라엘의 사사가 된 지 팔 년이라 <span class="qn">15</span>비라돈 사람 힐렐의 아들 압돈이 죽으매 에브라임 땅 아말렉 사람의 산지 비라돈에 장사되었더라</p><cite>사사기 12:13-15</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들 <b>마흔 명</b>과 손자 <b>삼십 명</b>이 있었습니다 (삿 12:14). 사사기에서 손자의 수까지 기록된 집안은 그의 집입니다.</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>아들 <b>마흔 명</b>과 손자 <b>삼십 명</b>이 있어 <b>어린 나귀 칠십 마리</b>를 탔습니다 (삿 12:14) — 아들과 손자를 합한 수가 나귀 수와 꼭 맞습니다. 사사기에서 손자까지 헤아려 적힌 유일한 집안이며, 비라돈에 장사된 뒤 이스라엘은 다시 블레셋의 사십 년 압제 아래 들어갔습니다 (삿 12:15; 13:1).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>한 집안의 사십 명 아들과 삼십 명 손자가 한 시대를 이고 섰습니다. 사사 시대의 마지막 조용한 세대가 이렇게 닫힙니다.</div>
   </div>
 </article>
@@ -1100,7 +1183,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   <p>그가 마지막에 기도하며 두 기둥을 붙들어 몸을 굽히매 다곤의 집이 무너져 그가 죽을 때에 죽인 자가 <b>살았을 때에 죽인 자보다 더 많았습니다</b> (삿 16:30). 그가 이스라엘의 사사로 <b>이십 년</b> 동안 지냈습니다 (삿 16:31).</p></section>
     </div>
     <div class="jquote"><p><span class="qn">5</span>보라 네가 임신하여 아들을 낳으리니 그의 머리 위에 삭도를 대지 말라 이 아이는 태에서 나옴으로부터 하나님께 바쳐진 나실인이 됨이라 그가 블레셋 사람의 손에서 이스라엘을 구원하기 시작하리라 하시니</p><cite>사사기 13:5</cite><p><span class="qn">15</span>삼손이 나귀의 새 턱뼈를 보고 손을 내밀어 집어들고 그것으로 천 명을 죽이고</p><cite>사사기 15:15</cite><p><span class="qn">20</span>들릴라가 이르되 삼손이여 블레셋 사람이 당신에게 들이닥쳤느니라 하니 삼손이 잠을 깨며 이르기를 내가 전과 같이 나가서 몸을 떨치리라 하였으나 여호와께서 이미 자기를 떠나신 줄을 깨닫지 못하였더라</p><cite>사사기 16:20</cite></div>
-    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀의 기록은 [미확정]입니다. 그의 시체는 <b>형제와 아버지의 온 집</b>이 내려와 가져가 소라와 에스다올 사이 마노아의 장지에 장사하였습니다 (삿 16:31). 그리고 히브리서는 그를 <b>기드온·바락·입다·다윗과 함께 믿음의 명부</b>에 올립니다 (히 11:32).</dd></dl>
+    <dl class="jcrow"><dt>자손과 뒤의 자취</dt><dd>자녀의 기록은 [미확정]입니다. 그의 시체는 <b>형제와 아버지의 온 집</b>이 내려와 가져가 소라와 에스다올 사이 마노아의 장지에 장사하였습니다 (삿 16:31). 그의 지파 단은 그 뒤 북쪽 라이스로 옮겨 성읍을 세우고 미가의 신상을 세웠으며, 그곳 제사장직은 모세의 손자 요나단의 자손으로 이어져 그 땅 백성이 사로잡히는 날까지 이르렀습니다 (삿 18:27-31). 그리고 히브리서는 그를 믿음의 명부에 올립니다 (히 11:32).</dd></dl>
     <div class="jc-cmp"><span class="lbl">구속사의 자리</span>나실인으로 바쳐진 자가 자기 정욕에 이끌려 사사 노릇을 하였습니다. 그럼에도 여호와께서는 그의 마지막 기도를 들으시고 블레셋의 손에서 이스라엘을 구원하기 시작하셨습니다 (삿 13:5). 사사 시대의 구원이 <b>사람의 정결이 아니라 여호와의 은혜</b>에 서 있음을 보여 주는 마지막 사사입니다.</div>
   </div>
 </article>
@@ -1118,6 +1201,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
         <li><b>갈렙</b> — 유다의 큰 용사 · 헤브론을 받은 자 (수 14:13-14)</li>
         <li><b>악사</b> — 갈렙의 딸 · 옷니엘의 아내 (수 15:17)</li>
         <li><b>하닷</b> — 옷니엘의 아들 (대상 4:13)</li>
+        <li><b>요압</b> — 스라야의 아들 · ‘게하라심의 조상’ · 그들은 공장이었더라 (대상 4:14)</li>
       </ul>
       <div class="gain">드빌을 친 자에게 딸을 주겠다는 갈렙의 약속이 옷니엘에게로 이어졌고, 그 집안의 용사가 이스라엘의 첫 사사가 되었습니다 (삿 1:12-13; 3:9).</div>
     </div>
@@ -1180,20 +1264,151 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   </div>
   <p class="tnote">이 밖에 에훗은 게라의 집(삿 3:15), 야일은 길르앗의 집(삿 10:3-4), 입산은 베들레헴의 집(삿 12:8-9), 엘론은 스불론의 집(삿 12:11)에서 나왔습니다. 드보라는 랍비돗의 아내로, 바락은 아비노암의 아들로 각각 그 집안의 이름을 지고 섰습니다.</p>
 </section><section class="sect" id="sons">
-  <div class="sechead"><h2>자손 한눈에</h2><span class="tag">성경에 적힌 자녀와 후손</span>
-    <p class="lead">사사들의 자손은 사사기 곳곳에 흩어져 적혀 있습니다. 기드온의 칠십 아들과 요담, 야일의 서른 아들과 서른 성읍, 입산의 서른 아들과 서른 딸, 압돈의 마흔 아들과 서른 손자가 그 대표입니다. 집안의 수가 적힌 자리는 그 수와 행적으로 모았습니다.</p></div>
+  <div class="sechead"><h2>자손과 그 결말</h2><span class="tag">성경에 적힌 자녀와 후손, 그리고 그 뒤</span>
+    <p class="lead">사사들의 자손은 사사기와 역대상 곳곳에 흩어져 적혀 있습니다. 기드온의 칠십 아들, 야일의 서른 아들, 입산의 서른 아들과 서른 딸, 압돈의 마흔 아들과 서른 손자가 그 대표입니다. 이 자리에서는 그 수에서 한 걸음 더 들어가 <b>그 자녀와 후손이 그 뒤에 어떻게 되었는지</b> — 결말과 행적, 이어진 계보와 남은 자취 — 를 성경이 적은 그대로 모았습니다.</p></div>
+
   <div class="subsect">
     <h3><span class="n">6-1</span>자녀와 손자가 적힌 집안</h3>
     <div class="tblwrap"><table class="gt mid">
-      <thead><tr><th style="width:6.4em">사사</th><th style="width:10.2em">자녀</th><th style="width:7.2em">손자</th><th style="width:8.6em">본문</th><th>행적</th></tr></thead>
-      <tbody><tr><td class="tn" style="--c:#8A6A16">옷니엘</td><td>아들 하닷</td><td></td><td class="rf">대상 4:13-14</td><td>스라야의 갈래에서 요압이 ‘게하라심의 조상’이 됨</td></tr><tr><td class="tn" style="--c:#4B4E8C">기드온</td><td>아들 칠십 명 · 요담</td><td></td><td class="rf">삿 8:30-32; 9:5</td><td>막내 요담의 가시나무 비유 · 아비멜렉의 반역</td></tr><tr><td class="tn" style="--c:#8A4B2A">야일</td><td>아들 삼십 명 · 성읍 삼십</td><td></td><td class="rf">삿 10:4</td><td>아들들이 성읍을 맡음 · ‘하봇야일’(야일의 마을들)</td></tr><tr><td class="tn" style="--c:#A8434F">입다</td><td>무남독녀</td><td></td><td class="rf">삿 11:34-40</td><td>해마다 이스라엘의 딸들이 넉 달씩 그를 위하여 애곡함</td></tr><tr><td class="tn" style="--c:#8A6A16">입산</td><td>아들 삼십 명 · 딸 삼십 명</td><td></td><td class="rf">삿 12:9</td><td>딸은 밖으로 시집 보내고 며느리 삼십을 데려옴</td></tr><tr><td class="tn" style="--c:#5A2A45">압돈</td><td>아들 마흔 명</td><td>손자 삼십 명</td><td class="rf">삿 12:14</td><td>어린 나귀 칠십 마리 · 사사기에서 손자까지 적힌 집안</td></tr></tbody></table></div>
-    <p class="tnote">자녀의 이름과 수가 적힌 집안은 그 수와 행적으로, 그 밖의 집안은 뒤에 남은 자취로 이어집니다. 어느 쪽이든 그 기록은 <b>여호와께서 한 집안을 통해 이스라엘을 지키신 자리</b>를 보여 줍니다.</p>
+      <thead><tr><th style="width:6.4em">사사</th><th style="width:11em">자녀</th><th style="width:6.4em">손자</th><th style="width:9.4em">본문</th><th>그 뒤</th></tr></thead>
+      <tbody><tr><td class="tn" style="--c:#8A6A16">옷니엘</td><td>아들 하닷 · 스라야의 갈래</td><td></td><td class="rf">대상 4:13-15</td><td>하닷의 뒤로 스라야에게서 요압이 나와 ‘게하라심의 조상’이 되었고, 그들은 공장이었습니다 (대상 4:14). 갈렙의 자손 명부 끝에 다시 ‘그나스’의 이름이 섭니다 (대상 4:15).</td></tr><tr><td class="tn" style="--c:#4B4E8C">기드온</td><td>아들 칠십 명 · 아비멜렉 · 요담</td><td></td><td class="rf">삿 8:30-33; 9:5, 21</td><td>아비멜렉이 형제 칠십 명을 오브라 한 바위 위에서 죽이고, 막내 요담만 브엘로 피하였습니다 (삿 9:5, 21). 요담의 가시나무 비유와 저주가 삼 년 뒤 아비멜렉과 세겜 위에 응하였습니다 (삿 9:56-57).</td></tr><tr><td class="tn" style="--c:#8A4B2A">야일</td><td>아들 삼십 명 · 성읍 삼십</td><td></td><td class="rf">삿 10:3-5; 민 32:41; 신 3:14</td><td>서른 아들이 서른 성읍에 앉아 ‘하봇야일’이라 불렸고, 그 이름은 정복 시대 야일이 부른 지명 위에 섰습니다 (삿 10:4; 민 32:41; 신 3:14).</td></tr><tr><td class="tn" style="--c:#A8434F">입다</td><td>무남독녀</td><td></td><td class="rf">삿 11:34-40</td><td>무남독녀가 두 달 애곡한 뒤 아버지의 서원대로 드려졌고, 이스라엘의 딸들이 해마다 나흘씩 그를 위하여 애곡하는 관습이 되었습니다 (삿 11:37-40).</td></tr><tr><td class="tn" style="--c:#8A6A16">입산</td><td>아들 삼십 명 · 딸 삼십 명</td><td></td><td class="rf">삿 12:8-10</td><td>딸 서른을 밖으로 시집 보내고 며느리 서른을 밖에서 데려와, 베들레헴의 한 집안이 지파의 울타리를 넘어 혼맥으로 이어졌습니다 (삿 12:9).</td></tr><tr><td class="tn" style="--c:#5A2A45">압돈</td><td>아들 마흔 명</td><td>삼십 명</td><td class="rf">삿 12:13-15; 13:1</td><td>아들 마흔과 손자 삼십이 어린 나귀 칠십 마리를 탔고, 그 뒤에 이스라엘은 다시 블레셋의 사십 년 압제 아래 들어갔습니다 (삿 12:14; 13:1).</td></tr></tbody></table></div>
+    <p class="tnote">자녀의 이름과 수가 적힌 집안은 그 수와 함께 <b>그 뒤에 남은 한 줄</b>로 이었습니다. 그 한 줄이 다음 자리의 결말 카드로 이어집니다.</p>
   </div>
+
   <div class="subsect">
-    <h3><span class="n">6-2</span>뒤에 남은 자취</h3>
+    <h3><span class="n">6-2</span>자손의 결말 — 여섯 집안이 어떻게 되었는가</h3>
+    <p class="note">옷니엘에서 압돈까지, 자녀가 적힌 여섯 집안의 뒤를 성경의 본문으로 따라갑니다.</p>
+    <div class="lgcards"><article class="lgcard" style="--c:#8A6A16">
+      <div class="lghead">
+        <div class="nm"><span class="dot" style="background:#8A6A16"></span><h4>옷니엘</h4></div>
+        <p class="hs">유다 지파 · 그나스의 집 · 갈렙의 사위</p>
+        <span class="kids">아들 하닷 · 스라야의 갈래</span>
+      </div>
+      <div class="lgbody">
+        <p>옷니엘의 행전은 사사기 안에서 사십 년의 평온과 함께 한 줄로 닫힙니다 — “그 땅이 평온한 지 사십 년에 그나스의 아들 옷니엘이 죽었더라” (삿 3:11). 그러나 역대상의 유다 계보는 그 집을 그 뒤로도 이어 적습니다. “그나스의 아들들은 옷니엘과 스라야요 옷니엘의 아들은 하닷이며” (대상 4:13).</p>
+<p>그 하닷의 형제 스라야에게서 요압이 났습니다 — “스라야는 요압을 낳았으니 요압은 게하라심의 조상이라 그들은 공장이었더라” (대상 4:14). 게하라심은 ‘공장들의 골짜기’입니다. 이스라엘의 첫 구원자의 집안은 성문을 지키는 용사의 집이 아니라, 손으로 일하며 유다 지파의 살림을 이어 가는 집안으로 계보에 남았습니다.</p>
+<p>그 이름은 갈렙의 자손 명부에서 한 번 더 섭니다 — “여분네의 아들 갈렙의 자손은 이루와 엘라와 나암과 엘라의 자손과 그나스요” (대상 4:15). 옷니엘의 아내 악사가 아버지에게 청하여 받은 윗샘과 아랫샘도, 그 집안이 유다 남방에서 살아남은 자리로 남았습니다 (수 15:18-19).</p>
+        <div class="lgturn">옷니엘의 집은 유다의 계보 안에서 <b>하닷 → 스라야 → 요압</b>으로 이어지고, 그 끝에 ‘공장’이라는 이름이 섭니다. 하나님은 첫 구원자를 세우신 집안을 영웅의 집이 아니라 <b>일하는 집</b>으로 남겨 두셨습니다.</div>
+        <p class="lgrefs">삿 3:9-11 · 대상 4:13-15 · 수 15:18-19</p>
+      </div>
+    </article><article class="lgcard" style="--c:#4B4E8C">
+      <div class="lghead">
+        <div class="nm"><span class="dot" style="background:#4B4E8C"></span><h4>기드온</h4></div>
+        <p class="hs">므낫세 지파 · 요아스의 집 · 오브라</p>
+        <span class="kids">아들 칠십 명 · 아비멜렉 · 요담</span>
+      </div>
+      <div class="lgbody">
+        <p>기드온에게는 “아내가 많으므로” 난 아들이 칠십 명이 있었고 (삿 8:30), 세겜에 있는 첩이 낳은 아비멜렉도 그 가운데 있었습니다 (삿 8:31). 기드온이 나이가 많아 죽어 아비에셀 사람의 오브라에 있는 아버지 요아스의 묘실에 장사되자 (삿 8:32), 이스라엘은 곧 돌아서서 바알들을 따라가고 바알브릿을 자기들의 신으로 삼았습니다 (삿 8:33).</p>
+<p>아비멜렉은 세겜의 외가로 가서 “여룹바알의 아들 칠십 명이 다 너희를 다스림과 한 사람이 너희를 다스림이 어느 것이 너희에게 나으냐” 하며 자기 편을 만들고, 바알브릿 신전에서 은 칠십 개를 받아 방탕하고 경박한 사람들을 사서 자기를 따르게 하였습니다 (삿 9:2-4). 그리고 오브라에 있는 아버지의 집으로 올라가 “자기 형제 칠십 명을 한 바위 위에서 죽였으되 다만 여룹바알의 막내 아들 요담은 스스로 숨었으므로 남으니라” (삿 9:5). 한 아버지의 집에서 사사와 왕이 갈라진 자리에서, 그 집은 하루에 일흔을 잃었습니다.</p>
+<p>살아남은 요담은 그리심 산에 올라 나무들의 우화를 말했습니다. 감람나무도 무화과나무도 포도나무도 왕이 되기를 사양하였는데, 가시나무만이 “만일 너희가 참으로 내게 기름을 부어 너희 위에 왕으로 삼겠거든 와서 내 그늘에 피하라 그리하지 아니하면 불이 가시나무에서 나와서 레바논의 백향목을 사를 것이니라” 하였습니다 (삿 9:8-15). 그리고 “요담이 그의 형제 아비멜렉 앞에서 도망하여 피해서 브엘로 가서 거기에 거주하니라” (삿 9:21). 성경이 요담의 마지막 자리로 적어 둔 곳이 브엘입니다.</p>
+<p>그 저주는 삼 년 뒤에 응하였습니다. 하나님이 아비멜렉과 세겜 사람들 사이에 악한 영을 보내셨고 (삿 9:23), 아비멜렉이 데베스의 망대를 불사르려 할 때 “한 여인이 맷돌 위짝을 아비멜렉의 머리 위에 내려 던져 그의 두개골을 깨뜨리”자, 그는 자기 무기를 든 청년에게 칼을 빼어 자기를 죽이라 하고 그렇게 죽었습니다 (삿 9:52-54). “아비멜렉이 그의 형제 칠십 명을 죽여 자기 아버지에게 행한 악행을 하나님이 이같이 갚으셨고 또 세겜 사람들의 모든 악행을 하나님이 그들의 머리에 갚으셨으니 여룹바알의 아들 요담의 저주가 그들에게 응하니라” (삿 9:56-57).</p>
+        <div class="lgturn">미디안의 손에서 이스라엘을 건진 집안은 자기 집에서 왕을 내었고, 그 왕이 자기 형제를 한 바위 위에서 죽였습니다. 기드온이 만든 에봇이 “그것이 기드온과 그의 집에 올무가 되니라” 한 줄 (삿 8:27)로 그 집안의 마지막 자리에서 그대로 이루어졌습니다.</div>
+        <p class="lgrefs">삿 8:27-33 · 9:1-24 · 9:45-57</p>
+      </div>
+    </article><article class="lgcard" style="--c:#8A4B2A">
+      <div class="lghead">
+        <div class="nm"><span class="dot" style="background:#8A4B2A"></span><h4>야일</h4></div>
+        <p class="hs">길르앗 사람 · 길르앗 땅</p>
+        <span class="kids">아들 삼십 명 · 성읍 삼십</span>
+      </div>
+      <div class="lgbody">
+        <p>“그에게 아들 삼십 명이 있어 어린 나귀 삼십을 탔고 성읍 삼십을 가졌는데 그 성읍들은 길르앗 땅에 있고 오늘까지 하봇야일이라 부르더라” (삿 10:4). 아들의 수와 나귀의 수와 성읍의 수가 같습니다. 서른 아들이 서른 성읍에 한 사람씩 앉아 다스린 집안입니다.</p>
+<p>그 이름은 야일이 처음 붙인 것이 아닙니다. 정복 시대에 “므낫세의 아들 야일은 가서 그 촌락들을 빼앗고 하봇야일이라 불렀으며” (민 32:41), 신명기는 “므낫세의 아들 야일이 그술 족속과 마아갓 족속의 경계까지의 아르곱 온 지방을 점령하고 자기의 이름으로 이 바산을 오늘날까지 하봇야일이라 불러오느니라” 하고 적습니다 (신 3:14). 사사 야일의 서른 성읍은 그 이름이 이미 서 있던 땅 위에 섰습니다.</p>
+<p>역대상은 길르앗에서 성읍을 가진 또 한 사람의 야일을 적습니다 — “스굽은 야일을 낳았고 야일은 길르앗 땅에서 스물세 성읍을 가졌더니 그술과 아람이 야일의 성읍들과 그낫과 그에 딸린 성읍들 모두 육십을 그들에게서 빼앗았으며” (대상 2:22-23). 성경은 같은 이름 야일과 같은 지명 하봇야일을 여러 세대에 걸쳐 두고, 그 땅이 이방에게 빼앗기는 자리까지 함께 적습니다.</p>
+        <div class="lgturn">야일은 스물두 해를 다스리고 가몬에 장사되었습니다 (삿 10:3-5). 그 넓은 집안 뒤에 이스라엘은 다시 여호와의 목전에 악을 행하여 암몬과 블레셋의 손에 들어갔습니다 (삿 10:6-7). 서른 성읍의 세력은 이스라엘의 신앙을 대신하지 못하였습니다.</div>
+        <p class="lgrefs">삿 10:3-7 · 민 32:41 · 신 3:14 · 대상 2:22-23</p>
+      </div>
+    </article><article class="lgcard" style="--c:#A8434F">
+      <div class="lghead">
+        <div class="nm"><span class="dot" style="background:#A8434F"></span><h4>입다</h4></div>
+        <p class="hs">길르앗 사람 · 기생의 아들 · 미스바</p>
+        <span class="kids">무남독녀 하나</span>
+      </div>
+      <div class="lgbody">
+        <p>입다가 암몬을 이기고 미스바에 있는 자기 집에 이르렀을 때, “보라 그의 딸이 소고를 잡고 춤추며 나와서 영접하니 이는 그의 무남독녀라” (삿 11:34). 아버지의 서원이 집안의 마지막 하나와 만난 자리였습니다.</p>
+<p>입다는 옷을 찢으며 “내가 여호와를 향하여 입을 열었으니 능히 돌이키지 못하리로다” 하였고 (삿 11:35), 딸은 “아버지의 입에서 낸 말씀대로 내게 행하소서 이는 여호와께서 아버지를 위하여 아버지의 대적 암몬 자손에게 원수를 갚으셨음이니이다” 하였습니다 (삿 11:36). 그리고 두 달을 청하여 “내 여자 친구들과 산에 가서 나의 처녀로 죽음을 인하여 애곡”하고 돌아왔습니다 (삿 11:37-38).</p>
+<p>“두 달 만에 그의 아버지에게로 돌아온지라 그는 자기가 서원한 대로 딸에게 행하니 딸이 남자를 알지 못하였더라 이것이 이스라엘에 관습이 되어 이스라엘의 딸들이 해마다 가서 길르앗 사람 입다의 딸을 위하여 나흘씩 애곡하더라” (삿 11:39-40).</p>
+        <div class="lgturn">입다의 집은 그 딸에게서 닫힙니다. 이스라엘에 자손을 남기지 못한 대신, 그 집안은 <b>해마다 나흘씩 우는 관습</b>으로 이스라엘 안에 남았습니다. 히브리서는 그를 믿음의 사람으로 올리지만 (히 11:32), 사사기의 기록은 그 믿음의 값이 한 집안의 마지막 딸이었음을 숨기지 않습니다.</div>
+        <p class="lgrefs">삿 11:34-40 · 히 11:32</p>
+      </div>
+    </article><article class="lgcard" style="--c:#8A6A16">
+      <div class="lghead">
+        <div class="nm"><span class="dot" style="background:#8A6A16"></span><h4>입산</h4></div>
+        <p class="hs">베들레헴 사람 · 베들레헴</p>
+        <span class="kids">아들 삼십 명 · 딸 삼십 명</span>
+      </div>
+      <div class="lgbody">
+        <p>“그가 아들 삼십 명과 딸 삼십 명을 두었더니 그가 딸들을 밖으로 시집 보냈고 아들들을 위하여는 밖에서 여자 삼십 명을 데려왔더라 그가 이스라엘의 사사가 된 지 칠 년이라” (삿 12:9). 자녀가 예순입니다. 사사기에서 이만큼 큰 집안을 적어 둔 사사는 입산과 압돈 둘입니다.</p>
+<p>딸 서른을 밖으로 보내고 며느리 서른을 밖에서 데려온 일은, 베들레헴의 한 집안이 지파의 울타리를 넘어 혼맥으로 이어졌다는 뜻입니다. 그 시대에 지파 사이의 혼인이 얼마나 무거운 일이었는지는 사사기 끝의 맹세가 보여 줍니다 — 이스라엘은 “우리 딸을 그들에게 아내로 주지 아니하리라” 맹세하였고, 베냐민을 살리기 위하여 그 맹세를 푸는 길을 찾아야 했습니다 (삿 21:1-3, 7).</p>
+<p>그러나 입산의 일곱 해는 압제의 기록도 전쟁의 기록도 없이 혼인과 장사로만 남습니다 — “입산이 죽으매 베들레헴에 장사되었더라” (삿 12:10).</p>
+        <div class="lgturn">예순 자녀를 둔 집안이 한 세대를 이었지만, 그 집안이 이스라엘을 지킨 것은 자녀의 수가 아니라 여호와께서 세우신 사사직이었습니다. 같은 사사기 안에서 한 집안은 예순 자녀로, 한 집안은 무남독녀로 그 시대를 지고 섰습니다.</div>
+        <p class="lgrefs">삿 12:8-10 · 삿 21:1-7</p>
+      </div>
+    </article><article class="lgcard" style="--c:#5A2A45">
+      <div class="lghead">
+        <div class="nm"><span class="dot" style="background:#5A2A45"></span><h4>압돈</h4></div>
+        <p class="hs">에브라임 땅 비라돈 · 힐렐의 집</p>
+        <span class="kids">아들 마흔 명 · 손자 삼십 명</span>
+      </div>
+      <div class="lgbody">
+        <p>“그에게 아들 사십 명과 손자 삼십 명이 있어 어린 나귀 칠십 마리를 탔더라 압돈이 이스라엘의 사사가 된 지 팔 년이라” (삿 12:14). 아들 마흔과 손자 삼십을 합한 수가 나귀 칠십 마리와 꼭 맞습니다 — 집안의 남자마다 한 마리씩입니다.</p>
+<p>어린 나귀를 탄다는 것은 그 시대에 한 사람의 자리를 드러내는 표지였습니다. 드보라의 노래는 “흰 나귀를 탄 자들, 양탄자에 앉은 자들”을 따로 불렀고 (삿 5:10), 야일의 서른 아들도 어린 나귀를 탔습니다 (삿 10:4). 압돈의 집안은 사사기에서 아들과 손자까지 헤아려 적힌 유일한 집안입니다.</p>
+<p>압돈이 죽어 에브라임 땅 아말렉 사람의 산지 비라돈에 장사되자 (삿 12:15), 이스라엘은 다시 여호와의 목전에 악을 행하여 사십 년 동안 블레셋의 손에 들어갔습니다 (삿 13:1). 마흔 아들과 서른 손자를 둔 집안의 뒤에 삼손의 시대가 섰습니다.</p>
+        <div class="lgturn">사사기에서 손자까지 적힌 집안이지만, 그 수는 집안의 힘이었고 이스라엘의 구원은 아니었습니다. 구원은 나귀 칠십 마리가 아니라 여호와께서 세우신 사람에게서 왔고, 그마저도 사는 날 동안만 이어졌습니다.</div>
+        <p class="lgrefs">삿 12:13-15 · 13:1 · 5:10</p>
+      </div>
+    </article></div>
+  </div>
+
+  <div class="subsect">
+    <h3><span class="n">6-3</span>자취로 이어진 집안 — 자녀 기록이 이어지지 않은 사사</h3>
     <div class="tblwrap"><table class="gt mid">
-      <thead><tr><th style="width:7.6em">사사</th><th>본문이 이어 준 자취</th></tr></thead>
-      <tbody><tr><td class="tn" style="--c:#96274A">에훗</td><td>뒤를 이어 아낫의 아들 삼갈이 섰고 (삿 3:31), 베냐민의 왼손잡이 용사들이 지파의 자취로 남았습니다 (삿 20:16; 대상 12:2).</td></tr><tr><td class="tn" style="--c:#6E8468">삼갈</td><td>드보라의 노래가 ‘삼갈의 날’을 한 시대의 이름으로 남겼습니다 (삿 5:6).</td></tr><tr><td class="tn" style="--c:#2F6F72">드보라 · 바락</td><td>바락이 히브리서 믿음의 명부에 기드온·삼손·입다와 함께 이름을 올렸습니다 (히 11:32).</td></tr><tr><td class="tn" style="--c:#7B3A5D">아비멜렉</td><td>요담의 저주가 삼 년 뒤 그와 세겜 위에 응하였고, 그의 이름은 사사 명단 밖에서 ‘왕’으로 남았습니다 (삿 9:56-57).</td></tr><tr><td class="tn" style="--c:#6F7B2E">돌라</td><td>에브라임 산지 사밀에 장사되었고, 스물세 해의 다스림이 한 줄로 남았습니다 (삿 10:2).</td></tr><tr><td class="tn" style="--c:#2A6E96">엘론</td><td>스불론 땅 아얄론에 장사되었고, 십 년의 다스림이 한 줄로 남았습니다 (삿 12:12).</td></tr><tr><td class="tn" style="--c:#1F6B5A">삼손</td><td>형제와 아버지의 온 집이 그를 소라와 에스다올 사이 마노아의 장지에 장사하였고 (삿 16:31), 히브리서는 그를 믿음의 명부에 올립니다 (히 11:32).</td></tr></tbody></table></div>
+      <thead><tr><th style="width:7.8em">사사</th><th style="width:11em">본문</th><th>뒤에 남은 자취</th></tr></thead>
+      <tbody><tr><td class="tn" style="--c:#592944">에훗</td><td class="rf">삿 3:15-31; 20:16; 대상 12:2</td><td>왼손잡이의 칼로 모압을 이긴 뒤 그 자리에 아낫의 아들 <b>삼갈</b>이 이어 섰습니다 (삿 3:31). 지파 베냐민의 자취도 길게 남았습니다 — 물매로 돌을 던져 조금도 틀림이 없던 왼손잡이 칠백 명 (삿 20:16), 다윗에게로 와서 좌우 손을 놀려 물매도 던지고 화살도 쏘던 베냐민 사람들 (대상 12:2)입니다.</td></tr><tr><td class="tn" style="--c:#592944">삼갈</td><td class="rf">삿 3:31; 5:6</td><td>드보라의 노래가 ‘삼갈의 날’을 한 시대의 이름으로 남겼습니다 — “아낫의 아들 삼갈의 날에 또는 야엘의 날에는 대로가 비었고 길의 행인들은 오솔길로 다녔도다” (삿 5:6). 그의 집안과 지파의 표기는 성경에 [미확정]입니다.</td></tr><tr><td class="tn" style="--c:#592944">드보라 · 바락</td><td class="rf">삿 4-5장; 히 11:32</td><td>드보라는 랍비돗의 아내로, 바락은 아비노암의 아들로 각각 그 집안의 이름을 지고 섰습니다. 드보라의 노래는 열두 지파를 하나씩 불러 그 시대의 순종과 머묾을 갈라 놓았고 (삿 5:14-18), 바락은 히브리서의 믿음의 명부에 기드온·삼손·입다와 함께 이름을 올렸습니다 (히 11:32).</td></tr><tr><td class="tn" style="--c:#592944">아비멜렉</td><td class="rf">삿 9:1-57</td><td>그의 이름은 사사 명부에 들지 않고 ‘왕’으로 남았고, 요담의 저주가 삼 년 뒤 그와 세겜 위에 응하였습니다 (삿 9:56-57). 그가 헐고 소금을 뿌린 세겜은 그대로 폐허의 이름으로 남았습니다 (삿 9:45).</td></tr><tr><td class="tn" style="--c:#592944">돌라</td><td class="rf">삿 10:1-2; 민 26:23</td><td>에브라임 산지 사밀에 장사되었고, 잇사갈 지파의 계보에는 그의 이름을 딴 ‘돌라 종족’이 서 있습니다 (민 26:23).</td></tr><tr><td class="tn" style="--c:#592944">엘론</td><td class="rf">삿 12:11-12; 민 26:26</td><td>스불론 땅 아얄론에 장사되었고, 스불론 지파의 계보에는 그의 이름을 딴 ‘엘론 종족’이 서 있습니다 (민 26:26).</td></tr><tr><td class="tn" style="--c:#592944">삼손</td><td class="rf">삿 13-16장; 18:27-31</td><td>형제와 아버지의 온 집이 내려와 그의 시체를 소라와 에스다올 사이 마노아의 장지에 장사하였습니다 (삿 16:31). 그의 지파 단은 그 뒤 북쪽 라이스로 옮겨 성읍을 세우고 미가의 신상을 세웠으며, 그곳 제사장직은 모세의 손자 요나단의 자손으로 이어져 그 땅 백성이 사로잡히는 날까지 이르렀습니다 (삿 18:27-31).</td></tr></tbody></table></div>
+    <p class="tnote">자녀의 이름이 적히지 않은 자리에도 성경은 <b>장사와 뒤의 자취</b>를 남겼습니다. 에브라임 산지 사밀, 스불론 땅 아얄론, 소라와 에스다올 사이 마노아의 장지 — 한 사람의 마지막 자리가 그 집안의 자리였고, 단 지파의 이주와 요나단의 집안은 한 지파의 제사장직까지 이어졌습니다 (삿 18:30).</p>
+  </div>
+
+  <div class="subsect">
+    <h3><span class="n">6-4</span>사사 시대의 끝 — 엘리와 사무엘의 집</h3>
+    <p class="note">사사기의 마지막 사사(삼손) 뒤에 서 있는 두 집안입니다. 두 집안 모두 자녀의 실패가 시대의 문을 바꾸었습니다.</p>
+    <div class="lgcards"><article class="lgcard" style="--c:#7B3A5D">
+      <div class="lghead">
+        <div class="nm"><span class="dot" style="background:#7B3A5D"></span><h4>엘리의 집</h4></div>
+        <p class="hs">실로의 제사장 · 사사 사십 년 (삼상 4:18) — 실로 → 놉 → 아나돗</p>
+        <span class="kids">홉니 · 비느하스 → 아비아달</span>
+      </div>
+      <div class="lgbody">
+        <p><b>기록 —</b> “엘리의 아들들은 행실이 나빠 여호와를 알지 못하더라” (삼상 2:12). 그들은 여호와의 제물을 멸시하고 회막 문에서 수종 드는 여인들과 동침하였으며, 아버지의 꾸짖음도 듣지 아니하였습니다 — “이는 여호와께서 그들을 죽이기로 뜻하셨음이더라” (삼상 2:22-25). 하나님의 사람은 그 결말을 미리 말하였습니다 — “네 두 아들 홉니와 비느하스가 한 날에 죽으리니” (삼상 2:34).</p>
+<p><b>결말 —</b> 한 날에 함께 죽었습니다 — “하나님의 궤는 빼앗겼고 엘리의 두 아들 홉니와 비느하스는 죽임을 당하였더라” (삼상 4:11). 그 소식에 엘리도 의자에서 뒤로 넘어져 목이 부러져 죽었습니다 (삼상 4:18).</p>
+<p><b>그 집의 마지막 자취 —</b> “보라 내가 네 팔과 네 조상의 집 팔을 끊어 네 집에 노인이 하나도 없게 하는 날이 이를지라” 하신 말씀대로 (삼상 2:31), 놉의 제사장들이 죽던 날 아히멜렉의 아들 아비아달이 다윗에게로 피하였고 (삼상 22:20), 솔로몬이 그를 아나돗으로 보내어 제사장 직분을 파면하였습니다 — “여호와께서 실로에서 엘리의 집에 대하여 하신 말씀을 응하게 함이더라” (왕상 2:27).</p>
+        <div class="lgturn"><b>한 집안의 실패가 성소의 자리를 옮겼습니다.</b> 실로의 제사장직은 놉을 지나 아나돗으로 밀려났고, 그 자리에 “내가 나를 위하여 충실한 제사장을 일으키리니” 하신 약속이 남았습니다 (삼상 2:35).</div>
+        <p class="lgrefs">삼상 2:12-35 · 4:11, 18 · 22:20 · 왕상 2:27</p>
+      </div>
+    </article><article class="lgcard" style="--c:#2F6F72">
+      <div class="lghead">
+        <div class="nm"><span class="dot" style="background:#2F6F72"></span><h4>사무엘의 집</h4></div>
+        <p class="hs">라마다임소빔 · 라마 · 사사 (삼상 7:15)</p>
+        <span class="kids">요엘 · 아비야</span>
+      </div>
+      <div class="lgbody">
+        <p><b>기록 —</b> “사무엘이 늙으매 그의 아들들을 이스라엘 사사로 삼으니 장자의 이름은 요엘이요 차자의 이름은 아비야라 그들이 브엘세바에서 사사가 되니라” (삼상 8:1-2). 그러나 “그의 아들들이 자기 아버지의 행위를 따르지 아니하고 이익을 따라 뇌물을 받고 판결을 굽게 하니라” (삼상 8:3).</p>
+<p><b>결말 —</b> 이스라엘 모든 장로가 라마에 모여 “당신은 늙고 당신의 아들들은 당신의 행위를 따르지 아니하니 모든 나라와 같이 우리에게 왕을 세워 우리를 다스리게 하소서” 하였습니다 (삼상 8:4-5). 이스라엘의 왕정은 한 사사 집안의 실패에서 문을 열었습니다.</p>
+<p><b>그러나 사무엘 자신은 —</b> “사무엘이 자라매 여호와께서 그와 함께 계셔서 그의 말이 하나도 땅에 떨어지지 않게 하시니” (삼상 3:19), 온 이스라엘은 그를 여호와의 선지자로 세우심을 입은 줄 알았습니다 (삼상 3:20). 그리고 그는 사울을 버린 뒤 이새의 아들 다윗에게 기름을 부었습니다 (삼상 16:13).</p>
+        <div class="lgturn"><b>아들의 실패가 사람의 왕정을 열었지만, 참된 왕위는 다윗에게로 갔습니다.</b> 사사 시대의 마지막 두 집안은 이렇게 사람의 자리의 끝을 보여 주고, 그 끝에서 참 왕을 기다리게 합니다.</div>
+        <p class="lgrefs">삼상 3:19-20 · 8:1-5 · 16:13</p>
+      </div>
+    </article></div>
+    <p class="tnote">사무엘 자신은 여호와 앞에서 자랐습니다 — “사무엘이 자라매 여호와께서 그와 함께 계셔서 그의 말이 하나도 땅에 떨어지지 않게 하시니” (삼상 3:19), 온 이스라엘은 그를 여호와의 선지자로 세우심을 입은 줄 알았습니다 (삼상 3:20). 그리고 그는 사울을 버린 뒤 이새의 아들 다윗에게 기름을 부었습니다 (삼상 16:13). 아들의 실패가 사람의 왕정을 열었지만, 참된 왕위는 다윗에게로 갔습니다.</p>
+  </div>
+
+  <div class="subsect">
+    <h3><span class="n">6-5</span>자손의 결말이 가리키는 것</h3>
+    <div class="panel">
+      <p><b>1. 집안의 수는 구원이 아니었습니다.</b> 가장 큰 집안들 — 야일의 서른 아들과 서른 성읍, 입산의 예순 자녀, 압돈의 마흔 아들과 서른 손자 — 은 압제가 잦아든 조용한 세대에 섰고, 그 뒤에 이스라엘은 다시 악을 행하여 블레셋의 사십 년 압제 아래 들어갔습니다 (삿 10:6; 13:1).</p>
+      <p><b>2. 아버지의 신앙은 자식의 신앙이 아니었습니다.</b> 미디안을 이긴 기드온의 집은 한 바위 위에서 일흔을 잃었고 (삿 9:5), 실로의 제사장 엘리의 집은 두 아들이 한 날에 죽었고 (삼상 4:11), 사무엘의 두 아들은 뇌물로 판결을 굽게 하였습니다 (삼상 8:3). 사사기는 그 이유를 이렇게 적어 둡니다 — “그 후에 일어난 다른 세대는 여호와를 알지 못하며” (삿 2:10).</p>
+      <p><b>3. 그러나 하나님의 언약은 사람의 실패로 끊기지 않았습니다.</b> 사사들을 세우신 분도 (삿 2:16), 아비멜렉의 손에 흘린 칠십 명의 피를 갚으신 분도 (삿 9:56), 다윗에게 왕위를 세우신 분도 (삼하 7:13, 16) 여호와셨습니다.</p>
+      <p><b>4. 그러므로 이 서고는 자손의 명단에서 참 아들 하나를 바라봅니다.</b> “이새의 줄기에서 한 싹이 나며 그 뿌리에서 한 가지가 나서 결실할 것이요” (사 11:1) — 그 한 분에게서 “영원히 야곱의 집을 왕으로 다스리”시는 왕위가 섭니다 (눅 1:32-33). 사사 시대의 자손들이 남긴 빈 자리는 만왕의 왕에게서 채워집니다 (계 19:16).</p>
+    </div>
   </div>
 </section><section class="sect" id="epilogue">
   <div class="sechead"><h2>사사기 17-21장 — 왕이 없던 시대의 속살</h2><span class="tag">미가 · 단 지파 · 레위인의 첩 · 베냐민</span>
@@ -1201,15 +1416,15 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
 
   <div class="tblwrap"><table class="gt">
     <thead><tr><th style="width:4.6em">장</th><th style="width:11em">자리</th><th style="width:11em">사건</th><th>내용</th><th style="width:6.4em">본문</th></tr></thead>
-    <tbody><tr><td class="tn" style="--c:#96274A">17장</td><td>에브라임 산지 · 유다 베들레헴</td><td>미가의 은과 신상, 집에 세운 신당과 제사장</td><td>미가가 어머니의 은 <b>천백</b>을 돌려받아 새긴 신상과 부은 신상을 만들고, 에봇과 드라빔을 두고 아들 하나를 제사장으로 세웠습니다. 유다 베들레헴의 레위 청년을 데려다 자기 제사장으로 삼고 “여호와께서 내게 복을 주시리라” 하였습니다.</td><td class="rf">삿 17:1-13</td></tr><tr><td class="tn" style="--c:#96274A">18장</td><td>소라와 에스다올 · 라이스</td><td>단 지파의 이주, 미가의 신상과 제사장을 빼앗음</td><td>단 지파가 다섯 용사를 보내 땅을 정탐하게 하였고, 그들이 미가의 집에서 새긴 신상과 에봇과 드라빔을 가져갔습니다. 단 지파는 평온한 라이스를 쳐서 그 성읍을 불사르고 이름을 <b>단</b>이라 하였습니다.</td><td class="rf">삿 18:1-31</td></tr><tr><td class="tn" style="--c:#96274A">19장</td><td>에브라임 산지 · 유다 베들레헴 · 기브아</td><td>레위인의 첩과 기브아의 밤</td><td>레위 사람이 유다 베들레헴에서 첩을 데려와 에브라임 산지로 돌아가다가 베냐민의 기브아에서 밤을 지냈습니다. 그 성읍의 불량한 사람들이 집을 에워싸고 첩이 밤새 욕을 당한 뒤 죽었습니다.</td><td class="rf">삿 19:1-30</td></tr><tr><td class="tn" style="--c:#96274A">20장</td><td>미스바 · 기브아 · 벧엘</td><td>베냐민과의 전쟁, 세 번째 싸움의 승리</td><td>이스라엘 온 회중이 미스바에 모여 <b>사십만</b>을 세우고 베냐민에게 사람을 보냈습니다. 두 번 패한 뒤 벧엘에서 여호와 앞에 울며 물었고, 세 번째 싸움에서 매복으로 베냐민을 쳤습니다.</td><td class="rf">삿 20:1-48</td></tr><tr><td class="tn" style="--c:#96274A">21장</td><td>미스바 · 야베스 길르앗 · 실로</td><td>베냐민을 위한 처녀들, 지파의 회복</td><td>이스라엘이 베냐민을 위하여 슬퍼하며 그 지파가 끊어지지 않게 하려고 야베스 길르앗의 처녀 <b>사백</b>을 데려오고, 실로의 절기에 춤추는 딸들을 붙들어 아내로 주게 하였습니다.</td><td class="rf">삿 21:1-25</td></tr></tbody></table></div>
+    <tbody><tr><td class="tn" style="--c:#96274A">17장</td><td>에브라임 산지 · 유다 베들레헴</td><td>미가의 은과 신상, 집에 세운 신당과 제사장</td><td>미가가 어머니의 은 <b>천백</b>을 돌려받아 새긴 신상과 부은 신상을 만들고, 에봇과 드라빔을 두고 아들 하나를 제사장으로 세웠습니다. 유다 베들레헴의 레위 청년을 데려다 자기 제사장으로 삼고 “이제 여호와께서 내게 복 주실 줄을 아노라” 하였습니다.</td><td class="rf">삿 17:1-13</td></tr><tr><td class="tn" style="--c:#96274A">18장</td><td>소라와 에스다올 · 라이스</td><td>단 지파의 이주, 미가의 신상과 제사장을 빼앗음</td><td>단 지파가 다섯 용사를 보내 땅을 정탐하게 하였고, 그들이 미가의 집에서 새긴 신상과 에봇과 드라빔을 가져갔습니다. 단 지파는 평온한 라이스를 쳐서 그 성읍을 불사르고 이름을 <b>단</b>이라 하였습니다.</td><td class="rf">삿 18:1-31</td></tr><tr><td class="tn" style="--c:#96274A">19장</td><td>에브라임 산지 · 유다 베들레헴 · 기브아</td><td>레위인의 첩과 기브아의 밤</td><td>레위 사람이 유다 베들레헴에서 첩을 데려와 에브라임 산지로 돌아가다가 베냐민의 기브아에서 밤을 지냈습니다. 그 성읍의 불량한 사람들이 집을 에워싸고 첩이 밤새 욕을 당한 뒤 죽었습니다.</td><td class="rf">삿 19:1-30</td></tr><tr><td class="tn" style="--c:#96274A">20장</td><td>미스바 · 기브아 · 벧엘</td><td>베냐민과의 전쟁, 세 번째 싸움의 승리</td><td>이스라엘 온 회중이 미스바에 모여 <b>사십만</b>을 세우고 베냐민에게 사람을 보냈습니다. 두 번 패한 뒤 벧엘에서 여호와 앞에 울며 물었고, 세 번째 싸움에서 매복으로 베냐민을 쳤습니다.</td><td class="rf">삿 20:1-48</td></tr><tr><td class="tn" style="--c:#96274A">21장</td><td>미스바 · 야베스 길르앗 · 실로</td><td>베냐민을 위한 처녀들, 지파의 회복</td><td>이스라엘이 베냐민을 위하여 슬퍼하며 그 지파가 끊어지지 않게 하려고 야베스 길르앗의 처녀 <b>사백</b>을 데려오고, 실로의 절기에 춤추는 딸들을 붙들어 아내로 주게 하였습니다.</td><td class="rf">삿 21:1-25</td></tr></tbody></table></div>
 
   <div class="jquote"><p><span class="qn">6</span>그 때에는 이스라엘에 왕이 없었으므로 사람마다 자기 소견에 옳은 대로 행하였더라</p><cite>사사기 17:6</cite><p><span class="qn">1</span>그 때에 이스라엘에 왕이 없었고 단 지파는 그 때에 거주할 기업의 땅을 구하는 중이었으니 이는 그들이 이스라엘 지파 중에서 그 때까지 기업을 분배 받지 못하였음이라</p><cite>사사기 18:1</cite><p><span class="qn">1</span>이스라엘에 왕이 없을 그 때에 에브라임 산지 구석에 거류하는 어떤 레위 사람이 유다 베들레헴에서 첩을 맞이하였더니</p><cite>사사기 19:1</cite><p><span class="qn">25</span>그 때에 이스라엘에 왕이 없으므로 사람이 각기 자기의 소견에 옳은 대로 행하였더라</p><cite>사사기 21:25</cite></div>
 
   <div class="subsect">
     <h3><span class="n">7-1</span>미가의 집과 단 지파</h3>
     <div class="panel">
-      <p>미가의 이야기는 <b>은 천백</b>에서 시작합니다. 어머니가 저주하던 그 은을 돌려받아, 그는 그것으로 새긴 신상과 부은 신상을 만들고 집에 신당을 차렸습니다 (삿 17:1-5). 이어 유다 베들레헴의 레위 청년을 “내 아버지와 제사장이 되라” 하여 한 달에 은 열과 옷 한 벌과 먹을 것을 약속하였습니다 (삿 17:10).</p>
-      <p>그 집을 지나가던 단 지파의 다섯 사람이 그 신상과 제사장을 보고, 자기 지파의 정탐꾼으로 라이스에 이르렀습니다. 그 땅은 “평온하고 근심이 없는” 자리였습니다 (삿 18:7, 10). 단 지파 육백 명이 무기를 들고 올라와 미가의 집에서 신상과 에봇과 드라빔을 가져갔고, 제사장은 이스라엘 한 지파 한 족속의 제사장이 되는 것이 낫겠느냐는 말에 그들을 따라갔습니다 (삿 18:19-20).</p>
+      <p>미가의 이야기는 <b>은 천백</b>에서 시작합니다. 어머니가 저주하던 그 은을 돌려받아, 그는 그것으로 새긴 신상과 부은 신상을 만들고 집에 신당을 차렸습니다 (삿 17:1-5). 이어 유다 베들레헴의 레위 청년을 “나를 위하여 아버지와 제사장이 되라” 하여 해마다 은 열과 의복 한 벌과 먹을 것을 주겠다고 약속하였습니다 (삿 17:10).</p>
+      <p>그 집을 지나가던 단 지파의 다섯 사람이 그 신상과 제사장을 보고, 자기 지파의 정탐꾼으로 라이스에 이르렀습니다. 그 땅은 백성이 “평온하며 안전하니” 한 자리였습니다 (삿 18:7). 단 지파 육백 명이 무기를 들고 올라와 미가의 집에서 신상과 에봇과 드라빔을 가져갔고, 제사장은 이스라엘 한 지파 한 족속의 제사장이 되는 것이 낫겠느냐는 말에 그들을 따라갔습니다 (삿 18:19-20).</p>
       <p>그들은 라이스를 쳐서 불사르고 그 자리에 성읍을 세워 <b>단</b>이라 하였습니다. 그리고 그곳에 새긴 신상을 세웠습니다 — “하나님의 집이 실로에 있을 동안에” (삿 18:30-31). 한 집안의 신상이 한 지파의 예배가 되고, 그 지파의 제사장은 모세의 손자요 게르솜의 아들인 요나단과 그의 자손으로 이어져, 그 땅 백성이 사로잡히는 날까지 이르렀습니다 (삿 18:30).</p>
     </div>
   </div>
@@ -1219,7 +1434,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
     <div class="panel">
       <p>한 레위 사람이 유다 베들레헴에서 첩을 데리고 에브라임 산지로 돌아가던 길에, 해가 져서 베냐민의 <b>기브아</b>에서 밤을 지내게 되었습니다. 그 성읍에는 그들을 맞아들일 집이 없었고, 한 노인이 그들을 자기 집으로 데려가 발을 씻기고 먹였습니다 (삿 19:15-21).</p>
       <p>그 밤에 그 성읍의 불량한 사람들이 집을 두드리며 노인에게 그 손님을 내어 달라 하였습니다. 노인은 자기 집의 처녀 딸과 그 첩을 내어 주려 하였고, 그 밤에 첩이 죽음에 이르렀습니다 (삿 19:22-28). 레위 사람은 새벽에 일어나 그 시체를 나귀에 싣고 자기 집으로 돌아가, 칼로 그 마디를 찍어 <b>열두 덩이</b>에 나누어 이스라엘 사방에 보냈습니다 (삿 19:29).</p>
-      <p>그것이 온 이스라엘을 모으는 신호가 되었습니다. “이스라엘 자손이 애굽 땅에서 올라온 날부터 오늘까지 이런 일이 있었느냐” (삿 19:30). 한 집안의 비극이 한 민족의 전쟁이 되었습니다.</p>
+      <p>그것이 온 이스라엘을 모으는 신호가 되었습니다. “이스라엘 자손이 애굽 땅에서 올라온 날부터 오늘까지 이런 일은 일어나지도 아니하였고 보지도 못하였도다” (삿 19:30). 한 집안의 비극이 한 민족의 전쟁이 되었습니다.</p>
     </div>
   </div>
 
@@ -1227,15 +1442,21 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
     <h3><span class="n">7-3</span>베냐민 전쟁과 지파의 회복</h3>
     <div class="panel">
       <p>온 회중이 미스바에 모여 <b>사십만</b>을 세우고, 베냐민에게 사람을 보내 그 악을 물었습니다. 베냐민은 듣지 않고 <b>이만 육천칠백</b>의 군사를 기브아에 모았습니다 (삿 20:1-3, 15). 이스라엘은 벧엘에 올라가 여호와께 물었고, 첫 싸움에서 이만 이천이 죽고 두 번째 싸움에서도 만 팔천이 죽었습니다 (삿 20:18-25).</p>
-      <p>온 백성이 벧엘에 올라가 저녁까지 울며 금식하고 여호와 앞에 번제와 화목제를 드린 뒤에 다시 물었습니다 — “우리가 다시 올라가서 우리 형제 베냐민 자손과 싸우리이까” (삿 20:26-28). 그 답이 이번에는 달랐습니다. 이스라엘은 기브아 사면에 복병을 두었고, 세 번째 싸움에서 칼을 빼는 베냐민 사람 <b>이만 오천</b>이 그 날 엎드러졌습니다 (삿 20:46).</p>
-      <p>베냐민은 거의 끊어졌습니다. 남은 육백 명이 광야로 도망하였고 (삿 20:47), 이스라엘은 그 지파를 위하여 슬퍼하며 “우리가 맹세하여 우리 딸을 그들에게 아내로 주지 아니하리라” 한 것을 풀 길을 찾았습니다 (삿 21:1-3). 야베스 길르앗의 처녀 <b>사백</b>을 데려와 아내로 주고 (삿 21:12-14), 나머지를 위하여 실로의 절기에 춤추는 딸들을 붙들어 주게 하였습니다 (삿 21:19-23). 그래서 “베냐민 자손이 그 성읍들로 돌아가서 자기 처소에 거하였더라” (삿 21:23).</p>
+      <p>온 백성이 벧엘에 올라가 저녁까지 울며 금식하고 여호와 앞에 번제와 화목제를 드린 뒤에 다시 물었습니다 — “내가 다시 나아가서 내 형제 베냐민 자손과 싸우리이까” (삿 20:23, 28). 그 답이 이번에는 달랐습니다. 이스라엘은 기브아 사면에 복병을 두었고, 세 번째 싸움에서 칼을 빼는 베냐민 사람 <b>이만 오천</b>이 그 날 엎드러졌습니다 (삿 20:46).</p>
+      <p>베냐민은 거의 끊어졌습니다. 남은 육백 명이 광야로 도망하였고 (삿 20:47), 이스라엘은 그 지파를 위하여 슬퍼하며 “우리 중에 누구든지 딸을 베냐민 사람에게 아내로 주지 아니하리라” 한 맹세를 풀 길을 찾았습니다 (삿 21:1-3). 야베스 길르앗의 처녀 <b>사백</b>을 데려와 아내로 주고 (삿 21:12-14), 나머지를 위하여 실로의 절기에 춤추는 딸들을 붙들어 주게 하였습니다 (삿 21:19-23). 그래서 “베냐민 자손이 … 자기 기업에 돌아가서 성읍들을 건축하고 거기에 거주하였더라” (삿 21:23).</p>
     </div>
   </div>
 
-  <div class="corecallout">
-    <p class="cct">네 번의 같은 문장</p>
-    <h4>“그 때에 이스라엘에 왕이 없으므로”</h4>
-    <p>이 다섯 장은 사사 시대의 병이 <b>한 사람의 잘못</b>이 아니었음을 드러냅니다. 왕도 성소도 없는 자리에서 사람은 자기 소견을 하나님의 뜻 자리에 앉혔습니다. 사사기는 이 문장으로 끝나고, 그 끝이 사무엘이 왕을 세우는 자리로 이어집니다 (삼상 8:5). 그러나 이스라엘의 첫 왕은 다시 자기 소견을 따라 쓰러지고, 이 책은 <b>참 왕 한 분</b>을 기다리며 닫힙니다.</p>
+  <div class="kingbox slim">
+    <p class="kb-kick">네 번의 같은 문장 — 그 문장의 속뜻</p>
+    <h3>“왕이 없으므로”는 왕이 없었다는 뜻이 아닙니다</h3>
+    <p>사사기의 마지막 다섯 장은 “그 때에 이스라엘에 왕이 없으므로”를 네 번 되풀이합니다 (삿 17:6; 18:1; 19:1; 21:25). 읽는 대로 받으면 사람의 왕이 없어서 생긴 혼란처럼 들립니다. 그러나 이스라엘에게 왕은 이미 계셨습니다 — 여호와셨습니다 (출 15:18). 그러므로 이 문장이 가리키는 것은 왕좌의 공백이 아니라 <b>왕이신 하나님을 그 자리에서 밀어낸 영적 반역</b>입니다.</p>
+    <ul>
+      <li><b>버린 것은 하나님이었습니다.</b> “이는 그들이 너를 버림이 아니요 나를 버려 자기들의 왕이 되지 못하게 함이니라” (삼상 8:7). 사무엘은 사사 시대가 끝나는 자리에서 그 시대의 죄를 이 한 줄로 이름 붙입니다.</li>
+      <li><b>사람의 왕을 달라고 한 것도 하나님을 버린 일이었습니다.</b> “너희의 하나님 여호와께서는 너희의 왕이 되심에도 불구하고 너희가 내게 이르기를 아니라 우리를 다스릴 왕이 있어야 하겠다 하였도다” (삼상 12:12).</li>
+      <li><b>그 자리에서 자란 열매가 “각기 소견대로”였습니다.</b> 미가의 신상, 단 지파의 이주, 기브아의 밤, 베냐민을 향한 전쟁 — 왕을 잃은 혼란이 아니라 왕을 버린 자리에서 반드시 자라는 열매입니다 (삿 17:6; 21:25).</li>
+    </ul>
+    <p>그러므로 이 다섯 장은 사사기의 부록이 아니라 진단서입니다. 사람이 자기 소견을 왕으로 앉히면 무엇이 되는지, 그리고 그런 시대에도 하나님이 자기 백성을 버리지 않으시고 왕으로 남으시는지가 여기에 적혀 있습니다. 이 책은 사람의 왕을 기다리며 닫히고 (삼상 8:5), 그 기다림은 만왕의 왕에게서 채워집니다 (계 19:16).</p>
   </div>
 </section><section class="sect" id="ruth">
   <div class="sechead"><h2>룻기와 왕정으로</h2><span class="tag">사사 시대의 밭에서 다윗의 집으로</span>
@@ -1275,7 +1496,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
 
   <div class="tblwrap"><table class="gt">
     <thead><tr><th style="width:9em">사사의 자리</th><th style="width:15em">본문</th><th style="width:10em">참 사사</th><th>성취된 본문</th></tr></thead>
-    <tbody><tr><td class="tn" style="--c:#7B3A5D">여호와께서 세우신 구원자</td><td>“여호와께서 … 한 구원자를 세워 그들을 구원하게 하시니” (삿 3:9)</td><td class="cth">하나님이 세우신 한 구원자</td><td>“보라 이는 내가 택한 내 종이요” (사 42:1) · “하나님이 … 여러분을 위하여 구원의 뿔을 그 종 다윗의 집에 일으키셨으니” (눅 1:69)</td></tr><tr><td class="tn" style="--c:#7B3A5D">여호와의 영이 임한 자</td><td>“여호와의 영이 그에게 임하셨으므로” (삿 3:10; 6:34; 11:29)</td><td class="cth">성령으로 기름 부으신 자</td><td>“주 여호와의 영이 내게 내리셨으니” (사 61:1) · “성령이 내게 임하셨으니” (눅 4:18)</td></tr><tr><td class="tn" style="--c:#7B3A5D">삼백 명으로 이긴 자</td><td>“내 손이 나를 구원하였다 할까 함이니라” (삿 7:2)</td><td class="cth">약한 자를 들어 세우신 능력</td><td>“하나님이 세상의 어리석은 자들을 택하사 지혜 있는 자들을 부끄럽게 하시고” (고전 1:27)</td></tr><tr><td class="tn" style="--c:#7B3A5D">버림받은 자가 백성을 구원함</td><td>기생의 아들 입다가 쫓겨났다가 길르앗의 머리로 세워짐 (삿 11:1-11)</td><td class="cth">버림받은 자 되신 그리스도</td><td>“그는 멸시를 받아 사람들에게 버림받았으며” (사 53:3) · “하나님이 죄를 알지도 못하신 이를 우리를 대신하여 죄로 삼으신 것은” (고후 5:21)</td></tr><tr><td class="tn" style="--c:#7B3A5D">자기 죽음으로 이긴 자</td><td>삼손이 죽을 때에 죽인 자가 살았을 때보다 더 많았더라 (삿 16:30)</td><td class="cth">죽으심으로 이기신 참 사사</td><td>“나는 선한 목자라 선한 목자는 양들을 위하여 목숨을 버리거니와” (요 10:11) · “사망을 폐하시고” (딤후 1:10)</td></tr><tr><td class="tn" style="--c:#7B3A5D">평온 — 사사가 사는 날 동안</td><td>“그 땅이 사십 년 동안 평온하였더라” (삿 3:11; 5:31; 8:28)</td><td class="cth">영원한 안식</td><td>“만일 여호수아가 그들에게 안식을 주었더라면 … 다시 다른 날을 말하지 아니하였으리라” (히 4:8) · “하나님의 백성이 안식할 때가 남아 있도다” (히 4:9)</td></tr><tr><td class="tn" style="--c:#7B3A5D">왕이 없으므로 각기 소견대로</td><td>“그 때에 이스라엘에 왕이 없으므로” (삿 21:25)</td><td class="cth">다윗의 한 싹 · 참 왕</td><td>“한 아기가 우리에게 났고 … 그 정사가 한이 없으리로다” (사 9:6-7) · “유대 지파의 사자 다윗의 뿌리가 이겼으니” (계 5:5)</td></tr><tr><td class="tn" style="--c:#7B3A5D">기업을 무르는 자 (룻기)</td><td>보아스가 죽은 자의 기업을 무르고 이름을 세움 (룻 4:9-10)</td><td class="cth">우리의 기업을 무르신 그리스도</td><td>“우리가 그 안에서 그의 피로 말미암아 구속 곧 죄 사함을 받았으니” (엡 1:7)</td></tr></tbody></table></div>
+    <tbody><tr><td class="tn" style="--c:#7B3A5D">여호와께서 세우신 구원자</td><td>“여호와께서 … 한 구원자를 세워 그들을 구원하게 하시니” (삿 3:9)</td><td class="cth">하나님이 세우신 한 구원자</td><td>“내가 붙드는 나의 종, 내 마음에 기뻐하는 자 곧 내가 택한 사람을 보라” (사 42:1) · “우리를 위하여 구원의 뿔을 그 종 다윗의 집에 일으키셨으니” (눅 1:69)</td></tr><tr><td class="tn" style="--c:#7B3A5D">여호와의 영이 임한 자</td><td>“여호와의 영이 그에게 임하셨으므로” (삿 3:10; 6:34; 11:29)</td><td class="cth">성령으로 기름 부으신 자</td><td>“주 여호와의 영이 내게 내리셨으니” (사 61:1) · “성령이 내게 임하셨으니” (눅 4:18)</td></tr><tr><td class="tn" style="--c:#7B3A5D">삼백 명으로 이긴 자</td><td>“내 손이 나를 구원하였다 할까 함이니라” (삿 7:2)</td><td class="cth">약한 자를 들어 세우신 능력</td><td>“하나님께서 세상의 미련한 것들을 택하사 지혜 있는 자들을 부끄럽게 하려 하시고” (고전 1:27)</td></tr><tr><td class="tn" style="--c:#7B3A5D">버림받은 자가 백성을 구원함</td><td>기생의 아들 입다가 쫓겨났다가 길르앗의 머리로 세워짐 (삿 11:1-11)</td><td class="cth">버림받은 자 되신 그리스도</td><td>“그는 멸시를 받아 사람들에게 버림 받았으며 간고를 많이 겪었으며” (사 53:3) · “하나님이 죄를 알지도 못하신 이를 우리를 대신하여 죄로 삼으신 것은” (고후 5:21)</td></tr><tr><td class="tn" style="--c:#7B3A5D">자기 죽음으로 이긴 자</td><td>삼손이 죽을 때에 죽인 자가 살았을 때보다 더 많았더라 (삿 16:30)</td><td class="cth">죽으심으로 이기신 참 사사</td><td>“나는 선한 목자라 선한 목자는 양들을 위하여 목숨을 버리거니와” (요 10:11) · “사망을 폐하시고” (딤후 1:10)</td></tr><tr><td class="tn" style="--c:#7B3A5D">평온 — 사사가 사는 날 동안</td><td>“그 땅이 사십 년 동안 평온하였더라” (삿 3:11; 5:31; 8:28)</td><td class="cth">영원한 안식</td><td>“만일 여호수아가 그들에게 안식을 주었더라면 그 후에 다른 날을 말씀하지 아니하셨으리라” (히 4:8) · “그런즉 안식할 때가 하나님의 백성에게 남아 있도다” (히 4:9)</td></tr><tr><td class="tn" style="--c:#7B3A5D">왕이 없으므로 각기 소견대로</td><td>“그 때에 이스라엘에 왕이 없으므로” (삿 21:25)</td><td class="cth">다윗의 한 싹 · 참 왕</td><td>“한 아기가 우리에게 났고 … 그 정사와 평강의 더함이 무궁하며” (사 9:6-7) · “유대 지파의 사자 다윗의 뿌리가 이겼으니” (계 5:5)</td></tr><tr><td class="tn" style="--c:#7B3A5D">기업을 무르는 자 (룻기)</td><td>보아스가 죽은 자의 기업을 무르고 이름을 세움 (룻 4:9-10)</td><td class="cth">우리의 기업을 무르신 그리스도</td><td>“우리는 그리스도 안에서 … 그의 피로 말미암아 속량 곧 죄 사함을 받았느니라” (엡 1:7)</td></tr><tr><td class="tn" style="--c:#7B3A5D">여호와께서 친히 다스리심</td><td>기드온의 고백 — “여호와께서 너희를 다스리시리라” (삿 8:23)</td><td class="cth">만왕의 왕 · 만주의 주</td><td>“그 옷과 그 다리에 이름을 쓴 것이 있으니 만왕의 왕이요 만주의 주라 하였더라” (계 19:16) · “복되시고 유일하신 주권자이시며 만왕의 왕이시며 만주의 주시요” (딤전 6:15)</td></tr></tbody></table></div>
 
   <div class="subsect">
     <h3><span class="n">9-1</span>사사 시대의 어둠과 한 사람</h3>
@@ -1284,6 +1505,19 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
       <p>그러므로 사사기의 사사들은 그리스도의 그림자입니다. 옷니엘의 첫 구원, 드보라의 노래, 기드온의 삼백 명, 입다의 버림, 삼손의 마지막 기도, 룻의 기업 무를 자 — 그 모든 자리가 <b>한 사람</b> 안에서 참되게 이루어집니다.</p>
     </div>
     <div class="jquote"><p><span class="qn">32</span>내가 무슨 말을 더 하리요 기드온, 바락, 삼손, 입다, 다윗 및 사무엘과 선지자들의 일을 말하려면 내게 시간이 부족하리로다 <span class="qn">33</span>그들은 믿음으로 나라들을 이기기도 하며 의를 행하기도 하며 약속을 받기도 하며 사자들의 입을 막기도 하며</p><cite>히브리서 11:32-33</cite></div>
+  </div>
+
+  <div class="kingbox">
+    <p class="kb-kick">👑 마지막 자리 — 만왕의 왕</p>
+    <h3>여호와의 신정 통치는 다윗의 왕위를 지나 그리스도 안에서 완성됩니다</h3>
+    <p>사사 시대에 여호와께서 친히 왕이 되셔서 다스리신 그 통치는 사울을 지나 다윗에게 이르고, 다윗에게 하신 언약으로 확정됩니다 — “네 집과 네 나라가 내 앞에서 영원히 보전되고 네 왕위가 영원히 견고하리라” (삼하 7:16). 사사기와 룻기가 끝나는 자리, 곧 다윗의 계보가 바로 그 언약의 문턱입니다.</p>
+    <div class="kbsteps">
+      <div class="kbstep"><span class="n">1</span><b>사사</b><p>여호와께서 세우신 구원자, 사는 날 동안의 평온 — “그 땅이 평온한 지 사십 년에” (삿 3:11), 그리고 그 뒤를 잇는 세대에도 “그 땅이 사십 년 동안 평온하였더라” (삿 5:31; 8:28).</p></div>
+      <div class="kbstep"><span class="n">2</span><b>왕</b><p>다윗에게 세운 언약, 영원한 왕위의 약속 — “나는 그의 나라 왕위를 영원히 견고하게 하리라” (삼하 7:13).</p></div>
+      <div class="kbstep"><span class="n">3</span><b>만왕의 왕</b><p>“주 하나님께서 그 조상 다윗의 왕위를 그에게 주시리니 영원히 야곱의 집을 왕으로 다스리실 것이며 그 나라가 무궁하리라” (눅 1:32-33) · “만왕의 왕이요 만주의 주” (계 19:16).</p></div>
+    </div>
+    <p>그러므로 사사기를 읽는 일은 옛 영웅들의 이야기를 세는 일이 아니라, <b>왕이 없어 보이는 시대에도 왕이 되어 계신 하나님</b>을 알아 가는 일입니다. 참 사사이신 그리스도는 한 시대의 구원자가 아니라 영원한 왕이십니다. 그 왕의 다스림 아래에서 사사 시대의 질문 — ‘누가 우리를 다스리는가’ — 는 마침내 답을 얻습니다.</p>
+    <p class="kbsig">“여호와께서 영원무궁 하도록 다스리시도다” (출 15:18) — 그 왕국은 영원히 서 있습니다.</p>
   </div>
 
   <div class="corecallout">
@@ -1407,12 +1641,14 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
 
   <div class="corecallout" id="coreFeature">
     <p class="cct">핵심 기능</p>
-    <h4>이 서고에서 바로 되는 여섯 가지</h4>
+    <h4>이 서고에서 바로 되는 여덟 가지</h4>
     <ul class="cflist">
-      <li><b>사사 카드 열셋</b> — 옷니엘에서 삼손까지 열두 사사와 아비멜렉을, <b>가문과 족보 · 압제와 부르짖음 · 부르심과 사역 · 도구와 평온 · 자손과 뒤의 자취</b> 다섯 칸으로 세웠습니다.</li>
+      <li><b>사사 카드 열셋</b> — 옷니엘에서 삼손까지 열두 사사와 아비멜렉을, <b>가문과 족보 · 압제와 부르짖음 · 부르심과 사역 · 도구와 평온 · 자손과 뒤의 자취</b> 다섯 칸으로 세웠습니다. 자손 칸에는 그 자녀와 후손이 <b>그 뒤에 어떻게 되었는지</b>까지 담았습니다.</li>
       <li><b>카드 찾기</b> — 검색창에 지파·지명·도구를 넣으면 그 낱말이 든 카드만 남습니다. (예: 유다, 길르앗, 나귀 턱뼈, 쉽볼렛, 하봇야일)</li>
       <li><b>개역개정 구절 팝업</b> — 본문에 적힌 <b>삿 3:9-11</b> 같은 표기를 누르면 그 구절이 개역개정으로 창에 뜹니다. 창 아래 「📋 본문 복사」로 설교 원고에 바로 붙이실 수 있습니다.</li>
-      <li><b>연대기와 도해</b> — 압제·사사·평온을 이어 놓은 연대기 표, 영적 쇠퇴 곡선, 지파별 분포 도해, 자손 한눈에 표를 한자리에 모았습니다.</li>
+      <li><b>자손과 그 결말</b> — 자녀·손자의 수와 함께, 여섯 집안의 결말 카드, 자취로 이어진 일곱 사사, 사사 시대를 닫은 엘리와 사무엘의 집까지 한자리에 모았습니다.</li>
+      <li><b>참 왕 — 여호와의 통치</b> — 첫 관문의 강조 박스와 17-21장의 “왕이 없으므로” 해설, 그리고 마지막 「만왕의 왕」에서, 이 시대를 다스리신 신정 왕권을 짚었습니다.</li>
+      <li><b>연대기와 도해</b> — 압제·사사·평온을 이어 놓은 연대기 표, 영적 쇠퇴 곡선, 지파별 분포 도해를 한자리에 모았습니다.</li>
       <li><b>본문 전문</b> — 사사기 21장 618절과 룻기 4장 85절을 개역개정으로 그대로 실었습니다.</li>
       <li><b>읽기 편하게</b> — 오른쪽 위 <b>◐ 다크</b>로 어두운 화면, <b>A− A+</b>로 글자 크기를 바꿉니다. 설정은 이 기기에 남습니다.</li>
     </ul>
@@ -1458,9 +1694,10 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
     <div class="storybody">
       <p>사사기를 읽을 때 걸리는 자리가 있습니다. 열두 사사의 이름은 외우지만, 그 사람이 <b>어느 집안의 누구</b>였고 <b>어떤 자리에서 세워졌고</b> <b>뒤에 무엇을 남겼는지</b>는 잘 남지 않습니다. 그래서 이 서고는 사사가 주어가 되게 세웠습니다. 한 사람마다 가문과 족보, 압제와 부르짖음, 부르심과 사역, 도구와 평온, 자손과 뒤의 자취를 다섯 칸으로 나누었습니다.</p>
       <p>족보는 성경이 적은 데까지만 적었습니다. 그나스의 집에서 옷니엘이 나와 갈렙의 딸 악사를 아내로 맞은 일, 요아스의 집에서 사사와 왕이 갈라진 일, 길르앗의 집에서 쫓겨난 아들이 백성의 머리가 된 일, 마노아의 집에 나실인의 서원이 맡겨진 일 — 집안의 자리에서 사사의 행적이 어떻게 시작되는지가 드러납니다.</p>
-      <p>자손도 성경이 적은 그대로 모았습니다. 기드온의 칠십 아들과 막내 요담, 야일의 서른 아들과 서른 성읍, 입산의 서른 아들과 서른 딸, 압돈의 마흔 아들과 서른 손자, 입다의 무남독녀입니다. 집안의 수가 적히지 않은 자리는 그 뒤에 남은 자취로 이었습니다.</p>
+      <p>자손은 수에서 멈추지 않았습니다. 기드온의 칠십 아들이 오브라 한 바위 위에서 죽고 막내 요담만 브엘로 피한 일, 야일의 서른 아들이 하봇야일의 서른 성읍에 앉은 일, 입다의 무남독녀가 두 달을 애곡한 뒤 아버지의 서원대로 드려져 해마다 나흘씩 우는 관습이 된 일, 입산이 딸 서른을 밖으로 보내고 며느리 서른을 데려온 일, 압돈의 마흔 아들과 서른 손자가 나귀 칠십 마리를 탄 일 — 그 뒤에 어떻게 되었는지까지 성경이 적은 대로 이었습니다. 옷니엘의 집은 역대상의 계보에서 하닷과 스라야와 요압으로 이어져 ‘공장’의 집으로 남았습니다.</p>
+      <p>그리고 사사 시대를 닫은 두 집안 — 엘리의 홉니와 비느하스, 사무엘의 요엘과 아비야 — 의 실패까지 나란히 두었습니다. 자손의 결말은 사람의 실패를 드러내고, 그 빈 자리에서 참 아들 하나를 바라보게 합니다.</p>
       <p>본문은 개역개정을 따랐습니다. 사사기 21장 618절과 룻기 4장 85절을 그대로 옮겼고, 카드와 표에 적힌 구절은 눌러서 개역개정 본문을 바로 확인하실 수 있습니다. 성경이 적지 않은 것은 <b>[미확정]</b>으로 두었습니다. 햇수와 연대는 성경이 적은 수를 그대로 더하되, 지파별로 겹칠 수 있는 자리는 절대 연대로 확정하지 않았습니다.</p>
-      <p>사사기는 어두운 책입니다. 그러나 그 어둠의 한가운데서 여호와께서 친히 사사들을 세우시고 영을 주시고 자기 백성을 구원하십니다. 이 서고가 그 <b>구속의 줄</b>을 따라가며, 마지막에는 참 사사이신 예수 그리스도를 가리키도록 서 있었으면 합니다.</p>
+      <p>사사기는 어두운 책입니다. 그러나 그 어둠의 한가운데서 여호와께서 친히 사사들을 세우시고 영을 주시고 자기 백성을 구원하십니다. 이 서고가 그 <b>구속의 줄</b>을 따라가며, 그 줄의 첫머리에 <b>왕이신 여호와</b>를, 끝에 <b>만왕의 왕</b>이신 예수 그리스도를 두었습니다. 이스라엘은 처음부터 하나님이 왕이 되시는 나라였고, 사사 시대는 그 왕을 버린 시대였으며, 그 왕의 통치는 다윗의 왕위를 지나 그리스도 안에서 완성됩니다.</p>
     </div>
 
     <div class="jquote"><p><span class="qn">25</span>그 때에 이스라엘에 왕이 없으므로 사람이 각기 자기의 소견에 옳은 대로 행하였더라</p><cite>사사기 21:25</cite><p><span class="qn">32</span>내가 무슨 말을 더 하리요 기드온, 바락, 삼손, 입다, 다윗 및 사무엘과 선지자들의 일을 말하려면 내게 시간이 부족하리로다 <span class="qn">33</span>그들은 믿음으로 나라들을 이기기도 하며 의를 행하기도 하며 약속을 받기도 하며 사자들의 입을 막기도 하며</p><cite>히브리서 11:32-33</cite></div>
@@ -1703,7 +1940,7 @@ table.gt td.cth{font-weight:800;color:var(--plum-d)}
   });
 })();
 </script>
-<script src="js/krv-pop.js?v=20261202" defer></script>
+<script src="js/krv-pop.js?v=20261202b" defer></script>
 <script src="js/mokhoe-board.js?v=20261202" defer></script>
 </body>
 </html>
