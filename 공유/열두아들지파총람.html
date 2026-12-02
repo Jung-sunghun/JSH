@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>열두아들 지파총람(總覽) · Twelve Tribes Compendium</title>
+<meta name="description" content="야곱의 열두 아들과 이스라엘 열두 지파 총람 — 출생과 이름, 씨족 계보, 가나안 기업, 야곱의 축복(창 49)과 모세의 축복(신 33) 1:1 대조, 광야의 진과 두 번의 계수, 다윗 왕국에서의 자리(대상 12·27장), 그리스도와 열두 사도와 계시록 7장까지. 정성헌 목사, 대구선교교회.">
+<style>
+:root{
+  --fs:17px;
+  --bg:#F7F5EE; --bg2:#EFEBDE; --card:#FFFFFF; --ink:#1B2036; --muted:#5A6379;
+  --line:#E3DDCE; --line2:#EFEBE0;
+  --indigo:#3A3D8C; --indigo-d:#2B2D6B; --indigo-l:#EDEDF8;
+  --sapphire:#17315C; --sapphire-2:#24467A;
+  --bronze:#A97435; --bronze-d:#7E5322; --bronze-l:#FAF3E6; --bronze-line:#E7D2AC;
+  --sage:#6E8B74; --sage-d:#4C6653; --sage-l:#EFF4EF;
+  --rose:#9C3B4A;
+  --shadow:0 8px 24px rgba(27,32,54,.08);
+  --shadow-big:0 18px 44px rgba(27,32,54,.16);
+}
+html[data-theme="dark"]{
+  --bg:#12141C; --bg2:#191C26; --card:#1C202B; --ink:#E9ECF4; --muted:#A7AFC2;
+  --line:#2B3140; --line2:#232936;
+  --indigo:#9B9EE6; --indigo-d:#B9BCF2; --indigo-l:#21243A;
+  --sapphire:#8FA9D8; --sapphire-2:#7C99CC;
+  --bronze:#D8A55E; --bronze-d:#E8C086; --bronze-l:#241D13; --bronze-line:#4A3A22;
+  --sage:#8FB197; --sage-d:#A8C5AE; --sage-l:#18211A;
+  --rose:#E0909C;
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+  --shadow-big:0 18px 44px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--sapphire-2);text-decoration:none}
+button{font-family:inherit}
+/* 지파 색 — 밝은 화면과 어두운 화면 두 벌 가운데 화면에 맞는 것을 고른다 */
+[style*="--c0"]{--c:var(--c0);--cl:var(--cl0)}
+html[data-theme="dark"] [style*="--c0"]{--c:var(--cd0);--cl:var(--cld0)}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* ── layout ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--indigo-d);padding:7px 158px 7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+html[data-theme="dark"] #hpguideBar{background:#1A1E3E}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 280px;width:280px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 190px;z-index:70}
+.side .brandbox{padding:18px 18px 14px;border-bottom:1px solid var(--line);
+  background:linear-gradient(160deg,#20225C 0%,#32357F 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.02em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.7em;letter-spacing:.1em;color:#E4C68F;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#D6DAF2}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--indigo);color:var(--indigo)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--bronze-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px;letter-spacing:.01em}
+.tocgroup a,.tocgroup .sub a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--indigo-l);color:var(--indigo-d)}
+.tocgroup a.on{background:var(--indigo-l);color:var(--indigo-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.6em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a .dot{flex:none;width:9px;height:9px;border-radius:50%}
+.tocgroup .sub{padding-left:6px;border-left:2px solid var(--line);margin-left:12px}
+.tocgroup .sub a{font-size:.8em;padding:3px 8px;color:var(--muted)}
+#sideFade{display:none}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+#sideFade{display:block;position:fixed;left:0;bottom:0;width:280px;height:210px;z-index:149;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 30%,var(--card) 100%)}
+html[data-theme="dark"] #sideFade{background:linear-gradient(180deg,rgba(28,32,43,0) 0%,var(--card) 30%,var(--card) 100%)}
+@media (max-width:1180px){#sideFade{width:250px}}
+@media (max-width:1024px){#sideFade{display:none!important}}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 156px 8px 12px;background:rgba(247,245,238,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(18,20,28,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--indigo);color:var(--indigo)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--indigo-l);color:var(--indigo-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--bronze)!important;border-color:var(--bronze-d)!important;color:#2A1D07!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--bronze-d)!important;color:#FFF6E4!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:44px 0 38px;
+  background:radial-gradient(120% 140% at 12% 0%,#3B3F92 0%,#262A6A 46%,#1B2148 100%);
+  border-bottom:4px solid var(--bronze)}
+.hero::after{content:"";position:absolute;right:-80px;top:-60px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(169,116,53,.34),rgba(169,116,53,0) 68%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.24em;font-weight:800;color:#E7C68F}
+.hero h1{margin-top:10px;font-size:2.16em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.6em;font-weight:700;letter-spacing:0;color:#EBD9AE;margin-left:3px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#CBD0EE;letter-spacing:.01em}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#E4E7F6}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.24em;line-height:1.2;font-weight:800;color:#F3D8A8;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#D2D7F0;font-weight:700;margin-top:3px}
+
+/* ── 세 축 ───────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--indigo)}
+.axis:nth-child(2){border-top-color:var(--bronze)}
+.axis:nth-child(3){border-top-color:var(--sage)}
+.axis b{display:block;font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--bronze-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:44px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--sapphire);display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--bronze)}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--bronze-d);background:var(--bronze-l);
+  border:1px solid var(--bronze-line);border-radius:999px;padding:3px 11px}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.75}
+.subsect{margin-top:26px;scroll-margin-top:64px}
+.subsect>h3{font-size:1.04em;font-weight:800;letter-spacing:-.02em;color:var(--indigo-d);display:flex;gap:8px;align-items:center}
+.subsect>h3 .n{flex:none;font-size:.72em;font-weight:800;color:#fff;background:var(--indigo);border-radius:6px;padding:2px 7px}
+.subsect>p.note{margin-top:6px;font-size:.84em;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel.tight{padding:16px 18px}
+
+/* ── 지파 카드 ───────────────────────────────────────────── */
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow);margin-top:20px;border-left:7px solid var(--c);scroll-margin-top:64px}
+.tcard>.tchead{display:flex;align-items:center;gap:12px;padding:15px 20px 13px;
+  background:linear-gradient(100deg,var(--cl) 0%,var(--card) 78%);border-bottom:1px solid var(--line)}
+.tnum{flex:none;font-size:.9em;font-weight:900;letter-spacing:.04em;color:#fff;background:var(--c);
+  border-radius:9px;padding:4px 9px}
+.tname h3{font-size:1.3em;font-weight:800;letter-spacing:-.03em;color:var(--c);line-height:1.25}
+.tname .the{margin-top:1px;font-size:.82em;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.tname .the b{font-family:'Noto Sans Hebrew','Sora','David CLM','Times New Roman',serif;font-weight:700;letter-spacing:0}
+.the b{color:var(--ink)}
+.tmeta{margin-left:auto;text-align:right;font-size:.78em;font-weight:800;color:var(--muted);line-height:1.5}
+.tcbody{padding:16px 20px 20px}
+.tcgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcbox{background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:13px 15px}
+.tcbox.half{border-left:3px solid var(--c)}
+.tcbox h4{font-size:.8em;font-weight:800;letter-spacing:.04em;color:var(--c);margin-bottom:6px}
+.tcbox p{font-size:.88em;line-height:1.78}
+.tcbox p+p{margin-top:7px}
+.tcbox .tagline{margin-top:6px;font-size:.76em;color:var(--muted);font-weight:700}
+.clanlist{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.clanlist span{font-size:.78em;font-weight:700;background:var(--card);border:1px solid var(--line);
+  border-radius:7px;padding:2px 8px}
+.qbox{margin-top:8px;padding:10px 13px;border-left:3px solid var(--c);background:var(--card);
+  border-radius:0 9px 9px 0;font-size:.86em;line-height:1.8}
+.qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--c)}
+.tcrow{display:grid;grid-template-columns:6.4em 1fr;gap:12px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.tcrow dt{font-size:.8em;font-weight:800;color:var(--c);letter-spacing:.02em;padding-top:.15em}
+.tcrow dd{font-size:.88em;line-height:1.8}
+.tcrow dd b{font-weight:800}
+.tc-cmp{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--cl);
+  border:1px solid var(--c);font-size:.87em;line-height:1.78}
+.tc-cmp .lbl{font-weight:800;color:var(--c);margin-right:5px}
+.nfilter{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nfilter input{flex:1 1 220px;min-height:40px;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);color:var(--ink);font-family:inherit;font-size:.9em;padding:6px 12px}
+.nfilter .cnt{font-size:.82em;font-weight:800;color:var(--muted)}
+.nfilter .clr{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;
+  padding:7px 12px;font-size:.82em;font-weight:800;cursor:pointer}
+.tcard.hide{display:none}
+
+/* ── 도표 ───────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table.gt{width:100%;border-collapse:collapse;font-size:.86em;min-width:640px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:9px 11px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  position:sticky;top:0;z-index:1}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.tn{font-weight:800;color:var(--c,var(--ink));white-space:nowrap}
+table.gt td.tn::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--c,var(--indigo));margin-right:7px;vertical-align:.06em}
+table.gt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+table.gt td.neg{color:#B03A48;font-weight:800}
+table.gt td.pos{color:#2E7A52;font-weight:800}
+table.gt tfoot td{background:var(--bg2);font-weight:800}
+table.gt.mid td{vertical-align:middle}
+table.gt.fit{min-width:0}
+table.gt.mx{min-width:0}
+table.gt.mx .sm{display:none}
+table.gt.mx th:nth-child(1){width:26%}
+table.gt.mx th:nth-child(n+2){width:14.8%}
+table.gt.mx th,table.gt.mx td{padding:8px 6px}
+.tblhint{display:none;margin:6px 0 0;font-size:.78em;font-weight:800;color:var(--bronze-d)}
+.tblwrap.scrollable+.tblhint{display:block}
+
+/* 막대 */
+.bar{position:relative;height:9px;border-radius:5px;background:var(--line2);overflow:hidden;min-width:60px}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c,var(--indigo))}
+.barcell{display:grid;grid-template-columns:1fr 5.4em;gap:8px;align-items:center}
+.barcell em{font-style:normal;font-size:.86em;font-weight:700;text-align:right;white-space:nowrap}
+
+/* div-grid 표 (넓은 대조) */
+.gtbl{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.gtbl .grow{display:grid;grid-template-columns:1.1fr 2.1fr 2.1fr 2.2fr;border-bottom:1px solid var(--line2)}
+.gtbl .grow:last-child{border-bottom:0}
+.gtbl .grow.head{background:var(--bg2);font-size:.8em;font-weight:800;color:var(--ink)}
+.gtbl .gcell{padding:10px 12px;font-size:.85em;line-height:1.72;border-right:1px solid var(--line2)}
+.gtbl .gcell:last-child{border-right:0}
+.gtbl .grow.head .gcell{font-size:.96em}
+.gtbl .gcell.tn{font-weight:800;color:var(--c);border-left:4px solid var(--c);display:flex;gap:7px;align-items:flex-start}
+.gtbl .gcell.tn i{font-style:normal;font-size:.82em;color:var(--muted);font-weight:800}
+.gtbl .gcell .mtag{display:inline-block;font-size:.82em;font-weight:800;color:var(--bronze-d);
+  background:var(--bronze-l);border:1px solid var(--bronze-line);border-radius:6px;padding:1px 6px;margin-bottom:4px}
+.gtbl .gcell.cmp{background:var(--bg)}
+
+/* 광야 진 도해 */
+.camp{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;gap:8px;margin-top:6px}
+.cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;
+  display:flex;flex-direction:column;justify-content:center;min-height:112px}
+.cell.mid{background:var(--bronze-l);border-color:var(--bronze-line)}
+.cell .dir{font-size:.72em;letter-spacing:.1em;font-weight:800;color:var(--bronze-d)}
+.cell b{display:block;margin-top:4px;font-size:1em;font-weight:800}
+.cell span{display:block;font-size:.78em;color:var(--muted);margin-top:3px;line-height:1.6}
+.cell .cnt{font-weight:800;color:var(--ink)}
+.cell.lead{border-left:4px solid var(--c)}
+.camp-note{margin-top:10px;font-size:.8em;color:var(--muted)}
+
+/* 전문(본문) */
+.fulltext{column-count:2;column-gap:28px;margin-top:6px}
+.vr{display:grid;grid-template-columns:2.2em 1fr;gap:.5em;padding:4px 0;border-bottom:1px solid var(--line2);font-size:.9em;line-height:1.8;break-inside:avoid;-webkit-column-break-inside:avoid}
+.vr:last-child{border-bottom:0}
+.vr .n{font-size:.78em;font-weight:900;color:var(--bronze-d);text-align:right;padding-top:.42em;line-height:1}
+.vr.sec-top{border-top:2px solid var(--line);margin-top:8px;padding-top:9px}
+.tnote{margin-top:12px;padding:10px 14px;background:var(--indigo-l);border:1px solid var(--line);
+  border-radius:10px;font-size:.83em;line-height:1.75;color:var(--ink)}
+
+/* 연대 흐름 */
+.flow{position:relative;margin-top:8px;padding-left:20px}
+.flow::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.flow .step{position:relative;padding:0 0 16px 0}
+.flow .step::before{content:"";position:absolute;left:-19px;top:8px;width:12px;height:12px;border-radius:50%;
+  background:var(--card);border:3px solid var(--bronze)}
+.flow .step h4{font-size:.95em;font-weight:800;color:var(--indigo-d)}
+.flow .step .when{font-size:.78em;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.flow .step p{margin-top:4px;font-size:.87em;line-height:1.78}
+.flow .step .refs{margin-top:3px;font-size:.79em;color:var(--muted)}
+
+/* 직임 카드 */
+.rolegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
+.role{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--bg)}
+.role h4{font-size:.9em;font-weight:800;color:var(--indigo-d);display:flex;gap:7px;align-items:center}
+.role h4 .ic{font-size:1.15em}
+.role p{margin-top:6px;font-size:.85em;line-height:1.75}
+.role .who{font-weight:800}
+
+/* 만든 이야기 */
+.storyhead{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.storyhead>div:first-child{flex:1 1 320px;min-width:0}
+.storyhead .k{font-size:.72em;letter-spacing:.14em;font-weight:800;color:var(--bronze-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:250px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:3em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--bronze);background:var(--bronze-l);
+  border-radius:0 10px 10px 0;font-size:.92em;line-height:1.8}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--bronze-d);font-size:.86em}
+.corecallout{margin-top:18px;background:var(--bronze-l);border:1px solid var(--bronze-line);border-radius:14px;padding:16px 18px}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--bronze-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.78}
+
+/* 사용안내 */
+.guide h3{font-size:1em;font-weight:800;margin-top:18px;color:var(--indigo-d)}
+.guide h3:first-of-type{margin-top:6px}
+.guide p,.guide li{font-size:.9em;line-height:1.8}
+.guide ul{margin-top:6px;padding-left:2px}
+.guide li{position:relative;padding-left:15px}
+.guide li::before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--bronze)}
+.guide b{font-weight:800}
+
+/* 꼬리 */
+.jh-foot{margin-top:46px;background:#1B2148;color:#D9DDF0;padding:26px 0 30px;border-top:4px solid var(--bronze)}
+html[data-theme="dark"] .jh-foot{background:#0C0F18}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.7em;letter-spacing:.1em;color:#E7C68F;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#C3C9E2}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#B4BBD6;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid var(--bronze-line);
+  background:var(--bronze-l);box-shadow:0 10px 26px rgba(126,83,34,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--bronze-d);cursor:pointer;font-size:0;line-height:0;
+  transition:background .18s ease}
+.gopair .gobtn.up{border-bottom:1px solid var(--bronze-line)}
+.gopair .gobtn:hover{background:#F2E3C6}
+html[data-theme="dark"] .gopair{background:#241D13;border-color:#4A3A22}
+html[data-theme="dark"] .gopair .gobtn{color:#E8C086}
+html[data-theme="dark"] .gopair .gobtn:hover{background:#332816}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.gopair .gobtn:focus-visible{outline:3px solid #FFE08A;outline-offset:-3px}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(10,14,30,.62)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--bronze-l);border:1px solid var(--bronze);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--indigo);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--bronze-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--indigo-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--indigo);background:var(--indigo);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:250px;width:250px}
+  .wrap{padding:0 20px}
+  .gtbl .grow{grid-template-columns:1fr 1.9fr 1.9fr 2fr}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;z-index:2147482100;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(10,14,30,.28);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(10,14,30,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:2147482050}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  html.drawer-open #mhbBtn{opacity:0;pointer-events:none}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;
+    left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:2147482200}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;z-index:2147482150;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .tcgrid{grid-template-columns:1fr}
+  .rolegrid{grid-template-columns:1fr}
+  .fulltext{column-count:1}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+  .gtbl .grow{grid-template-columns:1fr;gap:0}
+  .gtbl .grow.head{display:none}
+  .gtbl .gcell{border-right:0;padding:9px 13px;border-top:1px solid var(--line2)}
+  .gtbl .gcell.tn{border-left-width:6px;background:var(--cl);font-size:.95em}
+  .gtbl .gcell[data-l]::before{content:attr(data-l);display:block;font-size:.72em;font-weight:800;
+    color:var(--muted);letter-spacing:.04em;margin-bottom:2px}
+}
+@media (max-width:640px){
+  #hpguideBar{padding:6px 112px 6px 8px}
+  .topbar{padding:7px 118px 7px 8px}
+  .topbar [data-fs],.topbar .themebtn{display:none}
+  main{padding-bottom:200px}
+  .wrap{padding:0 14px}
+  .hero{padding:32px 0 28px}
+  .hero h1{font-size:1.62em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:7px}
+  .stat b{font-size:1.1em}
+  .panel{padding:16px 14px}
+  .tcard>.tchead{padding:13px 14px 11px;flex-wrap:wrap}
+  .tcbody{padding:14px 14px 16px}
+  .tname h3{font-size:1.16em}
+  .tmeta{margin-left:0;width:100%;text-align:left;font-size:.74em}
+  .tcrow{grid-template-columns:1fr;gap:3px}
+  .tcrow dt{padding-top:0}
+  .topbar{padding:7px 8px;gap:4px}
+  .topbar button{font-size:.76em;padding:.4em .58em}
+  .jh-nav{height:29px}
+  .jh-nav>button{font-size:.74em;padding:0 7px}
+  .nfilter input{flex:1 1 100%}
+  .camp{grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .cell{padding:8px 4px;min-height:92px}
+  .cell b{font-size:.85em;line-height:1.3}
+  .cell span{font-size:.64em;line-height:1.5}
+  .cell span:last-child{display:none}
+  .cell .cnt{font-size:.76em;margin-top:2px}
+  table.gt.fit{font-size:.8em}
+  table.gt.fit th,table.gt.fit td{padding:7px 7px}
+  .fit .barcell{display:inline-block;grid-template-columns:1fr;gap:0}
+  .fit .bar{display:none}
+  .fit .barcell em{text-align:left;display:inline}
+  table.gt.mx{font-size:.84em}
+  table.gt.mx th{font-size:.7em;padding:6px 2px;line-height:1.35;white-space:normal}
+  table.gt.mx td{padding:6px 2px}
+  table.gt.mx .lg{display:none}
+  table.gt.mx .sm{display:inline}
+
+  /* ── 수 표: 휴대폰에서 한 줄씩 쌓아 읽는다 ── */
+  table.gt.fit thead{display:none}
+  table.gt.fit,table.gt.fit tbody,table.gt.fit tr,table.gt.fit td{display:block;width:auto}
+  table.gt.fit tr{border-bottom:1px solid var(--line);padding:10px 12px}
+  table.gt.fit tr:last-child{border-bottom:0}
+  table.gt.fit td{border:0;padding:3px 0;font-size:.88em}
+  table.gt.fit td::before{content:attr(data-l);display:inline-block;min-width:6.4em;font-size:.82em;
+    font-weight:800;color:var(--muted)}
+  table.gt.fit td.tn{font-size:1em;margin-bottom:2px}
+  table.gt.fit td.tn::before{content:"";min-width:0}
+  table.gt.fit td.num{text-align:left}
+  table.gt.fit tfoot{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  aside.side,.gopair,.drawer-veil{transition:none}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar{display:none!important}
+  main{padding:0}
+}
+
+</style>
+</head>
+<body>
+<a class="sr" href="#overview">본문으로</a>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>열두아들 지파총람</b>
+    <span>TWELVE TRIBES COMPENDIUM</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+      <p class="tk">열두아들 지파총람</p>
+      <div class="tocgroup">
+        <h3>여는 자리</h3>
+        <a href="#overview"><span class="no">1</span><span>열두 아들 한눈에</span></a>
+        <a href="#tribes"><span class="no">2</span><span>열두 지파 카드</span></a>
+      </div>
+      <div class="tocgroup">
+        <h3>두 예언</h3>
+        <a href="#jacob"><span class="no">3</span><span>야곱의 축복 (창 49)</span></a>
+        <a href="#moses"><span class="no">4</span><span>모세의 축복 (신 33)</span></a>
+        <a href="#compare"><span class="no">5</span><span>두 예언 1:1 대조</span></a>
+      </div>
+      <div class="tocgroup">
+        <h3>성취의 자취</h3>
+        <a href="#camp"><span class="no">6</span><span>광야의 진</span></a>
+        <a href="#census"><span class="no">7</span><span>두 번의 계수</span></a>
+        <a href="#lot"><span class="no">8</span><span>가나안 기업</span></a>
+        <a href="#judges"><span class="no">9</span><span>사사 시대</span></a>
+        <a href="#kingdom"><span class="no">10</span><span>왕국에서 분열로</span></a>
+        <a href="#christ"><span class="no">11</span><span>그리스도와 열두 사도</span></a>
+      </div>
+      <div class="tocgroup">
+        <h3>다윗 왕국</h3>
+        <a href="#david"><span class="no">12</span><span>다윗 왕국에서의 자리</span></a>
+        <div class="sub">
+          <a href="#siklag">시글락의 용사</a>
+          <a href="#hebron">헤브론의 군대</a>
+          <a href="#months">열두 달 반열</a>
+          <a href="#chiefs">지파 두령</a>
+          <a href="#worship">성전의 직임과 악기</a>
+          <a href="#position">지파별 포지션</a>
+        </div>
+      </div>
+      <div class="tocgroup">
+        <h3>지파 목록</h3>
+        <a href="#matrix"><span class="no">13</span><span>성경이 세는 열두 지파</span></a>
+      </div>
+      <div class="tocgroup">
+        <h3>지파별 카드</h3>
+        <a href="#t-reuben"><span class="dot" style="background:#B23A48"></span><span>르우벤</span></a><a href="#t-simeon"><span class="dot" style="background:#8E3F76"></span><span>시므온</span></a><a href="#t-levi"><span class="dot" style="background:#5F55A6"></span><span>레위</span></a><a href="#t-judah"><span class="dot" style="background:#A87C22"></span><span>유다</span></a><a href="#t-dan"><span class="dot" style="background:#1F7A6B"></span><span>단</span></a><a href="#t-naphtali"><span class="dot" style="background:#3F8047"></span><span>납달리</span></a><a href="#t-gad"><span class="dot" style="background:#3C5FA0"></span><span>갓</span></a><a href="#t-asher"><span class="dot" style="background:#B0662A"></span><span>아셀</span></a><a href="#t-issachar"><span class="dot" style="background:#5E7A34"></span><span>잇사갈</span></a><a href="#t-zebulun"><span class="dot" style="background:#2A7196"></span><span>스불론</span></a><a href="#t-joseph"><span class="dot" style="background:#8A5A9E"></span><span>요셉</span></a><a href="#t-benjamin"><span class="dot" style="background:#6B6B7A"></span><span>베냐민</span></a>
+      </div>
+      <div class="tocgroup">
+        <h3>안내</h3>
+        <a href="#guide"><span class="no">14</span><span>사용안내</span></a>
+        <a href="#story"><span class="no">15</span><span>만든 이야기</span></a>
+      </div>
+    </nav>
+  <div class="sidefoot">열두아들 지파총람(總覽) · Twelve Tribes Compendium<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div id="sideFade" aria-hidden="true"></div>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kick">TWELVE TRIBES COMPENDIUM</span>
+    <h1>열두아들 지파총람<span class="hanja">(總覽)</span></h1>
+    <p class="sub">야곱의 열두 아들 — 한 가정에서 한 백성으로, 다시 그리스도에게로</p>
+    <p class="lede">르우벤에서 베냐민까지 열두 갈래를 <b>실록</b>으로 따라가고, 씨족과 기업과 군대와 직임을 <b>도해</b>로 펼치고, 야곱과 모세의 두 예언이 역사 속에서 풀린 자리를 <b>성취사</b>로 짚었습니다. 한 사람의 아들들이 어떻게 한 백성이 되었고, 그 백성의 열두 이름이 어떻게 새 예루살렘의 열두 문에까지 이르렀는가.</p>
+    <div class="statrow">
+      <div class="stat"><b>12</b><span>지파</span></div>
+      <div class="stat"><b>33절</b><span>야곱의 축복 · 창 49</span></div>
+      <div class="stat"><b>29절</b><span>모세의 축복 · 신 33</span></div>
+      <div class="stat"><b>40절</b><span>헤브론의 군대 · 대상 12</span></div>
+      <div class="stat"><b>34절</b><span>반열과 두령 · 대상 27</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="axes">
+    <div class="axis"><b>실록 實錄</b><h3>한 지파의 이력</h3><p>태어난 자리에서 시작하여 광야와 가나안과 왕국과 포로와 귀환을 지나 신약의 자리까지, 열두 갈래를 차례로 따라갑니다.</p></div>
+    <div class="axis"><b>도해 圖解</b><h3>나란히 견주는 자리</h3><p>씨족 계보, 기업의 경계, 두 예언의 대조, 광야의 진과 헤브론의 군대와 열두 달 반열과 성전의 직임을 표와 카드로 세웁니다.</p></div>
+    <div class="axis"><b>성취사 成就史</b><h3>예언이 역사가 된 자리</h3><p>야곱의 “후일에 당할 일”과 모세의 광야 끝 축복이 어디에서 어떻게 풀렸는지, 그리스도와 열두 사도와 계시록의 인장까지 짚습니다.</p></div>
+  </div>
+
+  <section class="sect" id="overview">
+  <div class="sechead"><h2>열두 아들 한눈에</h2><span class="tag">12지파 요약</span>
+    <p class="lead">어머니와 이름, 야곱이 마지막에 선포한 말과 모세가 광야 끝에서 올린 축복, 그리고 가나안에서 받은 자리를 한 표에 모았습니다. 아래 카드에서 지파마다 출생의 사연부터 신약의 자리까지 펼쳐 읽으실 수 있습니다.</p></div>
+  <div class="tblwrap"><table class="gt"><thead><tr><th style="width:6.4em">지파</th><th style="width:4.2em">어머니</th><th style="width:6.2em">이름 뜻</th><th>야곱의 예언 (창 49)</th><th>모세의 축복 (신 33)</th><th style="width:11em">기업</th></tr></thead><tbody><tr style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><td class="tn">르우벤</td><td>레아</td><td><b>보라, 아들</b></td><td>“물의 끓음 같았은즉 너는 탁월하지 못하리니”</td><td>“죽지 아니하고 살기를 원하며”</td><td>요단 동편 · 메드바 평지</td></tr><tr style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><td class="tn">시므온</td><td>레아</td><td><b>들으심</b></td><td>“내가 그들을 야곱 중에서 나누며 이스라엘 중에서 흩으리로다”</td><td>유다의 축복 안에서 (신 33:7)</td><td>유다의 기업 중 · 네겝</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn">레위</td><td>레아</td><td><b>붙들림</b></td><td>“그들의 칼은 폭력의 도구로다”</td><td>“주의 둠밈과 우림이 주의 경건한 자에게”</td><td>성읍 마흔여덟 · 도피성 여섯</td></tr><tr style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><td class="tn">유다</td><td>레아</td><td><b>찬송</b></td><td>“규가 유다를 떠나지 아니하며 … 실로가 오시기까지”</td><td>“유다의 음성을 들으시고 그의 백성에게로 인도하시오며”</td><td>유대 산지 · 예루살렘 남부</td></tr><tr style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><td class="tn">단</td><td>빌하</td><td><b>재판</b></td><td>“길섶의 뱀이요 샛길의 독사로다”</td><td>“바산에서 뛰어나오는 사자의 새끼로다”</td><td>해안 평원 · 뒤에 단 성</td></tr><tr style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><td class="tn">납달리</td><td>빌하</td><td><b>씨름</b></td><td>“놓인 암사슴이라 아름다운 소리를 발하는도다”</td><td>“은혜가 풍성하고 여호와의 복이 가득한”</td><td>상부 갈릴리 · 긴네렛</td></tr><tr style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><td class="tn">갓</td><td>실바</td><td><b>복 · 무리</b></td><td>“군대의 추격을 받으나 도리어 그 뒤를 추격하리로다”</td><td>“갓을 광대하게 하시는 이에게 찬송을”</td><td>요단 동편 · 길르앗</td></tr><tr style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><td class="tn">아셀</td><td>실바</td><td><b>기쁨</b></td><td>“그가 왕의 수라상을 차리리로다”</td><td>“그의 형제에게 기쁨이 되며”</td><td>서부 갈릴리 해안</td></tr><tr style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><td class="tn">잇사갈</td><td>레아</td><td><b>보상</b></td><td>“양의 우리 사이에 꿇어앉은 건장한 나귀로다”</td><td>“너는 장막에 있음을 즐거워하라”</td><td>이스르엘 골짜기</td></tr><tr style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><td class="tn">스불론</td><td>레아</td><td><b>존귀</b></td><td>“해변에 거주하리니 … 그의 경계가 시돈까지리로다”</td><td>“너는 밖으로 나감을 기뻐하라”</td><td>하부 갈릴리</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">요셉</td><td>라헬</td><td><b>더하심</b></td><td>“샘 곁의 무성한 가지라 그 가지가 담을 넘었도다”</td><td>“에브라임은 만만이요 므낫세는 천천이리로다”</td><td>사마리아 산지 · 두 몫</td></tr><tr style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><td class="tn">베냐민</td><td>라헬</td><td><b>오른손의 아들</b></td><td>“베냐민은 물어뜯는 이리라”</td><td>“여호와의 사랑을 입은 자는 그 곁에 안전히 살리로다”</td><td>예루살렘 북부 · 베냐민 지방</td></tr></tbody></table></div>
+</section>
+  <section class="sect" id="tribes">
+  <div class="sechead"><h2>열두 지파 카드</h2><span class="tag">출생 · 계보 · 기업 · 두 예언 · 역사 · 다윗 왕국 · 신약</span>
+    <p class="lead">지파마다 한 장씩 세웠습니다. 왼쪽 위에는 어머니와 이름의 사연이, 오른쪽에는 씨족과 기업이, 아래에는 두 예언과 역사의 자취와 다윗 왕국에서의 몫과 신약의 자리가 이어집니다.</p></div>
+  <div class="nfilter">
+    <input id="tq" type="search" placeholder="지파·인물·지명으로 찾기 — 유다, 실로, 세겜, 아삽, 물매, 시세" aria-label="지파 카드 찾기" autocomplete="off">
+    <button type="button" class="clr" id="tqClear">지우기</button>
+    <span class="cnt" id="tqCount">12 / 12 지파</span>
+  </div>
+  <article class="tcard" id="t-reuben" style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922" data-key="르우벤 reuben 장자 레아 물의 끓음 침상 요단 동편 디본 헤스본 다단 아비람">
+  <header class="tchead">
+    <span class="tnum">01</span>
+    <div class="tname"><h3>르우벤</h3><p class="the"><b>רְאוּבֵן</b> · Re'uven · ‘보라, 아들’</p></div>
+    <span class="tmeta">레아의 맏아들 · 장자</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><h4>출생과 이름</h4><p>이름은 <b>רָאָה</b>(보다)와 <b>בֵּן</b>(아들)이 만난 말이요, 레아가 자기의 고통을 돌아보신 여호와를 붙든 자리에서 지어졌습니다. 사랑받지 못한 아내의 첫 아들이라는 사실이 이 지파의 출발점입니다.</p><blockquote class="qbox">레아가 임신하여 아들을 낳고 그 이름을 르우벤이라 하여 이르되 여호와께서 나의 괴로움을 돌보셨으니 이제는 내 남편이 나를 사랑하리로다 하였더라<cite>창 29:32</cite></blockquote></section><section class="tcbox half" style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><h4>씨족 계보</h4><div class="clanlist"><span>하녹</span><span>발루</span><span>헤스론</span><span>갈미</span></div><p style="margin-top:8px">민수기 26장의 종족 목록도 하녹·발루·헤스론·갈미 네 갈래로 서고, 발루의 아들 엘리압 아래에서 <b>다단과 아비람</b>이 나옵니다 (민 26:5-9).</p></section><section class="tcbox half" style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><h4>가나안 기업</h4><p>아르논 골짜기 가에 있는 아로엘에서 메드바 평지와 디본까지, 헤스본 곧 아모리 왕 시혼의 온 나라를 받았습니다 (수 13:15-23). 서쪽 경계는 요단 강입니다.</p><p class="tagline">대표 성읍 — 헤스본 · 디본 · 바못 바알 · 벧브올 · 비스가 산기슭 · 벧여시못</p></section><section class="tcbox half" style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:3-4</span></h4><p>“르우벤아 너는 내 장자요 내 능력이요 내 기력의 시작이라” — 장자의 위엄을 먼저 세운 뒤, “물의 끓음 같았은즉 너는 탁월하지 못하리니”로 꺾습니다. 아버지의 침상에 올랐던 일(창 35:22)이 그 이유로 적혀 있습니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:6</span></h4><p>“르우벤은 죽지 아니하고 살기를 원하며 그 사람 수가 적지 아니하기를 원하나이다” — 저주 뒤에 남은 지파를 위하여 목숨을 걸고 드린 기도입니다. 모세는 르우벤을 향해 “살라”고 구합니다.</p></section></div>
+    <div class="tc-cmp" style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><span class="lbl">두 예언 사이</span>장자권을 잃은 자리에서 지파의 존재 자체를 구하는 기도로 옮겨 갑니다. 야곱이 꺾은 위엄을 모세가 다시 들어 올리되, 이제는 <b>수가 적은 자의 생존</b>으로 들어 올립니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#B23A48"></span>광야에서 르우벤은 <b>남쪽 진영의 우두머리 지파</b>로 섰습니다 (민 2:10-16). 그런데 그 진영 안에서 고라의 무리와 함께 모세를 거슬러 반역한 자들이 르우벤의 자손이었습니다 — 다단과 아비람이요, 땅이 그 입을 벌려 삼킨 사건입니다 (민 16:1-33; 민 26:9-11).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#B23A48"></span>가나안을 앞두고 르우벤과 갓과 므낫세 반 지파는 요단 동편의 목축지를 달라고 청하여, 무장한 채 선두로 건너가 서쪽 지파들의 전쟁을 마쳐 주겠다고 맹세했습니다 (민 32:16-32). 그 언약대로 그들은 요단을 건너 앞장섰습니다 (수 1:12-18).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#B23A48"></span>정착 뒤 요단 곁에 큰 제단을 쌓아 형제 지파와 오해를 빚었고, 그 제단을 “증거”라 이름하여 한 백성임을 밝혔습니다 (수 22:10-34). 드보라의 노래는 르우벤을 향해 “네가 양의 우리 가운데에 앉아서 목자의 피리 부는 소리를 들음은 어찌 됨이냐”라고 물었습니다 (삿 5:15-16) — 큰 결심이 있었으나 나아가지 못한 지파의 초상입니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#B23A48"></span>다윗 시대에는 요단 동편 삼 지파가 함께 <b>방패와 창을 든 십이만 명</b>으로 헤브론에 모였고 (대상 12:37), 하갈 족속과의 전쟁에서 하나님께 부르짖어 도움을 얻었다고 기록됩니다 (대상 5:18-22). 그 뒤 앗수르 왕 디글랏 빌레셀의 손에 사로잡혀 갔습니다 (대상 5:26).</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 모인 군대 가운데 르우벤은 갓·므낫세 반 지파와 함께 요단 저편에서 <b>모든 무기를 가지고 능히 싸우는 십이만 명</b>으로 이름을 올렸습니다 (대상 12:37). 지파를 관할하는 두령은 <b>시그리의 아들 엘리에셀</b>입니다 (대상 27:16).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>계시록 7장의 인장 받은 자 목록은 유다로 시작하여 “르우벤 지파 중에 만 이천”으로 이어지고 (계 7:5), 새 예루살렘의 성문에 열두 지파의 이름이 새겨집니다 (계 21:12).</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-simeon" style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29" data-key="시므온 simeon 레아 들으심 흩으리로다 세겜 칼 브엘세바 유다 기업 네겝">
+  <header class="tchead">
+    <span class="tnum">02</span>
+    <div class="tname"><h3>시므온</h3><p class="the"><b>שִׁמְעוֹן</b> · Shim'on · ‘들으심’</p></div>
+    <span class="tmeta">레아의 둘째 · 유다 안에 흩어진 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><h4>출생과 이름</h4><p><b>שָׁמַע</b>(듣다)에서 온 이름입니다. 레아는 하나님이 자기 사랑받지 못함을 <b>들으셨다</b>고 고백합니다. 이름 자체가 기도에 대한 응답의 기록입니다.</p><blockquote class="qbox">그가 다시 임신하여 아들을 낳고 이르되 여호와께서 내가 사랑 받지 못함을 들으셨으므로 내게 이 아들도 주셨도다 하고 그의 이름을 시므온이라 하였으며<cite>창 29:33</cite></blockquote></section><section class="tcbox half" style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><h4>씨족 계보</h4><div class="clanlist"><span>느무엘</span><span>야민</span><span>야긴</span><span>세라</span><span>사울</span></div><p style="margin-top:8px">창세기 46:10은 여무엘·야민·오핫·야긴·스할과 가나안 여인의 아들 사울을 적고, 민수기 26장은 다섯 종족으로 셉니다. 그 수가 이차 계수에서 크게 줄어든 지파입니다.</p></section><section class="tcbox half" style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><h4>가나안 기업</h4><p>유다 자손의 기업 중에서 받았습니다 — 브엘세바와 몰라다와 하살 수알 등 열세 성읍과 주변 마을, 다시 아인·림몬·에델·아산 네 성읍 (수 19:1-9). “유다 자손의 분깃이 자기들에게 너무 많으므로” 시므온이 그 가운데서 받았다고 본문이 밝힙니다.</p><p class="tagline">대표 성읍 — 브엘세바 · 몰라다 · 하살 수알 · 호르마 · 시글락 · 아인 · 림몬</p></section><section class="tcbox half" style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:5-7</span></h4><p>“시므온과 레위는 형제요 그들의 칼은 폭력의 도구로다” — 세겜에서 칼로 성읍을 친 일(창 34:25-31)을 두고 “내 혼아 그들의 모의에 상관하지 말지어다”라고 하신 뒤, “내가 그들을 야곱 중에서 나누며 이스라엘 중에서 흩으리로다”로 닫습니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:7</span></h4><p>모세가 이름을 불러 축복한 열한 이름 가운데 시므온은 유다의 축복 안에서 함께 읽습니다 — 시므온의 기업이 유다의 기업 안에 있었기 때문입니다 (수 19:1). 유다의 축복은 “여호와여 유다의 음성을 들으시고 그의 백성에게로 인도하시오며”입니다.</p></section></div>
+    <div class="tc-cmp" style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><span class="lbl">두 예언 사이</span>야곱의 마지막 말이 <b>흩어짐</b>이었고, 그 흩어짐이 저주가 아니라 <b>한 지파가 다른 지파 안에서 살아남는 길</b>로 이루어졌습니다. 시므온은 유다의 지경 안에서 성읍을 받고, 유다의 이름 아래에서 함께 축복의 자리에 섭니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#8E3F76"></span>광야에서 시므온은 르우벤 진영에 속하여 남쪽에 진을 쳤습니다 (민 2:12-13). 이차 계수는 “염병 후에” 이루어졌고 (민 26:1), 그 계수에서 시므온의 수는 <b>오만 구천삼백에서 이만 이천이백</b>으로 적혔습니다 (민 1:23; 민 26:14).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#8E3F76"></span>다윗의 시대에 시므온 사람들은 헤브론에 <b>칠천백 명</b>의 큰 용사로 모였고 (대상 12:25), 시므온 자손 오백 명이 세일 산으로 가서 아말렉의 남은 자를 쳤습니다 (대상 4:42-43).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#8E3F76"></span>시므온의 성읍이 유다의 성읍과 함께 불린다는 사실(수 15:26-32와 수 19:2-7의 겹침)은 두 지파가 한 몸처럼 살았음을 보여 줍니다. 남유다의 역사 안에서 시므온은 유다와 함께 걷습니다.</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 이른 시므온은 <b>칠천백 명</b>의 싸움하는 큰 용사였습니다 (대상 12:25). 지파 두령은 <b>마아가의 아들 스바댜</b>입니다 (대상 27:16).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>계 7의 인장 받은 자 목록에 “시므온 지파 중에 만 이천”이 서고 (계 7:7), 야고보의 서신은 “흩어진 열두 지파”에게 보내는 편지로 열립니다 (약 1:1). 흩어짐의 이름이 오히려 흩어진 백성을 부르는 주소가 되었습니다.</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-levi" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F" data-key="레위 levi 제사장 붙들림 성막 성전 십일조 48성읍 아삽 헤만 여두둔 비파 수금 제금 나팔">
+  <header class="tchead">
+    <span class="tnum">03</span>
+    <div class="tname"><h3>레위</h3><p class="the"><b>לֵוִי</b> · Levi · ‘붙들림 · 연합’</p></div>
+    <span class="tmeta">레아의 셋째 · 제사장의 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><h4>출생과 이름</h4><p><b>לָוָה</b>(붙다 · 연합하다)에서 온 이름입니다. 레아는 세 아들을 낳은 뒤에야 남편이 자기와 붙을 것이라 여겼습니다. 그 이름이 훗날 “여호와께 붙은 지파”로 다시 지어집니다.</p><blockquote class="qbox">그가 또 임신하여 아들을 낳고 이르되 내가 그에게 세 아들을 낳았으니 내 남편이 지금부터 나와 연합하리로다 하고 그의 이름을 레위라 하였으며<cite>창 29:34</cite></blockquote></section><section class="tcbox half" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><h4>씨족 계보</h4><div class="clanlist"><span>게르손</span><span>고핫</span><span>므라리</span><span>고핫 → 아므람 → 모세·아론·미리암</span></div><p style="margin-top:8px">세 갈래가 성막의 세 직무를 나누어 맡습니다 — 게르손은 성막의 휘장과 덮개, 고핫은 궤와 상과 등잔대, 므라리는 널판과 기둥입니다 (민 3:25-37; 민 4:1-33).</p></section><section class="tcbox half" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><h4>가나안 기업</h4><p>땅의 분깃 대신 여호와 자신을 기업으로 받았습니다 — “이스라엘의 하나님 여호와께 드리는 화제물이 그들의 기업이 되었음이더라” (수 13:14). 거할 성읍 마흔여덟과 그 목초지를 각 지파의 기업 가운데서 받았고 (수 21:41), 그 가운데 여섯은 도피성입니다 (수 20:7-9).</p><p class="tagline">대표 성읍 — 헤브론 · 립나 · 세겜 · 갈릴리 게데스 · 바산 골란 · 아나돗 · 기브온</p></section><section class="tcbox half" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:5-7</span></h4><p>시므온과 한 묶음으로 서서 “그들의 칼은 폭력의 도구로다”라 하시고, 같은 저주 아래 “내가 그들을 야곱 중에서 나누며 이스라엘 중에서 흩으리로다” 하십니다. 레위의 칼이 세겜에서 사람을 죽였습니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:8-11</span></h4><p>“주의 둠밈과 우림이 주의 경건한 자에게 있도다” — 맛사에서 시험하시고 므리바 물 가에서 다투신 자리에서 레위가 세워집니다. “그의 부모에게 대하여 이르기를 내가 그들을 보지 못하였다 하며” — 말씀을 준행하는 일에 부모와 형제도 앞세우지 않는다는 고백입니다. “주의 법도를 야곱에게, 주의 율법을 이스라엘에게 가르치며” — 말씀을 가르치는 직무와 제단의 직무가 함께 놓입니다.</p></section></div>
+    <div class="tc-cmp" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><span class="lbl">두 예언 사이</span>같은 저주에서 <b>완전한 반전</b>이 일어난 자리입니다. 흩어짐이 저주였던 지파가, 흩어져 사는 것이 직무가 되는 지파로 바뀝니다 — 성읍 마흔여덟에 흩어져 말씀을 가르치고 제단을 섬깁니다. 칼을 든 손이 분향하는 손이 되었습니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#5F55A6"></span>금송아지 사건에서 모세가 “누구든지 여호와의 편에 있는 자는 내게로 나아오라” 할 때 레위 자손이 다 모였고, 그날로 제사장의 직분이 그들에게 맡겨집니다 (출 32:26-29).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#5F55A6"></span>나답과 아비후가 다른 불을 드리다 죽은 뒤 (레 10:1-3), 레위의 직무는 더욱 정밀하게 세워집니다 — 성막 운반 (민 4), 삼십 세 이상의 봉사 (민 4:3), 이십오 세 이상의 수종 (민 8:24).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#5F55A6"></span>고라가 레위의 자손이면서 제사장직을 탐한 사건 (민 16:1-11)은 직분이 사람의 야심이 아니라 하나님의 부르심에 서 있음을 보여 줍니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#5F55A6"></span>다윗의 시대에 레위는 성전 봉사의 네 축으로 다시 서고 (대상 23:3-5): <b>이만 사천</b>은 성전의 일, <b>육천</b>은 관원과 재판관, <b>사천</b>은 문지기, <b>사천</b>은 찬송하는 자입니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#5F55A6"></span>히스기야와 요시야의 종교개혁에서 레위 사람들이 성전을 정결하게 하고 유월절을 세웁니다 (대하 29:5-19; 대하 35:1-19). 포로에서 돌아온 무리 가운데 레위 사람들이 다시 계수됩니다 (스 2:36-42; 느 11:10-22).</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 이른 레위는 <b>사천육백 명</b>, 아론의 집 우두머리 여호야다와 함께한 자가 <b>삼천칠백 명</b>, 젊은 용사 사독과 그의 가문의 지휘관이 <b>이십이 명</b>입니다 (대상 12:26-28). 다윗은 레위를 세워 궤 앞에서 섬기게 하고 (대상 16:4), <b>아삽·헤만·여두둔</b>의 자손에게 수금과 비파와 제금을 잡고 신령한 노래를 하게 하였으며 그 수효가 <b>이백팔십팔 명</b>이었습니다 (대상 25:1-7). 악기는 비파와 수금과 제금이요 (대상 15:16), 제사장들은 나팔을 불었습니다 (대상 15:24; 16:6).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>레위의 이름이 계 7의 인장 받은 자 목록에 다시 서고 (계 7:7), 제사장의 직분은 오시는 그리스도 안에서 완성됩니다 (히 7:11-28). 성전에서 기도하러 올라간 레위인 이야기 (눅 10:32), 레위 사람 바나바 (행 4:36), 제사장과 레위인을 보낸 산헤드린 (요 1:19)이 신약의 자취입니다.</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-judah" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D" data-key="유다 judah 찬송 사자 실로 규 다윗 왕 베들레헴 헤브론 갈렙 옷니엘 예수 그리스도">
+  <header class="tchead">
+    <span class="tnum">04</span>
+    <div class="tname"><h3>유다</h3><p class="the"><b>יְהוּדָה</b> · Yehudah · ‘찬송’</p></div>
+    <span class="tmeta">레아의 넷째 · 왕권의 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><h4>출생과 이름</h4><p><b>יָדָה</b>(찬송하다)에서 온 이름입니다. 레아의 출산이 이 이름에서 멈추고, 그 이름은 훗날 온 백성의 찬송이 되는 지파의 이름이 됩니다.</p><blockquote class="qbox">그가 또 임신하여 아들을 낳고 이르되 내가 이제는 여호와를 찬송하리로다 하고 이로 말미암아 그가 그의 이름을 유다라 하였고 그의 출산이 멈추었더라<cite>창 29:35</cite></blockquote></section><section class="tcbox half" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><h4>씨족 계보</h4><div class="clanlist"><span>셀라</span><span>베레스</span><span>세라</span><span>베레스 → 헤스론 · 하물</span></div><p style="margin-top:8px">베레스에서 헤스론이 나고, 헤스론에서 갈렙과 여라흐므엘이 갈라집니다 (대상 2:5-9). 다윗은 이 흐름에서 나고 (룻 4:18-22), 그 흐름이 마태복음 첫 줄의 계보로 이어집니다 (마 1:3).</p></section><section class="tcbox half" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><h4>가나안 기업</h4><p>남쪽 에돔 경계에서 신 광야까지, 동쪽 염해에서 서쪽 대해와 그 해안까지 — 가장 넓은 기업을 받았습니다 (수 15:1-12). 헤브론은 갈렙에게, 드빌은 옷니엘에게 돌아갔습니다 (수 15:13-19).</p><p class="tagline">대표 성읍 — 헤브론 · 베들레헴 · 딤나 · 라기스 · 브엘세바 · 아둘람 · 예루살렘 남부</p></section><section class="tcbox half" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:8-12</span></h4><p>“유다야 너는 네 형제의 찬송이 될지라” — 형제들이 그 앞에 절합니다. “유다는 사자 새끼로다” — 엎드리고 웅크림이 수사자 같으니 누가 그를 범하리요. “규가 유다를 떠나지 아니하며 통치자의 지팡이가 그 발 사이에서 떠나지 아니하기를 실로가 오시기까지 이르리니 그에게 모든 백성이 복종하리로다.” 이어 포도나무에 나귀를 매고 옷을 포도주에 빨며 눈이 포도주로 붉고 이가 우유로 희다는 그림이 이어집니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:7</span></h4><p>“여호와여 유다의 음성을 들으시고 그의 백성에게로 인도하시오며 그의 손으로 자기를 위하여 싸우게 하시고 주께서 도우사 그가 그 대적을 치게 하시기를 원하나이다” — 왕권의 축복이 아니라 <b>기도를 들으시는 것</b>과 <b>싸움을 도우시는 것</b>으로 기도되었습니다.</p></section></div>
+    <div class="tc-cmp" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><span class="lbl">두 예언 사이</span>야곱이 <b>왕권과 실로</b>를 유다에게 걸었고, 모세는 그 왕권이 <b>하나님의 도우심으로만 서는 자리</b>로 기도를 옮깁니다. 약속은 그대로요, 그 약속이 붙든 것이 사람의 힘이 아니라 여호와의 음성을 들으시는 은혜임이 드러납니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#A87C22"></span>유다는 광야에서 <b>동쪽 진영의 선두</b>로 섰습니다 — “그들은 제일대로 행진할지니라” (민 2:3-9). 언약궤를 앞세운 행렬에서 첫발을 떼는 지파입니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#A87C22"></span>가나안 정복에서 유다는 가장 먼저 제비를 뽑고 (수 15:1), 갈렙과 옷니엘의 신앙이 그 땅에 남습니다 (수 14:6-15; 수 15:13-19). 사사 옷니엘도 유다의 사람입니다 (삿 3:7-11).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#A87C22"></span>사울이 죽은 뒤 유다가 먼저 다윗을 왕으로 세우고 (삼하 2:1-7), 온 이스라엘이 헤브론에서 그를 받아들입니다 (삼하 5:1-5). 예루살렘과 성전이 유다의 지경 안에 세워집니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#A87C22"></span>분열 뒤에도 유다 지파는 다윗의 집을 따랐습니다 — “유다 지파 외에는 다윗의 집을 따르는 자가 없으니라” (왕상 12:20). 히스기야와 요시야의 개혁, 그리고 주전 586년 바벨론의 손에 성전이 불탄 자리까지 이 지파가 왕국을 이고 갑니다 (왕하 25:1-21).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#A87C22"></span>포로에서 돌아온 무리의 중심도 유다와 베냐민과 레위입니다 (스 1:1-11; 느 11:4-36). 성전이 다시 서고, 예배가 다시 시작됩니다.</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 이른 유다는 <b>방패와 창을 들고 싸움을 준비한 육천팔백 명</b>이었습니다 (대상 12:24). 지파 두령은 다윗의 형 <b>엘리후</b>입니다 (대상 27:18). 왕위가 이 지파에 세워지고, 군대장관 요압과 아비새와 아사헬이 유다의 사람으로 다윗 곁에 섭니다 (삼하 2:18).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>예수 그리스도가 유다 지파에서 나셨습니다 — “우리 주께서 유다 지파에서 나신 것이 분명하도다” (히 7:14). “유다 지파의 사자 다윗의 뿌리가 이겼으니” (계 5:5). 베들레헴에서 나실 통치자 (미 5:2), 야곱의 예언이 가리킨 실로가 이 지파에 오셨습니다.</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-dan" style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227" data-key="단 dan 빌하 재판 독사 삼손 금송아지 라이스 레셈 단 성">
+  <header class="tchead">
+    <span class="tnum">05</span>
+    <div class="tname"><h3>단</h3><p class="the"><b>דָּן</b> · Dan · ‘재판’</p></div>
+    <span class="tmeta">빌하의 맏아들 · 북방으로 옮긴 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><h4>출생과 이름</h4><p><b>דִּין</b>(재판하다)에서 온 이름입니다. 라헬이 억울함을 푸시는 하나님의 재판을 붙드는데, 야곱의 예언은 그 재판의 자리를 다시 “이스라엘의 한 지파 같이”로 펼칩니다.</p><blockquote class="qbox">라헬이 이르되 하나님이 내 억울함을 푸시려고 내 호소를 들으사 내게 아들을 주셨다 하고 이로 말미암아 그의 이름을 단이라 하였으며<cite>창 30:6</cite></blockquote></section><section class="tcbox half" style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><h4>씨족 계보</h4><div class="clanlist"><span>수함</span><span>후심</span></div><p style="margin-top:8px">단 지파는 수함 한 종족으로 계수됩니다 (민 26:42-43). 한 갈래로 좁은 대신 그 수가 많아, 이차 계수에서 <b>육만 사천사백</b>으로 여섯째에 이릅니다.</p></section><section class="tcbox half" style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><h4>가나안 기업</h4><p>본래는 유다와 에브라임 사이의 해안 평원 — 소라와 에스다올과 아얄론과 에그론, 욥바 맞은편 경계까지였습니다 (수 19:40-46). 그 뒤 단 자손이 올라가 <b>레셈</b>을 쳐서 점령하고 그곳을 <b>단</b>이라 하였습니다 (수 19:47; 삿 18:27-29).</p><p class="tagline">대표 성읍 — 소라 · 에스다올 · 아얄론 · 에그론 · 단 성 (구 레셈)</p></section><section class="tcbox half" style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:16-18</span></h4><p>“단은 이스라엘의 한 지파 같이 그의 백성을 심판하리로다. 단은 길섶의 뱀이요 샛길의 독사로다 말굽을 물어서 그 탄 자를 뒤로 떨어지게 하리로다.” 이어 “여호와여 나는 주의 구원을 기다리나이다” — 야곱의 축복 가운데 유일하게 <b>구원을 기다리는 기도</b>가 터져 나오는 자리입니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:22</span></h4><p>“단은 바산에서 뛰어나오는 사자의 새끼로다” — 뱀의 그림이 사자로 바뀝니다. 바산은 단이 옮겨 간 북방의 땅이요, 그 땅에서 새끼를 낳아 뛰어나오는 사자로 서는 지파입니다.</p></section></div>
+    <div class="tc-cmp" style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><span class="lbl">두 예언 사이</span>길섶의 뱀에서 바산의 사자로 — <b>숨은 자리에서 뛰어나오는 자리</b>로 옮겨 갑니다. 다만 두 그림이 한 가지를 함께 말합니다. 이 지파의 힘은 앞발이 아니라 뒤에서 무는 힘이라는 것, 그래서 야곱은 그 언저리에서 구원을 기다렸습니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#1F7A6B"></span>사사 삼손이 이 지파의 사람입니다 — “소라 땅 단 지파의 가족 중 마노아라” (삿 13:2). 나실인으로 세워져 사자를 찢고 블레셋의 굴레를 끊은 힘은 그의 머리털이 아니라 여호와의 영이었습니다 (삿 14:6; 삿 15:14).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#1F7A6B"></span>미가의 신상 사건에서 단 지파 육백 명이 라이스를 치고 제사장을 세워 그곳에 자기들의 예배를 옮깁니다 (삿 18:1-31). 그 예배가 훗날 여로보암의 금송아지 자리가 됩니다 — “하나는 벧엘에 두고 하나는 단에 둔지라” (왕상 12:29).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#1F7A6B"></span>단 성은 이스라엘의 최북단이 되어, “단에서부터 브엘세바까지”가 온 이스라엘을 가리키는 말이 되었습니다 (삿 20:1; 삼상 3:20).</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 이른 단은 <b>이만 팔천육백 명</b>의 싸움을 잘하는 자였습니다 (대상 12:35). 지파 두령은 <b>여로함의 아들 아사렐</b>입니다 (대상 27:22).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>단의 이름은 새 예루살렘 성문 가운데 하나에 새겨집니다 (겔 48:1-2; 계 21:12의 “열두 지파의 이름”). 야곱이 기다린 구원이 그 문 앞에 서 있습니다.</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-naphtali" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322" data-key="납달리 naphtali 빌하 경쟁 암사슴 갈릴리 게데스 바락 드보라 가버나움">
+  <header class="tchead">
+    <span class="tnum">06</span>
+    <div class="tname"><h3>납달리</h3><p class="the"><b>נַפְתָּלִי</b> · Naftali · ‘씨름 · 경쟁’</p></div>
+    <span class="tmeta">빌하의 둘째 · 갈릴리의 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><h4>출생과 이름</h4><p><b>פָּתַל</b>(씨름하다 · 얽히다)에서 온 이름입니다. 두 자매의 겨룸이 이 이름에 새겨졌으나, 이 지파는 훗날 갈릴리에서 하나님의 일을 겨루는 지파로 섭니다.</p><blockquote class="qbox">라헬이 이르되 내가 언니와 크게 경쟁하여 이겼다 하고 그의 이름을 납달리라 하였더라<cite>창 30:8</cite></blockquote></section><section class="tcbox half" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><h4>씨족 계보</h4><div class="clanlist"><span>야셀</span><span>구니</span><span>예셀</span><span>실렘</span></div><p style="margin-top:8px">네 종족이 계수되고, 창세기 46:24는 야스엘·구니·예셀·실렘으로 적습니다.</p></section><section class="tcbox half" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><h4>가나안 기업</h4><p>헬렙과 사아난님의 상수리나무에서 요단까지, 아스놋 다볼과 훅곡을 지나 — 갈릴리 바다의 서북쪽과 그 위 산지를 받았습니다 (수 19:32-39).</p><p class="tagline">대표 성읍 — 긴네렛 · 하솔 · 게데스 · 벧 세메스 · 아다마</p></section><section class="tcbox half" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:21</span></h4><p>“납달리는 놓인 암사슴이라 아름다운 소리를 발하는도다” — 묶인 듯 보이나 놓여 있는 자유, 그리고 그 입에서 나오는 아름다운 소리입니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:23</span></h4><p>“은혜가 풍성하고 여호와의 복이 가득한 납달리여 너는 서쪽과 남쪽을 차지할지로다” — 갈릴리 바다를 끼고 서쪽과 남쪽을 받는 이 지파의 지리를 그대로 축복하십니다.</p></section></div>
+    <div class="tc-cmp" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><span class="lbl">두 예언 사이</span>암사슴의 아름다운 소리가 <b>복이 가득한 땅</b>으로 이어집니다. 야곱이 들려준 노래가 모세에게서 땅과 백성의 축복이 됩니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#3F8047"></span>드보라의 때에 납달리는 바락을 내어 보냅니다 — “아비노암의 아들 바락을 납달리 게데스에서 부르라” (삿 4:6). 노래는 그를 이렇게 기립니다: “납달리도 들의 높은 곳에서 그러하도다” (삿 5:18).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#3F8047"></span>기드온의 소집에 스불론과 납달리가 함께 응답합니다 (삿 6:35; 7:23). 갈릴리의 지파는 늘 북쪽 문을 지키는 자리에 섭니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#3F8047"></span>앗수르의 침공이 이 땅을 먼저 밟습니다 (왕하 15:29). 그러나 그 어둠의 땅에 큰 빛이 비친다고 선지자는 미리 노래합니다 — “스불론과 납달리 땅 곧 요단 강 건너편 … 흑암에 앉은 백성이 큰 빛을 보았고” (사 9:1-2).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#3F8047"></span>그 빛이 예수 그리스도의 갈릴리 사역으로 오십니다 — “나사렛을 떠나 스불론과 납달리 지경 해변에 있는 가버나움에 가서 사시니” (마 4:13-16).</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 이른 납달리는 <b>지휘관 천 명과 함께 방패와 창을 가지고 따르는 자가 삼만 칠천 명</b>이었습니다 (대상 12:34). 지파 두령은 <b>아스리엘의 아들 여레못</b>입니다 (대상 27:19).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>예수께서 이 지파의 땅 가버나움을 사역의 본거지로 삼으셨고 (마 4:13), 열두 사도 가운데 갈릴리 사람들이 이 지역에서 나왔습니다 (행 2:7). 계 7의 목록에 “납달리 지파 중에 만 이천”이 섭니다 (계 7:6).</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-gad" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E" data-key="갓 gad 실바 복 군대 요단 도강 길르앗 라맛 미스베 입다 엘리야">
+  <header class="tchead">
+    <span class="tnum">07</span>
+    <div class="tname"><h3>갓</h3><p class="the"><b>גָּד</b> · Gad · ‘복 · 무리’</p></div>
+    <span class="tmeta">실바의 맏아들 · 요단 동편의 용사</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><h4>출생과 이름</h4><p>히브리어 본문에는 “베갇”(בְּגָד) 곧 <b>“복이 왔다”</b>는 말이 놓여 있습니다. 같은 이름이 “무리 · 군대”를 뜻하기도 하여, 야곱의 축복에서는 군대의 말로 다시 쓰입니다 (창 49:19).</p><blockquote class="qbox">레아가 이르되 복되도다 하고 그의 이름을 갓이라 하였으며<cite>창 30:11</cite></blockquote></section><section class="tcbox half" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><h4>씨족 계보</h4><div class="clanlist"><span>스본</span><span>학기</span><span>수니</span><span>오스니</span><span>에리</span><span>아롯</span><span>아렐리</span></div><p style="margin-top:8px">일곱 종족으로 계수되는 큰 지파입니다. 창세기 46:16은 시뵨·학기·수니·에스본·에리·아로디·아렐리로 적습니다.</p></section><section class="tcbox half" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><h4>가나안 기업</h4><p>야셀과 길르앗 모든 성읍과 암몬 자손의 땅 절반, 헤스본에서 라맛 미스베와 브도님까지, 마하나임에서 요단 동쪽 긴네렛 바다 끝까지 (수 13:24-28).</p><p class="tagline">대표 성읍 — 야셀 · 길르앗 · 마하나임 · 숙곳 · 사본 · 벧니므라</p></section><section class="tcbox half" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:19</span></h4><p>“갓은 군대의 추격을 받으나 도리어 그 뒤를 추격하리로다” — 쫓기는 자가 쫓는 자가 되는 한 줄입니다. 이 지파의 이력이 이 한 줄로 요약됩니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:20-21</span></h4><p>“갓을 광대하게 하시는 이에게 찬송을 부를지어다 갓이 암사자 같이 엎드리고 팔과 정수리를 찢는도다. 그가 자기를 위하여 먼저 기업을 택하였으니 곧 입법자의 분깃으로 준비된 것이로다 그가 백성의 수령들과 함께 와서 여호와의 공의와 이스라엘과 세우신 법도를 행하도다.”</p></section></div>
+    <div class="tc-cmp" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><span class="lbl">두 예언 사이</span>추격당하던 자가 <b>먼저 기업을 택한 자</b>가 됩니다. 요단 동편을 먼저 달라고 청한 그 결단이 “입법자의 분깃”으로 불리고, 그 땅에서 여호와의 공의를 행하는 직무가 붙습니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#3C5FA0"></span>가나안을 앞두고 갓은 르우벤과 함께 모세에게 나아가 요단 동편의 목축지를 청하고, 무장한 채 앞장서서 형제 지파의 전쟁을 마치겠다고 맹세합니다 (민 32:1-32). 그 언약이 지켜졌습니다 (수 4:12-13; 수 22:1-9).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#3C5FA0"></span>다윗이 시글락에 있을 때 갓 사람들이 광야의 요새로 그에게 돌아왔습니다 — “그의 얼굴은 사자 같고 빠르기는 산의 사슴 같으니” (대상 12:8). 그 우두머리 열한 사람이 열거되고 (대상 12:9-13), “그 작은 자는 백부장이요 그 큰 자는 천부장”이라 하며 (대상 12:14), “정월에 요단 강 물이 모든 언덕에 넘칠 때에 이 무리가 강물을 건너서” 골짜기의 모든 자를 동서로 도망하게 하였습니다 (대상 12:15).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#3C5FA0"></span>길르앗 사람 입다가 암몬과 겨룰 때 여호와의 영이 그에게 임하였고 (삿 11:29), 길르앗 출신 엘리야가 아합 앞에 서서 “내가 섬기는 이스라엘의 하나님 여호와께서 살아 계심을 두고 맹세하노니”라 하였습니다 (왕상 17:1).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#3C5FA0"></span>앗수르의 포로 가운데 이 지파도 함께 끌려갔고 (대상 5:26), 포로에서 돌아온 무리가 성전을 봉헌할 때 이스라엘 온 지파를 위하여 속죄제를 드렸습니다 (스 6:17).</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>시글락의 요새로 돌아온 갓 사람은 <b>방패와 창을 능히 쓰는 용사</b>요, 그 우두머리 열한 사람이 이름을 올렸습니다 (대상 12:8-15). 헤브론에서는 르우벤·므낫세 반 지파와 함께 <b>모든 무기를 가진 십이만 명</b> 가운데로 세어졌습니다 (대상 12:37).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>계 7의 인장 받은 자 목록에 “갓 지파 중에 만 이천”이 서고 (계 7:6), 새 예루살렘의 성문 하나가 이 이름을 지닙니다 (겔 48:27-28; 계 21:12).</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-asher" style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E" data-key="아셀 asher 실바 기쁨 기름진 시돈 두로 안나 아셀 지파">
+  <header class="tchead">
+    <span class="tnum">08</span>
+    <div class="tname"><h3>아셀</h3><p class="the"><b>אָשֵׁר</b> · Asher · ‘기쁨 · 복됨’</p></div>
+    <span class="tmeta">실바의 둘째 · 기름진 해안의 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><h4>출생과 이름</h4><p><b>אָשַׁר</b>(복되다 · 나아가다)에서 온 이름입니다. 레아의 “기쁘도다”가 이 지파의 이름이 되고, 그 이름이 훗날 “형제에게 기쁨이 되는” 축복으로 되돌아옵니다.</p><blockquote class="qbox">레아가 이르되 기쁘도다 모든 딸들이 나를 기쁜 자라 하리로다 하고 그의 이름을 아셀이라 하였더라<cite>창 30:13</cite></blockquote></section><section class="tcbox half" style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><h4>씨족 계보</h4><div class="clanlist"><span>임나</span><span>이스위</span><span>브리아</span><span>헤벨</span><span>말기엘</span><span>세라 (딸)</span></div><p style="margin-top:8px">브리아에서 헤벨과 말기엘이 갈라지고, 딸 세라의 이름도 계보에 남습니다 (민 26:46).</p></section><section class="tcbox half" style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><h4>가나안 기업</h4><p>헬갓과 할리에서 갈멜 산을 만나 시홀 림낫에 이르고, 큰 시돈과 두로까지 — 지중해 연안의 기름진 땅을 받았습니다 (수 19:24-31).</p><p class="tagline">대표 성읍 — 헬갓 · 미살 · 아벡 · 르홉 · 함몬 · 시돈 경계</p></section><section class="tcbox half" style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:20</span></h4><p>“아셀에게서 나는 먹을 것은 기름진 것이라 그가 왕의 수라상을 차리리로다” — 이 지파의 몫이 <b>먹을 것</b>과 <b>왕의 상</b>으로 그려집니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:24-25</span></h4><p>“아셀은 아들들 중에 더 복을 받으며 그의 형제에게 기쁨이 되며 그의 발이 기름에 잠길지로다 네 문빗장은 철과 놋이 될 것이니 네가 사는 날을 따라서 능력이 있으리로다.”</p></section></div>
+    <div class="tc-cmp" style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><span class="lbl">두 예언 사이</span>기름진 음식이 <b>형제의 기쁨</b>으로 바뀝니다. 받은 복이 자기 상에 머물지 않고 형제를 기쁘게 하는 복으로 열리고, 그 복이 사는 날을 따라가는 능력으로 이어집니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#B0662A"></span>드보라의 노래는 이 지파를 이렇게 적습니다 — “아셀은 해변에 앉으며 자기 항만에 거주하도다” (삿 5:17). 바다를 낀 지파의 자리와, 그 자리에 머문 아쉬움이 한 줄에 겹쳐 있습니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#B0662A"></span>기드온의 소집에 아셀이 응답하고 (삿 6:35), 미디안을 쫓는 전쟁에서 아셀 사람들이 함께합니다 (삿 7:23).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#B0662A"></span>히스기야가 유월절을 선포할 때 아셀 사람들이 겸손해져 예루살렘에 이르렀다고 기록됩니다 (대하 30:11).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#B0662A"></span>신약에서 이 지파의 사람이 한 사람 서는데, 성전을 떠나지 아니하고 금식하며 기도하던 <b>안나</b>입니다 — “아셀 지파 바누엘의 딸 안나라” (눅 2:36). 아기가 예루살렘에 메여 올 때 그를 알아보고 모든 사람에게 말한 여인입니다 (눅 2:38).</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 이른 아셀은 <b>능히 진영에 나가서 싸움을 잘하는 자가 사만 명</b>이었습니다 (대상 12:36).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>계 7의 목록에 “아셀 지파 중에 만 이천”이 서고 (계 7:6), 아셀의 기름진 복은 안나의 입에서 메시아를 알아보는 기쁨으로 완성됩니다 (눅 2:36-38).</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-issachar" style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F" data-key="잇사갈 issachar 레아 보상 나귀 이스르엘 시세를 아는 두령 돌라 바아사">
+  <header class="tchead">
+    <span class="tnum">09</span>
+    <div class="tname"><h3>잇사갈</h3><p class="the"><b>יִשָּׂשכָר</b> · Yissakhar · ‘보상 · 값’</p></div>
+    <span class="tmeta">레아의 다섯째 · 시세를 아는 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><h4>출생과 이름</h4><p><b>שָׂכַר</b>(삯 · 값)에서 온 이름입니다. 레아가 자기 수고의 값을 붙든 자리에서 지어졌습니다.</p><blockquote class="qbox">레아가 이르되 내가 내 시녀를 내 남편에게 주었으므로 하나님이 내게 그 값을 주셨다 하고 그의 이름을 잇사갈이라 하였으며<cite>창 30:18</cite></blockquote></section><section class="tcbox half" style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><h4>씨족 계보</h4><div class="clanlist"><span>돌라</span><span>부와</span><span>야숩</span><span>시므론</span></div><p style="margin-top:8px">네 종족이 계수되고, 창세기 46:13은 돌라·부와·욥·시므론으로 적습니다.</p></section><section class="tcbox half" style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><h4>가나안 기업</h4><p>이스르엘과 그술롯과 수넴에서 다볼 산과 벧 세메스까지, 그 끝이 요단인 기름진 골짜기 (수 19:17-23).</p><p class="tagline">대표 성읍 — 이스르엘 · 수넴 · 엔 간님 · 엔핫다 · 다볼 · 벧 바세스</p></section><section class="tcbox half" style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:14-15</span></h4><p>“잇사갈은 양의 우리 사이에 꿇어앉은 건장한 나귀로다. 그는 쉴 곳을 보고 좋게 여기며 토지를 보고 아름답게 여기고 어깨를 내려 짐을 메고 압제 아래에서 섬기리로다.” — 좋은 땅을 알아본 눈과, 그 땅 때문에 짐을 지는 어깨가 함께 그려집니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:18-19</span></h4><p>“잇사갈이여 너는 장막에 있음을 즐거워하라. 그들이 백성들을 불러 산에 이르게 하고 거기에서 의로운 제사를 드릴 것이며 바다의 풍부한 것과 모래에 감추어진 보배를 흡수하리로다.”</p></section></div>
+    <div class="tc-cmp" style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><span class="lbl">두 예언 사이</span>어깨를 내려 짐을 진 자가 <b>산에 백성을 불러 의로운 제사를 드리는 자</b>로 섭니다. 수고의 자리가 예배의 자리로 열리고, 모래에 감춘 보배가 그 몫으로 약속됩니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#5E7A34"></span>드보라의 노래는 “잇사갈의 방백들이 드보라와 함께 하니 잇사갈과 같이 바락도 그의 뒤를 따라”라 적습니다 (삿 5:15). 지파의 두령들이 먼저 결단한 자리입니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#5E7A34"></span>다윗의 때에 잇사갈에서 <b>시세를 알고 이스라엘이 마땅히 행할 것을 아는 우두머리 이백 명</b>이 헤브론에 이르러 그 모든 형제를 통솔했습니다 (대상 12:32). 시대를 읽는 지혜가 이 지파의 표지입니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#5E7A34"></span>잇사갈 사람 바아사가 북이스라엘의 왕이 되어 스물네 해를 다스리고 (왕상 15:27-16:7), 그 집안이 이어집니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#5E7A34"></span>솔로몬의 열두 지방 관장 가운데 잇사갈의 땅을 맡은 자가 따로 서고 (왕상 4:17), 이 지파의 골짜기가 왕실의 양식을 대는 자리가 됩니다.</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 이른 잇사갈은 <b>시세를 알고 이스라엘이 마땅히 행할 것을 아는 우두머리 이백 명</b>이요, 그들이 그 모든 형제를 통솔하였습니다 (대상 12:32). 지파 두령은 <b>미가엘의 아들 오므리</b>입니다 (대상 27:18).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>계 7의 목록에 “잇사갈 지파 중에 만 이천”이 서고 (계 7:7), 잇사갈 사람 <b>돌라</b>가 이스라엘을 이십삼 년 다스렸습니다 (삿 10:1-2).</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-zebulun" style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D" data-key="스불론 zebulun 레아 해변 배 매는 시돈 나사렛 갈릴리 엘론">
+  <header class="tchead">
+    <span class="tnum">10</span>
+    <div class="tname"><h3>스불론</h3><p class="the"><b>זְבוּלוּן</b> · Zevulun · ‘존귀 · 거함’</p></div>
+    <span class="tmeta">레아의 여섯째 · 바닷길의 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><h4>출생과 이름</h4><p><b>זָבַל</b>(거하다 · 함께 살다) 또는 <b>זָבַד</b>(선물하다)에서 온 이름입니다. “그가 나와 함께 살리라”는 레아의 기대가 이름에 담겼습니다.</p><blockquote class="qbox">레아가 이르되 하나님이 내게 후한 선물을 주시도다 내가 남편에게 여섯 아들을 낳았으니 이제는 그가 나와 함께 살리라 하고 그의 이름을 스불론이라 하였으며<cite>창 30:20</cite></blockquote></section><section class="tcbox half" style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><h4>씨족 계보</h4><div class="clanlist"><span>세렛</span><span>엘론</span><span>얄르엘</span></div><p style="margin-top:8px">세 종족이 계수되고, 이 가운데 엘론이 훗날 사사의 이름으로 다시 나옵니다 (삿 12:11-12).</p></section><section class="tcbox half" style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><h4>가나안 기업</h4><p>사릿에서 마랄라와 답베셋을 지나 다볼 산기슭과 요단까지, 갈릴리 아래 평원의 땅 (수 19:10-16).</p><p class="tagline">대표 성읍 — 나할랄 · 욕느암 · 시므론 · 이달라 · 베들레헴(스불론의)</p></section><section class="tcbox half" style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:13</span></h4><p>“스불론은 해변에 거주하리니 그 곳은 배 매는 해변이라 그의 경계가 시돈까지리로다” — 바다를 향해 열린 지파의 자리입니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:18-19</span></h4><p>“스불론이여 너는 밖으로 나감을 기뻐하라” — 나가는 일이 이 지파의 기쁨이 됩니다. 이어 “바다의 풍부한 것과 모래에 감추어진 보배를 흡수하리로다.”</p></section></div>
+    <div class="tc-cmp" style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><span class="lbl">두 예언 사이</span>해변의 자리가 <b>나감의 기쁨</b>으로 바뀝니다. 배를 매어 두는 항구에서, 백성을 불러 모으고 보배를 실어 오는 길로 나아갑니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#2A7196"></span>드보라의 때에 스불론은 “죽음을 무릅쓰고 목숨을 아끼지 아니한 백성”으로 노래됩니다 (삿 5:18). 대장군의 지팡이를 잡은 자들이 이 지파에서 내려왔습니다 (삿 5:14).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#2A7196"></span>기드온의 소집에 스불론이 응답하고 (삿 6:35), 미디안 추격에 함께합니다 (삿 7:23). 스불론 사람 엘론이 이스라엘을 십 년 다스렸습니다 (삿 12:11-12).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#2A7196"></span>히스기야의 유월절에 스불론 사람들이 겸손해져 예루살렘에 이르렀습니다 (대하 30:11).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#2A7196"></span>예수께서 “나사렛을 떠나 스불론과 납달리 지경 해변에 있는 가버나움에 가서” 사역을 시작하셨습니다 (마 4:13-16). 스불론이 기뻐한 “나감”이 복음이 나가는 길이 되었습니다.</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 이른 스불론은 <b>모든 무기를 가지고 전열을 갖추고 두 마음을 품지 아니하고 능히 진영에 나아가서 싸움을 잘하는 자가 오만 명</b>이었습니다 (대상 12:33). 지파 두령은 <b>오바댜의 아들 이스마야</b>입니다 (대상 27:19).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>계 7의 목록에 “스불론 지파 중에 만 이천”이 서고 (계 7:8), 스불론의 땅에 비친 큰 빛이 예수 그리스도의 갈릴리 사역으로 이루어졌습니다 (사 9:1-2; 마 4:13-16).</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-joseph" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E" data-key="요셉 joseph 라헬 므낫세 에브라임 더하심 두 몫 무성한 가지 여호수아 사무엘 여로보암">
+  <header class="tchead">
+    <span class="tnum">11</span>
+    <div class="tname"><h3>요셉</h3><p class="the"><b>יוֹסֵף</b> · Yosef · ‘더하심’</p></div>
+    <span class="tmeta">라헬의 맏아들 · 에브라임과 므낫세 두 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><h4>출생과 이름</h4><p><b>יָסַף</b>(더하다)에서 온 이름입니다. 라헬의 기도가 이름이 되었고, 그 이름이 훗날 두 지파의 몫으로 갚아집니다.</p><blockquote class="qbox">그 이름을 요셉이라 하니 여호와는 다시 다른 아들을 내게 더하시기를 원하노라 하였더라<cite>창 30:22-24</cite></blockquote></section><section class="tcbox half" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><h4>씨족 계보</h4><div class="clanlist"><span>므낫세 — 마길 · 길르앗 · 슬로브핫의 다섯 딸</span><span>에브라임 — 수델라 · 베겔 · 다한</span></div><p style="margin-top:8px">야곱이 요셉의 두 아들을 “르우벤과 시므온처럼 내 것”이라 하여 자기 아들로 세웁니다 (창 48:5). 그래서 요셉은 한 이름으로 두 지파의 자리를 차지합니다. 슬로브핫의 딸들은 제사장과 여호수아 앞에 나아가 기업을 청하여 받았습니다 (민 27:1-11; 수 17:3-6).</p></section><section class="tcbox half" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><h4>가나안 기업</h4><p>에브라임은 여리고 샘 동쪽에서 벧엘 산지를 지나 서쪽 바다까지 (수 16:1-10), 므낫세는 세겜과 벧 스안과 이스르엘 골짜기에 걸쳐 서쪽으로, 그 반쪽은 요단 동편 바산과 길르앗을 받았습니다 (수 17:1-18; 수 13:29-31).</p><p class="tagline">대표 성읍 — 세겜 · 벧 호론 · 실로 · 딤낫 세라 · 벧 스안 · 므깃도 · 바산 골란</p></section><section class="tcbox half" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:22-26</span></h4><p>“요셉은 무성한 가지 곧 샘 곁의 무성한 가지라 그 가지가 담을 넘었도다. 활쏘는 자가 그를 학대하며 적개심을 가지고 그를 쏘았으나 요셉의 활은 도리어 굳세며 그의 팔은 힘이 있으니 이는 야곱의 전능자 이스라엘의 반석인 목자의 손을 힘입음이라.” 이어 하늘의 복과 깊은 샘의 복과 젖먹이는 복과 태의 복이 그 머리에, “그 형제 중 뛰어난 자의 정수리”에 임한다고 합니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:13-17</span></h4><p>“그 땅이 여호와께 복을 받아 하늘의 보물인 이슬과 땅 아래에 저장한 물과 태양이 결실하게 하는 선물과 태음이 자라게 하는 선물과 옛 산의 좋은 산물과 영원한 작은 언덕의 선물과 땅의 선물과 거기 충만한 것” — 그리고 “그는 첫 수송아지 같이 위엄이 있으니 그 뿔이 들소의 뿔 같도다 이것으로 민족들을 받아 땅 끝까지 이르리니 곧 에브라임의 자손은 만만이요 므낫세의 자손은 천천이리로다.”</p></section></div>
+    <div class="tc-cmp" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><span class="lbl">두 예언 사이</span>학대받은 가지가 <b>들소의 뿔</b>이 됩니다. 창세기의 요셉은 형들에게 팔린 자였고, 모세의 축복에서 요셉은 민족들을 받아 땅 끝까지 이르는 뿔이 됩니다. 두 축복이 함께 가리키는 것은 <b>고난 뒤의 높임</b>입니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#8A5A9E"></span>요셉 자신이 애굽의 총리가 되어 기근에서 온 집을 살리고, “당신들은 나를 해하려 하였으나 하나님은 그것을 선으로 바꾸사”라고 고백합니다 (창 50:20). 그 고백이 이 지파의 신앙 유산입니다.</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#8A5A9E"></span>광야에서 에브라임 진영은 서쪽에 서고 그 곁에 므낫세와 베냐민이 섰습니다 (민 2:18-24).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#8A5A9E"></span>여호수아는 에브라임의 계보에 서고 (대상 7:27), 사무엘은 에브라임 산지 라맛나임 사람이며 (삼상 1:1), 드보라는 에브라임 산지에서 이스라엘을 재판하였습니다 (삿 4:5). 기드온은 므낫세 사람이요 (삿 6:15), 입다는 길르앗 사람입니다 (삿 11:1).분열왕국의 첫 왕 여로보암도 에브라임 사람이며 (왕상 11:26), 세겜을 세우고 에브라임 산지에 나라의 중심을 두었습니다 (왕상 12:25). 사마리아가 이 산지에 세워집니다 (왕상 16:24).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#8A5A9E"></span>그러나 이 지파의 이름은 다시 회복의 자리에 섭니다. 에스겔은 새 땅의 분깃에서 “요셉의 지경”을 따로 그리고 (겔 48:5), 계시록은 요셉과 므낫세를 나란히 세웁니다 (계 7:6-8).</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>헤브론에 이른 에브라임은 <b>가족으로서 유명한 큰 용사가 이만 팔천백 명</b>, 므낫세 반 지파는 <b>이름이 기록된 자로서 만 팔천 명</b>이었습니다 (대상 12:30-31). 요단 동편의 므낫세 반 지파는 르우벤·갓과 함께 <b>십이만 명</b> 가운데 들었습니다 (대상 12:37). 지파 두령은 에브라임 <b>아사시야의 아들 호세아</b>, 므낫세 반 지파 <b>브다야의 아들 요엘</b>, 길르앗의 므낫세 반 지파 <b>스가랴의 아들 잇도</b>입니다 (대상 27:20-21).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>요셉의 이름이 계 7의 인장 받은 자 목록에 서고 (계 7:8), 요셉의 뼈가 광야를 지나 가나안에 묻혔다는 기록 (수 24:32)이 이 지파의 땅 세겜에 남아 있습니다. 예수께서 세겜 곁 수가 우물에서 사마리아 여인에게 말씀하신 자리가 “요셉이 그의 아들에게 준 그 땅”입니다 (요 4:5).</dd></dl>
+  </div>
+</article>
+<article class="tcard" id="t-benjamin" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029" data-key="베냐민 benjamin 라헬 베노니 오른손 사울 요나단 에훗 모르드개 바울">
+  <header class="tchead">
+    <span class="tnum">12</span>
+    <div class="tname"><h3>베냐민</h3><p class="the"><b>בִּנְיָמִין</b> · Binyamin · ‘오른손의 아들’</p></div>
+    <span class="tmeta">라헬의 둘째 · 사울과 바울의 지파</span>
+  </header>
+  <div class="tcbody">
+    <div class="tcgrid"><section class="tcbox half" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><h4>출생과 이름</h4><p>라헬이 “내 슬픔의 아들”(베노니)이라 불렀으나 야곱이 “오른손의 아들”(בִּנְיָמִין)로 이름을 고쳤습니다. 죽음의 이름을 아버지가 축복의 이름으로 바꾼 자리입니다.</p><blockquote class="qbox">그가 죽게 되어 그의 혼이 떠나려 할 때에 아들의 이름을 베노니라 불렀으나 그의 아버지는 그를 베냐민이라 불렀더라<cite>창 35:16-20</cite></blockquote></section><section class="tcbox half" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><h4>씨족 계보</h4><div class="clanlist"><span>벨라</span><span>아스벨</span><span>아히람</span><span>스부밤</span><span>후밤</span><span>벨라 → 아릇 · 나아만</span></div><p style="margin-top:8px">창세기 46:21은 벨라·베겔·아스벨·게라·나아만·에히·로스·뭅빔·훕빔·아릇을 적습니다. 이차 계수에서 <b>사만 오천육백</b>으로 유다 다음의 큰 지파가 됩니다 (민 26:41).</p></section><section class="tcbox half" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><h4>가나안 기업</h4><p>유다 자손과 요셉 자손의 중간 — 요단에서 여리고 북쪽 산지를 넘어 벧엘과 기럇 여아림까지 (수 18:11-28). 예루살렘 곧 여부스가 이 지경 안에 있었습니다.</p><p class="tagline">대표 성읍 — 여리고 · 벧엘 · 기브온 · 라마 · 여부스 곧 예루살렘 · 기브아</p></section><section class="tcbox half" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><h4>야곱의 축복 <span style="font-weight:700;color:var(--muted)">창 49:27</span></h4><p>“베냐민은 물어뜯는 이리라 아침에는 빼앗은 것을 먹고 저녁에는 움킨 것을 나누리로다” — 빠르고 사나운 전사의 그림입니다.</p><h4 style="margin-top:11px">모세의 축복 <span style="font-weight:700;color:var(--muted)">신 33:12</span></h4><p>“여호와의 사랑을 입은 자는 그 곁에 안전히 살리로다 여호와께서 그를 날이 마치도록 보호하시고 그를 자기 어깨 사이에 있게 하시리로다” — 이리의 그림이 <b>어깨 사이에 안긴 자</b>로 바뀝니다.</p></section></div>
+    <div class="tc-cmp" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><span class="lbl">두 예언 사이</span>스스로 움킨 것을 나누던 자가 <b>하나님이 어깨에 메고 다니시는 자</b>가 됩니다. 야곱이 말한 사나움을 모세는 사랑으로 덮고, 그 사랑이 “날이 마치도록” 이어진다고 축복합니다.</div>
+    <dl class="tcrow"><dt>역사 속에서</dt><dd><ul style="list-style:none"><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#6B6B7A"></span>에훗이 이 지파의 왼손잡이 사사로 세워져 모압 왕을 치고 이스라엘에 팔십 년의 평안을 얻었습니다 (삿 3:15-30).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#6B6B7A"></span>기브아의 사건으로 이 지파가 온 이스라엘과 겨루어 거의 다 타 버린 뼈아픈 역사가 있습니다 (삿 20:1-48). 그러나 그 뒤에도 지파가 다시 서고, “이스라엘 모든 지파가 기브아로 올라가서” 물은 그 자리에서 베냐민이 살아남습니다 (삿 21:1-23).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#6B6B7A"></span>이 지파에서 왕이 나옵니다 — 기스의 아들 <b>사울</b>입니다 (삼상 9:1-2; 10:1). 사울이 죽은 뒤에도 베냐민은 오랫동안 사울의 집을 따랐습니다 (삼하 2:8-10).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#6B6B7A"></span>에스더 시대에 <b>모르드개</b>가 베냐민 사람으로 나와 하나님의 백성을 살립니다 — “베냐민 사람 기스의 증손 … 모르드개” (에스더 2:5).</li><li style="position:relative;padding-left:13px;margin-bottom:7px"><span style="position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#6B6B7A"></span>신약에서 이 지파의 사람 <b>사울 곧 바울</b>이 복음의 사도가 됩니다 — “나는 이스라엘 족속이요 베냐민 지파요” (롬 11:1; 빌 3:5).</li></ul></dd></dl><dl class="tcrow"><dt>다윗 왕국</dt><dd>시글락에서 다윗에게로 온 첫 무리가 베냐민 사람이었습니다 — “그들은 활을 가지며 좌우 손을 놀려 물매도 던지며 화살도 쏘는 자요” (대상 12:2). 그 우두머리들의 이름이 열거되고 (대상 12:3-7), 성령이 삼십 명의 우두머리 <b>아마새</b>를 감싸 “다윗이여 우리가 당신에게 속하겠고”라 하게 하셨습니다 (대상 12:18). 헤브론에 이른 베냐민은 <b>삼천 명</b>이었습니다 (대상 12:29). 지파 두령은 <b>아브넬의 아들 야아시엘</b>입니다 (대상 27:21).</dd></dl><dl class="tcrow"><dt>신약의 자리</dt><dd>베냐민의 벨라 집안 울람의 아들들은 “다 용감한 장사요 활을 잘 쏘는 자라 아들과 손자가 많아 모두 백오십 명”이었습니다 (대상 8:40). 이 지파의 활이 사울의 집에서 다윗에게로 옮겨진 자리가 시글락이고, 그 활이 복음의 활이 된 자리가 바울입니다.</dd></dl>
+  </div>
+</article>
+</section>
+  <section class="sect" id="jacob">
+  <div class="sechead"><h2>야곱의 축복 예언 <small style="font-size:.62em;font-weight:800;color:var(--muted)">창세기 49:1-33</small></h2><span class="tag">개역개정 전문</span>
+    <p class="lead">야곱이 애굽에서 죽기 전에 아들들을 불러 “너희가 후일에 당할 일”을 이르며 각 사람의 분량대로 축복한 자리입니다. 한 절 한 절이 그 지파의 성격과 앞날을 미리 새긴 예언이 되어, 여호수아에서 왕국과 포로와 귀환까지 역사 속에서 풀립니다.</p></div>
+  <div class="panel"><div class="fulltext"><div class="vr"><div class="n">1</div><div class="t"> 야곱이 그 아들들을 불러 이르되 너희는 모이라 너희가 후일에 당할 일을 내가 너희에게 이르리라</div></div>
+<div class="vr"><div class="n">2</div><div class="t">너희는 모여 들으라 야곱의 아들들아 너희 아버지 이스라엘에게 들을지어다</div></div>
+<div class="vr sec-top"><div class="n">3</div><div class="t">르우벤아 너는 내 장자요 내 능력이요 내 기력의 시작이라 위풍이 월등하고 권능이 탁월하다마는</div></div>
+<div class="vr"><div class="n">4</div><div class="t">물의 끓음 같았은즉 너는 탁월하지 못하리니 네가 아버지의 침상에 올라 더럽혔음이로다 그가 내 침상에 올랐었도다</div></div>
+<div class="vr sec-top"><div class="n">5</div><div class="t">시므온과 레위는 형제요 그들의 칼은 폭력의 도구로다</div></div>
+<div class="vr"><div class="n">6</div><div class="t">내 혼아 그들의 모의에 상관하지 말지어다 내 영광아 그들의 집회에 참여하지 말지어다 그들이 그들의 분노대로 사람을 죽이고 그들의 혈기대로 소의 발목 힘줄을 끊었음이로다</div></div>
+<div class="vr"><div class="n">7</div><div class="t">그 노여움이 혹독하니 저주를 받을 것이요 분기가 맹렬하니 저주를 받을 것이라 내가 그들을 야곱 중에서 나누며 이스라엘 중에서 흩으리로다</div></div>
+<div class="vr sec-top"><div class="n">8</div><div class="t">유다야 너는 네 형제의 찬송이 될지라 네 손이 네 원수의 목을 잡을 것이요 네 아버지의 아들들이 네 앞에 절하리로다</div></div>
+<div class="vr"><div class="n">9</div><div class="t">유다는 사자 새끼로다 내 아들아 너는 움킨 것을 찢고 올라갔도다 그가 엎드리고 웅크림이 수사자 같고 암사자 같으니 누가 그를 범할 수 있으랴</div></div>
+<div class="vr"><div class="n">10</div><div class="t">규가 유다를 떠나지 아니하며 통치자의 지팡이가 그 발 사이에서 떠나지 아니하기를 실로가 오시기까지 이르리니 그에게 모든 백성이 복종하리로다</div></div>
+<div class="vr"><div class="n">11</div><div class="t">그의 나귀를 포도나무에 매며 그의 암나귀 새끼를 아름다운 포도나무에 맬 것이며 또 그 옷을 포도주에 빨며 그의 복장을 포도즙에 빨리로다</div></div>
+<div class="vr"><div class="n">12</div><div class="t">그의 눈은 포도주로 인하여 붉겠고 그의 이는 우유로 말미암아 희리로다</div></div>
+<div class="vr sec-top"><div class="n">13</div><div class="t">스불론은 해변에 거주하리니 그 곳은 배 매는 해변이라 그의 경계가 시돈까지리로다</div></div>
+<div class="vr sec-top"><div class="n">14</div><div class="t">잇사갈은 양의 우리 사이에 꿇어앉은 건장한 나귀로다</div></div>
+<div class="vr"><div class="n">15</div><div class="t">그는 쉴 곳을 보고 좋게 여기며 토지를 보고 아름답게 여기고 어깨를 내려 짐을 메고 압제 아래에서 섬기리로다</div></div>
+<div class="vr sec-top"><div class="n">16</div><div class="t">단은 이스라엘의 한 지파 같이 그의 백성을 심판하리로다</div></div>
+<div class="vr"><div class="n">17</div><div class="t">단은 길섶의 뱀이요 샛길의 독사로다 말굽을 물어서 그 탄 자를 뒤로 떨어지게 하리로다</div></div>
+<div class="vr"><div class="n">18</div><div class="t">여호와여 나는 주의 구원을 기다리나이다</div></div>
+<div class="vr sec-top"><div class="n">19</div><div class="t">갓은 군대의 추격을 받으나 도리어 그 뒤를 추격하리로다</div></div>
+<div class="vr sec-top"><div class="n">20</div><div class="t">아셀에게서 나는 먹을 것은 기름진 것이라 그가 왕의 수라상을 차리리로다</div></div>
+<div class="vr sec-top"><div class="n">21</div><div class="t">납달리는 놓인 암사슴이라 아름다운 소리를 발하는도다</div></div>
+<div class="vr sec-top"><div class="n">22</div><div class="t">요셉은 무성한 가지 곧 샘 곁의 무성한 가지라 그 가지가 담을 넘었도다</div></div>
+<div class="vr"><div class="n">23</div><div class="t">활쏘는 자가 그를 학대하며 적개심을 가지고 그를 쏘았으나</div></div>
+<div class="vr"><div class="n">24</div><div class="t">요셉의 활은 도리어 굳세며 그의 팔은 힘이 있으니 이는 야곱의 전능자 이스라엘의 반석인 목자의 손을 힘입음이라</div></div>
+<div class="vr"><div class="n">25</div><div class="t">네 아버지의 하나님께로 말미암나니 그가 너를 도우실 것이요 전능자로 말미암나니 그가 네게 복을 주실 것이라 위로 하늘의 복과 아래로 깊은 샘의 복과 젖먹이는 복과 태의 복이리로다</div></div>
+<div class="vr"><div class="n">26</div><div class="t">네 아버지의 축복이 내 선조의 축복보다 나아서 영원한 산이 한 없음 같이 이 축복이 요셉의 머리로 돌아오며 그 형제 중 뛰어난 자의 정수리로 돌아오리로다</div></div>
+<div class="vr sec-top"><div class="n">27</div><div class="t">베냐민은 물어뜯는 이리라 아침에는 빼앗은 것을 먹고 저녁에는 움킨 것을 나누리로다</div></div>
+<div class="vr sec-top"><div class="n">28</div><div class="t">이들은 이스라엘의 열두 지파라 이와 같이 그들의 아버지가 그들에게 말하고 그들에게 축복하였으니 곧 그들 각 사람의 분량대로 축복하였더라</div></div>
+<div class="vr sec-top"><div class="n">29</div><div class="t">그가 그들에게 명하여 이르되 내가 내 조상들에게로 돌아가리니 나를 헷 사람 에브론의 밭에 있는 굴에 우리 선조와 함께 장사하라</div></div>
+<div class="vr"><div class="n">30</div><div class="t">이 굴은 가나안 땅 마므레 앞 막벨라 밭에 있는 것이라 아브라함이 헷 사람 에브론에게서 밭과 함께 사서 그의 매장지를 삼았으므로</div></div>
+<div class="vr"><div class="n">31</div><div class="t">아브라함과 그의 아내 사라가 거기 장사되었고 이삭과 그의 아내 리브가도 거기 장사되었으며 나도 레아를 그 곳에 장사하였노라</div></div>
+<div class="vr"><div class="n">32</div><div class="t">이 밭과 거기 있는 굴은 헷 사람에게서 산 것이니라</div></div>
+<div class="vr"><div class="n">33</div><div class="t">야곱이 아들에게 명하기를 마치고 그 발을 침상에 모으고 숨을 거두니 그의 백성에게로 돌아갔더라</div></div></div>
+    <p class="tnote"><b>읽는 법</b> — 1-2절은 부르심이요, 3-27절은 열두 아들 각 사람을 향한 말씀입니다. 28절이 “그들 각 사람의 분량대로 축복하였더라”로 이 열두 말씀을 하나로 묶고, 29-33절은 막벨라 굴에 장사하라는 유언과 숨을 거두는 자리입니다.</p>
+  </div>
+</section>
+  <section class="sect" id="moses">
+  <div class="sechead"><h2>모세의 축복 예언 <small style="font-size:.62em;font-weight:800;color:var(--muted)">신명기 33:1-29</small></h2><span class="tag">개역개정 전문</span>
+    <p class="lead">가나안을 바라보는 모압 평지에서, 죽기 전에 이스라엘 자손을 위하여 모세가 올린 축복입니다. 야곱이 아들들의 장래를 열어 준 자리에서, 모세는 그 장래가 <b>여호와의 사랑과 도우심</b> 위에 서 있음을 고백합니다.</p></div>
+  <div class="panel"><div class="fulltext"><div class="vr"><div class="n">1</div><div class="t"> 하나님의 사람 모세가 죽기 전에 이스라엘 자손을 위하여 축복함이 이러하니라</div></div>
+<div class="vr"><div class="n">2</div><div class="t">그가 일렀으되 여호와께서 시내 산에서 오시고 세일 산에서 일어나시고 바란 산에서 비추시고 일만 성도 가운데에 강림하셨고 그의 오른손에는 그들을 위해 번쩍이는 불이 있도다</div></div>
+<div class="vr"><div class="n">3</div><div class="t">여호와께서 백성을 사랑하시나니 모든 성도가 그의 수중에 있으며 주의 발 아래에 앉아서 주의 말씀을 받는도다</div></div>
+<div class="vr"><div class="n">4</div><div class="t">모세가 우리에게 율법을 명령하였으니 곧 야곱의 총회의 기업이로다</div></div>
+<div class="vr"><div class="n">5</div><div class="t">여수룬에 왕이 있었으니 곧 백성의 수령이 모이고 이스라엘 모든 지파가 함께 한 때에로다</div></div>
+<div class="vr sec-top"><div class="n">6</div><div class="t">르우벤은 죽지 아니하고 살기를 원하며 그 사람 수가 적지 아니하기를 원하나이다</div></div>
+<div class="vr sec-top"><div class="n">7</div><div class="t">유다에 대한 축복은 이러하니라 일렀으되 여호와여 유다의 음성을 들으시고 그의 백성에게로 인도하시오며 그의 손으로 자기를 위하여 싸우게 하시고 주께서 도우사 그가 그 대적을 치게 하시기를 원하나이다</div></div>
+<div class="vr sec-top"><div class="n">8</div><div class="t">레위에 대하여는 일렀으되 주의 둠밈과 우림이 주의 경건한 자에게 있도다 주께서 그를 맛사에서 시험하시고 므리바 물 가에서 그와 다투셨도다</div></div>
+<div class="vr"><div class="n">9</div><div class="t">그는 그의 부모에게 대하여 이르기를 내가 그들을 보지 못하였다 하며 그의 형제들을 인정하지 아니하며 그의 자녀를 알지 아니한 것은 주의 말씀을 준행하고 주의 언약을 지킴으로 말미암음이로다</div></div>
+<div class="vr"><div class="n">10</div><div class="t">주의 법도를 야곱에게, 주의 율법을 이스라엘에게 가르치며 주 앞에 분향하고 온전한 번제를 주의 제단 위에 드리리로다</div></div>
+<div class="vr"><div class="n">11</div><div class="t">여호와여 그의 재산을 풍족하게 하시고 그의 손의 일을 받으소서 그를 대적하여 일어나는 자와 미워하는 자의 허리를 꺾으사 다시 일어나지 못하게 하옵소서</div></div>
+<div class="vr sec-top"><div class="n">12</div><div class="t">베냐민에 대하여는 일렀으되 여호와의 사랑을 입은 자는 그 곁에 안전히 살리로다 여호와께서 그를 날이 마치도록 보호하시고 그를 자기 어깨 사이에 있게 하시리로다</div></div>
+<div class="vr sec-top"><div class="n">13</div><div class="t">요셉에 대하여는 일렀으되 원하건대 그 땅이 여호와께 복을 받아 하늘의 보물인 이슬과 땅 아래에 저장한 물과</div></div>
+<div class="vr"><div class="n">14</div><div class="t">태양이 결실하게 하는 선물과 태음이 자라게 하는 선물과</div></div>
+<div class="vr"><div class="n">15</div><div class="t">옛 산의 좋은 산물과 영원한 작은 언덕의 선물과</div></div>
+<div class="vr"><div class="n">16</div><div class="t">땅의 선물과 거기 충만한 것과 가시떨기나무 가운데에 계시던 이의 은혜로 말미암아 복이 요셉의 머리에, 그의 형제 중 구별한 자의 정수리에 임할지로다</div></div>
+<div class="vr"><div class="n">17</div><div class="t">그는 첫 수송아지 같이 위엄이 있으니 그 뿔이 들소의 뿔 같도다 이것으로 민족들을 받아 땅 끝까지 이르리니 곧 에브라임의 자손은 만만이요 므낫세의 자손은 천천이리로다</div></div>
+<div class="vr sec-top"><div class="n">18</div><div class="t">스불론에 대하여는 일렀으되 스불론이여 너는 밖으로 나감을 기뻐하라 잇사갈이여 너는 장막에 있음을 즐거워하라</div></div>
+<div class="vr"><div class="n">19</div><div class="t">그들이 백성들을 불러 산에 이르게 하고 거기에서 의로운 제사를 드릴 것이며 바다의 풍부한 것과 모래에 감추어진 보배를 흡수하리로다</div></div>
+<div class="vr sec-top"><div class="n">20</div><div class="t">갓에 대하여는 일렀으되 갓을 광대하게 하시는 이에게 찬송을 부를지어다 갓이 암사자 같이 엎드리고 팔과 정수리를 찢는도다</div></div>
+<div class="vr"><div class="n">21</div><div class="t">그가 자기를 위하여 먼저 기업을 택하였으니 곧 입법자의 분깃으로 준비된 것이로다 그가 백성의 수령들과 함께 와서 여호와의 공의와 이스라엘과 세우신 법도를 행하도다</div></div>
+<div class="vr sec-top"><div class="n">22</div><div class="t">단에 대하여는 일렀으되 단은 바산에서 뛰어나오는 사자의 새끼로다</div></div>
+<div class="vr sec-top"><div class="n">23</div><div class="t">납달리에 대하여는 일렀으되 은혜가 풍성하고 여호와의 복이 가득한 납달리여 너는 서쪽과 남쪽을 차지할지로다</div></div>
+<div class="vr sec-top"><div class="n">24</div><div class="t">아셀에 대하여는 일렀으되 아셀은 아들들 중에 더 복을 받으며 그의 형제에게 기쁨이 되며 그의 발이 기름에 잠길지로다</div></div>
+<div class="vr"><div class="n">25</div><div class="t">네 문빗장은 철과 놋이 될 것이니 네가 사는 날을 따라서 능력이 있으리로다</div></div>
+<div class="vr sec-top"><div class="n">26</div><div class="t">여수룬이여 하나님 같은 이가 없도다 그가 너를 도우시려고 하늘을 타고 궁창에서 위엄을 나타내시는도다</div></div>
+<div class="vr"><div class="n">27</div><div class="t">영원하신 하나님이 네 처소가 되시니 그의 영원하신 팔이 네 아래에 있도다 그가 네 앞에서 대적을 쫓으시며 멸하라 하시도다</div></div>
+<div class="vr"><div class="n">28</div><div class="t">이스라엘이 안전히 거하며 야곱의 샘은 곡식과 새 포도주의 땅에 홀로 있나니 곧 그의 하늘이 이슬을 내리는 곳에로다</div></div>
+<div class="vr"><div class="n">29</div><div class="t">이스라엘이여 너는 행복한 사람이로다 여호와의 구원을 너 같이 얻은 백성이 누구냐 그는 너를 돕는 방패시요 네 영광의 칼이시로다 네 대적이 네게 복종하리니 네가 그들의 높은 곳을 밟으리로다</div></div></div>
+    <p class="tnote"><b>읽는 법</b> — 1-5절은 축복의 서론으로, 시내 산과 세일 산과 바란 산에서 오신 여호와와 그 백성을 향한 사랑을 노래합니다. 6-25절에서 모세는 <b>열한 지파</b>를 이름으로 불러 축복하되, 요셉의 축복 안에서 “에브라임의 자손은 만만이요 므낫세의 자손은 천천”이라 하여 요셉의 두 갈래를 함께 세우십니다. 26-29절은 이 모든 축복의 근거인 여수룬의 하나님을 찬양하며 닫습니다.</p>
+  </div>
+</section>
+  <section class="sect" id="compare">
+  <div class="sechead"><h2>두 예언 1:1 대조</h2><span class="tag">창세기 49장 · 신명기 33장</span>
+    <p class="lead">같은 열두 지파를 향한 두 예언을 나란히 놓았습니다. 야곱이 아들의 성정과 장래를 새긴 자리에서, 모세는 사백 년 뒤 광야 끝에서 그 지파들의 땅과 사명과 하나님의 사랑을 다시 말합니다. 오른쪽 칸은 그 사이에 무엇이 이어지고 무엇이 바뀌었는가를 적은 것입니다.</p></div>
+  <div class="gtbl"><div class="grow head"><div class="gcell">지파</div><div class="gcell">야곱의 예언 — 창세기 49장</div><div class="gcell">모세의 축복 — 신명기 33장</div><div class="gcell">이어진 것 · 바뀐 것</div></div><div class="grow" style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><div class="gcell tn"><i>01</i><span>르우벤</span></div><div class="gcell" data-l="야곱 (창 49)">“르우벤아 너는 내 장자요 내 능력이요 … 물의 끓음 같았은즉 너는 탁월하지 못하리니” <span style="color:var(--muted);font-weight:700">창 49:3-4</span></div><div class="gcell" data-l="모세 (신 33)">“르우벤은 죽지 아니하고 살기를 원하며 그 사람 수가 적지 아니하기를 원하나이다” <span style="color:var(--muted);font-weight:700">신 33:6</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">장자권을 잃은 자리에서 지파의 존재 자체를 구하는 기도로 옮겨 갑니다. 야곱이 꺾은 위엄을 모세가 다시 들어 올리되, 이제는 <b>수가 적은 자의 생존</b>으로 들어 올립니다.</div></div><div class="grow" style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><div class="gcell tn"><i>02</i><span>시므온</span></div><div class="gcell" data-l="야곱 (창 49)">“그들의 칼은 폭력의 도구로다 … 내가 그들을 야곱 중에서 나누며 이스라엘 중에서 흩으리로다” <span style="color:var(--muted);font-weight:700">창 49:5-7</span></div><div class="gcell" data-l="모세 (신 33)">유다의 축복 안에 함께 놓인다 — “여호와여 유다의 음성을 들으시고” <span style="color:var(--muted);font-weight:700">신 33:7</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">야곱의 마지막 말이 <b>흩어짐</b>이었고, 그 흩어짐이 저주가 아니라 <b>한 지파가 다른 지파 안에서 살아남는 길</b>로 이루어졌습니다. 시므온은 유다의 지경 안에서 성읍을 받고, 유다의 이름 아래에서 함께 축복의 자리에 섭니다.</div></div><div class="grow" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><div class="gcell tn"><i>03</i><span>레위</span></div><div class="gcell" data-l="야곱 (창 49)">“시므온과 레위는 형제요 … 그 노여움이 혹독하니 저주를 받을 것이라” <span style="color:var(--muted);font-weight:700">창 49:5-7</span></div><div class="gcell" data-l="모세 (신 33)">“주의 둠밈과 우림이 주의 경건한 자에게 있도다 … 주의 법도를 야곱에게” <span style="color:var(--muted);font-weight:700">신 33:8-11</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">같은 저주에서 <b>완전한 반전</b>이 일어난 자리입니다. 흩어짐이 저주였던 지파가, 흩어져 사는 것이 직무가 되는 지파로 바뀝니다 — 성읍 마흔여덟에 흩어져 말씀을 가르치고 제단을 섬깁니다. 칼을 든 손이 분향하는 손이 되었습니다.</div></div><div class="grow" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><div class="gcell tn"><i>04</i><span>유다</span></div><div class="gcell" data-l="야곱 (창 49)">“유다는 사자 새끼로다 … 규가 유다를 떠나지 아니하며 … 실로가 오시기까지” <span style="color:var(--muted);font-weight:700">창 49:8-12</span></div><div class="gcell" data-l="모세 (신 33)">“여호와여 유다의 음성을 들으시고 그의 백성에게로 인도하시오며 … 대적을 치게 하시기를” <span style="color:var(--muted);font-weight:700">신 33:7</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">야곱이 <b>왕권과 실로</b>를 유다에게 걸었고, 모세는 그 왕권이 <b>하나님의 도우심으로만 서는 자리</b>로 기도를 옮깁니다. 약속은 그대로요, 그 약속이 붙든 것이 사람의 힘이 아니라 여호와의 음성을 들으시는 은혜임이 드러납니다.</div></div><div class="grow" style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><div class="gcell tn"><i>05</i><span>단</span></div><div class="gcell" data-l="야곱 (창 49)">“단은 길섶의 뱀이요 샛길의 독사로다 … 여호와여 나는 주의 구원을 기다리나이다” <span style="color:var(--muted);font-weight:700">창 49:16-18</span></div><div class="gcell" data-l="모세 (신 33)">“단은 바산에서 뛰어나오는 사자의 새끼로다” <span style="color:var(--muted);font-weight:700">신 33:22</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">길섶의 뱀에서 바산의 사자로 — <b>숨은 자리에서 뛰어나오는 자리</b>로 옮겨 갑니다. 다만 두 그림이 한 가지를 함께 말합니다. 이 지파의 힘은 앞발이 아니라 뒤에서 무는 힘이라는 것, 그래서 야곱은 그 언저리에서 구원을 기다렸습니다.</div></div><div class="grow" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><div class="gcell tn"><i>06</i><span>납달리</span></div><div class="gcell" data-l="야곱 (창 49)">“납달리는 놓인 암사슴이라 아름다운 소리를 발하는도다” <span style="color:var(--muted);font-weight:700">창 49:21</span></div><div class="gcell" data-l="모세 (신 33)">“은혜가 풍성하고 여호와의 복이 가득한 납달리여 너는 서쪽과 남쪽을 차지할지로다” <span style="color:var(--muted);font-weight:700">신 33:23</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">암사슴의 아름다운 소리가 <b>복이 가득한 땅</b>으로 이어집니다. 야곱이 들려준 노래가 모세에게서 땅과 백성의 축복이 됩니다.</div></div><div class="grow" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><div class="gcell tn"><i>07</i><span>갓</span></div><div class="gcell" data-l="야곱 (창 49)">“갓은 군대의 추격을 받으나 도리어 그 뒤를 추격하리로다” <span style="color:var(--muted);font-weight:700">창 49:19</span></div><div class="gcell" data-l="모세 (신 33)">“갓을 광대하게 하시는 이에게 찬송을 부를지어다 … 여호와의 공의와 이스라엘과 세우신 법도를 행하도다” <span style="color:var(--muted);font-weight:700">신 33:20-21</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">추격당하던 자가 <b>먼저 기업을 택한 자</b>가 됩니다. 요단 동편을 먼저 달라고 청한 그 결단이 “입법자의 분깃”으로 불리고, 그 땅에서 여호와의 공의를 행하는 직무가 붙습니다.</div></div><div class="grow" style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><div class="gcell tn"><i>08</i><span>아셀</span></div><div class="gcell" data-l="야곱 (창 49)">“아셀에게서 나는 먹을 것은 기름진 것이라 그가 왕의 수라상을 차리리로다” <span style="color:var(--muted);font-weight:700">창 49:20</span></div><div class="gcell" data-l="모세 (신 33)">“아셀은 아들들 중에 더 복을 받으며 그의 형제에게 기쁨이 되며 … 네 문빗장은 철과 놋이 될 것이니” <span style="color:var(--muted);font-weight:700">신 33:24-25</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">기름진 음식이 <b>형제의 기쁨</b>으로 바뀝니다. 받은 복이 자기 상에 머물지 않고 형제를 기쁘게 하는 복으로 열리고, 그 복이 사는 날을 따라가는 능력으로 이어집니다.</div></div><div class="grow" style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><div class="gcell tn"><i>09</i><span>잇사갈</span></div><div class="gcell" data-l="야곱 (창 49)">“잇사갈은 양의 우리 사이에 꿇어앉은 건장한 나귀로다 … 어깨를 내려 짐을 메고” <span style="color:var(--muted);font-weight:700">창 49:14-15</span></div><div class="gcell" data-l="모세 (신 33)">“잇사갈이여 너는 장막에 있음을 즐거워하라 … 의로운 제사를 드릴 것이며” <span style="color:var(--muted);font-weight:700">신 33:18-19</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">어깨를 내려 짐을 진 자가 <b>산에 백성을 불러 의로운 제사를 드리는 자</b>로 섭니다. 수고의 자리가 예배의 자리로 열리고, 모래에 감춘 보배가 그 몫으로 약속됩니다.</div></div><div class="grow" style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><div class="gcell tn"><i>10</i><span>스불론</span></div><div class="gcell" data-l="야곱 (창 49)">“스불론은 해변에 거주하리니 … 그의 경계가 시돈까지리로다” <span style="color:var(--muted);font-weight:700">창 49:13</span></div><div class="gcell" data-l="모세 (신 33)">“스불론이여 너는 밖으로 나감을 기뻐하라 … 모래에 감추어진 보배를 흡수하리로다” <span style="color:var(--muted);font-weight:700">신 33:18-19</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">해변의 자리가 <b>나감의 기쁨</b>으로 바뀝니다. 배를 매어 두는 항구에서, 백성을 불러 모으고 보배를 실어 오는 길로 나아갑니다.</div></div><div class="grow" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><div class="gcell tn"><i>11</i><span>요셉</span></div><div class="gcell" data-l="야곱 (창 49)">“요셉은 무성한 가지 … 그 가지가 담을 넘었도다 … 이 축복이 요셉의 머리로 돌아오며” <span style="color:var(--muted);font-weight:700">창 49:22-26</span></div><div class="gcell" data-l="모세 (신 33)">“하늘의 보물인 이슬과 땅 아래에 저장한 물 … 에브라임의 자손은 만만이요 므낫세의 자손은 천천이리로다” <span style="color:var(--muted);font-weight:700">신 33:13-17</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">학대받은 가지가 <b>들소의 뿔</b>이 됩니다. 창세기의 요셉은 형들에게 팔린 자였고, 모세의 축복에서 요셉은 민족들을 받아 땅 끝까지 이르는 뿔이 됩니다. 두 축복이 함께 가리키는 것은 <b>고난 뒤의 높임</b>입니다.</div></div><div class="grow" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><div class="gcell tn"><i>12</i><span>베냐민</span></div><div class="gcell" data-l="야곱 (창 49)">“베냐민은 물어뜯는 이리라 아침에는 빼앗은 것을 먹고 저녁에는 움킨 것을 나누리로다” <span style="color:var(--muted);font-weight:700">창 49:27</span></div><div class="gcell" data-l="모세 (신 33)">“여호와의 사랑을 입은 자는 그 곁에 안전히 살리로다 … 그를 자기 어깨 사이에 있게 하시리로다” <span style="color:var(--muted);font-weight:700">신 33:12</span></div><div class="gcell cmp" data-l="이어짐과 바뀜">스스로 움킨 것을 나누던 자가 <b>하나님이 어깨에 메고 다니시는 자</b>가 됩니다. 야곱이 말한 사나움을 모세는 사랑으로 덮고, 그 사랑이 “날이 마치도록” 이어진다고 축복합니다.</div></div></div>
+  <div class="panel tight" style="margin-top:14px">
+    <p style="font-size:.88em;line-height:1.8"><b>두 예언의 차례</b> — 야곱은 <b>르우벤 · 시므온과 레위 · 유다 · 스불론 · 잇사갈 · 단 · 갓 · 아셀 · 납달리 · 요셉 · 베냐민</b>의 차례로 말하고, 모세는 <b>르우벤 · 유다 · 레위 · 베냐민 · 요셉 · 스불론과 잇사갈 · 갓 · 단 · 납달리 · 아셀</b>의 차례로 축복합니다. 야곱에게서 셋째였던 레위가 모세에게서 유다 다음 세 번째로 올라서고, 맨 끝에 있던 베냐민이 넷째로 앞당겨집니다. 순서 하나에도 두 예언이 지파들의 역사적 무게를 다르게 얹고 있음을 볼 수 있습니다.</p>
+  </div>
+</section>
+  <section class="sect" id="fulfill">
+  <div class="sechead"><h2>성취의 자취 — 광야에서 그리스도까지</h2><span class="tag">실록 · 성취사</span>
+    <p class="lead">예언이 역사가 된 자리를 차례로 따라갑니다. 진영의 배치에서 기업의 분배로, 사사의 시대에서 왕국과 분열로, 포로와 귀환에서 그리스도와 계시록의 인장으로.</p></div>
+  <section class="subsect" id="camp">
+  <h3><span class="n">1</span>광야의 진 — 어느 지파가 어느 편에 섰는가</h3>
+  <p class="note">사십 년 광야에서 열두 지파는 회막을 가운데 두고 사방으로 진을 쳤습니다. 진영의 자리와 행진의 차례가 곧 하나님의 백성이 세워진 질서였습니다.</p>
+  <div class="panel"><div class="camp"><div></div><div class="cell lead" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><span class="dir">북쪽</span><b>단 진영</b><span>단 · 아셀 · 납달리</span><span class="cnt">157,600명</span><span>후대 · 민 2:25-31</span></div><div></div><div class="cell lead" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><span class="dir">서쪽</span><b>에브라임 진영</b><span>에브라임 · 므낫세 · 베냐민</span><span class="cnt">108,100명</span><span>제삼대 · 민 2:18-24</span></div><div class="cell mid"><span class="dir">한가운데</span><b>레위와 성막</b><span>회막을 향하여 사방으로</span><span class="cnt">레위 22,000명</span><span>민 2:17 · 민 3:39</span></div><div class="cell lead" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><span class="dir">동쪽</span><b>유다 진영</b><span>유다 · 잇사갈 · 스불론</span><span class="cnt">186,400명</span><span>제일대 · 민 2:3-9</span></div><div></div><div class="cell lead" style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><span class="dir">남쪽</span><b>르우벤 진영</b><span>르우벤 · 시므온 · 갓</span><span class="cnt">151,450명</span><span>제이대 · 민 2:10-16</span></div><div></div></div>
+    <p class="camp-note">동쪽 유다 진영이 <b>제일대</b>로 앞장서고, 남쪽 르우벤 진영이 <b>제이대</b>, 서쪽 에브라임 진영이 <b>제삼대</b>, 북쪽 단 진영이 <b>후대</b>로 따랐습니다. 회막과 레위인은 진영의 한가운데서 함께 행진했습니다 (민 2:17). 네 진영의 군인 총계는 <b>603,550명</b>입니다 (민 2:32).</p>
+  </div>
+</section>
+  <section class="subsect" id="census">
+  <h3><span class="n">2</span>두 번의 계수 — 지파의 수가 말하는 것</h3>
+  <p class="note">시내 광야에서 한 번(민 1장), 사십 년 뒤 모압 평지에서 다시 한 번(민 26장). 두 계수 사이에 지파마다 수가 오르고 내렸습니다. 시므온의 큰 감소와 므낫세의 큰 증가가 특히 눈에 띕니다.</p>
+  <div class="tblwrap"><table class="gt fit">
+    <thead><tr><th>지파</th><th style="text-align:right">민수기 1장</th><th style="text-align:right">민수기 26장</th>
+      <th style="text-align:right">증감</th><th>진영의 자리</th></tr></thead>
+    <tbody><tr style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><td class="tn">르우벤</td><td class="num" data-l="민수기 1장">46,500</td><td class="num" data-l="민수기 26장">43,730</td><td class="num neg" data-l="증감">−2,770</td><td data-l="진영의 자리">르우벤 진영 · 남쪽</td></tr><tr style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><td class="tn">시므온</td><td class="num" data-l="민수기 1장">59,300</td><td class="num" data-l="민수기 26장">22,200</td><td class="num neg" data-l="증감">−37,100</td><td data-l="진영의 자리">르우벤 진영 · 남쪽</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn">레위</td><td data-l="민수기 1장">성막을 맡은 지파 <span style="color:var(--muted)">(민 1:47-53)</span></td><td class="num" data-l="민수기 26장">23,000</td><td class="num" data-l="증감">—</td><td data-l="진영의 자리">성막 주위 · 진영의 한가운데</td></tr><tr style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><td class="tn">유다</td><td class="num" data-l="민수기 1장">74,600</td><td class="num" data-l="민수기 26장">76,500</td><td class="num pos" data-l="증감">+1,900</td><td data-l="진영의 자리">유다 진영 · 동쪽(제일대)</td></tr><tr style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><td class="tn">단</td><td class="num" data-l="민수기 1장">62,700</td><td class="num" data-l="민수기 26장">64,400</td><td class="num pos" data-l="증감">+1,700</td><td data-l="진영의 자리">단 진영 · 북쪽(후대)</td></tr><tr style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><td class="tn">납달리</td><td class="num" data-l="민수기 1장">53,400</td><td class="num" data-l="민수기 26장">45,400</td><td class="num neg" data-l="증감">−8,000</td><td data-l="진영의 자리">단 진영 · 북쪽(후대)</td></tr><tr style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><td class="tn">갓</td><td class="num" data-l="민수기 1장">45,650</td><td class="num" data-l="민수기 26장">40,500</td><td class="num neg" data-l="증감">−5,150</td><td data-l="진영의 자리">르우벤 진영 · 남쪽</td></tr><tr style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><td class="tn">아셀</td><td class="num" data-l="민수기 1장">41,500</td><td class="num" data-l="민수기 26장">53,400</td><td class="num pos" data-l="증감">+11,900</td><td data-l="진영의 자리">단 진영 · 북쪽(후대)</td></tr><tr style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><td class="tn">잇사갈</td><td class="num" data-l="민수기 1장">54,400</td><td class="num" data-l="민수기 26장">64,300</td><td class="num pos" data-l="증감">+9,900</td><td data-l="진영의 자리">유다 진영 · 동쪽(제일대)</td></tr><tr style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><td class="tn">스불론</td><td class="num" data-l="민수기 1장">57,400</td><td class="num" data-l="민수기 26장">60,500</td><td class="num pos" data-l="증감">+3,100</td><td data-l="진영의 자리">유다 진영 · 동쪽(제일대)</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">에브라임</td><td class="num" data-l="민수기 1장">40,500</td><td class="num" data-l="민수기 26장">32,500</td><td class="num neg" data-l="증감">−8,000</td><td data-l="진영의 자리">에브라임 진영 · 서쪽</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">므낫세</td><td class="num" data-l="민수기 1장">32,200</td><td class="num" data-l="민수기 26장">52,700</td><td class="num pos" data-l="증감">+20,500</td><td data-l="진영의 자리">에브라임 진영 · 서쪽</td></tr><tr style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><td class="tn">베냐민</td><td class="num" data-l="민수기 1장">35,400</td><td class="num" data-l="민수기 26장">45,600</td><td class="num pos" data-l="증감">+10,200</td><td data-l="진영의 자리">에브라임 진영 · 서쪽(제삼대)</td></tr><tr style="--c0:#3A3D8C;--cl0:#EBECF4;--cd0:#8D8EBC;--cld0:#181A2C"><td class="tn">계</td><td class="num" data-l="민수기 1장">603,550</td><td class="num" data-l="민수기 26장">601,730</td><td class="num neg" data-l="증감">−1,820</td><td data-l="진영의 자리">네 진영 · 레위는 따로</td></tr></tbody></table></div>
+  <p class="note" style="margin-top:10px">레위는 이스라엘의 계수에 들지 않고 따로 계수되었습니다 (민 1:47-49; 민 26:62). 그 수는 일 개월 이상 남자 <b>22,000명</b>에서 <b>23,000명</b>으로 적혔습니다.</p>
+</section>
+  <section class="subsect" id="lot">
+  <h3><span class="n">3</span>가나안 기업 — 제비 뽑아 나눈 땅</h3>
+  <p class="note">요단 동편 셋(르우벤·갓·므낫세 반)이 먼저 받고, 실로에서 나머지 아홉 지파와 반 지파가 제비를 뽑았습니다 (수 14:1-5; 수 18:1-10). 레위는 땅 대신 성읍 마흔여덟을 받았습니다 (수 21:41).</p>
+  <div class="tblwrap"><table class="gt">
+    <thead><tr><th style="width:5.4em">지파</th><th style="width:12em">본문</th><th>경계와 땅</th>
+      <th style="width:15em">대표 성읍</th><th style="width:13em">오늘의 자리</th></tr></thead>
+    <tbody><tr style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><td class="tn">유다</td><td style="white-space:nowrap"><b>수 15:1-63</b></td><td>남쪽 에돔 경계에서 신 광야까지, 동쪽 염해에서 서쪽 대해와 그 해안까지</td><td>헤브론 · 베들레헴 · 딤나 · 라기스 · 브엘세바 · 예루살렘 남부</td><td style="color:var(--muted)">유대 산지 · 오늘의 예루살렘 남부와 헤브론 일대</td></tr><tr style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><td class="tn">베냐민</td><td style="white-space:nowrap"><b>수 18:11-28</b></td><td>유다 자손과 요셉 자손의 중간 — 요단에서 벧엘과 기럇 여아림까지</td><td>여리고 · 벧엘 · 기브온 · 라마 · 여부스 곧 예루살렘</td><td style="color:var(--muted)">베냐민 지방 · 오늘의 예루살렘 북부와 라말라</td></tr><tr style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><td class="tn">시므온</td><td style="white-space:nowrap"><b>수 19:1-9</b></td><td>유다 자손의 기업 중에서 받은 남쪽 네겝의 땅</td><td>브엘세바 · 몰라다 · 하살 수알 · 시글락 · 호르마</td><td style="color:var(--muted)">네겝 북부 · 오늘의 브엘세바 일대</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">요셉</td><td style="white-space:nowrap"><b>수 13:29-31 (동편) · 수 16:1-10 · 수 17:1-18</b></td><td>므낫세 반 지파는 마하나임에서 온 바산과 길르앗 절반, 에브라임과 므낫세는 요단 서편의 산지와 평지</td><td>세겜 · 벧 호론 · 실로 · 딤낫 세라 · 벧 스안 · 므깃도</td><td style="color:var(--muted)">사마리아 산지 · 오늘의 나블루스·라말라 일대</td></tr><tr style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><td class="tn">스불론</td><td style="white-space:nowrap"><b>수 19:10-16</b></td><td>사릿에서 다볼 산기슭과 요단까지, 갈릴리 아래 평원</td><td>나할랄 · 욕느암 · 시므론 · 베들레헴(스불론의)</td><td style="color:var(--muted)">하부 갈릴리 · 오늘의 나사렛 서쪽 일대</td></tr><tr style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><td class="tn">잇사갈</td><td style="white-space:nowrap"><b>수 19:17-23</b></td><td>이스르엘 골짜기에서 요단까지, 다볼 산과 벧 세메스 사이</td><td>이스르엘 · 수넴 · 엔 간님 · 엔핫다 · 다볼</td><td style="color:var(--muted)">이스르엘 골짜기 · 오늘의 아풀라 동쪽</td></tr><tr style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><td class="tn">아셀</td><td style="white-space:nowrap"><b>수 19:24-31</b></td><td>갈멜 산에서 큰 시돈까지, 두로와 해안을 따라</td><td>헬갓 · 미살 · 아벡 · 르홉 · 시돈 경계</td><td style="color:var(--muted)">서부 갈릴리 해안 · 오늘의 아크레·하이파 북부</td></tr><tr style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><td class="tn">납달리</td><td style="white-space:nowrap"><b>수 19:32-39</b></td><td>헬렙에서 요단까지, 긴네렛 바다의 서쪽과 남쪽</td><td>긴네렛 · 하솔 · 게데스 · 벧 세메스</td><td style="color:var(--muted)">상부 갈릴리 · 오늘의 갈릴리 호수 서북</td></tr><tr style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><td class="tn">단</td><td style="white-space:nowrap"><b>수 19:40-48</b></td><td>소라와 에스다올에서 욥바 맞은편 경계까지, 뒤에 레셈을 쳐서 단 성을 세움</td><td>소라 · 에스다올 · 아얄론 · 에그론 · 단 성</td><td style="color:var(--muted)">해안 평원 동쪽 · 오늘의 텔아비브 남동부와 단 자연보호구</td></tr><tr style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><td class="tn">르우벤</td><td style="white-space:nowrap"><b>수 13:15-23</b></td><td>아르논 골짜기 가에 있는 아로엘에서 메드바 평지와 디본까지, 헤스본 곧 아모리 왕 시혼의 온 나라</td><td>헤스본 · 디본 · 벳브올 · 비스가 산기슭 · 벧여시못</td><td style="color:var(--muted)">요단 동편 · 오늘의 요르단 마답바·디본 일대</td></tr><tr style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><td class="tn">갓</td><td style="white-space:nowrap"><b>수 13:24-28</b></td><td>야셀과 길르앗 모든 성읍과 암몬 자손의 땅 절반, 요단 동쪽 긴네렛 바다 끝까지</td><td>야셀 · 마하나임 · 숙곳 · 사본 · 벧니므라</td><td style="color:var(--muted)">요단 동편 · 오늘의 요르단 길르앗 북부</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn">레위</td><td style="white-space:nowrap"><b>수 21:1-42</b></td><td>기업 대신 거할 성읍 마흔여덟과 그 목초지 — 유다·시므온·베냐민 열세, 에브라임·단·므낫세 반 열, 잇사갈·아셀·납달리·바산 열세, 르우벤·갓·스불론 열둘</td><td>헤브론 · 세겜 · 갈릴리 게데스 · 바산 골란 · 아나돗</td><td style="color:var(--muted)">온 땅에 흩어져 성읍마다</td></tr></tbody></table></div>
+</section>
+  <div class="subsect" id="judges">
+    <h3><span class="n">4</span>사사 시대 — 지파의 사람들이 세워진 자리</h3>
+    <p class="note">왕이 서기 전, 하나님은 지파마다 사람을 세우셨습니다. 사사기의 지도자들이 어느 지파·어느 땅에서 났는지를 모았습니다.</p>
+    <div class="rolegrid"><div class="role" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><h4><span class="ic">⚔</span>유다 · 옷니엘</h4><p>갈렙의 아우 그나스의 아들 — 드빌을 쳐서 점령하고 이스라엘을 사십 년 다스림</p><p style="font-size:.79em;color:var(--muted)">삿 3:7-11</p></div><div class="role" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><h4><span class="ic">⚔</span>베냐민 · 에훗</h4><p>왼손잡이 사사 — 모압 왕 에글론을 치고 팔십 년의 평안</p><p style="font-size:.79em;color:var(--muted)">삿 3:15-30</p></div><div class="role" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><h4><span class="ic">⚔</span>에브라임 산지 · 드보라</h4><p>라마에서 재판하던 여선지자 — 바락과 함께 시스라를 꺾음</p><p style="font-size:.79em;color:var(--muted)">삿 4:4-24</p></div><div class="role" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><h4><span class="ic">⚔</span>납달리 · 바락</h4><p>납달리 게데스에서 불려 나와 다볼 산에서 싸움</p><p style="font-size:.79em;color:var(--muted)">삿 4:6-16</p></div><div class="role" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><h4><span class="ic">⚔</span>므낫세 · 기드온</h4><p>아비에셀 가문 — 삼백 명으로 미디안을 쫓음</p><p style="font-size:.79em;color:var(--muted)">삿 6:11-24</p></div><div class="role" style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><h4><span class="ic">⚔</span>잇사갈 · 돌라</h4><p>부아의 아들 — 이십삼 년 다스림</p><p style="font-size:.79em;color:var(--muted)">삿 10:1-2</p></div><div class="role" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><h4><span class="ic">⚔</span>길르앗 · 입다</h4><p>암몬과 겨룰 때 여호와의 영이 임한 자</p><p style="font-size:.79em;color:var(--muted)">삿 11:1-33</p></div><div class="role" style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><h4><span class="ic">⚔</span>스불론 · 엘론</h4><p>이스라엘을 십 년 다스림</p><p style="font-size:.79em;color:var(--muted)">삿 12:11-12</p></div><div class="role" style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><h4><span class="ic">⚔</span>단 · 삼손</h4><p>소라 땅 단 지파 — 나실인으로 세워져 블레셋을 치고 이십 년 재판</p><p style="font-size:.79em;color:var(--muted)">삿 13:2-24</p></div></div>
+  </div>
+  <div class="subsect" id="kingdom">
+    <h3><span class="n">5</span>왕국에서 분열로 — 지파의 무게가 옮겨 간 자리</h3>
+    <p class="note">한 백성이 한 왕 아래 모였다가 두 나라로 갈라지고, 다시 땅에서 끊겼다가 돌아오는 긴 흐름입니다.</p>
+    <div class="panel"><div class="flow"><div class="step"><span class="when">주전 1050년 무렵</span><h4>사울 — 베냐민의 왕</h4><p>이스라엘이 왕을 청하고, 기스의 아들 사울이 기름부음을 받습니다. 왕권이 처음으로 한 지파의 사람에게 놓입니다.</p><p class="refs">삼상 10:1; 삼상 11:15</p></div><div class="step"><span class="when">주전 1010년 무렵</span><h4>다윗 — 유다의 왕</h4><p>유다가 먼저 헤브론에서 다윗을 왕으로 세우고, 일곱 해 반 뒤에 온 이스라엘이 그를 받아들입니다. 예루살렘이 두 지파의 경계 위에 세워집니다.</p><p class="refs">삼하 2:1-11; 삼하 5:1-5</p></div><div class="step"><span class="when">주전 970-930년</span><h4>솔로몬과 성전</h4><p>성전이 예루살렘에 서고, 열두 지방 관장이 왕실을 위해 달마다 양식을 댑니다. 예배의 중심이 레위와 함께 자리 잡습니다.</p><p class="refs">왕상 6:1; 왕상 4:7</p></div><div class="step"><span class="when">주전 930년</span><h4>분열 — 열 지파와 두 지파</h4><p>“이스라엘아 너희의 장막으로 돌아가라” — 북쪽 열 지파가 여로보암을 왕으로 세우고, 유다 지파가 다윗의 집을 따릅니다.</p><p class="refs">왕상 12:16-20</p></div><div class="step"><span class="when">주전 722년</span><h4>북 이스라엘의 멸망</h4><p>앗수르가 사마리아를 치고 열 지파를 사로잡아 갑니다. 성경은 그 까닭을 여호와의 말씀을 듣지 아니한 데 두고, 열두 지파의 자리가 땅에서 끊깁니다.</p><p class="refs">왕하 17:6-23</p></div><div class="step"><span class="when">주전 586년</span><h4>남 유다의 멸망</h4><p>바벨론이 예루살렘과 성전을 불사르고 백성을 사로잡아 갑니다. 유다와 베냐민과 레위가 포로의 길에 섭니다.</p><p class="refs">왕하 25:1-21</p></div><div class="step"><span class="when">주전 538-516년</span><h4>귀환과 성전 재건</h4><p>고레스의 조서로 유다·베냐민·레위의 무리가 돌아와 성전을 세우고, 이스라엘 온 지파를 위하여 속죄제를 드립니다.</p><p class="refs">스 1:1-4; 스 6:15-17</p></div><div class="step"><span class="when">주전 4년 무렵</span><h4>그리스도 — 실로가 오시다</h4><p>유다 지파에서 구원자가 나시고, 열두 사도가 열두 지파를 심판하는 자리에 앉습니다. 야곱과 모세의 축복이 그리스도 안에서 하나로 모입니다.</p><p class="refs">히 7:14; 마 19:28</p></div></div></div>
+  </div>
+</section>
+  <section class="sect" id="christ">
+  <div class="sechead"><h2>그리스도와 열두 사도, 인장 받은 십사만 사천</h2><span class="tag">신약의 성취</span>
+    <p class="lead">야곱의 “실로”와 모세의 “여수룬의 하나님”이 한 분에게 모입니다. 신약은 그리스도와 열두 사도와 인장 받은 자의 목록에서 다시 열두 지파를 부릅니다.</p></div>
+  <div class="panel">
+    <div class="rolegrid">
+      <div class="role"><h4><span class="ic">✝</span>유다 지파의 사자</h4>
+        <p>“우리 주께서 유다 지파에서 나신 것이 분명하도다” (히 7:14). “유다 지파의 사자 다윗의 뿌리가 이겼으니” (계 5:5). 야곱이 가리킨 실로가 유다 지파에서 오셨습니다.</p></div>
+      <div class="role"><h4><span class="ic">12</span>열두 사도 — 열두 지파의 자리</h4>
+        <p>“세상이 새롭게 되어 인자가 자기 영광의 보좌에 앉을 때에 나를 따르는 너희도 열두 보좌에 앉아 이스라엘 열두 지파를 심판하리라” (마 19:28). “내 나라에서 내 상에서 먹고 마시며 보좌에 앉아 이스라엘 열두 지파를 다스리게 하려 하노라” (눅 22:30).</p></div>
+      <div class="role"><h4><span class="ic">✉</span>흩어진 열두 지파에게</h4>
+        <p>야고보의 편지는 “흩어진 열두 지파”에게 보내는 글로 열립니다 (약 1:1). 바울은 자기를 “베냐민 지파요”라 밝히고 (롬 11:1; 빌 3:5), 아셀 지파의 안나가 아기 예수를 알아봅니다 (눅 2:36-38).</p></div>
+      <div class="role"><h4><span class="ic">🏛</span>새 예루살렘의 열두 문</h4>
+        <p>“열두 문이 있는데 … 이스라엘 자손 열두 지파의 이름이 기록되어 있더라” (계 21:12). 에스겔이 본 새 땅의 분깃에도 지파마다 이름이 새겨집니다 (겔 48:1-35).</p></div>
+    </div>
+    <div class="tblwrap" style="margin-top:16px"><table class="gt mid">
+      <caption>계시록 7장 — 인장 받은 자의 목록 (각각 만 이천, 합 십사만 사천)</caption>
+      <thead><tr><th>지파</th><th style="text-align:right;width:7em">수</th><th style="width:7em">본문</th></tr></thead>
+      <tbody><tr style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><td class="tn" data-l="지파">유다</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:5</td></tr><tr style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><td class="tn" data-l="지파">르우벤</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:5</td></tr><tr style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><td class="tn" data-l="지파">갓</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:5</td></tr><tr style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><td class="tn" data-l="지파">아셀</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:6</td></tr><tr style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><td class="tn" data-l="지파">납달리</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:6</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn" data-l="지파">므낫세</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:6</td></tr><tr style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><td class="tn" data-l="지파">시므온</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:7</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn" data-l="지파">레위</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:7</td></tr><tr style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><td class="tn" data-l="지파">잇사갈</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:7</td></tr><tr style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><td class="tn" data-l="지파">스불론</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:8</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn" data-l="지파">요셉</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:8</td></tr><tr style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><td class="tn" data-l="지파">베냐민</td><td class="num" data-l="수">12,000</td><td data-l="본문">계 7:8</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:10px">목록의 첫 자리는 <b>유다</b>이고, 요셉과 므낫세가 나란히 서며 레위가 그 안에 들고, 마지막은 <b>베냐민</b>입니다. 야곱이 유다에게 걸어 둔 사자의 왕권이 이 목록의 머리에 서 있습니다.</p>
+  </div>
+</section>
+  <section class="sect" id="david">
+  <div class="sechead"><h2>다윗 왕국에서의 자리</h2><span class="tag">대상 12장 · 27장 · 15-16장 · 25장</span>
+    <p class="lead">사울의 손을 피해 시글락에 숨은 자에게 지파의 사람들이 하나둘 모여들고, 마침내 헤브론에서 온 이스라엘이 그를 왕으로 세웁니다. 누가 몇 명으로 왔고, 무엇을 들고 왔고, 왕국에서 무엇을 맡았는가를 지파별로 모았습니다.</p></div>
+
+  <div class="subsect" id="siklag">
+    <h3><span class="n">1</span>시글락의 요새로 모여든 용사</h3>
+    <p class="note">다윗이 아직 왕이 되기 전, 광야의 요새로 찾아온 자들입니다. 활과 물매와 창과 사슴 같은 발이 이 자리의 무기였습니다.</p>
+    <div class="rolegrid"><div class="role" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><h4><span class="ic">🏹</span>베냐민의 활과 물매</h4><p>“그들은 활을 가지며 좌우 손을 놀려 물매도 던지며 화살도 쏘는 자요” (대상 12:2). 우두머리 아히에셀과 요아스를 시작으로 열한 사람의 이름이 남았습니다 (대상 12:3-7).</p><p style="font-size:.79em;color:var(--muted)">대상 12:1-7</p></div><div class="role" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><h4><span class="ic">🦌</span>갓의 요단 도강</h4><p>“그의 얼굴은 사자 같고 빠르기는 산의 사슴 같으니” — 그 작은 자는 백부장이요 그 큰 자는 천부장이라. 정월에 요단 물이 언덕에 넘칠 때에 건넜습니다 (대상 12:8-15).</p><p style="font-size:.79em;color:var(--muted)">대상 12:8-15</p></div><div class="role" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><h4><span class="ic">🕊</span>아마새의 고백</h4><p>성령이 삼십 명의 우두머리 아마새를 감싸 “다윗이여 우리가 당신에게 속하겠고”라 고백하게 하시니, 다윗이 그들을 군대 지휘관으로 삼았습니다 (대상 12:18).</p><p style="font-size:.79em;color:var(--muted)">대상 12:16-18</p></div><div class="role" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><h4><span class="ic">🗡</span>므낫세의 천부장 일곱</h4><p>아드나·요사밧·여디아엘·미가엘·요사밧·엘리후·실르대이 — 시글락으로 돌아와 도둑 떼를 쳤습니다 (대상 12:19-22).</p><p style="font-size:.79em;color:var(--muted)">대상 12:19-22</p></div><div class="role" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><h4><span class="ic">⚔</span>날마다 더하여진 군대</h4><p>“사람이 날마다 다윗에게로 돌아와서 돕고자 하매 큰 군대를 이루어 하나님의 군대와 같았더라” (대상 12:22).</p><p style="font-size:.79em;color:var(--muted)">대상 12:22</p></div></div>
+  </div>
+
+  <div class="subsect" id="hebron">
+    <h3><span class="n">2</span>헤브론에 모인 군대 — 지파별 수와 무기</h3>
+    <p class="note">“싸움을 준비한 군대 지휘관들이 헤브론에 이르러 다윗에게로 나아와서 여호와의 말씀대로 사울의 나라를 그에게 돌리고자 하였으니” (대상 12:23). 지파마다 수와 무기와 특징이 다르게 적혀 있습니다.</p>
+    <div class="tblwrap"><table class="gt mid fit">
+      <thead><tr><th style="width:6.4em">지파</th><th>수</th><th>무기와 특징</th><th>본문</th></tr></thead>
+      <tbody><tr style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><td class="tn">유다</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:5.7%"></i></div><em>6,800명</em></div></td><td data-l="무기와 특징">방패와 창을 들고 싸움을 준비한 자</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:24</td></tr><tr style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><td class="tn">시므온</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:5.9%"></i></div><em>7,100명</em></div></td><td data-l="무기와 특징">싸움하는 큰 용사</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:25</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn">레위</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:3.8%"></i></div><em>4,600명</em></div></td><td data-l="무기와 특징">제사장의 집을 받든 자들</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:26</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn">아론의 집</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:3.1%"></i></div><em>3,700명</em></div></td><td data-l="무기와 특징">우두머리 여호야다와 함께 있는 자</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:27</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn">아론의 집</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:0.0%"></i></div><em>22명</em></div></td><td data-l="무기와 특징">젊은 용사 사독과 그의 가문의 지휘관</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:28</td></tr><tr style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><td class="tn">베냐민</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:2.5%"></i></div><em>3,000명</em></div></td><td data-l="무기와 특징">사울의 동족 가운데 나온 자</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:29</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">에브라임</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:17.3%"></i></div><em>20,800명</em></div></td><td data-l="무기와 특징">가족으로서 유명한 큰 용사</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:30</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">므낫세 반 지파</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:15.0%"></i></div><em>18,000명</em></div></td><td data-l="무기와 특징">이름이 기록된 자로서 다윗을 왕으로 삼으려 한 자</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:31</td></tr><tr style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><td class="tn">잇사갈</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:0.2%"></i></div><em>200명</em></div></td><td data-l="무기와 특징">시세를 알고 이스라엘이 마땅히 행할 것을 아는 우두머리 — 그 모든 형제를 통솔</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:32</td></tr><tr style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><td class="tn">스불론</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:41.7%"></i></div><em>50,000명</em></div></td><td data-l="무기와 특징">모든 무기를 가지고 전열을 갖추고 두 마음을 품지 아니한 자</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:33</td></tr><tr style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><td class="tn">납달리</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:30.8%"></i></div><em>37,000명</em></div></td><td data-l="무기와 특징">지휘관 천 명과 함께 방패와 창을 가지고 따르는 자</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:34</td></tr><tr style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><td class="tn">단</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:23.8%"></i></div><em>28,600명</em></div></td><td data-l="무기와 특징">싸움을 잘하는 자</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:35</td></tr><tr style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><td class="tn">아셀</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:33.3%"></i></div><em>40,000명</em></div></td><td data-l="무기와 특징">능히 진영에 나가서 싸움을 잘하는 자</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:36</td></tr><tr style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><td class="tn">요단 저편 (르우벤·갓·므낫세 반)</td><td data-l="수" style="min-width:170px"><div class="barcell"><div class="bar"><i style="width:100.0%"></i></div><em>120,000명</em></div></td><td data-l="무기와 특징">모든 무기를 가지고 능히 싸우는 자</td><td data-l="본문" style="white-space:nowrap;color:var(--muted)">대상 12:37</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:10px">본문은 지파별 수를 세어 두고, 그 모두가 “전열을 갖추고 다 성심으로 헤브론에 이르러 다윗을 온 이스라엘 왕으로 삼고자” 하였다고 적습니다 (대상 12:38). 사흘 동안 먹고 마시며 기뻐하였고, 잇사갈과 스불론과 납달리에서까지 나귀와 낙타와 노새와 소에 음식을 실어 왔습니다 (대상 12:39-40).</p>
+  </div>
+
+  <div class="subsect" id="months">
+    <h3><span class="n">3</span>열두 달 반열 — 이만 사천 명씩</h3>
+    <p class="note">“각 반열이 이만 사천 명씩이라 일 년 동안 달마다 들어가며 나왔으니” (대상 27:1). 왕을 섬기는 상비 군대가 달마다 교대하였고, 그 지휘관들이 이어집니다.</p>
+    <div class="tblwrap"><table class="gt mid fit">
+      <thead><tr><th style="width:5.6em">달</th><th style="width:6.4em">지휘관</th><th>가문과 특징</th><th style="text-align:right">반열의 수</th><th>본문</th></tr></thead>
+      <tbody><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">첫째 달</td><td class="tn" data-l="지휘관">야소브암</td><td data-l="가문과 특징">삽디엘의 아들 · 베레스의 자손</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:2-3</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">둘째 달</td><td class="tn" data-l="지휘관">도대</td><td data-l="가문과 특징">아호아 사람 · 미글롯이 그의 반의 주장</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:4</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">셋째 달</td><td class="tn" data-l="지휘관">브나야</td><td data-l="가문과 특징">대제사장 여호야다의 아들 · 삼십 명 중에 용사</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:5-6</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">넷째 달</td><td class="tn" data-l="지휘관">아사헬</td><td data-l="가문과 특징">요압의 아우 · 그 다음은 그의 아들 스바댜</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:7</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">다섯째 달</td><td class="tn" data-l="지휘관">삼훗</td><td data-l="가문과 특징">이스라 사람</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:8</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">여섯째 달</td><td class="tn" data-l="지휘관">이라이</td><td data-l="가문과 특징">드고아 사람 익게스의 아들</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:9</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">일곱째 달</td><td class="tn" data-l="지휘관">헬레스</td><td data-l="가문과 특징">에브라임 자손에 속한 발론 사람</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:10</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">여덟째 달</td><td class="tn" data-l="지휘관">십브개</td><td data-l="가문과 특징">세라 족속 후사 사람</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:11</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">아홉째 달</td><td class="tn" data-l="지휘관">아비에셀</td><td data-l="가문과 특징">베냐민 자손 아나돗 사람</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:12</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">열째 달</td><td class="tn" data-l="지휘관">마하래</td><td data-l="가문과 특징">세라 족속 느도바 사람</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:13</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">열한째 달</td><td class="tn" data-l="지휘관">브나야</td><td data-l="가문과 특징">에브라임 자손에 속한 비라돈 사람</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:14</td></tr><tr style="--c0:#A97435;--cl0:#F6F1EB;--cd0:#CDAE8A;--cld0:#272120"><td data-l="달">열두째 달</td><td class="tn" data-l="지휘관">헬대</td><td data-l="가문과 특징">옷니엘 자손에 속한 느도바 사람</td><td class="num" data-l="반열의 수">24,000</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:15</td></tr></tbody></table></div>
+  </div>
+
+  <div class="subsect" id="chiefs">
+    <h3><span class="n">4</span>지파를 관할하는 두령</h3>
+    <p class="note">“이스라엘 지파를 관할하는 자는 이러하니라” (대상 27:16). 본문에 적힌 차례 그대로 옮겼습니다.</p>
+    <div class="tblwrap"><table class="gt mid fit">
+      <thead><tr><th style="width:11em">지파</th><th style="width:8em">두령</th><th>가문</th><th>본문</th></tr></thead>
+      <tbody><tr style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><td class="tn">르우벤</td><td data-l="두령"><b>엘리에셀</b></td><td data-l="가문">시그리의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:16</td></tr><tr style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><td class="tn">시므온</td><td data-l="두령"><b>스바댜</b></td><td data-l="가문">마아가의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:16</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn">레위</td><td data-l="두령"><b>하사뱌</b></td><td data-l="가문">그무엘의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:17</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn">아론 자손</td><td data-l="두령"><b>사독</b></td><td data-l="가문">제사장</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:17</td></tr><tr style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><td class="tn">유다</td><td data-l="두령"><b>엘리후</b></td><td data-l="가문">다윗의 형</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:18</td></tr><tr style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><td class="tn">잇사갈</td><td data-l="두령"><b>오므리</b></td><td data-l="가문">미가엘의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:18</td></tr><tr style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><td class="tn">스불론</td><td data-l="두령"><b>이스마야</b></td><td data-l="가문">오바댜의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:19</td></tr><tr style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><td class="tn">납달리</td><td data-l="두령"><b>여레못</b></td><td data-l="가문">아스리엘의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:19</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">에브라임</td><td data-l="두령"><b>호세아</b></td><td data-l="가문">아사시야의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:20</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">므낫세 반 지파</td><td data-l="두령"><b>요엘</b></td><td data-l="가문">브다야의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:20</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">길르앗의 므낫세 반 지파</td><td data-l="두령"><b>잇도</b></td><td data-l="가문">스가랴의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:21</td></tr><tr style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><td class="tn">베냐민</td><td data-l="두령"><b>야아시엘</b></td><td data-l="가문">아브넬의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:21</td></tr><tr style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><td class="tn">단</td><td data-l="두령"><b>아사렐</b></td><td data-l="가문">여로함의 아들</td><td data-l="본문" style="color:var(--muted);white-space:nowrap">대상 27:22</td></tr></tbody></table></div>
+  </div>
+
+  <div class="subsect" id="worship">
+    <h3><span class="n">5</span>성전의 직임과 악기 — 레위가 맡은 자리</h3>
+    <p class="note">다윗이 궤를 예루살렘으로 메어 올린 날부터 성전 봉사의 조직이 세워집니다. 악기의 이름과 부르는 자리의 이름이 본문에 그대로 남아 있습니다.</p>
+    <div class="rolegrid"><div class="role" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><h4><span class="ic">🎵</span>노래하는 자의 세 집</h4><p>레위 사람 <b>아삽</b>과 <b>헤만</b>과 <b>여두둔</b>의 자손을 구별하여 수금과 비파와 제금을 잡고 신령한 노래를 하게 하였습니다 (대상 25:1-6).</p><p style="font-size:.79em;color:var(--muted)">대상 25:1-6</p></div><div class="role" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><h4><span class="ic">🎶</span>이백팔십팔 명</h4><p>여호와 찬송하기를 배워 익숙한 자의 수효가 이백팔십팔 명이었습니다 — 스물네 반열로 나뉜 찬양대입니다 (대상 25:7-31).</p><p style="font-size:.79em;color:var(--muted)">대상 25:7</p></div><div class="role" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><h4><span class="ic">🎻</span>비파 · 수금 · 제금</h4><p>“비파와 수금과 제금 등의 악기를 울려서 즐거운 소리를 크게 내라” (대상 15:16). 헤만·아삽·에단은 놋제금을 크게 쳤고 (대상 15:19), 스가랴와 그 형제들은 비파를, 맛디디야와 그 형제들은 수금을 탔습니다 (대상 15:20-21).</p><p style="font-size:.79em;color:var(--muted)">대상 15:16-21</p></div><div class="role" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><h4><span class="ic">📯</span>제사장의 나팔</h4><p>제사장 스바냐와 요사밧과 느다넬 등이 하나님의 궤 앞에서 나팔을 불었고 (대상 15:24), 브나야와 야하시엘은 항상 궤 앞에서 나팔을 불었습니다 (대상 16:6).</p><p style="font-size:.79em;color:var(--muted)">대상 15:24; 16:6</p></div><div class="role" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><h4><span class="ic">🏛</span>성전 봉사의 네 축</h4><p>레위 삼만 팔천 가운데 이만 사천은 성전의 일, 육천은 관원과 재판관, 사천은 문지기, 사천은 다윗이 만든 악기로 찬송하는 자였습니다 (대상 23:3-5).</p><p style="font-size:.79em;color:var(--muted)">대상 23:3-5</p></div><div class="role" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><h4><span class="ic">👑</span>왕의 곁의 사람들</h4><p>아히도벨은 왕의 모사, 아렉 사람 후새는 왕의 벗, 여호야다와 아비아달은 제사장, 요압은 왕의 군대 지휘관이었습니다 (대상 27:32-34).</p><p style="font-size:.79em;color:var(--muted)">대상 27:32-34</p></div></div>
+  </div>
+
+  <div class="subsect" id="position">
+    <h3><span class="n">6</span>지파별 포지션 한눈에</h3>
+    <p class="note">헤브론에 모인 수와 다윗 왕국에서 맡은 자리를 지파별로 나란히 두었습니다.</p>
+    <div class="gtbl">
+      <div class="grow head"><div class="gcell">지파</div><div class="gcell">헤브론에 모인 수</div><div class="gcell">다윗 왕국에서의 자리</div></div>
+      <div class="grow" style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><div class="gcell tn"><i>01</i><span>르우벤</span></div><div class="gcell" data-l="헤브론에 모인 수">46,500</div><div class="gcell" data-l="다윗 왕국에서의 자리">르우벤 진영 · 남쪽</div></div><div class="grow" style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><div class="gcell tn"><i>02</i><span>시므온</span></div><div class="gcell" data-l="헤브론에 모인 수">59,300</div><div class="gcell" data-l="다윗 왕국에서의 자리">르우벤 진영 · 남쪽</div></div><div class="grow" style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><div class="gcell tn"><i>03</i><span>레위</span></div><div class="gcell" data-l="헤브론에 모인 수">4,600 · 3,700 · 22</div><div class="gcell" data-l="다윗 왕국에서의 자리">성전 봉사 · 찬양대 · 문지기 · 제사장</div></div><div class="grow" style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><div class="gcell tn"><i>04</i><span>유다</span></div><div class="gcell" data-l="헤브론에 모인 수">74,600</div><div class="gcell" data-l="다윗 왕국에서의 자리">유다 진영 · 동쪽(제일대)</div></div><div class="grow" style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><div class="gcell tn"><i>05</i><span>단</span></div><div class="gcell" data-l="헤브론에 모인 수">62,700</div><div class="gcell" data-l="다윗 왕국에서의 자리">단 진영 · 북쪽(후대)</div></div><div class="grow" style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><div class="gcell tn"><i>06</i><span>납달리</span></div><div class="gcell" data-l="헤브론에 모인 수">53,400</div><div class="gcell" data-l="다윗 왕국에서의 자리">단 진영 · 북쪽(후대)</div></div><div class="grow" style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><div class="gcell tn"><i>07</i><span>갓</span></div><div class="gcell" data-l="헤브론에 모인 수">45,650</div><div class="gcell" data-l="다윗 왕국에서의 자리">르우벤 진영 · 남쪽</div></div><div class="grow" style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><div class="gcell tn"><i>08</i><span>아셀</span></div><div class="gcell" data-l="헤브론에 모인 수">41,500</div><div class="gcell" data-l="다윗 왕국에서의 자리">단 진영 · 북쪽(후대)</div></div><div class="grow" style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><div class="gcell tn"><i>09</i><span>잇사갈</span></div><div class="gcell" data-l="헤브론에 모인 수">54,400</div><div class="gcell" data-l="다윗 왕국에서의 자리">유다 진영 · 동쪽(제일대)</div></div><div class="grow" style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><div class="gcell tn"><i>10</i><span>스불론</span></div><div class="gcell" data-l="헤브론에 모인 수">57,400</div><div class="gcell" data-l="다윗 왕국에서의 자리">유다 진영 · 동쪽(제일대)</div></div><div class="grow" style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><div class="gcell tn"><i>11</i><span>요셉</span></div><div class="gcell" data-l="헤브론에 모인 수">20,800 · 18,000 · 120,000</div><div class="gcell" data-l="다윗 왕국에서의 자리">에브라임·므낫세 반 지파 · 요단 동편 반 지파</div></div><div class="grow" style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><div class="gcell tn"><i>12</i><span>베냐민</span></div><div class="gcell" data-l="헤브론에 모인 수">35,400</div><div class="gcell" data-l="다윗 왕국에서의 자리">에브라임 진영 · 서쪽(제삼대)</div></div>
+    </div>
+  </div>
+</section>
+  <section class="sect" id="matrix">
+  <div class="sechead"><h2>성경이 세는 열두 지파</h2><span class="tag">목록 대조</span>
+    <p class="lead">성경은 다섯 자리에서 열두 지파를 셉니다. 같은 열둘이지만 각 자리마다 세는 방식이 다릅니다 — 레위가 땅의 분깃 대신 성읍을 받은 일, 요셉이 에브라임과 므낫세 두 갈래로 선 일이 그 차이를 만듭니다.</p></div>
+  <div class="tblwrap"><table class="gt mid mx">
+    <thead><tr><th>지파</th>
+      <th style="text-align:center"><span class="lg">야곱의 축복<br><span style="font-weight:700;color:var(--muted)">창 49</span></span><span class="sm">창 49</span></th>
+      <th style="text-align:center"><span class="lg">계수<br><span style="font-weight:700;color:var(--muted)">민 1</span></span><span class="sm">민 1</span></th>
+      <th style="text-align:center"><span class="lg">모세의 축복<br><span style="font-weight:700;color:var(--muted)">신 33</span></span><span class="sm">신 33</span></th>
+      <th style="text-align:center"><span class="lg">기업<br><span style="font-weight:700;color:var(--muted)">수 13-21</span></span><span class="sm">수</span></th>
+      <th style="text-align:center"><span class="lg">인장 받은 자<br><span style="font-weight:700;color:var(--muted)">계 7</span></span><span class="sm">계 7</span></th></tr></thead>
+    <tbody><tr><td class="tn">르우벤</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">시므온</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">·</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">레위</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">·</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">유다</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">스불론</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">잇사갈</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">단</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">·</td></tr><tr><td class="tn">갓</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">아셀</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">납달리</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">요셉</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">에브라임</td><td style="text-align:center;font-weight:800">·</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">·</td></tr><tr><td class="tn">므낫세</td><td style="text-align:center;font-weight:800">·</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr><tr><td class="tn">베냐민</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td><td style="text-align:center;font-weight:800">●</td></tr></tbody></table></div>
+  <p class="note" style="margin-top:10px">● 는 그 자리에서 이름이 불린 지파입니다. 수 13-21장은 요단 동편의 므낫세 반 지파와 서편의 에브라임·므낫세를 하나의 요셉으로 세웁니다.</p>
+</section>
+  <section class="sect" id="guide">
+  <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+  <div class="panel guide">
+    <h3>① 맨 위 띠 — 홈 화면 바로가기</h3>
+    <p>휴대폰에서 이 서고를 앱처럼 열려면 <b>📱 홈 화면 바로가기 안내</b>를 누르십시오. 크롬·삼성 인터넷·사파리 순서로 적혀 있습니다.</p>
+    <h3>② 붙박이 줄</h3>
+    <ul>
+      <li><b>사용안내</b> — 지금 보시는 이 화면으로 갑니다.</li>
+      <li><b>☰ 목차</b> — 휴대폰·태블릿에서 목차 서랍을 엽니다. PC에서는 왼쪽 창이 늘 열려 있습니다.</li>
+      <li><b>◀ 전 · 후 ▶</b> — 이 서고 안에서 보던 자리로 되돌아가고 다시 앞으로 나아갑니다. 갈 곳이 없으면 흐리게 꺼집니다.</li>
+      <li><b>만든 이야기</b> — 이 서고를 왜 만들었는지.</li>
+      <li><b>UP</b> — 맨 위 첫 화면으로 돌아갑니다. 오른쪽 아래 <b>↑·↓</b> 캡슐도 같은 일을 합니다.</li>
+      <li><b>A− A+</b> — 글자를 키우고 줄입니다. 정하신 크기는 다음에 열 때도 남습니다. <b>◐ 다크</b>는 밝은 화면과 어두운 화면을 바꿉니다. 휴대폰에서는 이 세 단추가 목차 서랍 안에 있습니다.</li>
+    </ul>
+    <h3>③ 지파 카드 찾기</h3>
+    <p>「열두 지파 카드」 위의 찾기 칸에 지파 이름이나 인물·지명을 적으면 그 낱말이 든 카드만 남습니다 — <b>유다</b>, <b>실로</b>, <b>세겜</b>, <b>아삽</b>, <b>물매</b>, <b>시세</b>처럼 적어 보십시오. <b>지우기</b>를 누르면 열둘이 다시 다 서고, 목차의 지파 이름을 누르면 그 카드로 바로 갑니다.</p>
+    <h3>④ 성경구절 표시</h3>
+    <p>본문에 <b>창 49:10</b>처럼 적힌 표시를 누르면 그 구절이 개역개정 본문 창으로 열립니다. 창 아래 <b>📋 본문 복사</b>로 그 구절을 그대로 옮겨 붙일 수 있습니다.</p>
+    <h3>⑤ 표와 도해</h3>
+    <p>넓은 표는 좌우로 밀어서 보실 수 있습니다. 휴대폰에서는 대조표가 지파마다 한 칸씩 쌓여, 야곱의 말과 모세의 말과 그 사이의 변화가 위에서 아래로 읽힙니다.</p>
+    <h3>⑥ 인용한 역본</h3>
+    <p>성경 인용은 개역개정을 따랐습니다. 히브리어 이름의 음역과 뜻은 원어의 어근을 밝혀 적었습니다.</p>
+  </div>
+</section>
+  <section class="sect" id="story">
+  <div class="sechead"><h2>만든 이야기</h2></div>
+  <div class="panel">
+    <div class="storyhead">
+      <div>
+        <p class="k">만든 이야기</p>
+        <h3>한 사람의 열두 아들에서 한 백성의 열두 갈래로</h3>
+      </div>
+      <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+        <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+        <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+        <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+        <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c56612@daum.net</span></div>
+      </div>
+    </div>
+    <div class="storybody">
+      <p>설교를 준비하다 보면 야곱의 열두 아들 이름이 창세기 49장에서 한 번 지나가고, 여호수아의 기업 목록에서 다시 한 번 지나가고, 역대상의 군대 명단에서 또 한 번 지나갑니다. 그런데 그 세 자리가 한 줄로 이어지지 않아서, 유다가 어디서부터 왕의 지파가 되었는지, 레위가 어떻게 저주에서 제사장의 지파가 되었는지, 시므온이 어디로 사라졌는지가 흩어져 보입니다.</p>
+      <p>그래서 이 총람은 <b>실록</b>과 <b>도해</b>와 <b>성취사</b>의 세 축으로 세웠습니다. 실록은 태어난 자리에서 시작하여 광야와 가나안과 왕국과 포로와 귀환을 지나 신약까지 한 지파의 이력을 따라갑니다. 도해는 씨족·기업·군대·직임을 표와 카드로 늘어놓아 지파와 지파를 나란히 견주게 합니다. 성취사는 야곱과 모세의 두 예언이 어디에서 어떻게 풀렸는지를 한 줄 한 줄 짚습니다.</p>
+      <p>열두 지파는 한 사람의 가정에서 시작되었습니다. 사랑받지 못한 아내의 아들이 있었고, 아버지의 침상을 더럽힌 장자가 있었고, 칼을 휘두른 형제가 있었습니다. 그 가정의 상처와 다툼이 그대로 지파의 성격이 되었습니다. 그러나 그 상처 위에서 하나님은 언약을 이어 가셨고, 저주를 직무로 바꾸시고, 흩어짐을 부르심으로 바꾸셨습니다.</p>
+      <blockquote class="verse">이들은 이스라엘의 열두 지파라 이와 같이 그들의 아버지가 그들에게 말하고 그들에게 축복하였으니 곧 그들 각 사람의 분량대로 축복하였더라<cite>창세기 49:28</cite></blockquote>
+      <blockquote class="verse">여호와께서 이스라엘 족속에게 말씀하신 선한 말씀이 하나도 남음이 없이 다 응하였더라<cite>여호수아 21:45</cite></blockquote>
+      <div class="corecallout">
+        <p class="cct">이 서고의 핵심</p>
+        <h4>열두 갈래로 흩어진 축복이 한 분에게 모인다</h4>
+        <p>야곱은 열두 아들 각 사람의 분량대로 축복하였고, 그 말씀은 가나안의 땅과 왕국과 포로와 귀환에서 하나도 땅에 떨어지지 않고 풀렸습니다. 그리고 그 모든 갈래의 끝에 유다 지파의 사자, 실로가 서십니다. 열두 지파를 읽는 일은 결국 그 한 분을 만나는 일입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <footer class="jh-foot" aria-label="만든이 안내">
+    <div class="wrap" style="padding:0">
+      <div class="fbrand">열두아들 지파총람(總覽)<span>TWELVE TRIBES COMPENDIUM</span></div>
+      <div class="fmeta">
+        <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+        <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net
+      </div>
+      <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. <b>자원후원계좌</b> iM뱅크 508-10-9580903 정성헌(일본선교) — 후원금은 선교와 사역과 연구에 사용됩니다.</p>
+    </div>
+  </footer>
+</div>
+</main>
+</div><!-- /layout -->
+
+<nav class="gopair left" id="goSide" aria-label="목차 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="목차 맨 위로" title="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="목차 맨 아래로" title="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<nav class="gopair" id="goMain" aria-label="본문 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="본문 맨 위로" title="본문 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="본문 맨 아래로" title="본문 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+/* 열두아들 지파총람 — 화면 도구 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* ── 글자 크기 · 밝게/어둡게 ───────────────────────────── */
+  var FS_KEY = 'twelve_fs', TH_KEY = 'twelve_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* ── 목차 서랍 ─────────────────────────────────────────── */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav');
+    if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a')) {
+      if (window.innerWidth <= 1024) closeDrawer();
+    }
+  });
+
+  /* ── 이동 ─────────────────────────────────────────────── */
+  var OFFSET = 62;
+  /* 이 서고 안에서 옮겨 온 자리를 기억한다 — ◀ 전 · 후 ▶ */
+  var hist = [{ id: '', y: 0 }], hpos = 0;
+  function goTo(id, silent) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    if (y < 0) y = 0;
+    if (!silent) {
+      hist = hist.slice(0, hpos + 1);
+      hist.push({ id: id, y: y });
+      hpos = hist.length - 1;
+      syncNav();
+    }
+    /* 멀리 있는 자리는 부드러운 이동이 너무 길어 곧장 옮긴다 */
+    var far = Math.abs(y - window.pageYOffset) > window.innerHeight * 4;
+    if (far) {
+      var de = document.documentElement, prev = de.style.scrollBehavior;
+      de.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      de.style.scrollBehavior = prev;
+    } else {
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+  $$('a[href^="#"], [data-jump]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || a.getAttribute('data-jump') || '';
+      if (href.charAt(0) !== '#') return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ── ↑·↓ 캡슐 ─────────────────────────────────────────── */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function go(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  go('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  go('#goMain .dn', function () {
+    var y = docH();
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+  go('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  go('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* ── 상단 UP · ◀ 전 / 후 ▶ ─────────────────────────────── */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function jumpToY(y) {
+    var de = document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y);
+    de.style.scrollBehavior = prev;
+  }
+  function syncNav() {
+    if (backBtn) backBtn.disabled = hpos <= 0;
+    if (fwdBtn) fwdBtn.disabled = hpos >= hist.length - 1;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () {
+    if (hpos <= 0) return;
+    hpos--;
+    jumpToY(hist[hpos].y);
+    syncNav();
+  });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () {
+    if (hpos >= hist.length - 1) return;
+    hpos++;
+    jumpToY(hist[hpos].y);
+    syncNav();
+  });
+  syncNav();
+
+  /* ── 지금 읽는 자리 표시 ───────────────────────────────── */
+  var targets = $$('main [id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 40, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var el = targets[i], r = el.getBoundingClientRect();
+      if (r.top <= top) best = el; else break;
+    }
+    if (!best) return;
+    if (best.id === lastId) return;
+    lastId = best.id;
+    var matched = false;
+    tocLinks.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + best.id;
+      a.classList.toggle('on', on);
+      if (on) matched = true;
+    });
+    if (!matched) {
+      tocLinks.forEach(function (a) { a.classList.remove('on'); });
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  /* ── 상단 단추: 사용안내 · 만든 이야기 ─────────────────── */
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 지파 카드 찾기 ───────────────────────────────────── */
+  var q = $('#tq'), cnt = $('#tqCount'), cards = $$('.tcard');
+  if (q) {
+    var run = function () {
+      var v = q.value.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) {
+        var hay = (c.getAttribute('data-key') || '') + ' ' + c.textContent.toLowerCase();
+        var hit = !v || hay.indexOf(v) >= 0;
+        c.classList.toggle('hide', !hit);
+        if (hit) shown++;
+      });
+      if (cnt) cnt.textContent = shown + ' / ' + cards.length + ' 지파';
+    };
+    q.addEventListener('input', run);
+    var clr = $('#tqClear');
+    if (clr) clr.addEventListener('click', function () { q.value = ''; run(); q.focus(); });
+    run();
+  }
+
+  /* ── 홈 화면 바로가기 안내 ─────────────────────────────── */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc = hpModal.querySelector('.hpguide-scroll');
+    if (sc) sc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+    hpModal.addEventListener('click', function (e) {
+      if (window.innerWidth > 1024) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('button,a,input,select,textarea,label')) return;
+      hpCloseFn();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  /* ── 넓은 표: 좌우로 밀라는 안내 ───────────────────────── */
+  function markScrollable() {
+    $$('.tblwrap').forEach(function (w) {
+      if (w.dataset.marked) return;
+      w.dataset.marked = '1';
+      if (w.scrollWidth > w.clientWidth + 4) {
+        w.classList.add('scrollable');
+        var p = document.createElement('p');
+        p.className = 'tblhint';
+        p.textContent = '↔ 표를 좌우로 밀어 보세요';
+        w.parentNode.insertBefore(p, w.nextSibling);
+      }
+    });
+  }
+  window.addEventListener('load', function () { setTimeout(markScrollable, 120); });
+  window.addEventListener('resize', function () {
+    $$('.tblwrap').forEach(function (w) {
+      if (w.scrollWidth <= w.clientWidth + 4) {
+        w.classList.remove('scrollable');
+        if (w.nextSibling && w.nextSibling.classList && w.nextSibling.classList.contains('tblhint')) {
+          w.nextSibling.remove();
+        }
+        delete w.dataset.marked;
+      }
+    });
+  });
+
+  /* ── 넓은 표를 화면 폭에 맞추기 ────────────────────────── */
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+
+</script>
+<script src="./js/krv-pop.js?v=20261202" defer></script>
+<script src="./js/mokhoe-board.js?v=20261202" defer></script>
+</body>
+</html>

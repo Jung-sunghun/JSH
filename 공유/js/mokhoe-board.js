@@ -6,6 +6,8 @@
               +1 하여 「🎰 000」 배지로 합산 횟수를 보여 준다.
    · 방명록 : 오른쪽 위 「글쓰기」 — 방문객은 자기 글만 쓰고 남의 글은 못 본다.
               운영자 열쇠를 아는 이만 「운영자 열람」에서 전체 글을 최신순으로 본다.
+   · 방문   : 서고마다 한 번 열 때마다 그 서고의 방문 횟수가 +1 된다.
+              통계는 운영자 열쇠를 넣은 「운영자 열람」 안에서만 보인다.
    · 저장소 : 구글 스프레드시트 「목회서고_방명록_및_카운터」
               (Google Apps Script 웹앱이 기록·집계를 맡는다)
    ═══════════════════════════════════════════════════════════════════════ */
@@ -57,6 +59,67 @@
     return '';
   }
 
+  /* ── 서고별 방문 카운터 — 어느 서고인지 알아보는 표 ─────────────────── */
+  /* 파일 이름(폴더까지) → [키, 서고 이름]. 키는 영문 소문자·숫자·점·붙임표만. */
+  var VISIT_MAP = {
+    '공유/index.html': ['mokhoe-home', '목회서고(書庫) 대문'],
+    '공유/1.모세오경.html': ['bib-1', '성경주석서고 · 구약1 모세오경'],
+    '공유/2.역사서.html': ['bib-2', '성경주석서고 · 구약2 역사서'],
+    '공유/3.시가서.html': ['bib-3', '성경주석서고 · 구약3 시가서'],
+    '공유/4.대선지서.html': ['bib-4', '성경주석서고 · 구약4 대선지서'],
+    '공유/5.소선지서.html': ['bib-5', '성경주석서고 · 구약5 소선지서'],
+    '공유/6.복음서·사도행전.html': ['bib-6', '성경주석서고 · 신약1 복음서·사도행전'],
+    '공유/7.바울서신.html': ['bib-7', '성경주석서고 · 신약2 바울서신'],
+    '공유/8.일반서신·계시록.html': ['bib-8', '성경주석서고 · 신약3 일반서신·계시록'],
+    '공유/성경주석.html': ['bib-index', '성경주석서고 입구'],
+    '공유/신앙고백.html': ['conf', '신앙고백서고(書庫)'],
+    '공유/기독교강요.html': ['calvin', '칼빈 기독교강요'],
+    '공유/기독교강요그래프.html': ['calvin-map', '칼빈 강요 색인지도'],
+    '공유/원어성경그래프.html': ['orig-map', '원어성경 용어매핑'],
+    '공유/개역개정그래프.html': ['kor-map', '한글성경 용어매핑'],
+    '공유/신학지남.html': ['shin', '신학지남서고(書庫)'],
+    '공유/설교그래프.html': ['sermon', '개인서고 · 설교그래프'],
+    '공유/유틸.html': ['util', '유틸·도구 방'],
+    '공유/문서뷰어.html': ['docview', '만능 문서뷰어'],
+    '공유/유사종교.html': ['similar', '유사종교서고(書庫)'],
+    '공유/윷놀이.html': ['yut', '그늘진 오두막 · 윷놀이'],
+    '공유/관제판.html': ['board', '목회서고 작업 관제판'],
+    '공유/구약역사서고.html': ['ot-history', '구약역사서고(書庫) 대문'],
+    '공유/열두아들지파총람.html': ['twelve', '구약역사 · 열두아들 지파총람'],
+    '공유/선지서.html': ['prophet-books', '구약역사 · 선지서서고'],
+    '공유/선지자도해.html': ['prophet-map', '구약역사 · 선지자도해'],
+    '공유/출애굽여정.html': ['exodus', '구약역사 · 출애굽 광야노정기'],
+    'JAEGUN/index.html': ['jae', '재건총회 자료실'],
+    'JAEGUN/재건총회헌법1.html': ['jae-law1', '재건총회 헌법 1 (웨민 제외)'],
+    'JAEGUN/재건총회헌법2.html': ['jae-law2', '재건총회 헌법 2 (웨민 포함)']
+  };
+  var VISIT_GAP = 30 * 60 * 1000;   /* 같은 서고를 30분 안에 다시 열면 한 번으로 센다 */
+
+  function visitSelf() {
+    var p = location.pathname || '';
+    try { p = decodeURIComponent(p); } catch (e) {}
+    var parts = p.split('/');
+    var arr = [];
+    for (var i = 0; i < parts.length; i++) { if (parts[i]) arr.push(parts[i]); }
+    if (!arr.length) return null;
+    var base = arr[arr.length - 1];
+    var dir = arr.length > 1 ? arr[arr.length - 2] : '';
+    if (/\/$/.test(p) || /\.html?$/i.test(base) === false) { dir = base; base = 'index.html'; }
+    return VISIT_MAP[dir + '/' + base] || VISIT_MAP[base] || null;
+  }
+
+  function markVisit() {
+    var self = visitSelf();
+    if (!self) return;
+    var key = self[0], label = self[1];
+    try {
+      var t = Number(sessionStorage.getItem('mhb_v_' + key)) || 0;
+      if (t && (Date.now() - t) < VISIT_GAP) return;
+      sessionStorage.setItem('mhb_v_' + key, String(Date.now()));
+    } catch (e) {}
+    send({ action: 'visit', key: key, label: label });
+  }
+
   /* ── 서버 통신 ─────────────────────────────────────────────────────── */
   var jsonpSeq = 0;
   function jsonp(params) {
@@ -96,7 +159,10 @@
       try { return JSON.parse(t); } catch (e) { return null; }
     }).catch(function () {
       /* 응답을 못 받아도 기록은 남는다 — 방문객에게 실패로 보이지 않게 한 번 더 보낸다 */
-      try { fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }); } catch (e) {}
+      try {
+        var again = fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body });
+        if (again && again.catch) again.catch(function () {});
+      } catch (e) {}
       return null;
     });
   }
@@ -249,7 +315,19 @@
     '.mhb-content{font-size:.92em;color:#332a1b;white-space:pre-wrap;word-break:break-word;line-height:1.68}',
     '.mhb-empty{color:#7a6a4e;font-size:.9em;padding:14px 0;text-align:center}',
     '.mhb-tools{display:flex;gap:8px;align-items:center;margin:10px 0 0;flex-wrap:wrap}',
-    '.mhb-tools input{flex:1 1 120px;min-width:110px;font-family:inherit;font-size:1em;padding:8px 10px;border:1.5px solid #cbb37c;border-radius:9px;background:#fff;color:#241c10}'
+    '.mhb-tools input{flex:1 1 120px;min-width:110px;font-family:inherit;font-size:1em;padding:8px 10px;border:1.5px solid #cbb37c;border-radius:9px;background:#fff;color:#241c10}',
+    /* 운영자 열람 — 서고별 방문 통계 */
+    '.mhb-vsec{margin-top:20px;padding-top:14px;border-top:2px solid #e0d0a8}',
+    '.mhb-vsec h3{margin:0;font-size:.98em;font-weight:900;color:#7a4b16;display:flex;align-items:center;gap:6px}',
+    '.mhb-vsum{margin:3px 0 4px;font-size:.8em;color:#7a6a4e;line-height:1.55}',
+    '.mhb-vlist{margin:6px 0 0;display:flex;flex-direction:column}',
+    '.mhb-vrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;',
+    'padding:8px 2px 9px;border-bottom:1px solid #ebe0c4}',
+    '.mhb-vname{font-size:.9em;font-weight:800;color:#2b2110;line-height:1.4;word-break:keep-all}',
+    '.mhb-vnum{font-size:1.04em;font-weight:900;color:#8a5a1e;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}',
+    '.mhb-vlast{grid-column:1/-1;font-size:.74em;color:#8a7a5c;line-height:1.5}',
+    '.mhb-vbar{grid-column:1/-1;height:5px;border-radius:3px;background:#efe3c8;overflow:hidden;margin-top:3px}',
+    '.mhb-vbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c8963e,#e0b45e)}'
   ].join('');
 
   function injectCSS() {
@@ -419,7 +497,49 @@
         }
         h.push('</div>');
       }
+      h.push('<div class="mhb-vsec" id="mhbVisitBox">' +
+        '<h3>📊 서고별 방문 통계</h3>' +
+        '<p class="mhb-vsum">불러오는 중…</p></div>');
       body.innerHTML = h.join('');
+      loadVisitStats(veil, k);
+    });
+  }
+
+  /* ── 서고별 방문 통계 (운영자 열람 안) ───────────────────────────── */
+  function loadVisitStats(veil, key) {
+    var box = $('#mhbVisitBox', veil);
+    if (!box) return;
+    send({ action: 'visits', key: key }).then(function (d) {
+      var head = '<h3>📊 서고별 방문 통계</h3>';
+      if (!d || !d.ok) {
+        box.innerHTML = head + '<p class="mhb-vsum">' +
+          (d && d.error ? esc(d.error) : '통계를 불러오지 못했습니다. 잠시 뒤 다시 열어 주십시오.') + '</p>';
+        return;
+      }
+      var rows = d.rows || [];
+      var total = 0, top = 1, seen = 0;
+      for (var i = 0; i < rows.length; i++) {
+        total += Number(rows[i].count) || 0;
+        if ((Number(rows[i].count) || 0) > top) top = Number(rows[i].count) || 0;
+        if ((Number(rows[i].count) || 0) > 0) seen++;
+      }
+      var h = [head, '<p class="mhb-vsum">모두 <b>' + total.toLocaleString() + '회</b> · 방문이 기록된 서고 <b>' + seen + '곳</b>' +
+        (rows.length > seen ? ' (아직 0회인 서고 포함 ' + rows.length + '곳)' : '') + ' — 많은 순서</p>', '<div class="mhb-vlist">'];
+      if (!rows.length) {
+        h.push('<p class="mhb-empty">아직 기록된 방문이 없습니다.</p>');
+      } else {
+        for (var j = 0; j < rows.length; j++) {
+          var x = rows[j], n = Number(x.count) || 0;
+          var pct = top > 0 ? Math.max(n > 0 ? 3 : 0, Math.round(n * 100 / top)) : 0;
+          h.push('<div class="mhb-vrow">' +
+            '<span class="mhb-vname">' + esc(x.label || x.key) + '</span>' +
+            '<b class="mhb-vnum">' + n.toLocaleString() + '</b>' +
+            (x.last ? '<span class="mhb-vlast">최근 ' + esc(fmtAt(x.last)) + '</span>' : '') +
+            '<span class="mhb-vbar"><i style="width:' + pct + '%"></i></span></div>');
+        }
+      }
+      h.push('</div>');
+      box.innerHTML = h.join('');
     });
   }
 
@@ -458,6 +578,7 @@
 
   function boot() {
     injectCSS();
+    markVisit();
 
     var btn = document.createElement('button');
     btn.type = 'button';
