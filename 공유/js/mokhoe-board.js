@@ -82,6 +82,7 @@
     '공유/유틸.html': ['util', '유틸·도구 방'],
     '공유/문서뷰어.html': ['docview', '만능 문서뷰어'],
     '공유/유사종교.html': ['similar', '유사종교서고(書庫)'],
+    'similar-religions/index.html': ['similar-old', '유사종교서고 · 예전 주소'],
     '공유/윷놀이.html': ['yut', '그늘진 오두막 · 윷놀이'],
     '공유/관제판.html': ['board', '목회서고 작업 관제판'],
     '공유/구약역사서고.html': ['ot-history', '구약역사서고(書庫) 대문'],

@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>출애굽 광야노정기(路程記) · The Wilderness Itinerary</title>
+<meta name="description" content="애굽 라암셋에서 요단 길갈까지 — 출애굽 광야 사십 년의 노정과 그 길 위의 사건들. 민수기 33장 마흔두 정거장, 원망과 징계와 전쟁, 개역개정 본문과 지도. 정성헌 목사, 대구선교교회.">
+<style>
+:root{
+  --fs:17px;
+  --bg:#F7F0E2; --bg2:#EFE4CE; --card:#FFFCF5; --ink:#22303A; --muted:#6B6355;
+  --line:#E2D5BC; --line2:#EFE6D4;
+  --oasis:#0E5566; --oasis-d:#093E4B; --oasis-l:#E3F0F2; --oasis-2:#2C7F8E;
+  --sienna:#B0612F; --sienna-d:#84431C; --sienna-l:#FAEBDD;
+  --ochre:#C08A24; --ochre-d:#8C6113; --ochre-l:#FBF2D8;
+  --rust:#8C3B2E; --rust-l:#F7E6E1;
+  --olive:#5E7A46; --olive-l:#EDF2E5;
+  --clay:#7C6A52;
+  --shadow:0 8px 24px rgba(74,58,32,.10);
+  --shadow-big:0 18px 44px rgba(74,58,32,.20);
+}
+html[data-theme="dark"]{
+  --bg:#14161A; --bg2:#1C1F25; --card:#1E222A; --ink:#ECE6DA;
+  --muted:#B0A895; --line:#33302A; --line2:#2A2722;
+  --oasis:#7FC0CE; --oasis-d:#A6D7E1; --oasis-l:#132A2F; --oasis-2:#6FB3C2;
+  --sienna:#E29A6C; --sienna-d:#F0B490; --sienna-l:#2D1F16;
+  --ochre:#DFB45E; --ochre-d:#EFCB86; --ochre-l:#2A2313;
+  --rust:#E08C7C; --rust-l:#2C1A16;
+  --olive:#A6C48C; --olive-l:#1B2318;
+  --clay:#C0B39A;
+  --shadow:0 8px 24px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.56);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--oasis-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.ic{font-style:normal}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--oasis-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 286px;width:286px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 190px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#0B4453 0%,#0E5566 55%,#16697B 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.68em;letter-spacing:.1em;color:#F0CFA0;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#D3E4E8}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--oasis);color:var(--oasis)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--sienna-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--oasis-l);color:var(--oasis-d)}
+.tocgroup a.on{background:var(--oasis-l);color:var(--oasis-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.6em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a .dot{flex:none;width:9px;height:9px;border-radius:50%}
+.tocgroup .sub{padding-left:6px;border-left:2px solid var(--line);margin-left:12px}
+.tocgroup .sub a{font-size:.8em;padding:3px 8px;color:var(--muted)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 96px 8px 12px;background:rgba(247,240,226,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(20,22,26,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--oasis);color:var(--oasis)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--oasis-l);color:var(--oasis-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--ochre)!important;border-color:var(--ochre-d)!important;color:#2A1D06!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--ochre-d)!important;color:#FFF9EC!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:44px 0 38px;
+  background:radial-gradient(120% 140% at 10% 0%,#12667A 0%,#0C4B5B 48%,#08313C 100%);
+  border-bottom:4px solid var(--ochre)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,138,36,.30),rgba(192,138,36,0) 68%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.22em;font-weight:800;color:#F0CFA0}
+.hero h1{margin-top:10px;font-size:2.12em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.6em;font-weight:700;letter-spacing:0;color:#F2DDB4;margin-left:3px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#C9E1E6}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#E2EEF1}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.2em;line-height:1.2;font-weight:800;color:#F5DDB4;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#CFE3E7;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--oasis)}
+.axis:nth-child(2){border-top-color:var(--sienna)}
+.axis:nth-child(3){border-top-color:var(--ochre)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--sienna-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--oasis);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--ochre)}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--sienna-d);background:var(--sienna-l);
+  border:1px solid #EBCDB4;border-radius:999px;padding:3px 11px}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+
+/* ── 지도 ───────────────────────────────────────────────── */
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  margin-top:16px;overflow:hidden}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;
+  border-bottom:1px solid var(--line);background:var(--bg2)}
+.stages{display:flex;flex-wrap:wrap;gap:5px}
+.stages button{font-size:.78em;font-weight:800;padding:.42em .72em;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.stages button:hover{border-color:var(--oasis)}
+.stages button.on{background:var(--oasis);border-color:var(--oasis-d);color:#fff}
+.stages button .k{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:.02em}
+.zoombox{margin-left:auto;display:flex;align-items:center;gap:4px}
+.zoombox button{font-size:.8em;font-weight:800;min-width:32px;height:32px;padding:0 9px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
+.zoombox button:hover{border-color:var(--oasis);color:var(--oasis)}
+#zLbl{font-size:.76em;font-weight:800;color:var(--muted);min-width:3.4em;text-align:center}
+#soloClose{display:none;background:#dc2626;border-color:#b91c1c;color:#fff}
+#soloClose:hover{background:#b91c1c;color:#fff}
+.mapscroll{overflow:auto;max-height:76vh;background:#F4E8D2;cursor:grab;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mapscroll.dragging{cursor:grabbing}
+.mapscroll svg{display:block;width:100%;height:auto}
+.mapcard.solo{position:fixed;inset:0;z-index:900;margin:0;border-radius:0;display:flex;flex-direction:column}
+.mapcard.solo .mapscroll{flex:1 1 auto;max-height:none}
+.mapfoot{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 14px;font-size:.79em;color:var(--muted);
+  border-top:1px solid var(--line);background:var(--card);line-height:1.65}
+.mapfoot .lgt{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.mapfoot .lgt i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px}
+.mapfoot .lgt i.dash{border-top-style:dashed}
+.mapfoot .tip{margin-left:auto;font-weight:800;color:var(--sienna-d)}
+body.mapsolo{overflow:hidden}
+
+/* 지도 SVG 내부 */
+.mapsvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.mapsvg .sea{fill:#CFE4E7}
+.mapsvg .sea2{fill:#B7D7DC}
+.mapsvg .nile{fill:none;stroke:#9EC9D2;stroke-width:7;stroke-linecap:round}
+.mapsvg .coast{fill:none;stroke:#8FB6BE;stroke-width:1.6}
+.mapsvg .desert{fill:#EFDFBE}
+.mapsvg .hill{fill:#E0CBA4;stroke:#CBB183;stroke-width:1}
+.mapsvg .ridge{fill:none;stroke:#C3A878;stroke-width:1.4;stroke-linecap:round}
+.mapsvg .route{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.mapsvg .route.thin{stroke-width:2.2}
+.mapsvg .lbl{font-weight:700;fill:#243239;paint-order:stroke;stroke:#F4E8D2;stroke-width:3.4;stroke-linejoin:round}
+.mapsvg .lbl.city{font-size:13px}
+.mapsvg .lbl.big{font-size:15px;font-weight:800}
+.mapsvg .lbl.region{font-size:11.5px;fill:#8B7855;letter-spacing:.16em;font-weight:800;stroke-width:3}
+.mapsvg .lbl.water{font-size:14px;fill:#3D7783;font-style:italic;font-weight:800;letter-spacing:.06em;stroke:#CFE4E7}
+.mapsvg .lbl.tiny{font-size:11px;fill:#4A5A62}
+.mapsvg .pin{cursor:pointer}
+.mapsvg .pin .pt{fill:var(--pc,#0E5566);stroke:#FFFDF7;stroke-width:2.2}
+.mapsvg .pin .pn{font-size:11.5px;font-weight:900;fill:#FFFDF7;text-anchor:middle;dominant-baseline:central}
+.mapsvg .pin .halo{fill:var(--pc,#0E5566);opacity:0;transition:opacity .12s}
+.mapsvg .pin.s1{--pc:#0E5566}
+.mapsvg .pin.s2{--pc:#2C7F8E}
+.mapsvg .pin.s3{--pc:#9A7B3F}
+.mapsvg .pin.s4{--pc:#B0612F}
+.mapsvg .pin.s5{--pc:#8A3049}
+.mapsvg .route.s1{stroke:#0E5566}
+.mapsvg .route.s2{stroke:#2C7F8E}
+.mapsvg .route.s3{stroke:#9A7B3F;stroke-dasharray:9 7}
+.mapsvg .route.s4{stroke:#B0612F}
+.mapsvg .route.s5{stroke:#8A3049}
+.mapsvg .route.war{stroke:#8C3B2E;stroke-dasharray:7 5;stroke-width:2.4}
+.mapsvg .pin:hover .halo,.mapsvg .pin:focus .halo{opacity:.55}
+.mapsvg .pin:hover .pt,.mapsvg .pin:focus .pt{stroke-width:2.6}
+.mapsvg .pin:focus{outline:none}
+.mapsvg .ford{fill:none;stroke:#B0612F;stroke-width:2;stroke-dasharray:4 4}
+.mapsvg .arrow{fill:#B0612F}
+svg .dim{opacity:.16;transition:opacity .18s}
+svg .lit{opacity:1}
+
+/* ── 사건 카드 ───────────────────────────────────────────── */
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.evcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#B0612F);
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px}
+.evhead{display:flex;align-items:flex-start;gap:9px}
+.evno{flex:none;font-size:.72em;font-weight:900;letter-spacing:.03em;color:#fff;background:var(--c,#B0612F);
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.evhead h3{font-size:1.02em;font-weight:800;letter-spacing:-.02em;color:var(--c,#B0612F);line-height:1.4}
+.evhead .refs{margin-left:auto;flex:none;font-size:.74em;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.evbody{margin-top:9px;font-size:.88em;line-height:1.8}
+.evbody p+p{margin-top:8px}
+.evrow{display:grid;grid-template-columns:5.2em 1fr;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.evrow dt{font-size:.78em;font-weight:800;color:var(--c,#B0612F);letter-spacing:.02em;padding-top:.18em}
+.evrow dd{font-size:.86em;line-height:1.78}
+.qbox{margin-top:9px;padding:10px 13px;border-left:3px solid var(--c,#B0612F);
+  background:var(--bg);border-radius:0 9px 9px 0;font-size:.85em;line-height:1.82}
+.qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--c,#B0612F)}
+.kindbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.kindbar span{font-size:.79em;font-weight:800;border-radius:999px;padding:4px 12px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted)}
+.kindbar span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+/* ── 도표 ───────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;
+  background:var(--card);margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:640px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  position:sticky;top:0;z-index:1}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--c,#B0612F);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--oasis)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+.stage-sep td{background:var(--bg2)!important;font-weight:800;font-size:.92em;color:var(--ink)}
+
+/* 3단 흐름 */
+.chain{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:0;align-items:stretch;margin-top:12px}
+.chain .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chain .box h4{font-size:.84em;font-weight:800;letter-spacing:.02em;margin-bottom:5px}
+.chain .box.b1 h4{color:var(--sienna-d)}
+.chain .box.b2 h4{color:var(--rust)}
+.chain .box.b3 h4{color:var(--oasis)}
+.chain .box p{font-size:.83em;line-height:1.72}
+.chain .ar{display:flex;align-items:center;justify-content:center;color:var(--ochre-d);font-weight:900;font-size:1.1em}
+
+/* 연표 */
+.flow{position:relative;margin-top:10px;padding-left:22px}
+.flow::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.flow .step{position:relative;padding:0 0 18px}
+.flow .step::before{content:"";position:absolute;left:-21px;top:7px;width:13px;height:13px;border-radius:50%;
+  background:var(--card);border:3px solid var(--ochre)}
+.flow .step h4{font-size:.95em;font-weight:800;color:var(--oasis-d);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.flow .step .when{font-size:.76em;font-weight:800;color:var(--sienna-d);background:var(--sienna-l);
+  border-radius:6px;padding:1px 7px}
+.flow .step p{margin-top:4px;font-size:.87em;line-height:1.78}
+.flow .step .refs{margin-top:3px;font-size:.79em;color:var(--muted)}
+
+/* 구속사 카드 */
+.rdgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.rd{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+  border-top:4px solid var(--c,#0E5566)}
+.rd h4{font-size:.94em;font-weight:800;color:var(--c,#0E5566);display:flex;gap:7px;align-items:center}
+.rd .pair{display:flex;gap:8px;align-items:center;margin-top:7px;font-size:.8em;font-weight:800;color:var(--muted)}
+.rd .pair span{background:var(--bg);border:1px solid var(--line2);border-radius:7px;padding:2px 8px}
+.rd p{margin-top:7px;font-size:.85em;line-height:1.78}
+
+/* 만든 이야기 · 사용안내 */
+.storyhead{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.storyhead>div:first-child{flex:1 1 320px;min-width:0}
+.storyhead .k{font-size:.72em;letter-spacing:.14em;font-weight:800;color:var(--sienna-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:250px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:3em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--ochre);background:var(--ochre-l);
+  border-radius:0 10px 10px 0;font-size:.92em;line-height:1.82}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--ochre-d);font-size:.86em}
+.corecallout{margin-top:18px;background:var(--ochre-l);border:1px solid #E8D3A4;border-radius:14px;padding:16px 18px}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--ochre-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.8}
+.guide h3{font-size:1em;font-weight:800;margin-top:20px;color:var(--oasis-d)}
+.guide h3:first-of-type{margin-top:4px}
+.guide p,.guide li{font-size:.9em;line-height:1.82}
+.guide ul{margin-top:6px}
+.guide li{position:relative;padding-left:15px;margin-top:4px}
+.guide li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--ochre)}
+
+/* 꼬리 */
+.jh-foot{margin-top:48px;background:#08313C;color:#D6E6EA;padding:26px 0 30px;border-top:4px solid var(--ochre)}
+html[data-theme="dark"] .jh-foot{background:#0A1014}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.7em;letter-spacing:.1em;color:#F0CFA0;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#BFD5DA}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#AEC7CD;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #E4CB98;
+  background:var(--ochre-l);box-shadow:0 10px 26px rgba(140,97,19,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--ochre-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #E4CB98}
+.gopair .gobtn:hover{background:#F5E6C8}
+html[data-theme="dark"] .gopair{background:#2A2313;border-color:#4A3A22}
+html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(8,24,30,.62)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--ochre-l);border:1px solid var(--ochre);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--oasis);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--sienna-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--oasis-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--oasis);background:var(--oasis);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* 지도 표지 겹창 */
+#mpop{display:none;position:fixed;inset:0;z-index:2147482700}
+#mpop.on{display:block}
+.mpop-veil{position:absolute;inset:0;background:rgba(8,24,30,.6)}
+.mpop-scroll{position:absolute;inset:0;overflow-y:auto;padding:26px 14px;display:flex;justify-content:center;align-items:flex-start}
+.mpop-box{position:relative;width:100%;max-width:660px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:0 0 18px;box-shadow:0 24px 60px rgba(0,0,0,.38);overflow:hidden}
+.mpop-top{display:flex;align-items:flex-start;gap:10px;padding:16px 56px 12px 20px;background:var(--oasis-l);
+  border-bottom:1px solid var(--line)}
+.mpop-top .badge{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--oasis);border-radius:7px;padding:3px 8px;margin-top:3px}
+.mpop-top h3{font-size:1.14em;font-weight:800;letter-spacing:-.02em;color:var(--oasis-d);line-height:1.35}
+.mpop-top .mref{margin-top:3px;font-size:.8em;font-weight:800;color:var(--sienna-d)}
+.mpop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#dc2626;
+  border:1px solid #b91c1c;color:#fff;font-size:1.05em;font-weight:800;line-height:1;cursor:pointer}
+.mpop-x:hover{background:#b91c1c}
+.mpop-body{padding:14px 20px 0;font-size:.9em;line-height:1.85}
+.mpop-body p+p{margin-top:9px}
+.mpop-foot{display:flex;justify-content:flex-end;padding:14px 20px 0}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:84px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(8,24,30,.28);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(8,24,30,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .evgrid{grid-template-columns:1fr}
+  .rdgrid{grid-template-columns:1fr}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+  .chain{grid-template-columns:1fr;gap:8px}
+  .chain .ar{transform:rotate(90deg)}
+  .mapscroll{max-height:64vh}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hero{padding:32px 0 28px}
+  .hero h1{font-size:1.6em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:7px}
+  .stat b{font-size:1.08em}
+  .panel{padding:16px 14px}
+  .evcard{padding:14px 14px 15px}
+  .evhead{flex-wrap:wrap}
+  .evhead .refs{margin-left:0;width:100%;padding-top:0}
+  .evrow{grid-template-columns:1fr;gap:3px}
+  .evrow dt{padding-top:0}
+  .topbar{padding:7px 74px 7px 8px;gap:4px}
+  .topbar button{font-size:.76em;padding:.4em .58em}
+  .jh-nav{height:29px}
+  .jh-nav>button{font-size:.74em;padding:0 7px}
+  .mapbar{padding:8px 8px}
+  .stages button{font-size:.72em;padding:.38em .58em}
+  .zoombox{margin-left:0;width:100%;justify-content:flex-end}
+  .mapfoot{font-size:.74em}
+  .mapfoot .tip{margin-left:0}
+  .mpop-top{padding:14px 50px 10px 15px}
+  .mpop-body{padding:12px 15px 0}
+  .makerbox{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  aside.side,.gopair,.drawer-veil,svg .dim{transition:none}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar,.mapbar{display:none!important}
+  main{padding:0}
+  .mapscroll{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#overview">본문으로</a>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>출애굽 광야노정기</b>
+    <span>THE WILDERNESS ITINERARY</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">출애굽 광야노정기</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a href="#overview"><span class="no">1</span><span>사십 년 노정 한눈에</span></a>
+      <a href="#map"><span class="no">2</span><span>여정 지도</span></a>
+      <a href="#stations"><span class="no">3</span><span>마흔두 정거장 (민 33장)</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>길 위의 사건</h3>
+      <a href="#murmur"><span class="no">4</span><span>원망 사건</span></a>
+      <a href="#judge"><span class="no">5</span><span>징계 사건</span></a>
+      <a href="#war"><span class="no">6</span><span>전쟁 사건</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>한자리에 놓고</h3>
+      <a href="#matrix"><span class="no">7</span><span>원망 · 징계 · 은혜 도표</span></a>
+      <a href="#timeline"><span class="no">8</span><span>사십 년 연표</span></a>
+      <a href="#census"><span class="no">9</span><span>두 번의 계수와 세대 교체</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>구속사의 눈으로</h3>
+      <a href="#redemption"><span class="no">10</span><span>광야가 가리킨 그리스도</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">11</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">12</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+  <div class="sidefoot">출애굽 광야노정기(路程記) · The Wilderness Itinerary<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kick">THE WILDERNESS ITINERARY · EXODUS TO JORDAN</span>
+    <h1>출애굽 광야노정기<span class="hanja">(路程記)</span></h1>
+    <p class="sub">애굽 라암셋에서 요단 길갈까지 — 사십 년 노정과 그 길 위의 사건들</p>
+    <p class="lede">한 민족이 종 되었던 집에서 나와 젖과 꿀이 흐르는 땅을 향하여 걸은 사십 년을, <b>길</b>과 <b>사건</b>과 <b>말씀</b> 세 갈래로 세웠습니다. 민수기 33장이 적은 마흔두 정거장을 지도에 얹고, 길 위에서 터진 원망과 그 원망을 다루신 징계와 그 징계 너머로 흐른 은혜를 사건마다 개역개정 본문으로 붙였습니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>42</b><span>정거장 · 민 33장</span></div>
+      <div class="stat"><b>40년</b><span>광야 노정</span></div>
+      <div class="stat"><b>603,550</b><span>나온 장정</span></div>
+      <div class="stat"><b>11</b><span>원망 사건</span></div>
+      <div class="stat"><b>6</b><span>전쟁 사건</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="axes">
+    <div class="axis"><b>路程 노정</b><h3>어디에서 어디로</h3><p>라암셋에서 숙곳·에담·비하히롯을 지나 홍해를 건너고, 마라·엘림·신 광야·르비딤을 거쳐 시내 산에 이르는 길. 그 뒤 가데스와 광야 유랑과 에돔 우회와 모압 평지를 지나 요단을 건너 길갈에 이르는 길을 지도에 얹었습니다.</p></div>
+    <div class="axis"><b>事件 사건</b><h3>길 위에서 터진 일</h3><p>물이 쓰다 하여 원망하고, 고기 가마를 그리워하고, 정탐꾼의 보고 앞에서 마음이 녹고, 제사장의 직분을 다투고, 반석을 두 번 치고, 뱀에게 물린 자리들. 그 자리마다 원인과 심판과 은혜를 나누어 적었습니다.</p></div>
+    <div class="axis"><b>救贖 구속</b><h3>이 길이 가리킨 것</h3><p>홍해와 구름과 만나와 반석과 놋뱀은 지나간 이야기가 아니라 그리스도를 가리키는 표적입니다. 고린도전서와 히브리서와 요한복음이 그 길을 어떻게 읽는지를 한자리에 놓았습니다.</p></div>
+  </div>
+
+  <!-- ══════════ 1. 사십 년 노정 한눈에 ══════════ -->
+  <section class="sect" id="overview">
+    <div class="sechead"><h2>사십 년 노정 한눈에</h2><span class="tag">노정 요약</span>
+      <p class="lead">애굽을 나온 그 날부터 요단을 건넌 그 날까지, 성경은 한 민족의 발자국을 정거장마다 적어 두었습니다. 민수기 33장은 그 노정을 마흔두 자리로 세어 적었고, 출애굽기·민수기·신명기는 그 자리마다 일어난 일을 기록하였습니다. 이 서고는 그 두 기록을 한자리에 포개 놓았습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="tblwrap" style="margin-top:0">
+        <table class="gt">
+          <thead><tr><th style="width:5.6em">마당</th><th style="width:9.4em">본문</th><th style="width:10.5em">자리</th><th>이 마당에 담긴 일</th></tr></thead>
+          <tbody>
+            <tr style="--c:#0E5566"><td class="no">①</td><td class="nm">출 12:37–15:21</td><td>라암셋 · 숙곳 · 에담 · 비하히롯 · 홍해</td><td>유월절 어린 양의 피로 애굽을 나와, 구름과 불 기둥에 인도되어 홍해를 마른 땅으로 건너고, 모세와 미리암이 노래합니다.</td></tr>
+            <tr style="--c:#2C7F8E"><td class="no">②</td><td class="nm">출 15:22–17:16</td><td>마라 · 엘림 · 신 광야 · 르비딤</td><td>쓴물이 달아지고, 하늘에서 만나와 메추라기가 내리고, 반석에서 물이 나오고, 르비딤에서 아말렉과 싸웁니다.</td></tr>
+            <tr style="--c:#9A7B3F"><td class="no">③</td><td class="nm">출 19–40</td><td>시내 산</td><td>독수리 날개로 업어 온 백성에게 언약을 주시고, 제사장 나라와 거룩한 백성으로 세우십니다. 금송아지의 죄 뒤에 언약이 갱신되고 성막이 세워집니다.</td></tr>
+            <tr style="--c:#B0612F"><td class="no">④</td><td class="nm">민 10:11–14:45</td><td>하세롯 · 바란 광야 · 가데스 바네아</td><td>둘째 해 둘째 달 스무날 구름이 떠오르자 행진이 시작됩니다. 열두 정탐꾼의 보고 앞에서 백성의 마음이 녹고, 사십 년이 선고됩니다.</td></tr>
+            <tr style="--c:#8A3049"><td class="no">⑤</td><td class="nm">민 20–36 · 신 1–34</td><td>호르 산 · 아르논 · 모압 평지 · 느보</td><td>에돔을 돌아 동쪽으로 올라가 시혼과 옥을 치고, 발람의 저주가 축복으로 바뀌고, 느보에서 모세가 땅을 바라보고 잠듭니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>연대에 대하여</b> — 출애굽기 12:40의 사백삼십 년과 열왕기상 6:1의 사백팔십 년을 따라 계산하면 출애굽은 <b>주전 1446년 무렵</b>이 됩니다. 학자 가운데에는 주전 13세기설을 취하는 이도 있어 연대에 차이가 있습니다. 이 서고는 성경 안의 숫자를 따라 큰 흐름을 세우고, 확정되지 않은 지점은 그때마다 밝혔습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--oasis-d)">숫자로 본 노정</h3>
+      <div class="tblwrap">
+        <table class="gt">
+          <thead><tr><th style="width:8.6em">숫자</th><th style="width:9em">본문</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr><td class="no">430년</td><td class="ref">출 12:40</td><td>이스라엘 자손이 애굽에 거주한 세월. 그 날이 끝나는 그 날에 여호와의 군대가 나왔습니다.</td></tr>
+            <tr><td class="no">60만</td><td class="ref">출 12:37</td><td>라암셋을 떠난 보행하는 장정의 수. 유아와 여인과 노인은 이 수에 들지 않습니다.</td></tr>
+            <tr><td class="no">42곳</td><td class="ref">민 33:5–49</td><td>라암셋에서 모압 평지까지 진을 친 정거장. 홍해를 건넌 자리를 한 자리로 셉니다.</td></tr>
+            <tr><td class="no">40년</td><td class="ref">신 8:2</td><td>광야 길을 걷게 하신 기간. 낮추시고 시험하사 마음이 어떠한지 알려 하신 세월입니다.</td></tr>
+            <tr><td class="no">603,550</td><td class="ref">민 1:46</td><td>시내 광야에서 처음 계수한 이십 세 이상 장정. 이 세대가 광야에서 다 엎드러집니다.</td></tr>
+            <tr><td class="no">601,730</td><td class="ref">민 26:51</td><td>모압 평지에서 다시 계수한 장정. 숫자는 거의 같으나 사람은 다 바뀌었습니다.</td></tr>
+            <tr><td class="no">2명</td><td class="ref">민 14:30</td><td>가데스에서 올라간 열두 정탐꾼 가운데 그 땅에 들어간 이 — 여분네의 아들 갈렙과 눈의 아들 여호수아.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 여정 지도 ══════════ -->
+  <section class="sect" id="map">
+    <div class="sechead"><h2>여정 지도</h2><span class="tag">민 33장 노정</span>
+      <p class="lead">물색 표지를 누르면 그 자리의 사건과 구절이 열립니다. 위의 단계 단추로 한 마당만 남겨 볼 수 있고, <b>＋ −</b>로 확대하며, 지도를 끌어 옮길 수 있습니다. <b>⛶ 크게 보기</b>를 누르면 화면 가득 펼쳐집니다.</p>
+    </div>
+
+    <div class="mapcard" id="mapCard">
+      <div class="mapbar">
+        <div class="stages" role="group" aria-label="노정 단계 거르기">
+          <button type="button" class="on" data-seg="all">전체</button>
+          <button type="button" data-seg="s1"><span class="k" style="background:#0E5566"></span>① 애굽 → 시내 산</button>
+          <button type="button" data-seg="s2"><span class="k" style="background:#2C7F8E"></span>② 시내 산 → 가데스</button>
+          <button type="button" data-seg="s3"><span class="k" style="background:#9A7B3F"></span>③ 광야 38년</button>
+          <button type="button" data-seg="s4"><span class="k" style="background:#B0612F"></span>④ 에돔 우회 → 모압</button>
+          <button type="button" data-seg="s5"><span class="k" style="background:#8A3049"></span>⑤ 요단 도하</button>
+        </div>
+        <div class="zoombox" role="group" aria-label="지도 확대">
+          <button type="button" id="zOut" title="축소" aria-label="축소">−</button>
+          <span id="zLbl">100%</span>
+          <button type="button" id="zIn" title="확대" aria-label="확대">＋</button>
+          <button type="button" id="zReset" title="처음 크기" aria-label="처음 크기">⟲</button>
+          <button type="button" id="soloBtn" title="화면 가득 보기" aria-pressed="false">⛶ 크게 보기</button>
+          <button type="button" id="soloClose" title="닫기" aria-label="크게 보기 닫기">✕</button>
+        </div>
+      </div>
+      <div class="mapscroll" id="mapScroll">
+<svg id="exMap" class="mapsvg" viewBox="0 0 1000 780" role="img" aria-label="애굽 라암셋에서 요단 길갈까지 사십 년 노정 약도">
+  <title>출애굽 광야노정 약도</title>
+  <desc>애굽 고센의 라암셋에서 출발하여 숙곳과 에담과 비하히롯을 지나 홍해를 건너고, 시내 산에서 언약을 받은 뒤 가데스 바네아와 사십 년 광야 유랑을 지나 에돔을 돌아 모압 평지에 이르러 요단을 건너 길갈에 이르는 길을 그린 약도입니다.</desc>
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0E5566"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2C7F8E"/></marker>
+    <marker id="a4" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B0612F"/></marker>
+    <marker id="a5" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A3049"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8C3B2E"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="780" fill="#F4E8D2"/>
+
+  <!-- ── 바다 ── -->
+  <path class="sea" d="M0,0 H650 C640,60 628,120 596,178 C570,214 536,240 500,266 C462,294 430,314 396,332 C356,354 300,392 246,424 C196,450 120,468 0,486 Z"/>
+  <path class="sea2" d="M352,506 L384,506 C392,540 402,620 418,700 C424,730 430,760 436,780 L286,780 C294,740 302,690 310,640 C320,580 336,530 352,506 Z"/>
+  <path class="sea2" d="M548,472 L580,472 C584,540 590,640 596,720 C598,744 600,764 600,780 L520,780 C526,740 532,690 540,620 C546,560 546,510 548,472 Z"/>
+  <path class="sea2" d="M727,240 C737,252 745,274 744,300 C743,318 739,332 732,344 C725,333 720,314 719,294 C718,270 721,252 727,240 Z"/>
+  <ellipse class="sea2" cx="728" cy="112" rx="8" ry="12"/>
+
+  <!-- ── 강 ── -->
+  <path class="nile" d="M300,780 C288,720 276,650 266,590 C258,540 252,500 250,470 M250,470 C232,462 214,456 200,452 M250,470 C268,458 282,450 292,440"/>
+  <path class="nile" style="stroke-width:3.4" d="M719,54 C721,74 724,92 726,108 M726,126 C727,152 729,182 731,210 C732,222 732,230 733,240"/>
+
+  <!-- ── 해안선 ── -->
+  <path class="coast" d="M650,0 C640,60 628,120 596,178 C570,214 536,240 500,266 C462,294 430,314 396,332 C356,354 300,392 246,424 C196,450 120,468 0,486"/>
+
+  <!-- ── 산줄기 ── -->
+  <g class="ridge">
+    <path d="M430,700 l13,-22 l13,22 M452,712 l12,-20 l12,20 M414,686 l11,-19 l11,19"/>
+    <path d="M690,352 l12,-20 l12,20 M712,366 l11,-18 l11,18 M672,336 l10,-17 l10,17"/>
+    <path d="M776,264 l11,-18 l11,18 M796,252 l10,-16 l10,16"/>
+    <path d="M668,214 l11,-18 l11,18 M686,196 l10,-16 l10,16 M652,238 l9,-15 l9,15"/>
+    <path d="M672,74 l12,-20 l12,20 M694,60 l10,-16 l10,16"/>
+    <path d="M836,120 l12,-20 l12,20 M858,134 l11,-18 l11,18"/>
+    <path d="M508,404 l10,-16 l10,16 M528,392 l9,-15 l9,15"/>
+  </g>
+  <path class="desert" d="M640,330 C700,360 760,400 860,420 L980,470 L980,780 L620,780 C640,640 620,470 640,330 Z" opacity=".55"/>
+
+  <!-- ── 이름: 바다 ── -->
+  <text class="lbl water" x="196" y="160" text-anchor="middle">지 중 해</text>
+  <text class="lbl water" x="330" y="664" text-anchor="middle" transform="rotate(-72 330,664)">홍 해</text>
+  <text class="lbl water" x="562" y="640" text-anchor="middle" transform="rotate(-84 562,640)">홍 해</text>
+  <text class="lbl water" x="733" y="296" text-anchor="middle" transform="rotate(-88 733,296)" style="font-size:11px">사해</text>
+  <text class="lbl tiny" x="744" y="116" text-anchor="start">갈릴리 바다</text>
+  <text class="lbl tiny" x="238" y="596" text-anchor="middle" transform="rotate(-76 238,596)" style="fill:#4A7C86">나일 강</text>
+  <text class="lbl tiny" x="744" y="168" text-anchor="start" transform="rotate(84 744,168)" style="fill:#4A7C86">요단 강</text>
+
+  <!-- ── 이름: 땅과 지방 ── -->
+  <text class="lbl region" x="152" y="548" text-anchor="middle">애 굽</text>
+  <text class="lbl tiny" x="242" y="414" text-anchor="middle">고센</text>
+  <text class="lbl region" x="404" y="524" text-anchor="middle">수 르 광 야</text>
+  <text class="lbl region" x="470" y="726" text-anchor="middle">시 내 산 지</text>
+  <text class="lbl region" x="574" y="566" text-anchor="middle">바 란 광 야</text>
+  <text class="lbl region" x="600" y="396" text-anchor="middle">네 겝</text>
+  <text class="lbl region" x="696" y="404" text-anchor="middle">아 라 바</text>
+  <text class="lbl region" x="748" y="386" text-anchor="middle">세 일 산</text>
+  <text class="lbl region" x="806" y="262" text-anchor="middle">모 압</text>
+  <text class="lbl tiny" x="832" y="160" text-anchor="middle">암몬</text>
+  <text class="lbl tiny" x="878" y="112" text-anchor="middle">바산</text>
+  <text class="lbl tiny" x="798" y="184" text-anchor="middle">길르앗</text>
+  <text class="lbl region" x="646" y="236" text-anchor="middle">가 나 안</text>
+  <text class="lbl tiny" x="626" y="322" text-anchor="middle">블레셋</text>
+
+  <!-- ── 갈래 ① 애굽 → 시내 산 ── -->
+  <g data-seg="s1">
+    <path class="route s1" d="M282,448 L300,434 L334,444 L348,492" marker-mid="url(#a1)"/>
+    <path class="route s1 thin" d="M348,492 L372,522 L412,552" marker-end="url(#a1)"/>
+    <path class="route s1" d="M412,552 C424,564 428,576 428,576 L450,600 L478,650" marker-mid="url(#a1)" marker-end="url(#a1)"/>
+    <path class="route s1 thin" d="M478,650 L492,670" marker-end="url(#a1)"/>
+    <path class="route s1 thin" d="M412,552 C406,556 400,560 396,564" style="stroke-dasharray:4 4" marker-end="url(#a1)"/>
+    <path class="ford" d="M352,506 L382,528"/>
+    <text class="lbl tiny" x="366" y="546" text-anchor="middle" style="fill:#8C3B2E;font-weight:800">도하</text>
+  </g>
+
+  <!-- ── 갈래 ② 시내 산 → 가데스 ── -->
+  <g data-seg="s2">
+    <path class="route s2" d="M492,670 C500,656 506,644 508,638 C514,626 518,614 518,614 C522,580 530,520 534,456" marker-mid="url(#a2)" marker-end="url(#a2)"/>
+  </g>
+
+  <!-- ── 갈래 ③ 광야 38년 ── -->
+  <g data-seg="s3">
+    <path class="route s3" d="M518,614 C466,606 424,560 448,514 C470,472 528,478 544,514 C558,546 546,578 512,596 C500,602 504,606 544,592 C566,584 560,548 552,510" marker-end="url(#a2)"/>
+    <path class="route s3 thin" d="M552,510 L548,492" marker-end="url(#a2)"/>
+    <text class="lbl tiny" x="438" y="486" text-anchor="middle" style="fill:#8A6A2E;font-weight:800">38년 유랑</text>
+    <text class="lbl tiny" x="404" y="502" text-anchor="middle" style="fill:#8A6A2E">신 2:14</text>
+  </g>
+
+  <!-- ── 갈래 ④ 에돔 우회 → 모압 ── -->
+  <g data-seg="s4">
+    <path class="route s4" d="M534,456 C578,446 620,426 660,402 C682,388 698,372 706,356" marker-mid="url(#a4)" marker-end="url(#a4)"/>
+    <path class="route s4" d="M706,356 C726,360 744,352 756,340 C768,328 774,314 778,300 C782,286 780,270 778,256" marker-mid="url(#a4)" marker-end="url(#a4)"/>
+    <path class="route s4 thin" d="M778,256 C780,246 786,240 792,234 C800,228 810,220 818,206" marker-end="url(#a4)"/>
+    <path class="route s4" d="M818,206 C810,214 802,222 792,234 C782,242 772,236 762,218" marker-end="url(#a4)"/>
+    <text class="lbl tiny" x="676" y="374" text-anchor="middle" style="fill:#8C3B2E;font-weight:800">에돔이 길을 막음</text>
+    <text class="lbl tiny" x="676" y="390" text-anchor="middle" style="fill:#8C3B2E">민 20:18-21</text>
+  </g>
+
+  <!-- ── 갈래 ⑤ 요단 도하 → 길갈 ── -->
+  <g data-seg="s5">
+    <path class="route s5" d="M762,218 C750,214 742,213 736,214" marker-end="url(#a5)"/>
+    <path class="route s5 thin" d="M736,214 C738,210 740,208 743,206" marker-end="url(#a5)"/>
+    <path class="ford" d="M729,206 L739,222" style="stroke:#8A3049"/>
+  </g>
+
+  <!-- ── 시혼 · 옥 정복 (전쟁 길) ── -->
+  <g data-seg="s4">
+    <path class="route war" d="M762,218 C784,210 802,202 818,192" marker-end="url(#aw)"/>
+    <path class="route war" d="M818,192 C828,174 836,158 846,142" marker-end="url(#aw)"/>
+    <text class="lbl tiny" x="856" y="170" text-anchor="middle" style="fill:#8C3B2E">시혼 · 옥</text>
+  </g>
+
+  <!-- ── 도시 이름 ── -->
+  <text class="lbl city" x="404" y="562" text-anchor="end" style="font-size:11px">마라</text>
+  <text class="lbl city" x="438" y="586" text-anchor="start" style="font-size:11px">엘림</text>
+  <text class="lbl city" x="388" y="556" text-anchor="end" style="font-size:10.5px">홍해 가</text>
+  <text class="lbl city" x="444" y="620" text-anchor="end" style="font-size:11px">신 광야</text>
+  <text class="lbl city" x="494" y="658" text-anchor="start" style="font-size:11px">르비딤</text>
+  <text class="lbl city" x="660" y="312" text-anchor="middle">헤브론</text>
+  <text class="lbl city" x="701" y="290" text-anchor="start">예루살렘</text>
+  <text class="lbl city" x="686" y="266" text-anchor="end">기브온</text>
+  <text class="lbl city" x="700" y="248" text-anchor="start">아이</text>
+  <text class="lbl city" x="684" y="250" text-anchor="end">벧엘</text>
+  <text class="lbl city" x="706" y="182" text-anchor="middle">세겜</text>
+  <text class="lbl city" x="714" y="216" text-anchor="end">실로</text>
+  <text class="lbl city" x="696" y="156" text-anchor="end">므깃도</text>
+  <text class="lbl city" x="716" y="170" text-anchor="start">다볼 산</text>
+  <text class="lbl city" x="712" y="72" text-anchor="end">하솔</text>
+  <text class="lbl city" x="736" y="54" text-anchor="start">단</text>
+  <text class="lbl city" x="638" y="350" text-anchor="end">가사</text>
+  <text class="lbl city" x="656" y="334" text-anchor="end">라기스</text>
+  <text class="lbl city" x="660" y="374" text-anchor="end">브엘세바</text>
+  <text class="lbl city" x="842" y="196" text-anchor="start">헤스본</text>
+  <text class="lbl city" x="838" y="146" text-anchor="start">에드레이</text>
+  <text class="lbl city" x="742" y="232" text-anchor="end">여리고</text>
+  <text class="lbl city" x="758" y="198" text-anchor="middle">느보 산</text>
+
+  <!-- ── 표지 ① 애굽 → 시내 산 ── -->
+  <g class="pin s1" data-seg="s1" data-key="rameses" transform="translate(282,448)" role="button" tabindex="0" aria-label="1번 정거장 라암셋"><title>1 · 라암셋</title><circle class="halo" r="19"/><circle class="pt" r="11"/><text class="pn">1</text></g>
+  <g class="pin s1" data-seg="s1" data-key="succoth" transform="translate(300,434)" role="button" tabindex="0" aria-label="2번 정거장 숙곳"><title>2 · 숙곳</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">2</text></g>
+  <g class="pin s1" data-seg="s1" data-key="etham" transform="translate(334,444)" role="button" tabindex="0" aria-label="3번 정거장 에담"><title>3 · 에담</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">3</text></g>
+  <g class="pin s1" data-seg="s1" data-key="pi" transform="translate(348,492)" role="button" tabindex="0" aria-label="4번 정거장 비하히롯"><title>4 · 비하히롯</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">4</text></g>
+  <g class="pin s1" data-seg="s1" data-key="sea" transform="translate(372,522)" role="button" tabindex="0" aria-label="홍해 도하"><title>홍해 도하</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn" style="font-size:11px">≈</text></g>
+  <g class="pin s1" data-seg="s1" data-key="marah" transform="translate(412,552)" role="button" tabindex="0" aria-label="5번 정거장 마라"><title>5 · 마라</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">5</text></g>
+  <g class="pin s1" data-seg="s1" data-key="elim" transform="translate(428,576)" role="button" tabindex="0" aria-label="6번 정거장 엘림"><title>6 · 엘림</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">6</text></g>
+  <g class="pin s1" data-seg="s1" data-key="honghae" transform="translate(396,564)" role="button" tabindex="0" aria-label="7번 정거장 홍해 가"><title>7 · 홍해 가</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn" style="font-size:10px">7</text></g>
+  <g class="pin s1" data-seg="s1" data-key="sin" transform="translate(450,600)" role="button" tabindex="0" aria-label="8번 정거장 신 광야"><title>8 · 신 광야</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">8</text></g>
+  <g class="pin s1" data-seg="s1" data-key="rephidim" transform="translate(478,650)" role="button" tabindex="0" aria-label="11번 정거장 르비딤"><title>11 · 르비딤</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">11</text></g>
+  <g class="pin s1" data-seg="s1" data-key="sinai" transform="translate(492,670)" role="button" tabindex="0" aria-label="12번 정거장 시내 광야"><title>12 · 시내 광야</title><circle class="halo" r="20"/><circle class="pt" r="12"/><text class="pn">12</text></g>
+  <circle cx="461" cy="622" r="3.4" fill="#0E5566" opacity=".7" data-seg="s1"/>
+  <circle cx="469" cy="636" r="3.4" fill="#0E5566" opacity=".7" data-seg="s1"/>
+
+  <!-- ── 표지 ② 시내 산 → 가데스 ── -->
+  <g class="pin s2" data-seg="s2" data-key="kibroth" transform="translate(508,638)" role="button" tabindex="0" aria-label="13번 정거장 기브롯 핫다아와"><title>13 · 기브롯 핫다아와</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">13</text></g>
+  <g class="pin s2" data-seg="s2" data-key="hazeroth" transform="translate(518,614)" role="button" tabindex="0" aria-label="14번 정거장 하세롯"><title>14 · 하세롯</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">14</text></g>
+  <g class="pin s2" data-seg="s2" data-key="kadesh" transform="translate(534,456)" role="button" tabindex="0" aria-label="33번 정거장 가데스"><title>33 · 가데스</title><circle class="halo" r="21"/><circle class="pt" r="13"/><text class="pn">33</text></g>
+
+  <!-- ── 표지 ③ 광야 38년 ── -->
+  <g class="pin s3" data-seg="s3" data-key="ezion" transform="translate(552,492)" role="button" tabindex="0" aria-label="32번 정거장 에시온 게벨"><title>32 · 에시온 게벨</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">32</text></g>
+  <g data-seg="s3" opacity=".55"><circle cx="470" cy="540" r="3" fill="#9A7B3F"/><circle cx="500" cy="556" r="3" fill="#9A7B3F"/><circle cx="516" cy="528" r="3" fill="#9A7B3F"/><text class="lbl tiny" x="462" y="600" text-anchor="start" style="fill:#8A6A2E">15–31 정거장 · 자리 미확인</text></g>
+
+  <!-- ── 표지 ④ 에돔 우회 → 모압 ── -->
+  <g class="pin s4" data-seg="s4" data-key="hor" transform="translate(706,356)" role="button" tabindex="0" aria-label="34번 정거장 호르 산"><title>34 · 호르 산</title><circle class="halo" r="19"/><circle class="pt" r="11"/><text class="pn">34</text></g>
+  <g class="pin s4" data-seg="s4" data-key="zalmonah" transform="translate(762,340)" role="button" tabindex="0" aria-label="35번 정거장 살몬나"><title>35 · 살몬나</title><circle class="halo" r="16"/><circle class="pt" r="9"/><text class="pn" style="font-size:10px">35</text></g>
+  <g class="pin s4" data-seg="s4" data-key="punon" transform="translate(778,306)" role="button" tabindex="0" aria-label="36번 정거장 부논"><title>36 · 부논</title><circle class="halo" r="16"/><circle class="pt" r="9"/><text class="pn" style="font-size:10px">36</text></g>
+  <g class="pin s4" data-seg="s4" data-key="oboth" transform="translate(782,274)" role="button" tabindex="0" aria-label="37번 정거장 오봇"><title>37 · 오봇</title><circle class="halo" r="16"/><circle class="pt" r="9"/><text class="pn" style="font-size:10px">37</text></g>
+  <g class="pin s4" data-seg="s4" data-key="iye" transform="translate(776,250)" role="button" tabindex="0" aria-label="38번 정거장 이예 아바림"><title>38 · 이예 아바림</title><circle class="halo" r="16"/><circle class="pt" r="9"/><text class="pn" style="font-size:10px">38</text></g>
+  <g class="pin s4" data-seg="s4" data-key="dibon" transform="translate(806,222)" role="button" tabindex="0" aria-label="39번 정거장 디본 갓"><title>39 · 디본 갓</title><circle class="halo" r="16"/><circle class="pt" r="9"/><text class="pn" style="font-size:10px">39</text></g>
+  <g class="pin s4" data-seg="s4" data-key="almon" transform="translate(792,236)" role="button" tabindex="0" aria-label="40번 정거장 알몬 디블라다임"><title>40 · 알몬 디블라다임</title><circle class="halo" r="16"/><circle class="pt" r="9"/><text class="pn" style="font-size:10px">40</text></g>
+  <g class="pin s4" data-seg="s4" data-key="abarim" transform="translate(776,204)" role="button" tabindex="0" aria-label="41번 정거장 아바림 산 앞 평지"><title>41 · 아바림 산 앞 평지</title><circle class="halo" r="16"/><circle class="pt" r="9"/><text class="pn" style="font-size:10px">41</text></g>
+
+  <!-- ── 표지 ⑤ 요단 도하 → 길갈 ── -->
+  <g class="pin s5" data-seg="s5" data-key="shittim" transform="translate(762,218)" role="button" tabindex="0" aria-label="42번 정거장 모압 평지 싯딤"><title>42 · 모압 평지 · 싯딤</title><circle class="halo" r="21"/><circle class="pt" r="13"/><text class="pn">42</text></g>
+  <g class="pin s5" data-seg="s5" data-key="nebo" transform="translate(752,204)" role="button" tabindex="0" aria-label="느보 산"><title>느보 산</title><circle class="halo" r="17"/><circle class="pt" r="9.5" style="fill:#7A5A20"/><text class="pn" style="font-size:10px">▲</text></g>
+  <g class="pin s5" data-seg="s5" data-key="gilgal" transform="translate(743,206)" role="button" tabindex="0" aria-label="길갈 진영"><title>길갈</title><circle class="halo" r="17"/><circle class="pt" r="9.5" style="fill:#8A3049"/><text class="pn" style="font-size:9px">길</text></g>
+  <g class="pin s5" data-seg="s5" data-key="jericho" transform="translate(714,228)" role="button" tabindex="0" aria-label="여리고"><title>여리고</title><circle class="halo" r="17"/><circle class="pt" r="9.5" style="fill:#8A3049"/><text class="pn" style="font-size:9px">여</text></g>
+</svg>
+      </div>
+      <div class="mapfoot">
+        <span class="lgt"><i style="border-color:#0E5566"></i>① 애굽 → 시내 산</span>
+        <span class="lgt"><i style="border-color:#2C7F8E"></i>② 시내 산 → 가데스</span>
+        <span class="lgt"><i class="dash" style="border-color:#9A7B3F"></i>③ 38년 유랑</span>
+        <span class="lgt"><i style="border-color:#B0612F"></i>④ 에돔 우회</span>
+        <span class="lgt"><i style="border-color:#8A3049"></i>⑤ 요단 도하</span>
+        <span class="lgt"><i class="dash" style="border-color:#8C3B2E"></i>시혼·옥 정복</span>
+        <span class="tip">물색 표지를 누르면 그 자리가 열립니다</span>
+      </div>
+    </div>
+    <p class="note">지도는 성경 본문과 교회가 전하여 온 자리를 따라 그린 <b>약도</b>입니다. 홍해를 건넌 자리와 시내 산의 자리, 15~31번 정거장의 위치는 학자마다 견해가 갈리므로 단정하지 않았습니다. 물색 표지의 번호는 민수기 33장의 정거장 번호와 같습니다.</p>
+  </section>
+
+<script>
+/* 지도 표지 — 자리마다의 사건과 구절 */
+window.EXMAP = {
+  rameses:{b:'정거장 1',t:'라암셋 (라암세스)',r:'출 12:37 · 민 33:3,5',h:'<p>이스라엘 자손이 바로를 위하여 국고성 <b>비돔과 라암셋</b>을 건축하던 땅입니다(출 1:11). 고센 땅의 중심에 있던 이 성읍에서, 유월절 어린 양의 피를 문설주에 바른 그 이튿날 밤에 백성이 나왔습니다.</p><p>민수기 33장은 이곳을 노정의 첫 자리로 세웁니다. “그들이 첫째 달 열다섯째 날에 라암셋을 떠났으니 곧 유월절 다음 날이라 이스라엘 자손이 애굽 모든 사람의 목전에서 큰 권능으로 나왔으니”(민 33:3).</p><div class="qbox">이스라엘 자손이 라암셋을 떠나서 숙곳에 이르니 유아 외에 보행하는 장정이 육십만 가량이요<cite>출애굽기 12:37</cite></div>'},
+  succoth:{b:'정거장 2',t:'숙곳',r:'출 12:37 · 출 13:20 · 민 33:5',h:'<p>라암셋을 떠난 첫 진영입니다. 이름은 ‘움막·가축 우리’를 뜻하며, 애굽 동쪽 변경의 초소가 있던 자리로 봅니다. 사백삼십 년 만에 처음으로 애굽 땅 밖에서 장막을 친 밤이었습니다.</p><p>여기서 하나님은 백성을 블레셋 길로 인도하지 않으시고 <b>홍해의 광야 길로 돌리셨습니다</b>. 전쟁을 보면 마음을 돌이켜 애굽으로 돌아갈까 하심이었습니다(출 13:17-18).</p><div class="qbox">여호와께서 그들 앞에서 가시며 낮에는 구름 기둥으로 그들의 길을 인도하시고 밤에는 불 기둥을 그들에게 비추사 낮이나 밤이나 진행하게 하시니<cite>출애굽기 13:21</cite></div>'},
+  etham:{b:'정거장 3',t:'에담 (광야 끝)',r:'출 13:20 · 민 33:6-8',h:'<p>광야의 끝, 사막이 시작되는 자리입니다. 하나님은 이곳에서 백성에게 <b>돌이키라</b> 명하시고 바다와 믿돌 사이 비하히롯 앞에 장막을 치게 하셨습니다(출 14:2).</p><p>가장 가까운 길에서 가장 먼 길로 들어선 이유를 성경은 밝힙니다 — “바로가 말하기를 이스라엘 자손이 그 땅에서 헤매어 광야에 갇혔도다”(출 14:3). 하나님은 바로의 마음을 완악하게 하여 애굽이 여호와를 알게 하시려 하셨습니다(출 14:4).</p><div class="qbox">곧 위에서부터 흘러내리던 물이 그쳐서 사르단에 가까운 매우 멀리 있는 아담 성읍 변두리에 일어나 한 곳에 쌓이고<cite>여호수아 3:16</cite></div>'},
+  pi:{b:'정거장 4',t:'비하히롯 (바알스본 맞은편)',r:'출 14:2,9 · 민 33:7',h:'<p>“바다와 믹돌 사이의 비하히롯 앞 곧 바알스본 맞은편 바닷가” — 앞에는 바다, 뒤에는 바로의 병거 육백 대가 따라붙은 막다른 자리였습니다.</p><p>백성이 두려워 모세를 원망할 때, 모세는 “너희는 두려워하지 말고 가만히 서서 여호와께서 오늘 너희를 위하여 행하시는 구원을 보라” 하였습니다. 이 명령은 이스라엘의 싸움을 금하고 여호와의 싸움을 보라는 말씀이었습니다.</p><div class="qbox">여호와께서 너희를 위하여 싸우시리니 너희는 가만히 있을지니라<cite>출애굽기 14:14</cite></div>'},
+  sea:{b:'정거장 5',t:'홍해를 마른 땅으로',r:'출 14:21-31 · 시 78:13 · 고전 10:1-2',h:'<p>모세가 바다 위로 손을 내밀매 여호와께서 <b>큰 동풍</b>으로 밤새도록 바닷물을 물러가게 하시니 물이 갈라져 바다가 마른 땅이 되었고, 물은 백성의 좌우에 벽이 되었습니다.</p><p>애굽의 병거가 그 뒤를 따라 들어왔을 때 하나님이 그들의 병거 바퀴를 벗기시니 그들이 「이스라엘을 피해 도망하자 여호와가 그들을 위하여 싸운다」 하였고, 물이 돌아와 바로의 온 군대가 하나도 남지 아니하였습니다. 이스라엘이 여호와를 경외하며 여호와와 그 종 모세를 믿은 자리가 이곳입니다.</p><div class="qbox">모세가 바다 위로 손을 내밀매 여호와께서 큰 동풍이 밤새도록 바닷물을 물러가게 하시니 물이 갈라져 바다가 마른 땅이 된지라<cite>출애굽기 14:21</cite></div>'},
+  marah:{b:'정거장 5',t:'마라 — 쓴 물이 달아지다',r:'출 15:23-26',h:'<p>삼 일 길을 걸어 들어선 마라의 물은 써서 마시지 못하였습니다. 백성이 모세에게 원망하매 모세가 여호와께 부르짖었고, 여호와께서 그에게 <b>한 나무</b>를 가리키시니 그것을 물에 던지니 물이 달게 되었습니다.</p><p>그 자리에서 여호와께서는 법도와 율례를 정하시고 백성을 시험하셨습니다. 치료하시는 하나님께서 쓴 것을 달게 바꾸시는 분이심을 보이셨습니다.</p><div class="qbox">가라사대 … 내가 애굽 사람에게 내린 모든 질병 중 하나도 너희에게 내리지 아니하리니 나는 너희를 치료하는 여호와임이라<cite>출애굽기 15:26</cite></div>'},
+  elim:{b:'정거장 6',t:'엘림 — 샘 열둘과 종려 일흔',r:'출 15:27 · 민 33:9',h:'<p>마라의 쓴 물 뒤에 하나님이 이끄신 자리는 <b>물 샘 열둘과 종려나무 일흔 그루</b>가 있는 엘림이었습니다. 백성이 그 물 곁에 장막을 쳤습니다.</p><p>심판 뒤에 이어지는 안식입니다. 광야의 길이 꼭 쓴 물로만 이루어지지 않는다는 것을 성경은 진영의 자리로 보여 줍니다.</p><div class="qbox">그들이 엘림에 이르니 거기에 물 샘 열둘과 종려나무 일흔 그루가 있는지라 거기서 그들이 그 물 곁에 장막을 치니라<cite>출애굽기 15:27</cite></div>'},
+  honghae:{b:'정거장 7',t:'홍해 가',r:'민 33:10 · 출 15:22',h:'<p>엘림에서 떠나 다시 홍해 가에 진을 쳤습니다. 마라와 엘림을 지나며 백성은 사흘 길을 걸어 광야로 들어섰고, 이 자리에서 다시 바다를 곁에 두었습니다.</p><p>민수기 33장의 정거장 목록은 이렇게 바다 가와 광야 안쪽을 오가는 자리들을 함께 적어 둡니다. 노정은 곧장 뻗은 직선이 아니라, 물과 풀을 따라 구부러지고 되돌아온 길이었습니다.</p><div class="qbox">그러므로 하나님이 홍해의 광야 길로 돌려 백성을 인도하시매 이스라엘 자손이 애굽 땅에서 대열을 지어 나올 때에<cite>출애굽기 13:18</cite></div>'},
+  sin:{b:'정거장 8',t:'신 광야 — 만나와 메추라기',r:'출 16:1-36',h:'<p>엘림을 떠난 뒤 둘째 달 십오일에 이른 곳입니다. 양식이 떨어지자 백성은 “애굽 땅에서 고기 가마 곁에 앉아 있던 때”를 그리워하며 원망하였습니다.</p><p>여호와께서는 하늘에서 양식을 비 같이 내리시고, 저녁에는 메추라기를 덮이게 하셨습니다. 만나는 이슬이 마른 뒤 광야 지면에 내린 가루였고, 거두는 분량은 사람마다 한 오멜이었습니다. 안식일 전날에는 두 배를 거두게 하여 안식을 가르치셨습니다.</p><div class="qbox">이스라엘 족속이 그 이름을 만나라 하였으며 깟씨 같이 희고 맛은 꿀 섞은 과자 같았더라<cite>출애굽기 16:31</cite></div>'},
+  rephidim:{b:'정거장 11',t:'르비딤 — 반석의 물과 아말렉',r:'출 17:1-16',h:'<p>신 광야에서 노정대로 행하여 이른 곳에 마실 물이 없었습니다. 백성이 모세와 다투며 “우리가 어찌하여 애굽에서 인도해 내어 목말라 죽게 하느냐” 하였습니다.</p><p>여호와께서는 호렙 산 반석 위에 서시고 모세에게 그 반석을 치라 하셨습니다. 그 반석에서 물이 나와 백성이 마셨고, 모세는 그 이름을 <b>맛사</b>(시험)와 <b>므리바</b>(다툼)라 하였습니다. 이어 아말렉이 와서 싸웠고, 모세가 손을 들면 이기고 내리면 지는 전쟁 가운데 아론과 훌이 그의 손을 붙들었습니다.</p><div class="qbox">내가 호렙 산에 있는 그 반석 위 거기서 네 앞에 서리니 너는 그 반석을 치라 그것에서 물이 나오리니 백성이 마시리라<cite>출애굽기 17:6</cite></div>'},
+  sinai:{b:'정거장 12',t:'시내 산 — 언약과 성막',r:'출 19–24 · 출 32–34 · 출 40',h:'<p>애굽을 떠난 지 삼 개월이 되던 날 이른 곳입니다. 여호와께서 산에서 모세를 부르시고 이렇게 선포하셨습니다 — “내가 애굽 사람에게 어떻게 행하였음과 내가 어떻게 독수리 날개로 너희를 업어 내게로 인도하였음을 너희가 보았느니라.”</p><p>십계명이 주어지고, 언약서를 낭독할 때 백성이 “여호와의 모든 말씀을 우리가 준행하리이다” 응답하고, 모세가 그 피를 백성에게 뿌리며 “이는 여호와께서 이 모든 말씀에 대하여 너희와 세우신 언약의 피니라” 하였습니다. 그 뒤 금송아지의 죄와 언약 갱신과 성막 완성이 이 산 아래에서 있었습니다.</p><div class="qbox">세계가 다 내게 속하였나니 너희가 내 말을 잘 듣고 내 언약을 지키면 너희는 모든 민족 중에서 내 소유가 되겠고 너희가 내게 대하여 제사장 나라가 되며 거룩한 백성이 되리라<cite>출애굽기 19:5-6</cite></div>'},
+  kibroth:{b:'정거장 13',t:'기브롯 핫다아와 — 탐욕의 무덤',r:'민 11:4-35',h:'<p>이름은 <b>‘탐욕의 무덤’</b>입니다. 섞여 사는 무리가 탐욕을 품고 “누가 우리에게 고기를 주어 먹게 하랴” 울자, 이스라엘 자손도 다시 울며 애굽의 생선과 오이와 참외와 부추와 파와 마늘을 그리워하였습니다.</p><p>모세가 “이 백성은 육백 명의 보병이라” 하며 그 고기를 어찌하겠느냐 할 때 여호와께서는 “여호와의 손이 짧으냐” 하시고 바람으로 바다에서 메추라기를 몰아오셨습니다. 그러나 고기가 아직 이 사이에 있어 씹히기 전에 큰 재앙이 임하였고, 욕심을 낸 백성이 그곳에 장사되었습니다.</p><div class="qbox">여호와께서 모세에게 이르시되 여호와의 손이 짧으냐 네가 이제 내 말이 네게 응하는 여부를 보리라<cite>민수기 11:23</cite></div>'},
+  hazeroth:{b:'정거장 14',t:'하세롯 — 미리암의 나병',r:'민 12:1-16 · 민 33:17',h:'<p>모세가 구스 여자를 취한 일로 미리암과 아론이 모세를 비방하였습니다. 그들은 “여호와께서 모세와만 말씀하셨느냐 우리와도 말씀하지 아니하셨느냐” 하였습니다.</p><p>여호와께서 구름 기둥 가운데서 내려오셔서 “내 종 모세와는 그렇지 아니하니 그는 내 온 집에 충성함이라” 하시고, 미리암은 나병에 걸려 눈과 같아졌습니다. 모세의 기도로 칠 일 만에 고침을 받았으나, 그 칠 일 동안 진영은 행진하지 못하였습니다.</p><div class="qbox">구름이 장막 위에서 떠나갔고 미리암은 나병에 걸려 눈과 같더라<cite>민수기 12:10</cite></div>'},
+  ezion:{b:'정거장 32',t:'에시온 게벨',r:'민 33:35-36 · 신 2:8',h:'<p>홍해 길, 엘랏 곁에 있던 자리입니다. 민수기 33장은 이곳을 지나 신 광야 곧 <b>가데스</b>에 진을 쳤다고 적습니다. 신명기는 세일 산에 거주하는 에서의 자손을 떠나 아라바를 지나며 엘랏과 에시온 게벨 곁으로 지나 행진하였다고 회고합니다.</p><p>이 자리에서 백성은 에돔을 향하여 올라가기를 청하였으나 에돔이 길을 내주지 아니하였으므로, 이스라엘은 돌이켜 모압 광야 길로 지나가야 했습니다(민 20:20-21).</p><div class="qbox">우리가 세일 산에 거주하는 우리 동족 에서의 자손을 떠나서 아라바를 지나며 엘랏과 에시온 게벨 곁으로 지나 행진하고 돌이켜 모압 광야 길로 지날 때에<cite>신명기 2:8</cite></div>'},
+  kadesh:{b:'정거장 33',t:'가데스 바네아 — 열두 정탐꾼과 사십 년',r:'민 13–14 · 민 20:1 · 신 1:19-46',h:'<p>가나안 땅 문턱에 있는 자리입니다. 열두 지파의 지휘관이 정탐꾼으로 올라가 사십 일을 다니고 돌아와, “그 땅에 젖과 꿀이 흐르는데 이것은 그 땅의 과일”이라 하면서도 “그 땅 거주민은 강하고 성읍은 견고하고 심히 크며 아낙 자손을 보았다” 하였습니다.</p><p>갈렙이 “우리가 곧 올라가서 그 땅을 취하자 능히 이기리라” 하였으나 온 회중이 밤새도록 통곡하며 지휘관을 세워 애굽으로 돌아가자 하였습니다. 그 밤에 사십 년이 선고되었고, 이십 세 이상 계수된 자는 여호수아와 갈렙 외에 그 땅을 보지 못하게 되었습니다.</p><div class="qbox">너희의 자녀들은 너희 반역한 죄를 지고 너희의 시체가 광야에서 소멸되기까지 사십 년을 광야에서 방황하는 자가 되리라<cite>민수기 14:33</cite></div>'},
+  hor:{b:'정거장 34',t:'호르 산 — 아론이 잠들다',r:'민 20:22-29 · 민 33:38',h:'<p>가데스에서 떠나 에돔 땅 경계에 이른 산입니다. 여호와께서 모세에게 아론과 그의 아들 엘르아살을 데리고 산에 올라가라 하시고, 아론의 옷을 벗겨 엘르아살에게 입히게 하셨습니다.</p><p>아론이 그 산 꼭대기에서 죽으매 온 족속이 삼십 일 동안 애곡하였습니다. 애굽을 나온 지 사십 년째 오월 초하루, 므리바 물에서 여호와의 말을 거역한 까닭이었습니다.</p><div class="qbox">아론은 그 조상들에게로 돌아가고 내가 이스라엘 자손에게 준 땅에는 들어가지 못하리니 이는 너희가 므리바 물에서 내 말을 거역한 까닭이니라<cite>민수기 20:24</cite></div>'},
+  zalmonah:{b:'정거장 35',t:'살몬나',r:'민 33:41-42',h:'<p>호르 산에서 떠나 이른 진영입니다. 위치는 확정되지 않았으나, 에돔 땅 동쪽 경계를 따라 북으로 올라가는 길 위에 놓인 자리로 봅니다.</p><p>이 대목의 정거장들은 이름만 남아 있고 자리는 전하여 오지 않았습니다. 성경이 중요하게 여긴 것은 진영의 좌표가 아니라, 구름이 떠오를 때마다 행진하고 머물 때 머문 그 순종이었습니다.</p><div class="qbox">구름이 성막 위에서 떠오를 때에는 이스라엘 자손이 그 모든 행진하는 길에 앞으로 나아갔고<cite>출애굽기 40:36</cite></div>'},
+  punon:{b:'정거장 36',t:'부논',r:'민 33:42-43',h:'<p>살몬나에서 떠나 이른 곳입니다. 이 지역은 후에 에돔의 구리 광산 지대로 알려졌고, 이스라엘 백성은 그 땅을 지나며 에돔과 싸우지 말라는 명령을 지켰습니다.</p><p>여호와께서는 에서의 자손이 사는 세일 산을 지나갈 때 “그들을 두려워하리니 스스로 깊이 삼가고 그들과 다투지 말라” 하셨습니다. 그 땅을 발바닥으로 밟는 것도 허락되지 않았습니다(신 2:4-5).</p><div class="qbox">너는 또 백성에게 명령하여 이르기를 너희는 세일에 거주하는 너희 동족 에서의 자손이 사는 지역으로 지날진대 그들이 너희를 두려워하리니 너희는 스스로 깊이 삼가고<cite>신명기 2:4</cite></div>'},
+  oboth:{b:'정거장 37',t:'오봇',r:'민 33:43-44',h:'<p>부논을 떠나 이른 진영입니다. 모압 경계 가까이에 있던 자리로 봅니다. 이 길은 아르논 강을 넘기 전, 모압 땅을 빌려 지나가는 길이었습니다.</p><p>모세는 모압 왕에게 “우리가 당신의 땅을 지나가되 밭에든지 포도원에든지 들어가지 아니하며 우물물도 마시지 아니하고 왕의 큰길로만 지나가리이다” 청하였습니다(민 21:22).</p><div class="qbox">이스라엘이 아모리 왕 시혼에게 사신을 보내어 이르되 우리에게 당신의 땅을 지나가게 하소서<cite>민수기 21:21</cite></div>'},
+  iye:{b:'정거장 38',t:'이예 아바림 (아바림의 언덕)',r:'민 21:11 · 민 33:44',h:'<p>모압 동편 광야에서 해 뜨는 쪽 산지에 자리한 진영입니다. 이름은 ‘아바림의 무더기’, 곧 언덕 지대를 뜻합니다. 여기서부터 백성은 요단 건너편 가나안을 바라보게 됩니다.</p><p>이 언덕 지대의 끝이 느보 산과 비스가 산입니다. 모세가 마지막에 올라가 약속의 땅을 바라본 자리가 이 산줄기 위에 있습니다.</p><div class="qbox">여호와께서 모세에게 이르시되 너는 이 아바림 산에 올라가서 내가 이스라엘 자손에게 준 땅을 바라보라<cite>민수기 27:12</cite></div>'},
+  dibon:{b:'정거장 39',t:'디본 갓',r:'민 33:45 · 민 21:30',h:'<p>모압 땅의 디본에 진을 친 자리입니다. 이스라엘이 아모리 왕 시혼을 치고 헤스본과 그 모든 성읍을 빼앗은 뒤, 이 지방은 르우벤과 갓 지파의 기업 안에 들었습니다.</p><p>디본은 후에 모세의 노래와 여호수아의 정복 기록에도 이름을 남깁니다. 이 진영은 백성이 처음으로 요단 동편의 성읍들에 들어가 머문 자리였습니다.</p><div class="qbox">이스라엘이 이같이 그 모든 성읍을 빼앗고 그 아모리인의 모든 성읍 헤스본과 그 모든 촌락에 거주하였으니<cite>민수기 21:25</cite></div>'},
+  almon:{b:'정거장 40',t:'알몬 디블라다임',r:'민 33:46-47',h:'<p>디본 갓에서 떠나 이른 진영입니다. 이름은 ‘두 무화과 떡의 자리’로 풀이되며, 모압 땅의 한 성읍에 붙은 이름입니다.</p><p>이 자리 다음에 아바림 산 앞 평지가 나오고, 곧 여리고 맞은편 요단 강 가 모압 평지에 이릅니다. 사십 년 노정의 마지막 진영들이 이어지는 대목입니다.</p><div class="qbox">아바림 산을 떠나 여리고 맞은편 요단 강 가 모압 평지에 진을 쳤으니<cite>민수기 33:48</cite></div>'},
+  abarim:{b:'정거장 41',t:'아바림 산 앞 평지',r:'민 33:47-48',h:'<p>모압 평지에 닿기 직전의 진영입니다. 느보 산이 이 언덕 지대에 속하므로, 백성은 이곳에서부터 약속의 땅과 요단 강을 눈앞에 두게 됩니다.</p><p>여호와께서는 이 지방에서 모세에게 “너는 이 아바림 산에 올라가서 내가 이스라엘 자손에게 준 땅을 바라보라 본 후에는 … 너도 조상에게로 돌아가리니” 말씀하셨습니다(민 27:12-13).</p><div class="qbox">이는 신 광야에서 회중이 분쟁할 때에 너희가 내 명령을 거역하고 그 물 가에서 내 거룩함을 그들의 목전에 나타내지 아니하였음이니라<cite>민수기 27:14</cite></div>'},
+  shittim:{b:'정거장 42',t:'모압 평지 · 싯딤 (아벨싯딤)',r:'민 22–25 · 민 31 · 민 33:49 · 수 2–3',h:'<p>요단 강 가 모압 평지의 진영이 벧여시못에서부터 아벨싯딤에 이르렀습니다. 사십 년 노정의 마지막 자리입니다.</p><p>이곳에서 모압 왕 발락이 발람을 불러 이스라엘을 저주하게 하였으나, 하나님은 그 저주를 축복으로 바꾸시고 “한 별이 야곱에게서 나오며 한 규가 이스라엘에게서 일어나리라” 예언하게 하셨습니다. 그러나 백성이 모압 여자들과 음행하고 바알브올에 가담하여 염병으로 이만 사천 명이 죽었고, 여호와께서는 미디안을 치게 하셨습니다. 여호수아는 이곳에서 두 정탐꾼을 여리고로 보냈습니다.</p><div class="qbox">이스라엘이 싯딤에 머물러 있더니 그 백성이 모압 여자들과 음행하기를 시작하니라<cite>민수기 25:1</cite></div>'},
+  nebo:{b:'마지막 자리',t:'느보 산 — 모세가 땅을 바라보다',r:'신 32:48-52 · 신 34:1-8',h:'<p>모세가 모압 평지에서 느보 산에 올라가 여리고 맞은편 비스가 산꼭대기에 이르매, 여호와께서 길르앗 온 땅을 단까지, 납달리와 에브라임과 므낫세의 온 땅과 유다의 온 땅을 서쪽 바다까지 보이셨습니다.</p><p>“이는 내가 아브라함과 이삭과 야곱에게 맹세하여 그의 후손에게 주리라 한 땅이라 내가 네 눈으로 보게 하였거니와 너는 그리로 건너가지 못하리라” — 여호와의 종 모세는 그 말씀대로 모압 땅에서 죽어 골짜기에 장사되었고, 그의 묻힌 곳을 아는 자가 오늘까지 없습니다. 그의 나이 백이십 세였으나 눈이 흐리지 아니하였고 기력이 쇠하지 아니하였습니다.</p><div class="qbox">여호와께서 그에게 이르시되 이는 내가 아브라함과 이삭과 야곱에게 맹세하여 그의 후손에게 주리라 한 땅이라 내가 네 눈으로 보게 하였거니와 너는 그리로 건너가지 못하리라<cite>신명기 34:4</cite></div>'},
+  gilgal:{b:'가나안 첫 진영',t:'길갈 — 열두 돌과 유월절',r:'수 4:19-24 · 수 5:2-12',h:'<p>백성이 요단에서 올라와 여리고 동쪽 경계 길갈에 진을 쳤습니다. 여호수아는 요단 가운데 제사장들의 발이 선 곳에 돌 열둘을 세우고, 길갈에도 열둘을 세워 “요단 물이 여호와의 언약궤 앞에서 끊어졌다”는 표징으로 삼았습니다.</p><p>이곳에서 백성은 할례를 행하고, 그 달 십사일 저녁에 여리고 평지에서 유월절을 지켰습니다. 그 이튿날 땅의 소산물인 무교병과 볶은 곡식을 먹었고, 그 다음 날 만나가 그쳤습니다.</p><div class="qbox">이는 땅의 모든 백성에게 여호와의 손이 강하신 것을 알게 하며 너희가 너희의 하나님 여호와를 항상 경외하게 하려 하심이라 하라<cite>여호수아 4:24</cite></div>'},
+  jericho:{b:'가나안 첫 성',t:'여리고',r:'수 5:13–6:27 · 히 11:30',h:'<p>여호수아가 여리고에 가까이 이르렀을 때 칼을 빼어 손에 든 사람을 보았습니다. 그는 “나는 여호와의 군대 대장으로 지금 왔느니라” 하였고, 여호수아는 신을 벗고 엎드렸습니다.</p><p>성은 굳게 닫혔으나 이스라엘은 엿새 동안 하루 한 번씩 성을 돌고, 일곱째 날 일곱 번 돌며 제사장이 나팔을 불고 백성이 외치매 성벽이 무너져 내렸습니다. 기생 라합과 그 집은 살았습니다. 여리고의 함락은 히브리서가 <b>믿음</b>의 열매로 기억하는 사건입니다.</p><div class="qbox">믿음으로 칠 일 동안 여리고를 도니 성이 무너졌으며<cite>히브리서 11:30</cite></div>'}
+};
+</script>
+
+<!--ANCHOR-->
+
+  <footer class="jh-foot" aria-label="만든이 안내">
+    <div class="wrap" style="padding:0">
+      <div class="fbrand">출애굽 광야노정기(路程記)<span>THE WILDERNESS ITINERARY</span></div>
+      <div class="fmeta">
+        <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+        <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net
+      </div>
+      <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. 지도의 자리는 성경 본문과 전승을 따라 그린 약도이며, 확정되지 않은 지점은 표에 그대로 밝혔습니다.</p>
+    </div>
+  </footer>
+</div>
+</main>
+</div><!-- /layout -->
+
+<nav class="gopair left" id="goSide" aria-label="목차 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="목차 맨 위로" title="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="목차 맨 아래로" title="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<nav class="gopair" id="goMain" aria-label="본문 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="본문 맨 위로" title="본문 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="본문 맨 아래로" title="본문 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<!-- 지도 표지 겹창 -->
+<div id="mpop" role="dialog" aria-modal="true" aria-labelledby="mpopTitle" aria-hidden="true">
+  <div class="mpop-veil" data-mpop-close="1"></div>
+  <div class="mpop-scroll"><div class="mpop-box">
+    <button type="button" class="mpop-x" data-mpop-close="1" aria-label="닫기">✕</button>
+    <div class="mpop-top">
+      <span class="badge" id="mpopBadge">정거장</span>
+      <div><h3 id="mpopTitle">표지</h3><p class="mref" id="mpopRef"></p></div>
+    </div>
+    <div class="mpop-body" id="mpopBody"></div>
+    <div class="mpop-foot"><button type="button" class="hpguide-ok" data-mpop-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<!-- 홈 화면 바로가기 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+/* 출애굽 광야노정기 — 화면 도구 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* ── 글자 크기 · 밝게/어둡게 ───────────────────────────── */
+  var FS_KEY = 'exodus_fs', TH_KEY = 'exodus_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* ── 목차 서랍 ─────────────────────────────────────────── */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* ── 이동 ─────────────────────────────────────────────── */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ── ↑·↓ 캡슐 ─────────────────────────────────────────── */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* ── 상단 UP · ◀ 전 / 후 ▶ ─────────────────────────────── */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* ── 지금 읽는 자리 표시 ───────────────────────────────── */
+  var targets = $$('main section[id], main div.sect[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 지도: 단계 거르기 · 확대 · 끌어 옮기기 · 크게 보기 ── */
+  var mapCard = $('#mapCard'), mapScroll = $('#mapScroll'), mapSvg = $('#exMap');
+  var zLbl = $('#zLbl'), zVal = 1, ZMIN = 1, ZMAX = 4;
+  function applyZoom() {
+    if (!mapSvg) return;
+    mapSvg.style.width = (zVal * 100).toFixed(0) + '%';
+    if (zLbl) zLbl.textContent = Math.round(zVal * 100) + '%';
+  }
+  function setZoom(v) {
+    zVal = Math.min(ZMAX, Math.max(ZMIN, v));
+    applyZoom();
+  }
+  var zIn = $('#zIn'), zOut = $('#zOut'), zReset = $('#zReset');
+  if (zIn) zIn.addEventListener('click', function () { setZoom(zVal + (zVal < 1.5 ? 0.25 : 0.5)); });
+  if (zOut) zOut.addEventListener('click', function () { setZoom(zVal - (zVal <= 1.5 ? 0.25 : 0.5)); });
+  if (zReset) zReset.addEventListener('click', function () {
+    setZoom(defaultZoom());
+    if (mapScroll) { mapScroll.scrollLeft = 0; mapScroll.scrollTop = 0; }
+  });
+  function defaultZoom() { return window.innerWidth <= 640 ? 2.2 : 1; }
+  setZoom(defaultZoom());
+
+  var soloBtn = $('#soloBtn'), soloClose = $('#soloClose');
+  function setSolo(on) {
+    if (!mapCard) return;
+    mapCard.classList.toggle('solo', on);
+    document.body.classList.toggle('mapsolo', on);
+    if (soloBtn) soloBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on && mapScroll) { mapScroll.scrollLeft = 0; mapScroll.scrollTop = 0; }
+  }
+  if (soloBtn) soloBtn.addEventListener('click', function () { setSolo(!mapCard.classList.contains('solo')); });
+  if (soloClose) soloClose.addEventListener('click', function () { setSolo(false); });
+
+  var stageBtns = $$('#mapCard .stages button');
+  stageBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var seg = b.getAttribute('data-seg');
+      stageBtns.forEach(function (x) { x.classList.toggle('on', x === b); });
+      $$('#exMap [data-seg]').forEach(function (g) {
+        g.classList.toggle('dim', seg !== 'all' && g.getAttribute('data-seg') !== seg);
+        g.classList.toggle('lit', seg === 'all' || g.getAttribute('data-seg') === seg);
+      });
+    });
+  });
+
+  /* 끌어서 옮기기 */
+  if (mapScroll) {
+    var dragging = false, sx = 0, sy = 0, sl = 0, stop = 0, moved = 0;
+    mapScroll.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('.pin')) return;
+      dragging = true; moved = 0;
+      sx = e.clientX; sy = e.clientY; sl = mapScroll.scrollLeft; stop = mapScroll.scrollTop;
+      mapScroll.classList.add('dragging');
+    });
+    mapScroll.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      moved = Math.abs(dx) + Math.abs(dy);
+      mapScroll.scrollLeft = sl - dx;
+      mapScroll.scrollTop = stop - dy;
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      mapScroll.addEventListener(ev, function () {
+        dragging = false;
+        mapScroll.classList.remove('dragging');
+      });
+    });
+  }
+
+  /* ── 지도 표지 겹창 ───────────────────────────────────── */
+  var mpop = $('#mpop'), mTitle = $('#mpopTitle'), mRef = $('#mpopRef'), mBody = $('#mpopBody'), mBadge = $('#mpopBadge');
+  var MAPDATA = window.EXMAP || {};
+  function openPin(key) {
+    var d = MAPDATA[key];
+    if (!d || !mpop) return;
+    mTitle.textContent = d.t;
+    mRef.textContent = d.r || '';
+    mBadge.textContent = d.b || '정거장';
+    mBody.innerHTML = d.h;
+    mpop.classList.add('on');
+    mpop.setAttribute('aria-hidden', 'false');
+    mpop.querySelector('.mpop-scroll').scrollTop = 0;
+    var x = mpop.querySelector('.mpop-x');
+    if (x) x.focus();
+  }
+  function closePin() {
+    if (!mpop) return;
+    mpop.classList.remove('on');
+    mpop.setAttribute('aria-hidden', 'true');
+  }
+  $$('#exMap .pin').forEach(function (g) {
+    g.addEventListener('click', function () { openPin(g.getAttribute('data-key')); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPin(g.getAttribute('data-key')); }
+    });
+  });
+  if (mpop) {
+    $$('[data-mpop-close]', mpop).forEach(function (b) { b.addEventListener('click', closePin); });
+    mpop.addEventListener('click', function (e) {
+      if (window.innerWidth > 1024) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('.mpop-box')) return;
+      closePin();
+    });
+  }
+
+  /* ── 홈 화면 바로가기 안내 ─────────────────────────────── */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc = hpModal.querySelector('.hpguide-scroll');
+    if (sc) sc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+    hpModal.addEventListener('click', function (e) {
+      if (window.innerWidth > 1024) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('button,a,input,select,textarea,label')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (mpop && mpop.classList.contains('on')) { closePin(); return; }
+    if (mapCard && mapCard.classList.contains('solo')) { setSolo(false); return; }
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+</script>
+<script src="./js/krv-pop.js?v=20261202" defer></script>
+<script src="./js/mokhoe-board.js?v=20261202" defer></script>
+</body>
+</html>
