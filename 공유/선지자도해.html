@@ -476,6 +476,43 @@ body.modal-open #mhbBtn{display:none!important}
   .mbox{box-shadow:none;border:0;max-width:none}
   body{background:#fff}
 }
+
+/* ── 여는 자리 — 선지자가 든 언약 (2026-12-02 보강) ─────────────────────── */
+.kingbox{position:relative;margin:0 0 6px;border-radius:18px;padding:24px 26px 22px;overflow:hidden;
+  color:#F2FAF9;background:linear-gradient(152deg,#0A2624 0%,#12403E 46%,#1A5A57 100%);
+  border:1px solid #C08A2E;box-shadow:var(--shadow)}
+.kingbox::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,138,46,.34),rgba(192,138,46,0) 68%)}
+.kingbox::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#A9741F,#EED69A,#A9741F)}
+.kingbox>*{position:relative;z-index:2}
+.kingbox .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F0D69A;
+  border:1px solid rgba(238,214,154,.5);border-radius:999px;padding:2px 12px}
+.kingbox h2{margin-top:12px;font-size:1.3em;line-height:1.38;font-weight:800;letter-spacing:-.03em;color:#FFF8E8}
+.kingbox p{margin-top:10px;font-size:.92em;line-height:1.9;color:#E4F2F0}
+.kingbox p b{color:#FFE9BE}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(238,214,154,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(238,214,154,.35);line-height:1}
+.kbstep b{display:block;font-size:.95em;font-weight:800;color:#FFE9BE}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#DFEEEC}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin-top:14px}
+.kbv{background:rgba(4,20,19,.34);border:1px solid rgba(238,214,154,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#F8FDFC}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F0D69A}
+.kingbox .kbsig{margin-top:15px;padding-top:12px;border-top:1px solid rgba(238,214,154,.3);
+  font-size:.93em;font-weight:800;line-height:1.8;color:#FFE9BE}
+.kingbox .krv-l{color:#F2D08C;border-bottom-color:rgba(242,208,140,.55);white-space:nowrap}
+.kingbox .krv-l:hover{color:#FFEDC6;background:rgba(238,214,154,.16)}
+.ktwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px;border:1px solid var(--line);border-radius:14px}
+table.ktbl{width:100%;border-collapse:collapse;background:var(--paper);font-size:.84em}
+.ktbl thead th{background:var(--n-bg);color:var(--n2);font-weight:800;font-size:.9em;text-align:left;padding:9px 11px;white-space:nowrap}
+.ktbl td{padding:9px 11px;border-top:1px solid var(--line2);vertical-align:top;line-height:1.66}
+.ktbl td.who{font-weight:800;white-space:nowrap;color:var(--n2)}
+.ktbl td.rf{white-space:nowrap;color:var(--muted);font-size:.94em}
+.ktbl tbody tr:hover{background:var(--bg)}
+@media(max-width:640px){.kingbox{padding:18px 15px 16px;border-radius:14px}.kingbox h2{font-size:1.12em}.kingbox .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}table.ktbl{font-size:.8em}}
+
 </style>
 </head>
 <body>
@@ -551,6 +588,44 @@ body.modal-open #mhbBtn{display:none!important}
         <div><b><i>③</i>왕과 사건 대조하기</b><p>아래 표에서 왕마다 그 앞에 선 선지자와 그때의 일을 차례로 확인합니다.</p></div>
       </div>
       <p class="notice">성경구절 표시(<b>왕상 18:4</b> 처럼)를 누르면 개역개정 본문 창이 열립니다. 연대는 왕의 재위 기간을 기준으로 한 <b>대략의 값(BC)</b>이며, 공동 섭정 기간이 겹치는 해가 있습니다.</p>
+    </section>
+
+    <!-- 여는 자리 — 언약 (2026-12-02 보강) -->
+
+    <section class="card" id="covenantSec" style="padding:22px 24px 20px;margin-top:14px">
+      <div class="kingbox">
+        <p class="kb-kick">📜 여는 자리 — 선지자는 무엇을 들고 왕 앞에 섰는가</p>
+        <h2>왕은 언약으로 심판받았고,<br>선지자는 그 언약을 들고 섰습니다</h2>
+        <p>이 도해는 왕조의 시간축 위에 선지자를 세웁니다. 그런데 그 시간축 아래에는 변하지 않는 한 문서가 흐릅니다 — <b>왕에게 주어진 율법서</b>와, 순종의 복과 불순종의 저주가 적힌 <b>언약</b>입니다. 왕이 바뀌어도 선지자가 같은 말을 되풀이하는 까닭이 여기 있습니다. 선지자는 왕의 정치를 평가한 사람이 아니라, 왕에게 주어진 그 문서를 들고 왕 앞에 선 사람입니다. 그리고 그 문서의 마지막 조항은 심판이 아니라 <b>새 언약</b>이었습니다.</p>
+        <div class="kbsteps">
+          <div class="kbstep"><span class="n">1</span><b>왕도 율법서 아래에 있었다</b><p>“그가 왕위에 오르거든 이 율법서의 등사본을 … 책에 기록하여 … 평생에 자기 옆에 두고 읽어”(신 17:18-19). 이스라엘의 왕은 법 위에 선 자가 아니라 법 아래에 선 자였습니다. 그래서 선지자는 왕의 정책이 아니라 그 문서로 왕을 심문하였습니다.</p></div>
+          <div class="kbstep"><span class="n">2</span><b>언약의 소송을 들고 섰다</b><p>“여호와께서 이 땅 주민과 논쟁하시나니”(호 4:1), “여호와께서 자기 백성과 변론하시며”(미 6:2). 선지자는 하나님의 사자가 아니라 하나님의 소송 대리인입니다. 고발하고, 증인을 세우고, 언약의 저주를 선고하였습니다(신 28:15).</p></div>
+          <div class="kbstep"><span class="n">3</span><b>그 문서의 끝은 새 언약</b><p>모세는 이미 약속하였습니다 — “너와 같은 선지자 하나를 그들을 위하여 일으키고 내 말을 그 입에 두리니”(신 18:18). 그 오실 분이 세울 언약은 마음에 새긴 법입니다(렘 31:33). 언약의 사자가 임하신다는 말로 선지자의 시대가 닫힙니다(말 3:1).</p></div>
+        </div>
+        <div class="kbverses">
+          <div class="kbv"><p>“평생에 자기 옆에 두고 읽어 그의 하나님 여호와 경외하기를 배우며 이 율법의 모든 말과 이 규례를 지켜 행할 것이라”</p><cite>신명기 17:19 — 왕의 책</cite></div>
+          <div class="kbv"><p>“내가 그들의 형제 중에서 너와 같은 선지자 하나를 그들을 위하여 일으키고 내 말을 그 입에 두리니 내가 그에게 명령하는 것을 그가 무리에게 다 말하리라”</p><cite>신명기 18:18 — 모세 같은 선지자</cite></div>
+          <div class="kbv"><p>“그러나 그 날 후에 내가 이스라엘 집과 맺을 언약은 이러하니 곧 내가 나의 법을 그들의 속에 두며 그들의 마음에 기록하여 나는 그들의 하나님이 되고 그들은 내 백성이 될 것이라 여호와의 말씀이니라”</p><cite>예레미야 31:33 — 마음에 새긴 법</cite></div>
+        </div>
+        <p class="kbsig">왕조의 시간축 아래 흐르는 것은 언약이며, 그 언약의 마지막 말은 새 언약입니다.</p>
+      </div>
+
+      <h2 style="margin-top:22px;font-size:1.02em;font-weight:800;color:var(--n2)">왕 앞에 선 선지자와 그가 든 문서</h2>
+      <div class="ktwrap">
+        <table class="ktbl">
+          <thead><tr><th style="width:11em">선지자 → 왕</th><th style="width:9.6em">본문</th><th>그 자리에서 한 말</th></tr></thead>
+          <tbody>
+            <tr><td class="who">사무엘 → 사울</td><td class="rf">삼상 15:22</td><td>“순종이 제사보다 낫고 듣는 것이 숫양의 기름보다 나으니” — 제사보다 말씀이 앞선다는 언약의 순서</td></tr>
+            <tr><td class="who">나단 → 다윗</td><td class="rf">삼하 12:7</td><td>“당신이 그 사람이라” — 비유 뒤에 왕을 정면으로 부른 한 문장</td></tr>
+            <tr><td class="who">아히야 → 여로보암</td><td class="rf">왕상 11:31</td><td>“너는 열 조각을 가지라” — 나라를 찢으시는 분도 여호와이심</td></tr>
+            <tr><td class="who">엘리야 → 아합</td><td class="rf">왕상 18:18 · 왕상 21:19</td><td>“당신과 당신의 아버지의 집이 괴롭게 하였으니” · 나봇의 피에 대한 선고</td></tr>
+            <tr><td class="who">이사야 → 아하스</td><td class="rf">사 7:13</td><td>“다윗의 집이여 원하건대 들을지어다” — 다윗 언약을 붙든 왕에게 그 언약의 주를 말함</td></tr>
+            <tr><td class="who">예레미야 → 시드기야</td><td class="rf">렘 38:17</td><td>“네가 만일 바벨론의 왕의 고관들에게 항복하면” — 살 길도 말씀 안에 있었음</td></tr>
+            <tr><td class="who">스가랴 → 요아스</td><td class="rf">대하 24:20</td><td>“너희가 어찌하여 여호와의 명령을 거역하여 스스로 형통하지 못하게 하느냐”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:11px;font-size:.88em;line-height:1.8;color:var(--muted)"><b style="color:var(--n2)">보내신 분</b> — 이 사람들은 스스로 나선 자들이 아닙니다. “내가 내 종 선지자들을 너희에게 보내되 끊임없이 보내었으나”(렘 7:25). 왕조의 시간축 위에 선지자가 끊이지 않고 세워진 것은, 하나님이 그 백성을 끊지 않고 찾으셨다는 뜻입니다.</p>
     </section>
 
     <!-- 도해 -->
@@ -2110,6 +2185,6 @@ var TL_EVENTS = [
 <!-- 방명록 글쓰기 (공통 스크립트) -->
 <script src="./js/mokhoe-board.js?v=20261202" defer></script>
 <!-- 성경구절 개역개정 팝업 -->
-<script src="./js/krv-pop.js?v=20261202" defer></script>
+<script src="./js/krv-pop.js?v=20261202c" defer></script>
 </body>
 </html>

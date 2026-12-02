@@ -477,6 +477,40 @@ html[data-theme="dark"] .gopair .gobtn:hover{background:#332816}
   main{padding:0}
 }
 
+
+/* ── 여는 자리 — 열둘을 하나로 묶는 언약 (2026-12-02 보강) ───────────────── */
+.kingbox{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#F3F4FF;background:linear-gradient(152deg,#101632 0%,#1E2450 46%,#2C346B 100%);
+  border:1px solid #A97435;box-shadow:var(--shadow-big)}
+.kingbox::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(169,116,53,.36),rgba(169,116,53,0) 68%)}
+.kingbox::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#8A5A22,#E6C690,#8A5A22)}
+.kingbox>*{position:relative;z-index:2}
+.kingbox .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#EBCB95;
+  border:1px solid rgba(230,198,144,.5);border-radius:999px;padding:2px 12px}
+.kingbox h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF7E8}
+.kingbox p{margin-top:11px;font-size:.92em;line-height:1.92;color:#E8EAF7}
+.kingbox p b{color:#F4D79E}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:12px;margin-top:18px}
+.kbsteps.four{grid-template-columns:1fr}
+@media(min-width:820px){.kbsteps.four{grid-template-columns:repeat(2,1fr)}}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(230,198,144,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(230,198,144,.35);line-height:1}
+.kbstep b{display:block;font-size:.95em;font-weight:800;color:#F4D79E}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#E4E7F5}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(6,9,24,.36);border:1px solid rgba(230,198,144,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#F8F9FF}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#EBCB95}
+.kingbox .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(230,198,144,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#F4D79E}
+.kingbox .krv-l{color:#F0CE95;border-bottom-color:rgba(240,206,149,.55);white-space:nowrap}
+.kingbox .krv-l:hover{color:#FFF0D4;background:rgba(230,198,144,.16)}
+.tocgroup a.tj{background:var(--bronze-l);color:var(--bronze-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--bronze-l);color:var(--sapphire)}
+@media(max-width:640px){.kingbox{padding:20px 16px 18px;border-radius:16px}.kingbox h2{font-size:1.2em}.kingbox .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}}
+
 </style>
 </head>
 <body>
@@ -503,6 +537,7 @@ html[data-theme="dark"] .gopair .gobtn:hover{background:#332816}
       <p class="tk">열두아들 지파총람</p>
       <div class="tocgroup">
         <h3>여는 자리</h3>
+        <a class="tj" href="#one"><span class="no">🧵</span><span>열둘을 하나로 묶는 언약</span></a>
         <a href="#overview"><span class="no">1</span><span>열두 아들 한눈에</span></a>
         <a href="#tribes"><span class="no">2</span><span>열두 지파 카드</span></a>
       </div>
@@ -597,6 +632,78 @@ html[data-theme="dark"] .gopair .gobtn:hover{background:#332816}
     <p class="lead">어머니와 이름, 야곱이 마지막에 선포한 말과 모세가 광야 끝에서 올린 축복, 그리고 가나안에서 받은 자리를 한 표에 모았습니다. 아래 카드에서 지파마다 출생의 사연부터 신약의 자리까지 펼쳐 읽으실 수 있습니다.</p></div>
   <div class="tblwrap"><table class="gt"><thead><tr><th style="width:6.4em">지파</th><th style="width:4.2em">어머니</th><th style="width:6.2em">이름 뜻</th><th>야곱의 예언 (창 49)</th><th>모세의 축복 (신 33)</th><th style="width:11em">기업</th></tr></thead><tbody><tr style="--c0:#B23A48;--cl0:#F7EBED;--cd0:#D28D95;--cld0:#281922"><td class="tn">르우벤</td><td>레아</td><td><b>보라, 아들</b></td><td>“물의 끓음 같았은즉 너는 탁월하지 못하리니”</td><td>“죽지 아니하고 살기를 원하며”</td><td>요단 동편 · 메드바 평지</td></tr><tr style="--c0:#8E3F76;--cl0:#F4ECF1;--cd0:#BD90B0;--cld0:#231A29"><td class="tn">시므온</td><td>레아</td><td><b>들으심</b></td><td>“내가 그들을 야곱 중에서 나누며 이스라엘 중에서 흩으리로다”</td><td>유다의 축복 안에서 (신 33:7)</td><td>유다의 기업 중 · 네겝</td></tr><tr style="--c0:#5F55A6;--cl0:#EFEEF6;--cd0:#A29CCB;--cld0:#1D1D2F"><td class="tn">레위</td><td>레아</td><td><b>붙들림</b></td><td>“그들의 칼은 폭력의 도구로다”</td><td>“주의 둠밈과 우림이 주의 경건한 자에게”</td><td>성읍 마흔여덟 · 도피성 여섯</td></tr><tr style="--c0:#A87C22;--cl0:#F6F2E9;--cd0:#CDB37F;--cld0:#27231D"><td class="tn">유다</td><td>레아</td><td><b>찬송</b></td><td>“규가 유다를 떠나지 아니하며 … 실로가 오시기까지”</td><td>“유다의 음성을 들으시고 그의 백성에게로 인도하시오며”</td><td>유대 산지 · 예루살렘 남부</td></tr><tr style="--c0:#1F7A6B;--cl0:#E9F2F0;--cd0:#7DB2A9;--cld0:#142227"><td class="tn">단</td><td>빌하</td><td><b>재판</b></td><td>“길섶의 뱀이요 샛길의 독사로다”</td><td>“바산에서 뛰어나오는 사자의 새끼로다”</td><td>해안 평원 · 뒤에 단 성</td></tr><tr style="--c0:#3F8047;--cl0:#ECF2ED;--cd0:#90B594;--cld0:#182322"><td class="tn">납달리</td><td>빌하</td><td><b>씨름</b></td><td>“놓인 암사슴이라 아름다운 소리를 발하는도다”</td><td>“은혜가 풍성하고 여호와의 복이 가득한”</td><td>상부 갈릴리 · 긴네렛</td></tr><tr style="--c0:#3C5FA0;--cl0:#ECEFF6;--cd0:#8EA2C8;--cld0:#181E2E"><td class="tn">갓</td><td>실바</td><td><b>복 · 무리</b></td><td>“군대의 추격을 받으나 도리어 그 뒤를 추격하리로다”</td><td>“갓을 광대하게 하시는 이에게 찬송을”</td><td>요단 동편 · 길르앗</td></tr><tr style="--c0:#B0662A;--cl0:#F7F0EA;--cd0:#D1A683;--cld0:#281F1E"><td class="tn">아셀</td><td>실바</td><td><b>기쁨</b></td><td>“그가 왕의 수라상을 차리리로다”</td><td>“그의 형제에게 기쁨이 되며”</td><td>서부 갈릴리 해안</td></tr><tr style="--c0:#5E7A34;--cl0:#EFF2EB;--cd0:#A2B289;--cld0:#1D221F"><td class="tn">잇사갈</td><td>레아</td><td><b>보상</b></td><td>“양의 우리 사이에 꿇어앉은 건장한 나귀로다”</td><td>“너는 장막에 있음을 즐거워하라”</td><td>이스르엘 골짜기</td></tr><tr style="--c0:#2A7196;--cl0:#EAF1F4;--cd0:#83ADC2;--cld0:#15212D"><td class="tn">스불론</td><td>레아</td><td><b>존귀</b></td><td>“해변에 거주하리니 … 그의 경계가 시돈까지리로다”</td><td>“너는 밖으로 나감을 기뻐하라”</td><td>하부 갈릴리</td></tr><tr style="--c0:#8A5A9E;--cl0:#F3EEF5;--cd0:#BB9FC7;--cld0:#231E2E"><td class="tn">요셉</td><td>라헬</td><td><b>더하심</b></td><td>“샘 곁의 무성한 가지라 그 가지가 담을 넘었도다”</td><td>“에브라임은 만만이요 므낫세는 천천이리로다”</td><td>사마리아 산지 · 두 몫</td></tr><tr style="--c0:#6B6B7A;--cl0:#F0F0F2;--cd0:#A9A9B2;--cld0:#1E2029"><td class="tn">베냐민</td><td>라헬</td><td><b>오른손의 아들</b></td><td>“베냐민은 물어뜯는 이리라”</td><td>“여호와의 사랑을 입은 자는 그 곁에 안전히 살리로다”</td><td>예루살렘 북부 · 베냐민 지방</td></tr></tbody></table></div>
 </section>
+
+  <section class="sect" id="one">
+    <div class="kingbox">
+      <p class="kb-kick">🧵 여는 자리 — 열둘을 하나로 묶는 언약</p>
+      <h2>열두 지파를 한 몸으로 묶은 것은<br>혈통이 아니라 언약이었습니다</h2>
+      <p>열두 아들은 서로 다른 어머니에게서 났고, 가나안에서 서로 다른 기업과 기를 받았고, 뒤에는 두 나라로 갈라졌습니다. 그런데 광야의 진영에서 그들은 <b>한 곳을 향하여 사방으로</b> 진을 쳤습니다 — 회막입니다. 열둘을 하나로 묶은 것은 같은 피가 아니라 같은 언약이었고, 그 언약의 한가운데에는 함께 계신 하나님이 계셨습니다. 그리고 그 언약에서 두 직분이 자랐습니다 — <b>유다의 왕권</b>과 <b>레위의 제사장직</b>. 이 두 직분은 한 사람에게서 만납니다.</p>
+      <div class="kbsteps four">
+        <div class="kbstep"><span class="n">1</span><b>회막이 가운데 계셨다</b><p>“각각 자기의 진영의 군기와 자기의 조상의 가문의 기호 곁에 진을 치되 회막을 향하여 사방으로 치라”(민 2:2). 행진할 때도 회막은 모든 진영의 중앙에 있었습니다(민 2:17). 지파마다 기는 달랐으나 향한 곳은 하나였습니다.</p></div>
+        <div class="kbstep"><span class="n">2</span><b>유다 — 왕권의 약속</b><p>“규가 유다를 떠나지 아니하며 통치자의 지팡이가 그 발 사이에서 떠나지 아니하기를 실로가 오시기까지 이르리니”(창 49:10). 이 약속은 다윗에게 세운 언약을 지나(삼하 7:16), 한 왕에게로 모입니다.</p></div>
+        <div class="kbstep"><span class="n">3</span><b>레위 — 제사장직의 약속</b><p>창세기의 저주 아래 있던 지파가 광야에서 반전되었습니다. “내가 그에게 내 평화의 언약을 주리니 그와 그의 후손에게 영원한 제사장 직분의 언약이라”(민 25:12-13). 칼을 든 손이 분향하는 손이 되었습니다.</p></div>
+        <div class="kbstep"><span class="n">4</span><b>두 직분이 한 분에게</b><p>“너는 멜기세덱의 서열을 따라 영원한 제사장이라”(시 110:4). 스가랴는 그 자리를 이렇게 보았습니다 — “제사장이 자기 자리에 있으리니 이 둘 사이에 평화의 의논이 있으리라”(슥 6:13). 왕권과 제사장직이 한 인격 안에서 만납니다.</p></div>
+      </div>
+      <div class="kbverses">
+        <div class="kbv"><p>“규가 유다를 떠나지 아니하며 통치자의 지팡이가 그 발 사이에서 떠나지 아니하기를 실로가 오시기까지 이르리니 그에게 모든 백성이 복종하리로다”</p><cite>창세기 49:10 — 유다에게 걸린 실로의 약속</cite></div>
+        <div class="kbv"><p>“그러므로 말하라 내가 그에게 내 평화의 언약을 주리니 그와 그의 후손에게 영원한 제사장 직분의 언약이라 그가 그의 하나님을 위하여 질투하여 이스라엘 자손을 속죄하였음이니라”</p><cite>민수기 25:13 — 레위에게 준 영원한 제사장 언약</cite></div>
+        <div class="kbv"><p>“여호와는 맹세하고 변하지 아니하시리라 이르시기를 너는 멜기세덱의 서열을 따라 영원한 제사장이라 하셨도다”</p><cite>시편 110:4 — 왕이신 제사장</cite></div>
+      </div>
+      <p class="kbsig">열두 갈래로 흩어진 축복이 한 분에게 모입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--sapphire)">하나 됨의 다섯 자리 — 회막을 중심으로</h3>
+      <div class="tblwrap">
+        <table class="gt">
+          <thead><tr><th style="width:10.4em">자리</th><th style="width:10em">본문</th><th>그 자리에 담긴 것</th></tr></thead>
+          <tbody>
+            <tr><td class="no">언약의 열두 기둥</td><td class="ref">출 24:4</td><td>모세가 언약서를 기록한 뒤 “이스라엘 열두 지파대로 열두 기둥을 세우고” 제단을 쌓았습니다. 언약이 열둘을 하나로 세운 첫 자리입니다.</td></tr>
+            <tr><td class="no">회막을 향하여</td><td class="ref">민 2:2</td><td>각 지파가 자기 기를 세우되 진을 치는 방향은 회막이었습니다. 기는 각각 달랐고, 중심은 하나였습니다.</td></tr>
+            <tr><td class="no">진영의 중앙</td><td class="ref">민 2:17</td><td>행진할 때 “회막이 레위인의 진영과 함께 모든 진영의 중앙에 있어 행진하되” — 백성의 걸음도 회막을 따라 정하여졌습니다.</td></tr>
+            <tr><td class="no">성막 주위의 레위</td><td class="ref">민 1:50</td><td>레위인은 성막을 관리하고 운반하며 “성막 주위에 진을 칠지며” 하였습니다. 지파의 땅을 받지 않은 지파가 가장 가까이 있었습니다.</td></tr>
+            <tr><td class="no">한 곳에 두신 이름</td><td class="ref">신 12:5 · 신 12:11</td><td>“너희의 하나님 여호와께서 자기의 이름을 두시려고 너희 모든 지파 중에서 택하신 곳” — 예배의 자리가 하나이므로 백성도 하나였습니다.</td></tr>
+            <tr><td class="no">함께 거하시려고</td><td class="ref">출 29:45-46</td><td>“내가 이스라엘 자손 중에 거하여 그들의 하나님이 되리니 … 그들 중에 거하려고 그들을 애굽 땅에서 인도하여 낸 줄을 알리라.” 열둘을 부르신 목적이 이 한 문장에 있습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--sapphire)">유다의 왕권 · 레위의 제사장직 — 두 줄기</h3>
+      <div class="tblwrap">
+        <table class="gt">
+          <thead><tr><th style="width:6.4em">직분</th><th style="width:9.6em">약속</th><th style="width:9.4em">본문</th><th>이어진 자리</th></tr></thead>
+          <tbody>
+            <tr><td class="tn" style="--c:#A97435" rowspan="3">유다<br>왕권</td><td>실로가 오시기까지</td><td class="ref">창 49:10</td><td>야곱이 유다에게 왕권과 통치자의 지팡이를 걸고, 그 끝을 ‘실로’ 곧 오실 분에게 두었습니다.</td></tr>
+            <tr><td>영원한 왕위</td><td class="ref">삼하 7:13 · 삼하 7:16</td><td>다윗에게 하신 언약입니다 — “네 집과 네 나라가 내 앞에서 영원히 보전되고 네 왕위가 영원히 견고하리라.”</td></tr>
+            <tr><td>이새의 줄기</td><td class="ref">사 11:1-2</td><td>베어 버린 듯한 그루터기에서 한 싹이 납니다. 그 위에 여호와의 영이 강림하십니다.</td></tr>
+            <tr><td class="tn" style="--c:#3A3D8C" rowspan="3">레위<br>제사장직</td><td>평화의 언약</td><td class="ref">민 25:12-13</td><td>비느하스의 질투 뒤에 주신 언약입니다 — “영원한 제사장 직분의 언약.”</td></tr>
+            <tr><td>둠밈과 우림 · 말씀 교육</td><td class="ref">신 33:8 · 신 33:10</td><td>“주의 법도를 야곱에게, 주의 율법을 이스라엘에게 가르치며 주 앞에 분향하고” — 제단의 직무와 가르치는 직무가 한 자리에 있습니다.</td></tr>
+            <tr><td>생명과 평강의 언약</td><td class="ref">말 2:5</td><td>“레위와 세운 나의 언약은 생명과 평강의 언약이라” — 제사장의 언약이 회복기의 선지자에게 다시 확인됩니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>레위의 기업</b> — 레위는 땅의 분깃을 받지 않았습니다. “내가 이스라엘 자손 중에 네 분깃이요 네 기업이니라”(민 18:20). 열두 지파 가운데 한 지파의 기업이 <b>여호와 자신</b>이었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--sapphire)">두 직분이 한 분에게 모이다</h3>
+      <div class="tblwrap">
+        <table class="gt">
+          <thead><tr><th style="width:10.4em">말씀</th><th style="width:10.6em">본문</th><th>성취</th></tr></thead>
+          <tbody>
+            <tr><td class="no">멜기세덱의 서열</td><td class="ref">시 110:4 → 히 7:17</td><td>“여호와는 맹세하고 변하지 아니하시리라 이르시기를 너는 멜기세덱의 서열을 따라 영원한 제사장이라 하셨도다.” 왕이면서 제사장인 자리는 한 사람에게만 열립니다.</td></tr>
+            <tr><td class="no">왕과 제사장의 평화</td><td class="ref">슥 6:12-13</td><td>“싹이라 이름하는 사람이 … 여호와의 전을 건축하고 영광도 얻고 그 자리에 앉아서 다스릴 것이요 또 제사장이 자기 자리에 있으리니” — 한 인격 안에서 왕권과 제사장직이 만납니다.</td></tr>
+            <tr><td class="no">유다 지파에서 나신 제사장</td><td class="ref">히 7:14 · 히 7:24</td><td>“우리 주께서는 유다로부터 나신 것이 분명하도다.” 그 제사장직은 “갈리지 아니하”므로, 그를 힘입어 나아가는 자들이 온전히 구원받습니다(히 7:25).</td></tr>
+            <tr><td class="no">유다 지파의 사자</td><td class="ref">계 5:5</td><td>“유대 지파의 사자 다윗의 뿌리가 이겼으니” — 야곱이 유다에게 건 약속이 그 보좌에서 완성됩니다.</td></tr>
+            <tr><td class="no">영원한 왕위</td><td class="ref">눅 1:32-33</td><td>“주 하나님께서 그 조상 다윗의 왕위를 그에게 주시리니 영원히 야곱의 집을 왕으로 다스리실 것이며 그 나라가 무궁하리라.”</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>열둘의 완성</b> — 열두 지파의 이름은 새 예루살렘의 열두 문에 새겨지고(계 21:12), 인장 받은 십사만 사천의 목록에도 남습니다(계 7:4-8). 회막을 향하여 진을 쳤던 그 열둘이, 이제 어린 양의 보좌를 향하여 섭니다.</p>
+    </div>
+  </section>
   <section class="sect" id="tribes">
   <div class="sechead"><h2>열두 지파 카드</h2><span class="tag">출생 · 계보 · 기업 · 두 예언 · 역사 · 다윗 왕국 · 신약</span>
     <p class="lead">지파마다 한 장씩 세웠습니다. 왼쪽 위에는 어머니와 이름의 사연이, 오른쪽에는 씨족과 기업이, 아래에는 두 예언과 역사의 자취와 다윗 왕국에서의 몫과 신약의 자리가 이어집니다.</p></div>
@@ -1317,7 +1424,7 @@ html[data-theme="dark"] .gopair .gobtn:hover{background:#332816}
 })();
 
 </script>
-<script src="./js/krv-pop.js?v=20261202" defer></script>
+<script src="./js/krv-pop.js?v=20261202c" defer></script>
 <script src="./js/mokhoe-board.js?v=20261202" defer></script>
 </body>
 </html>

@@ -462,6 +462,39 @@ html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
   main{padding:0}
   .mapscroll{max-height:none;overflow:visible}
 }
+
+/* ── 여는 관문 — 시내 산 언약과 성막 (2026-12-02 보강) ─────────────────── */
+.kingbox{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#F4FBFC;background:linear-gradient(152deg,#062229 0%,#0A3B47 46%,#125566 100%);
+  border:1px solid #B98A3E;box-shadow:var(--shadow-big)}
+.kingbox::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,180,94,.30),rgba(224,180,94,0) 68%)}
+.kingbox::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#BE8A1C,#F0CD88,#BE8A1C)}
+.kingbox>*{position:relative;z-index:2}
+.kingbox .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F2CE8C;
+  border:1px solid rgba(240,205,136,.5);border-radius:999px;padding:2px 12px}
+.kingbox h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF6E4}
+.kingbox h3{margin-top:11px;font-size:1.14em;line-height:1.44;font-weight:800;letter-spacing:-.02em;color:#FFF6E4}
+.kingbox p{margin-top:11px;font-size:.92em;line-height:1.92;color:#E6F3F5}
+.kingbox p b{color:#FFE9BE}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,136,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(240,205,136,.35);line-height:1}
+.kbstep b{display:block;font-size:.95em;font-weight:800;color:#FFE9BE}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#E3F1F3}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(3,18,22,.36);border:1px solid rgba(240,205,136,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#F7FCFD}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F2CE8C}
+.kingbox .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(240,205,136,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#FFE9BE}
+.kingbox .krv-l{color:#F7CE86;border-bottom-color:rgba(247,206,134,.55)}
+.kingbox .krv-l:hover{color:#FFE9BE;background:rgba(240,205,136,.16)}
+.tocgroup a.tj{background:var(--ochre-l);color:var(--ochre-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--ochre-l);color:var(--oasis-d)}
+@media(max-width:640px){.kingbox{padding:20px 16px 18px;border-radius:16px}.kingbox h2{font-size:1.2em}.kingbox .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}}
+
 </style>
 </head>
 <body>
@@ -488,6 +521,7 @@ html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
     <p class="tk">출애굽 광야노정기</p>
     <div class="tocgroup">
       <h3>여는 자리</h3>
+      <a class="tj" href="#covenant"><span class="no">⛺</span><span>시내 산 언약과 성막</span></a>
       <a href="#overview"><span class="no">1</span><span>사십 년 노정 한눈에</span></a>
       <a href="#map"><span class="no">2</span><span>여정 지도</span></a>
       <a href="#stations"><span class="no">3</span><span>마흔두 정거장 (민 33장)</span></a>
@@ -601,6 +635,85 @@ html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
   </section>
 
   <!-- ══════════ 2. 여정 지도 ══════════ -->
+
+  <section class="sect" id="covenant">
+    <div class="kingbox">
+      <p class="kb-kick">⛺ 이 노정의 중심 — 시내 산 언약과 성막</p>
+      <h2>길의 한가운데는 땅이 아니라<br>하나님이 계신 자리였습니다</h2>
+      <p>사십 년 노정을 지도 위에 펴면 마흔두 개의 점이 찍힙니다. 그 점들을 이은 선의 한가운데는 시내 산입니다. 이스라엘이 애굽을 나온 까닭은 더 나은 땅을 찾기 위해서가 아니라, 여호와께서 그들을 자기 백성으로 삼으시고 그들 가운데 거하시기 위해서였습니다. 그 목적이 시내 산에서 <b>언약</b>으로 문서가 되고, 성막에서 <b>눈에 보이는 자리</b>를 얻고, 구름기둥과 불기둥에서 <b>날마다의 인도</b>가 됩니다. 광야의 원망과 징계와 전쟁은 이 중심 둘레에서 일어난 일입니다.</p>
+      <div class="kbsteps">
+        <div class="kbstep"><span class="n">1</span><b>언약 — 제사장 나라, 거룩한 백성</b><p>하나님이 먼저 하신 일을 서론으로 놓고(출 19:4), 말씀을 듣고 언약을 지키면 모든 민족 중에서 자기 소유가 되게 하시겠다고 하시고(출 19:5), 그 백성의 신분을 제사장 나라와 거룩한 백성으로 정하십니다(출 19:6). 백성은 “우리가 준행하리이다” 응답하고(출 24:7), 그 언약은 피로 봉인됩니다(출 24:8). 이스라엘은 사람의 왕을 모신 나라가 아니라 여호와를 왕으로 모신 나라였습니다.</p></div>
+        <div class="kbstep"><span class="n">2</span><b>성막 — 그들 가운데 거하시는 하나님</b><p>성막은 하나님이 백성과 함께 사시려고 지으신 자리입니다 — “내가 그들 중에 거할 성소를 그들이 나를 위하여 짓되”(출 25:8). 세워진 날 구름이 회막을 덮고 여호와의 영광이 성막에 충만하였습니다(출 40:34-35). 그 안에는 만나 주시는 속죄소가 있고, 증거판이 놓였습니다. 하나님이 함께 계시고, 죄를 사하시고, 말씀으로 다스리시는 자리였습니다.</p></div>
+        <div class="kbstep"><span class="n">3</span><b>구름기둥과 불기둥 — 친히 인도하심</b><p>“여호와께서 그들 앞에서 가시며 낮에는 구름 기둥으로 그들의 길을 인도하시고 밤에는 불 기둥을 그들에게 비추사”(출 13:21). 그 구름은 성막 위에 머물다가 떠오를 때 백성이 행진하였습니다(출 40:36-37). 백성이 길을 찾아간 것이 아니라, 인도하시는 분을 따라간 것입니다.</p></div>
+      </div>
+      <div class="kbverses">
+        <div class="kbv"><p>“세계가 다 내게 속하였나니 너희가 내 말을 잘 듣고 내 언약을 지키면 너희는 모든 민족 중에서 내 소유가 되겠고 너희가 내게 대하여 제사장 나라가 되며 거룩한 백성이 되리라 너는 이 말을 이스라엘 자손에게 전할지니라”</p><cite>출애굽기 19:5-6 — 언약의 조건과 신분</cite></div>
+        <div class="kbv"><p>“내가 그들 중에 거할 성소를 그들이 나를 위하여 짓되”</p><cite>출애굽기 25:8 — 성막을 지으신 까닭</cite></div>
+        <div class="kbv"><p>“구름이 회막에 덮이고 여호와의 영광이 성막에 충만하매 모세가 회막에 들어갈 수 없었으니 이는 구름이 회막 위에 덮이고 여호와의 영광이 성막에 충만함이었으며”</p><cite>출애굽기 40:34-35 — 성막에 충만한 영광</cite></div>
+      </div>
+      <p class="kbsig">광야의 질문은 ‘어디로 가는가’가 아니라 ‘누가 함께 가시는가’였습니다. 그 답이 성막 위의 구름이었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--oasis-d)">시내 산 언약 — 일곱 자리</h3>
+      <div class="tblwrap">
+        <table class="gt">
+          <thead><tr><th style="width:8.4em">자리</th><th style="width:8em">본문</th><th>이 자리에 담긴 것</th></tr></thead>
+          <tbody>
+            <tr><td class="no">왕의 노래</td><td class="ref">출 15:18</td><td>홍해를 건진 백성이 부른 노래의 마지막 줄이 “여호와께서 영원무궁 하도록 다스리시도다”입니다. 이 노래가 이 민족의 헌장이 되어, 시내 산의 언약이 그 왕권 위에 서게 됩니다.</td></tr>
+            <tr><td class="no">은혜의 서론</td><td class="ref">출 19:4</td><td>명령보다 먼저 “내가 애굽 사람에게 어떻게 행하였음과 … 독수리 날개로 너희를 업어 내게로 인도하였음을 너희가 보았느니라” 하십니다. 언약은 은혜의 회고 위에서 시작됩니다.</td></tr>
+            <tr><td class="no">조건과 약속</td><td class="ref">출 19:5</td><td>“세계가 다 내게 속하였나니 너희가 내 말을 잘 듣고 내 언약을 지키면 너희는 모든 민족 중에서 내 소유가 되겠고” — 온 세계가 주인에게 속하였으니, 그 가운데 이 백성이 그분의 소유가 됩니다.</td></tr>
+            <tr><td class="no">신분</td><td class="ref">출 19:6</td><td>제사장 나라와 거룩한 백성. 제사장은 하나님과 사람 사이에 서는 자리이니, 이 백성은 열방과 하나님 사이에 세워진 백성입니다.</td></tr>
+            <tr><td class="no">응답</td><td class="ref">출 24:7</td><td>모세가 언약서를 낭독하자 백성이 한 목소리로 “여호와의 모든 말씀을 우리가 준행하리이다” 응답합니다.</td></tr>
+            <tr><td class="no">봉인</td><td class="ref">출 24:8</td><td>모세가 그 피를 백성에게 뿌리며 “이는 여호와께서 이 모든 말씀에 대하여 너희와 세우신 언약의 피니라” 합니다. 언약이 피로 맺어졌습니다.</td></tr>
+            <tr><td class="no">문서</td><td class="ref">출 20:2-17 · 출 24:4</td><td>십계명은 왕이신 하나님의 법입니다. 모세는 여호와의 모든 말씀을 기록하고 산 아래에 제단과 열두 기둥을 세웠습니다 — 열두 지파가 한 언약 아래 섰습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--oasis-d)">성막 — 세 축으로 읽는 자리</h3>
+      <div class="kbsteps" style="margin-top:12px">
+        <div class="kbstep" style="background:var(--oasis-l);border-color:#CFE3E6"><b style="color:var(--oasis-d)">임재 — 함께 계심</b><p style="color:var(--ink)">“내가 그들 중에 거할 성소를 그들이 나를 위하여 짓되”(출 25:8). “내가 내 성막을 너희 중에 세우리니 … 나는 너희 중에 행하여 너희의 하나님이 되고 너희는 내 백성이 될 것이니라”(레 26:11-12). 성막의 첫 뜻은 제사가 아니라 <b>함께 계심</b>입니다.</p></div>
+        <div class="kbstep" style="background:var(--oasis-l);border-color:#CFE3E6"><b style="color:var(--oasis-d)">속죄 — 만나 주시는 자리</b><p style="color:var(--ink)">“거기서 내가 너와 만나고 속죄소 위 곧 증거궤 위에 있는 두 그룹 사이에서 내가 이스라엘 자손을 위하여 네게 명령할 모든 일을 네게 이르리라”(출 25:22). 죄 있는 백성이 거룩하신 하나님께 나아가는 길이 제단과 속죄소에서 열립니다.</p></div>
+        <div class="kbstep" style="background:var(--oasis-l);border-color:#CFE3E6"><b style="color:var(--oasis-d)">말씀 — 다스리시는 자리</b><p style="color:var(--ink)">증거판을 궤 속에 두라 하셨습니다(출 25:16 · 출 40:20). 성막은 하나님이 말씀으로 자기 백성을 다스리시는 자리요, 그 말씀이 함께 계신 하나님이 누구신지를 밝히는 증거입니다.</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--oasis-d)">구름기둥과 불기둥 — 인도하신 자리들</h3>
+      <div class="tblwrap">
+        <table class="gt">
+          <thead><tr><th style="width:9.6em">자리</th><th style="width:10.4em">본문</th><th>그 자리에서 하신 일</th></tr></thead>
+          <tbody>
+            <tr><td class="no">애굽을 나온 밤</td><td class="ref">출 13:21-22</td><td>낮에는 구름 기둥, 밤에는 불 기둥이 백성 앞에서 떠나지 아니하였습니다. 앞서 가시는 분이 계셨으므로 길이 있었습니다.</td></tr>
+            <tr><td class="no">성막을 덮은 날</td><td class="ref">출 40:34-38</td><td>구름이 회막을 덮고 여호와의 영광이 성막에 충만하였으며, 그 구름이 떠오를 때 백성이 모든 행진하는 길에 나아갔습니다. 임재와 인도가 같은 구름입니다.</td></tr>
+            <tr><td class="no">머묾과 떠오름</td><td class="ref">민 9:15-23</td><td>구름이 성막 위에 머무는 동안에는 진영에 머물고, 떠오르면 행진하였습니다. 이틀이든 한 달이든 일 년이든, 백성의 일정은 구름이 정하였습니다.</td></tr>
+            <tr><td class="no">장막 칠 곳</td><td class="ref">신 1:33</td><td>“그는 너희보다 먼저 그 길을 가시며 장막 칠 곳을 찾으시고 밤에는 불로, 낮에는 구름으로 너희가 갈 길을 지시하신 자이시니라.”</td></tr>
+            <tr><td class="no">환난에 동참하심</td><td class="ref">사 63:9</td><td>“그들의 모든 환난에 동참하사” — 광야의 길은 백성만의 길이 아니었습니다. 인도하신 분이 그 환난에 함께 계셨습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--oasis-d)">성막과 구름이 가리킨 그리스도</h3>
+      <div class="tblwrap">
+        <table class="gt">
+          <thead><tr><th style="width:9.6em">표적</th><th style="width:9.4em">본문</th><th>성취</th></tr></thead>
+          <tbody>
+            <tr><td class="no">사람 가운데 장막</td><td class="ref">출 40:34 → 요 1:14</td><td>“말씀이 육신이 되어 우리 가운데 거하시매 우리가 그의 영광을 보니” — 성막에 충만하던 영광이 아들의 얼굴에서 보입니다.</td></tr>
+            <tr><td class="no">성전 된 육체</td><td class="ref">요 2:19-21</td><td>“예수는 성전된 자기 육체를 가리켜 말씀하신 것이라” — 성막이 가리키던 그 자리에 그분의 몸이 섰습니다.</td></tr>
+            <tr><td class="no">찢어진 휘장</td><td class="ref">마 27:51 → 히 10:19-20</td><td>성소 휘장이 위로부터 아래까지 찢어졌습니다. 히브리서는 “휘장은 곧 그의 육체”라 하며, 그 길로 성소에 들어갈 담력을 얻었다고 말합니다.</td></tr>
+            <tr><td class="no">제사장 나라</td><td class="ref">출 19:6 → 벧전 2:9</td><td>시내 산의 신분이 그리스도 안에서 성취됩니다 — “너희는 택하신 족속이요 왕 같은 제사장들이요 거룩한 나라요 그의 소유가 된 백성이니.”</td></tr>
+            <tr><td class="no">하나님의 장막</td><td class="ref">계 21:3</td><td>“보라 하나님의 장막이 사람들과 함께 있으매 하나님이 그들과 함께 계시리니” — 노정의 마지막 자리까지 함께 계심이 이어집니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>노정의 목적지</b> — 광야의 마지막 자리는 가나안의 땅이 아니라 함께 계신 하나님이었습니다. 성막과 구름과 불이 그 사실을 사십 년 내내 보여 주었고, 그 함께 계심이 그리스도 안에서 우리 가운데 장막을 치셨습니다.</p>
+    </div>
+  </section>
   <section class="sect" id="map">
     <div class="sechead"><h2>여정 지도</h2><span class="tag">민 33장 노정</span>
       <p class="lead">물색 표지를 누르면 그 자리의 사건과 구절이 열립니다. 위의 단계 단추로 한 마당만 남겨 볼 수 있고, <b>＋ −</b>로 확대하며, 지도를 끌어 옮길 수 있습니다. <b>⛶ 크게 보기</b>를 누르면 화면 가득 펼쳐집니다.</p>
@@ -1767,7 +1880,7 @@ window.EXMAP = {
   });
 })();
 </script>
-<script src="./js/krv-pop.js?v=20261202" defer></script>
+<script src="./js/krv-pop.js?v=20261202c" defer></script>
 <script src="./js/mokhoe-board.js?v=20261202" defer></script>
 </body>
 </html>
