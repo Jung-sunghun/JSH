@@ -117,7 +117,22 @@
       if (t && (Date.now() - t) < VISIT_GAP) return;
       sessionStorage.setItem('mhb_v_' + key, String(Date.now()));
     } catch (e) {}
-    send({ action: 'visit', key: key, label: label });
+    beacon({ action: 'visit', key: key, label: label });
+  }
+
+  /* 방문 신호는 응답을 읽지 않고 한 번만 보낸다 — 두 번 세지 않도록 */
+  function beacon(params) {
+    if (!READY) return;
+    try {
+      var r = fetch(API, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(params),
+        keepalive: true
+      });
+      if (r && r.catch) r.catch(function () {});
+    } catch (e) {}
   }
 
   /* ── 서버 통신 ─────────────────────────────────────────────────────── */
