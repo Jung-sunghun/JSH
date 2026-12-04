@@ -245,9 +245,172 @@ main{padding-bottom:150px}
 }
 @media print{ .gopair{display:none!important} }
 
+/* ══════════════════════════════════════════════════════════════════════
+   2026-12-05: 문서뷰어 대개편 안내 팝업 — 이 방을 열면 맨 먼저 뜬다
+   · 첫 방문에는 늘 뜨고, 「오늘 하루 보지 않기」를 누르면 그날만 뜨지 않는다
+   ══════════════════════════════════════════════════════════════════════ */
+html.upad-lock,html.upad-lock body{overflow:hidden}
+.upad{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  padding:18px;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.upad[hidden]{display:none}
+.upad-shade{position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 38%,rgba(12,26,44,.62),rgba(6,14,26,.86));
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:upadShade .2s ease both}
+.upad-box{position:relative;width:min(700px,100%);max-height:min(94vh,760px);display:flex;flex-direction:column;
+  background:#fff;border-radius:20px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.55),0 34px 80px rgba(4,12,24,.55),0 0 0 6px rgba(185,138,42,.18);
+  animation:upadPop .3s cubic-bezier(.16,.9,.24,1.04) both}
+@keyframes upadShade{from{opacity:0}to{opacity:1}}
+@keyframes upadPop{from{opacity:0;transform:translateY(14px) scale(.965)}to{opacity:1;transform:none}}
+
+.upad-head{position:relative;flex:0 0 auto;overflow:hidden;
+  background:linear-gradient(155deg,#162d47 0%,#1d3a5c 52%,#274a72 100%);
+  color:#fff;padding:20px 24px 18px;border-bottom:4px solid var(--gold)}
+.upad-ribbon{position:absolute;top:16px;right:18px;background:linear-gradient(135deg,#d9a838,#b98a2a);
+  color:#2a1f04;font-size:.68em;font-weight:900;letter-spacing:.14em;padding:5px 13px;border-radius:999px;
+  box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.upad-kick{display:inline-block;font-size:.76em;font-weight:900;letter-spacing:.16em;color:#f0d79a;
+  background:rgba(240,215,154,.14);border:1px solid rgba(240,215,154,.45);border-radius:999px;padding:4px 13px}
+.upad-title{margin-top:10px;font-size:1.55em;line-height:1.26;font-weight:800;letter-spacing:-.03em;color:#fff}
+.upad-title em{font-style:normal;color:#f4d98f}
+.upad-lead{margin-top:9px;font-size:.9em;line-height:1.72;color:#cfdeee;font-weight:600}
+
+.upad-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 26px 8px;background:#fbfcfe}
+.upad-feat{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:600px){ .upad-feat{grid-template-columns:1fr} }
+.upad-feat li{display:grid;grid-template-columns:36px 1fr;gap:11px;align-items:start;
+  background:#fff;border:1px solid var(--line2);border-radius:12px;padding:11px 13px}
+.upad-feat li:last-child{grid-column:1/-1}
+.upad-feat .ic{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;
+  background:#fbeef0;border:1px solid #eed6db;font-size:1.05em;line-height:1}
+.upad-feat b{display:block;font-size:.93em;font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1.45}
+.upad-feat span{display:block;margin-top:2px;font-size:.82em;color:#4a5a70;line-height:1.6}
+.upad-note{margin:11px 2px 4px;font-size:.8em;color:var(--muted);line-height:1.65}
+
+.upad-foot{flex:0 0 auto;padding:12px 26px 20px;background:#fff;border-top:1px solid var(--line2);display:grid;gap:9px}
+.upad-go{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;border-radius:14px;
+  background:linear-gradient(135deg,#a02b3d 0%,#8c2434 55%,#6f1a28 100%);color:#fff;
+  font-size:1.05em;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 10px 24px rgba(140,36,52,.32);animation:upadGlow 2.6s ease-in-out infinite}
+.upad-go:hover{filter:brightness(1.06)}
+@keyframes upadGlow{0%,100%{box-shadow:0 10px 24px rgba(140,36,52,.28)}50%{box-shadow:0 12px 30px rgba(140,36,52,.52)}}
+.upad-sub{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.upad-sub button{min-height:46px;border-radius:11px;font:inherit;font-size:.9em;font-weight:800;cursor:pointer;
+  border:1px solid var(--line);background:#f4f7fb;color:#33465c}
+.upad-sub button:hover{background:#e9eff7}
+.upad-sub .upad-hide{color:var(--navy2)}
+@media (max-width:520px){
+  .upad{padding:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .upad-box{border-radius:16px;max-height:96vh}
+  .upad-head{padding:16px 16px 14px}
+  .upad-title{font-size:1.28em;margin-top:8px}
+  .upad-lead{font-size:.84em;margin-top:7px}
+  .upad-body{padding:12px 14px 2px}
+  .upad-feat{gap:6px}
+  .upad-feat li{grid-template-columns:28px 1fr;gap:8px;padding:7px 10px}
+  .upad-feat .ic{width:28px;height:28px;border-radius:8px;font-size:.88em}
+  .upad-feat b{font-size:.89em}
+  .upad-feat span{font-size:.78em;line-height:1.5}
+  .upad-note{font-size:.74em;margin:6px 2px 0}
+  .upad-foot{padding:10px 16px 16px}
+  .upad-go{min-height:52px;font-size:.98em}
+}
+@media (prefers-reduced-motion:reduce){ .upad-shade,.upad-box,.upad-go{animation:none} }
+
+/* A-1 카드 — 이번 개편에서 좋아진 것 */
+ul.feat{display:grid;gap:8px}
+ul.feat>li{position:relative;padding-left:24px;font-size:.91em;line-height:1.8;color:#26354a}
+ul.feat>li::before{content:'✓';position:absolute;left:3px;top:0;color:var(--gold);font-weight:800}
+ul.feat>li b{color:var(--navy);font-weight:800}
+
 </style>
 </head>
 <body>
+
+<!-- ══ 문서뷰어 대개편 안내 팝업 (2026-12-05) — 스크립트가 바로 아래에서 문을 연다 ══ -->
+<div class="upad" id="upAd" role="dialog" aria-modal="true" aria-labelledby="upAdTitle" aria-describedby="upAdLead" hidden>
+  <div class="upad-shade" id="upAdShade" aria-hidden="true"></div>
+  <div class="upad-box">
+    <div class="upad-head">
+      <span class="upad-ribbon" aria-hidden="true">NEW</span>
+      <span class="upad-kick">✨ 업그레이드 안내</span>
+      <h2 class="upad-title" id="upAdTitle">만능 문서뷰어<br><em>완벽 개편!</em></h2>
+      <p class="upad-lead" id="upAdLead">책을 넘기듯 한 쪽씩 읽고, 찾고, 크게 보는 것까지 — 문서뷰어를 처음부터 다시 지었습니다.</p>
+    </div>
+    <div class="upad-body">
+      <ul class="upad-feat">
+        <li><span class="ic" aria-hidden="true">📚</span><div><b>모든 문서를 이 한 화면에서</b><span>EPUB 2.0 · 3.0 · PDF · 한글(HWP·HWPX) · 워드 · PPT · 엑셀 · MD · 그림</span></div></li>
+        <li><span class="ic" aria-hidden="true">📖</span><div><b>한 쪽씩, 좌우로 넘기기</b><span>창 크기에 맞춰 한 쪽씩 펼치고, 넘길 때 종이 넘기는 소리가 납니다.</span></div></li>
+        <li><span class="ic" aria-hidden="true">🔎</span><div><b>위쪽 검색 · 왼쪽 목차 · 오른쪽 ↑ ↓</b><span>쪽 번호나 낱말로 찾고, 목차를 누르면 그 자리로 갑니다.</span></div></li>
+        <li><span class="ic" aria-hidden="true">🖥️</span><div><b>PC에서는 더 넓게</b><span>Ctrl＋마우스 휠로 확대·축소, 「새 창에서 크게 보기」로 넓게.</span></div></li>
+        <li><span class="ic" aria-hidden="true">🔒</span><div><b>설치·인터넷·외부 전송 없이</b><span>연 문서는 이 기기 안에서만 열립니다. 이용코드도 광고도 없습니다.</span></div></li>
+      </ul>
+      <p class="upad-note">처음 여신 분께는 늘 뜹니다. 「오늘 하루 보지 않기」를 누르면 오늘은 다시 뜨지 않습니다.</p>
+    </div>
+    <div class="upad-foot">
+      <a class="upad-go" id="upAdGo" href="./문서뷰어.html" target="_blank" rel="noopener noreferrer">📖 문서뷰어 바로 열기</a>
+      <div class="upad-sub">
+        <button type="button" class="upad-hide" id="upAdHide">오늘 하루 보지 않기</button>
+        <button type="button" class="upad-close" id="upAdClose">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="upAdJS">
+/* 2026-12-05: 문서뷰어 대개편 안내 팝업 — 첫 방문에는 즉시, 「오늘 하루 보지 않기」를 누른 날에는 뜨지 않는다 */
+(function(){
+  var KEY = 'jsh.util.notice.viewer-2026-12-05';
+  var box = document.getElementById('upAd');
+  if(!box) return;
+  var shade = document.getElementById('upAdShade');
+  var goBtn = document.getElementById('upAdGo');
+  var hideBtn = document.getElementById('upAdHide');
+  var closeBtn = document.getElementById('upAdClose');
+  var lastFocus = null;
+  function todayKey(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function readHide(){ try{ return window.localStorage.getItem(KEY) || ''; }catch(e){ return ''; } }
+  function writeHide(v){ try{ window.localStorage.setItem(KEY, v); }catch(e){} }
+  function open(){
+    if(!box.hidden) return;
+    lastFocus = document.activeElement;
+    var gap = window.innerWidth - document.documentElement.clientWidth;
+    if(gap > 0) document.body.style.paddingRight = gap + 'px';
+    document.documentElement.classList.add('upad-lock');
+    box.hidden = false;
+    setTimeout(function(){ try{ goBtn.focus({preventScroll:true}); }catch(e){ goBtn.focus(); } }, 60);
+  }
+  function close(){
+    if(box.hidden) return;
+    box.hidden = true;
+    document.documentElement.classList.remove('upad-lock');
+    document.body.style.paddingRight = '';
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  hideBtn.addEventListener('click', function(){ writeHide(todayKey()); close(); });
+  closeBtn.addEventListener('click', function(){ close(); });
+  if(shade) shade.addEventListener('click', close);
+  /* 바로 열기: 새 창이 먼저 열리도록 잠깐 뒤에 팝업만 닫는다(오늘 하루 규칙은 건드리지 않는다) */
+  goBtn.addEventListener('click', function(){ setTimeout(close, 160); });
+  /* 어디에 초점이 있든 Esc로 닫힌다 */
+  document.addEventListener('keydown', function(e){
+    if(box.hidden) return;
+    if(e.key === 'Escape' || e.key === 'Esc'){ e.preventDefault(); close(); }
+  });
+  box.addEventListener('keydown', function(e){
+    if(box.hidden) return;
+    if(e.key !== 'Tab') return;
+    var f = box.querySelectorAll('a[href],button:not([disabled])');
+    if(!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+  if(readHide() !== todayKey()) open();
+})();
+</script>
 
 <header class="hero">
   <div class="wrap">
@@ -282,12 +445,12 @@ main{padding-bottom:150px}
       <h2>어떤 프로그램을 써야 하나요?</h2>
       <table>
         <thead><tr><th>하고 싶은 일</th><th>쓸 프로그램</th><th>한 줄 설명</th></tr></thead>
-        <tbody><tr><td>문서를 그냥 읽고 싶다</td><td><b>A-1 만능 문서뷰어</b></td><td>PDF · EPUB(전자책) · 한글 · 워드 · 엑셀 · 그림까지 한 화면에서</td></tr><tr><td>여러 문서를 옵시디언 글로 바꾸고 싶다</td><td><b>B-1 All_to_MD_v3</b></td><td>한글 · PDF · 워드 · 그림 → .md</td></tr><tr><td>스캔 PDF의 깨진 글자도 살리고 헬라어 · 히브리어까지 바꾸고 싶다</td><td><b>B-8 All_to_MD_v3_3_KR</b></td><td>한글 화면 · 다시 읽는 OCR · 원어</td></tr><tr><td>인터넷이 없는 PC에서도 변환하고 싶다</td><td><b>B-8 All_to_MD_v3_3_KR</b></td><td>engine 폴더를 통째로 복사해 가면 됩니다</td></tr><tr><td>PDF가 커서 지창고에 올릴 수 없다</td><td><b>B-2 PDF_Split_Safe_45MB</b></td><td>45MB 이하 조각으로 나눔</td></tr><tr><td>파일 이름 앞이 지저분하다</td><td><b>B-3 Clean_Filename_Prefix</b></td><td>빈칸 · "- " 지우기</td></tr><tr><td>스캔한 PDF에서 글자를 뽑고 싶다</td><td><b>B-4 · B-5 PDF 글자 뽑기</b></td><td>폴더 전부 / 한 파일만</td></tr><tr><td>사진 속 글자를 뽑고 싶다</td><td><b>B-6 · B-7 사진 글자 뽑기</b></td><td>폴더 전부 / 한 장만</td></tr><tr><td>잠깐 쉬고 싶다</td><td><b>A-2 한국 전통 윷놀이</b></td><td>파랑이와 한 판</td></tr></tbody>
+        <tbody><tr><td>문서를 그냥 읽고 싶다</td><td><b>A-1 만능 문서뷰어</b></td><td>PDF · EPUB(전자책) · 한글 · 워드 · PPT · 엑셀 · MD까지, 한 쪽씩 넘기며</td></tr><tr><td>여러 문서를 옵시디언 글로 바꾸고 싶다</td><td><b>B-1 All_to_MD_v3</b></td><td>한글 · PDF · 워드 · 그림 → .md</td></tr><tr><td>스캔 PDF의 깨진 글자도 살리고 헬라어 · 히브리어까지 바꾸고 싶다</td><td><b>B-8 All_to_MD_v3_3_KR</b></td><td>한글 화면 · 다시 읽는 OCR · 원어</td></tr><tr><td>인터넷이 없는 PC에서도 변환하고 싶다</td><td><b>B-8 All_to_MD_v3_3_KR</b></td><td>engine 폴더를 통째로 복사해 가면 됩니다</td></tr><tr><td>PDF가 커서 지창고에 올릴 수 없다</td><td><b>B-2 PDF_Split_Safe_45MB</b></td><td>45MB 이하 조각으로 나눔</td></tr><tr><td>파일 이름 앞이 지저분하다</td><td><b>B-3 Clean_Filename_Prefix</b></td><td>빈칸 · "- " 지우기</td></tr><tr><td>스캔한 PDF에서 글자를 뽑고 싶다</td><td><b>B-4 · B-5 PDF 글자 뽑기</b></td><td>폴더 전부 / 한 파일만</td></tr><tr><td>사진 속 글자를 뽑고 싶다</td><td><b>B-6 · B-7 사진 글자 뽑기</b></td><td>폴더 전부 / 한 장만</td></tr><tr><td>잠깐 쉬고 싶다</td><td><b>A-2 한국 전통 윷놀이</b></td><td>파랑이와 한 판</td></tr></tbody>
       </table>
     </section>
 
     <div class="part"><h2>A. 브라우저에서 바로 쓰는 프로그램</h2><span>설치 없음 · 이용코드 없음 · 파일은 내 컴퓨터 안에서만</span></div>
-    <article class="tool" id="w1"><div class="thead"><span class="n">A-1</span><div><h3>만능 문서뷰어</h3><p class="fname"><b>파일</b> · 문서뷰어.html</p><p class="kinds"><span>브라우저</span><span class="gray">웹 주소로 열기</span></p></div></div><p class="one">PDF · EPUB(전자책) · 한글 · 워드 · 엑셀 · 파워포인트 · 그림 · 글을 내려받지 않고 브라우저에서 바로 펼쳐 읽습니다.</p><div class="blk"><h4>무엇을 하는 프로그램인가요</h4><p>문서를 열기 위해 프로그램을 깔거나 파일을 바꿀 필요가 없습니다. 이 화면 하나에 읽는 기능이 모두 들어 있어, 연 파일은 이 컴퓨터 안에서만 열리고 어디로도 올라가지 않습니다. 이용코드도 광고도 없습니다. 전자책(EPUB 2.0 · 3.0)은 책에 담긴 표지·차례·삽화·표·글꼴을 그대로 살려 펼치고, 책장을 넘길 때 종이 넘기는 소리가 함께 납니다.</p></div><div class="blk"><h4>준비물</h4><ul class="ready"><li>크롬(Chrome)이나 엣지(Edge) 같은 브라우저</li><li>읽고 싶은 문서 파일 (PC에 있는 그대로 · 전자책은 EPUB)</li></ul></div><div class="blk"><h4>따라 하기</h4><ol class="steps"><li><b>「바로 열기」를 누릅니다.</b><span class="sd">새 창이 열립니다. 폰에서도 같은 주소로 열립니다.</span></li><li><b>왼쪽 위 「📂 문서 열기」를 누르고 읽을 파일을 고릅니다.</b><span class="sd">여러 개를 한꺼번에 골라도 됩니다. (Ctrl + O)</span></li><li><b>폴더째 담으려면 「🗂️ 폴더 열기」를 누릅니다.</b><span class="sd">파일이나 폴더를 창 아무 곳에나 끌어다 놓아도 열립니다.</span></li><li><b>왼쪽 목록에서 문서를 누릅니다.</b><span class="sd">이름 칸에 글자를 넣으면 그 글자가 든 문서만 남습니다.</span></li><li><b>글자 크기는 A− / A+, 줄간격은 ↕, 밤 모드는 🌙 밤 모드로 바꿉니다.</b><span class="sd">문서마다 보던 자리를 기억해, 다시 누르면 그 자리에서 이어집니다.</span></li><li><b>PDF는 ◀ ▶와 쪽 번호로 넘기고, − ＋ 폭 맞춤으로 크기를 바꿉니다.</b><span class="sd">브라우저의 PDF 보기 기능을 쓰지 않고 뷰어가 직접 그려, 엣지·크롬의 「항상 PDF 내려받기」 설정과 상관없이 열립니다.</span></li><li><b>전자책(EPUB)은 ◀ ▶나 ☰ 차례, 편 고르기로 넘깁니다.</b><span class="sd">책장을 넘길 때 종이 넘기는 소리가 나고, 위 🔊 단추로 끄고 켤 수 있습니다(OFF 상태는 이 브라우저가 기억합니다). 보던 편과 자리는 다음에 다시 열면 그대로 이어집니다.</span></li><li><b>인쇄는 🖨 또는 Ctrl + P를 누릅니다.</b><span class="sd">화면 꾸밈은 빠지고 문서만 인쇄됩니다.</span></li></ol></div><div class="blk"><h4>결과가 생기는 곳</h4><div class="path">왼쪽 목록 아래 「최근에 본 문서」에 최근에 연 문서가 남습니다. 다음에 열면 목록에서 눌러 바로 이어 봅니다. 지우고 싶으면 「목록 모두 비우기」를 누릅니다.</div></div><div class="blk"><h4>주의할 점</h4><ul class="warn"><li>한글(HWP) 문서는 글자만 뽑아 보여 드립니다. 표·그림 모양까지 그대로 보려면 한글(HWPX)로 저장한 파일을 여십시오.</li><li>스캔한 PDF는 종이를 사진처럼 담은 것이라 글자가 없어 찾기가 되지 않습니다. 그때는 B-4나 B-5로 글자를 먼저 뽑아 두십시오.</li><li>글 고치기는 MD · TXT · CSV에서만 됩니다. ✏️ 편집 → 👁 보기 → 💾 저장(Ctrl + S) 순서이고, 「문서 열기」로 연 파일은 원본에 바로 저장되고, 끌어다 놓은 파일은 내려받기 폴더에 저장됩니다.</li><li>휴대폰에서 다른 앱에 갔다 와도 열어 둔 문서와 보던 쪽(전자책은 보던 편)이 그대로 남습니다. 이 브라우저 안에만 기억하며(50MB까지), 위 ✕ 닫기를 누르면 지워집니다.</li><li>파일은 이 컴퓨터 밖으로 나가지 않습니다. 서버도 계정도 필요 없습니다.</li></ul></div><p class="tip">💡 바탕화면에 두고 앱처럼 쓰려면: PC는 「문서뷰어.html」을 바탕화면에 저장한 뒤 오른쪽 클릭 → 바로 가기 만들기, 폰은 이 주소를 홈 화면에 추가하십시오.</p><div class="actions"><a class="btn" href="./문서뷰어.html" target="_blank" rel="noopener noreferrer">바로 열기 →</a></div></article><article class="tool" id="w2"><div class="thead"><span class="n">A-2</span><div><h3>한국 전통 윷놀이</h3><p class="fname"><b>파일</b> · 윷놀이.html</p><p class="kinds"><span>브라우저 · 쉼</span><span class="gray">웹 주소로 열기</span></p></div></div><p class="one">정월의 스물아홉 칸 윷판 — 파랑이와 1:1로 겨루거나 가족이 한 기기를 돌려 가며 즐깁니다.</p><div class="blk"><h4>무엇을 하는 프로그램인가요</h4><p>빽도 · 낙 · 잡기 · 업기에 지름길(모 · 뒷모 · 찌모)까지 갖춘 정통 윷판입니다. 말씀 연구하다 잠깐 쉬어 가시라고 만든 놀이로, 손주·가족과 한 판 두기 좋습니다.</p></div><div class="blk"><h4>준비물</h4><ul class="ready"><li>브라우저</li><li>함께할 사람이 있으면 그 자리에</li></ul></div><div class="blk"><h4>따라 하기</h4><ol class="steps"><li><b>「바로 열기」를 누릅니다.</b><span class="sd">윷판이 펼쳐지기 전에 놀이 방법을 그림으로 볼 수 있습니다(📖 게임 방법).</span></li><li><b>「혼자 · 파랑이와 대결」 또는 「가족 대전」을 고릅니다.</b><span class="sd">가족 대전은 2 · 3 · 4명이고, 이름과 말 색을 눌러 고칩니다.</span></li><li><b>파랑이와 겨룰 때는 파랑이 실력을 1(입문) ~ 5(고수)에서 고릅니다.</b><span class="sd">집안 규칙(빽도 · 낙 · 잡으면 한 번 더 · 업기)과 말 개수도 그 자리에서 정합니다.</span></li><li><b>「윷판 펼치기」를 누르고, 자기 차례에 윷을 던집니다.</b><span class="sd">윷이나 모가 나오거나 상대 말을 잡으면 한 번 더 던집니다.</span></li><li><b>내 말(또는 새 말)을 누르고, 반짝이는 칸 가운데 갈 곳을 누릅니다.</b><span class="sd">모서리나 방에 딱 서면 다음 차례에 지름길로 꺾입니다.</span></li><li><b>말이 모두 한 바퀴 돌아 참먹이를 지나면 이깁니다.</b><span class="sd">「↺ 새 판」으로 처음부터 다시 시작합니다.</span></li></ol></div><div class="blk"><h4>결과가 생기는 곳</h4><div class="path">판은 화면 안에서만 움직이고, 점수나 기록이 어디로 전송되지 않습니다.</div></div><div class="blk"><h4>주의할 점</h4><ul class="warn"><li>소리 단추(🔊)로 효과음을 끄고 켤 수 있습니다.</li><li>규칙이 궁금하면 화면 위 「게임 방법」과 맨 아래 「자세한 규칙 보기」에 차례대로 적어 두었습니다.</li></ul></div><div class="actions"><a class="btn" href="./윷놀이.html" target="_blank" rel="noopener noreferrer">바로 열기 →</a></div></article>
+    <article class="tool" id="w1"><div class="thead"><span class="n">A-1</span><div><h3>만능 문서뷰어</h3><p class="fname"><b>파일</b> · 문서뷰어.html</p><p class="kinds"><span>브라우저</span><span>2026-12-05 대개편</span><span class="gray">웹 주소로 열기</span></p></div></div><p class="one">EPUB(전자책 2.0 · 3.0) · PDF · 한글 · 워드 · 파워포인트 · 엑셀 · 마크다운 · 그림을 설치 없이 브라우저에서, 책 넘기듯 한 쪽씩 펼쳐 읽습니다.</p><div class="blk"><h4>무엇을 하는 프로그램인가요</h4><p>문서를 열기 위해 프로그램을 깔거나 파일을 바꿀 필요가 없습니다. 이 화면 하나에 읽는 기능이 모두 들어 있어, 연 파일은 이 컴퓨터 안에서만 열리고 어디로도 올라가지 않습니다. 이용코드도 광고도 없습니다. 2026-12-05에 전면 개편해, 전자책(EPUB 2.0 · 3.0)은 물론 PDF · 한글 · 워드 · 파워포인트 · 엑셀 · 마크다운 · 그림까지 모든 형식을 창 크기에 맞춘 한 쪽씩으로 넘겨 읽고, 왼쪽 목차와 위쪽 검색창으로 찾아 갑니다. 책장을 넘길 때는 종이 넘기는 소리가 함께 납니다.</p></div><div class="blk"><h4>이번에 새로 좋아진 것 — 2026-12-05</h4><ul class="feat"><li><b>모든 형식 한 쪽씩</b> — EPUB · PDF · 한글 · 워드 · 파워포인트 · 엑셀 · 마크다운 · 그림이 창 크기에 맞춰 한 화면에 한 쪽씩 펼쳐집니다.</li><li><b>종이 넘기는 소리</b> — 좌우로 넘길 때 실제 책장 넘기는 소리가 나고, 위 🔊 단추로 끄고 켭니다.</li><li><b>위쪽 검색창</b> — 쪽 번호를 넣으면 그 쪽으로, 낱말을 넣으면 그 낱말을 찾습니다(Enter 다음 · Shift+Enter 앞).</li><li><b>왼쪽 목차</b> — 책의 차례, 워드·한글의 제목, 파워포인트의 슬라이드, 엑셀의 시트를 눌러 그 자리로 갑니다.</li><li><b>오른쪽 ↑ ↓ 단추</b> — 긴 문서에서도 맨 위·맨 아래를 한 번에 오가고, 최근에 본 문서가 파일 이름 옆에 한 줄로 남습니다.</li><li><b>PC에서 더 넓게</b> — Ctrl＋마우스 휠로 확대·축소하고, 「새 창에서 크게 보기」로 목차와 한 쪽을 넓게 폅니다.</li></ul></div><div class="blk"><h4>준비물</h4><ul class="ready"><li>크롬(Chrome)이나 엣지(Edge) 같은 브라우저</li><li>읽고 싶은 문서 파일 (PC에 있는 그대로 · 전자책은 EPUB)</li></ul></div><div class="blk"><h4>따라 하기</h4><ol class="steps"><li><b>「바로 열기」를 누릅니다.</b><span class="sd">새 창이 열립니다. 폰에서도 같은 주소로 열립니다.</span></li><li><b>왼쪽 위 「📂 문서 열기」를 누르고 읽을 파일을 고릅니다.</b><span class="sd">여러 개를 한꺼번에 골라도 됩니다. (Ctrl + O)</span></li><li><b>폴더째 담으려면 「🗂️ 폴더 열기」를 누릅니다.</b><span class="sd">파일이나 폴더를 창 아무 곳에나 끌어다 놓아도 열립니다.</span></li><li><b>왼쪽 목록에서 문서를 누릅니다.</b><span class="sd">이름 칸에 글자를 넣으면 그 글자가 든 문서만 남습니다.</span></li><li><b>글자 크기는 A− / A+, 줄간격은 ↕, 밤 모드는 🌙 밤 모드로 바꿉니다.</b><span class="sd">문서마다 보던 자리를 기억해, 다시 누르면 그 자리에서 이어집니다.</span></li><li><b>왼쪽 목차에서 장·제목·슬라이드·시트를 누르면 그 자리로 갑니다.</b><span class="sd">위쪽 검색창에 쪽 번호를 넣으면 그 쪽으로, 낱말을 넣으면 그 낱말을 찾습니다(Enter 다음 · Shift+Enter 앞).</span></li><li><b>「📖 한 쪽씩」으로 창에 맞춘 한 쪽 보기, ◀ ▶로 좌우로 넘깁니다.</b><span class="sd">PDF · 전자책 · 워드 · 한글 · 파워포인트 모두 같습니다. 넘길 때 종이 넘기는 소리가 나고, 위 🔊 단추로 끄고 켭니다(OFF는 이 브라우저가 기억합니다). 보던 자리는 다음에 다시 열면 그대로 이어집니다.</span></li><li><b>더 넓게 보려면 화면 맨 아래 「새 창에서 크게 보기」를 누릅니다.</b><span class="sd">목차와 한 쪽만 남은 읽기 전용 창이 열립니다. PC에서는 Ctrl＋마우스 휠로 확대·축소합니다.</span></li><li><b>인쇄는 🖨 또는 Ctrl + P를 누릅니다.</b><span class="sd">화면 꾸밈은 빠지고 문서만 인쇄됩니다.</span></li></ol></div><div class="blk"><h4>결과가 생기는 곳</h4><div class="path">왼쪽 목록 아래 「최근에 본 문서」에 최근에 연 문서가 남습니다. 다음에 열면 목록에서 눌러 바로 이어 봅니다. 지우고 싶으면 「목록 모두 비우기」를 누릅니다.</div></div><div class="blk"><h4>주의할 점</h4><ul class="warn"><li>한글(HWP) 문서는 글자만 뽑아 보여 드립니다. 표·그림 모양까지 그대로 보려면 한글(HWPX)로 저장한 파일을 여십시오.</li><li>스캔한 PDF는 종이를 사진처럼 담은 것이라 글자가 없어 찾기가 되지 않습니다. 그때는 B-4나 B-5로 글자를 먼저 뽑아 두십시오.</li><li>글 고치기는 MD · TXT · CSV에서만 됩니다. ✏️ 편집 → 👁 보기 → 💾 저장(Ctrl + S) 순서이고, 「문서 열기」로 연 파일은 원본에 바로 저장되고, 끌어다 놓은 파일은 내려받기 폴더에 저장됩니다.</li><li>휴대폰에서 다른 앱에 갔다 와도 열어 둔 문서와 보던 쪽(전자책은 보던 편)이 그대로 남습니다. 이 브라우저 안에만 기억하며(50MB까지), 위 ✕ 닫기를 누르면 지워집니다.</li><li>파일은 이 컴퓨터 밖으로 나가지 않습니다. 서버도 계정도 필요 없습니다.</li></ul></div><p class="tip">💡 바탕화면에 두고 앱처럼 쓰려면: PC는 「문서뷰어.html」을 바탕화면에 저장한 뒤 오른쪽 클릭 → 바로 가기 만들기, 폰은 이 주소를 홈 화면에 추가하십시오.</p><div class="actions"><a class="btn" href="./문서뷰어.html" target="_blank" rel="noopener noreferrer">바로 열기 →</a></div></article><article class="tool" id="w2"><div class="thead"><span class="n">A-2</span><div><h3>한국 전통 윷놀이</h3><p class="fname"><b>파일</b> · 윷놀이.html</p><p class="kinds"><span>브라우저 · 쉼</span><span class="gray">웹 주소로 열기</span></p></div></div><p class="one">정월의 스물아홉 칸 윷판 — 파랑이와 1:1로 겨루거나 가족이 한 기기를 돌려 가며 즐깁니다.</p><div class="blk"><h4>무엇을 하는 프로그램인가요</h4><p>빽도 · 낙 · 잡기 · 업기에 지름길(모 · 뒷모 · 찌모)까지 갖춘 정통 윷판입니다. 말씀 연구하다 잠깐 쉬어 가시라고 만든 놀이로, 손주·가족과 한 판 두기 좋습니다.</p></div><div class="blk"><h4>준비물</h4><ul class="ready"><li>브라우저</li><li>함께할 사람이 있으면 그 자리에</li></ul></div><div class="blk"><h4>따라 하기</h4><ol class="steps"><li><b>「바로 열기」를 누릅니다.</b><span class="sd">윷판이 펼쳐지기 전에 놀이 방법을 그림으로 볼 수 있습니다(📖 게임 방법).</span></li><li><b>「혼자 · 파랑이와 대결」 또는 「가족 대전」을 고릅니다.</b><span class="sd">가족 대전은 2 · 3 · 4명이고, 이름과 말 색을 눌러 고칩니다.</span></li><li><b>파랑이와 겨룰 때는 파랑이 실력을 1(입문) ~ 5(고수)에서 고릅니다.</b><span class="sd">집안 규칙(빽도 · 낙 · 잡으면 한 번 더 · 업기)과 말 개수도 그 자리에서 정합니다.</span></li><li><b>「윷판 펼치기」를 누르고, 자기 차례에 윷을 던집니다.</b><span class="sd">윷이나 모가 나오거나 상대 말을 잡으면 한 번 더 던집니다.</span></li><li><b>내 말(또는 새 말)을 누르고, 반짝이는 칸 가운데 갈 곳을 누릅니다.</b><span class="sd">모서리나 방에 딱 서면 다음 차례에 지름길로 꺾입니다.</span></li><li><b>말이 모두 한 바퀴 돌아 참먹이를 지나면 이깁니다.</b><span class="sd">「↺ 새 판」으로 처음부터 다시 시작합니다.</span></li></ol></div><div class="blk"><h4>결과가 생기는 곳</h4><div class="path">판은 화면 안에서만 움직이고, 점수나 기록이 어디로 전송되지 않습니다.</div></div><div class="blk"><h4>주의할 점</h4><ul class="warn"><li>소리 단추(🔊)로 효과음을 끄고 켤 수 있습니다.</li><li>규칙이 궁금하면 화면 위 「게임 방법」과 맨 아래 「자세한 규칙 보기」에 차례대로 적어 두었습니다.</li></ul></div><div class="actions"><a class="btn" href="./윷놀이.html" target="_blank" rel="noopener noreferrer">바로 열기 →</a></div></article>
 
     <div class="part"><h2>B. PC에서 내려받아 쓰는 프로그램</h2><span>윈도우 PC · 배치 파일(.bat) · 원본은 그대로</span></div>
 
