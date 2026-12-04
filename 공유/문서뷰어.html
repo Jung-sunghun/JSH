@@ -2678,10 +2678,10 @@ function renderXlsx(bytes){
         $all('.sheet-pane', area).forEach(p => p.classList.toggle('active', p.dataset.pane === n));
       }
       tabs.forEach(function(btn, i){ btn.addEventListener('click', function(){ pick(i); }); });
-      setOutline(sheetDefs.map(function(sd, i){
-        return { label: sd.name, level: 1, nav: (function(k){ return function(){ pick(k); }; })(i) };
-      }), { switchTab: true });
-    }
+      /* 왼쪽 목차에서 시트를 고를 수 있도록 고르는 함수를 화면에 얹어 둡니다 */
+      try{ area.__pickSheet = pick; }catch(e){}
+    },
+    sheets: sheetDefs.map(function(sd){ return sd.name; })
   };
 }
 
@@ -4196,7 +4196,7 @@ const PaperSound = (function(){
     if(isTextEntry(entry)) appendTextControls(entry);
     if(state.currentId === entry.id) updateDirtyUI(entry);
     if(view.after){
-      try{ view.after(el.docArea); }catch(e){}
+      try{ view.after(el.docArea); }catch(e){ console.warn('보기 준비 중 오류', e); }
     }
     if(view.mode !== 'pdf' && view.mode !== 'image' && view.mode !== 'epub' && !view.pageMode){
       scrollToSaved(entry);
@@ -4208,6 +4208,14 @@ const PaperSound = (function(){
     touchRecent(entry);
     saveOpenDoc(entry);
     /* 제목이 있는 글 문서는 왼쪽 목차를 채웁니다 (한 쪽씩 보기는 이미 채웠음) */
+    if(entry.kind === 'xlsx' && view.sheets && view.sheets.length){
+      setOutline(view.sheets.map(function(name, i){
+        return {
+          label: name, level: 1,
+          nav: function(){ const pick = el.docArea && el.docArea.__pickSheet; if(pick) pick(i); }
+        };
+      }), { switchTab: true });
+    }
     if(/^(md|txt|docx|hwpx|hwp)$/.test(entry.kind)){
       setTimeout(function(){
         if(state.currentId === entry.id && !outlineItems.length){
