@@ -564,6 +564,8 @@ table.grid td:first-child{border-left:0}
 }
 .pdf-btn:hover{background:var(--accent-soft); border-color:var(--accent-2); color:var(--accent-2)}
 .pdf-btn:active{transform:translateY(1px)}
+.pdf-btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+html[data-theme="dark"] .pdf-btn.on{color:#0b1720}
 .pdf-btn:focus-visible{outline:none; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
 .pdf-pagebox{display:inline-flex; align-items:center; gap:4px; font-size:12.5px; color:var(--ink-soft); font-weight:700}
 .pdf-pagebox input{
@@ -860,6 +862,89 @@ html[data-theme="dark"] .jsh-epub-doc svg{filter:invert(1) hue-rotate(180deg)}
 .unsupported{max-width:900px}
 .unsupported .doc-gallery{text-align:left}
 
+
+/* ===== 보기 모드: 📖 한 쪽씩 (좌우 넘김) ===== */
+#btnMode{gap:6px}
+#btnMode .mode-ico{font-size:15px; line-height:1}
+#btnMode[aria-pressed="true"]{background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 40%, transparent); color:var(--accent)}
+html[data-theme="dark"] #btnMode[aria-pressed="true"]{color:var(--accent-2)}
+html[data-pagemode="1"] .toast{bottom:78px}
+
+#docView.page-mode #docScroll{overflow:hidden}
+#docView.page-mode #docArea{height:100%; min-height:0; padding:10px 12px 4px; box-sizing:border-box}
+.pg-root{display:flex; flex-direction:column; height:100%; min-height:0; max-width:1060px; margin:0 auto; width:100%}
+.pg-stage{flex:1 1 auto; min-height:0; display:flex; padding:14px 16px 6px; box-sizing:border-box}
+.pg-viewport{
+  position:relative; flex:1 1 auto; min-width:0; min-height:0; overflow:hidden;
+  background:var(--paper); border:1px solid var(--line-soft); border-radius:6px;
+  box-shadow:var(--shadow); touch-action:manipulation;
+}
+html[data-theme="dark"] .pg-viewport{border-color:#2a3440; box-shadow:none}
+.pg-flow{
+  position:absolute; left:0; top:0; column-fill:auto; column-gap:0; column-rule:0;
+  transform:translateX(0); overflow:visible;
+  font-size:calc(17px * var(--fs)); line-height:var(--lh, 1.95);
+}
+.pg-flow img, .pg-flow svg, .pg-flow video, .pg-flow canvas{
+  max-height:var(--pg-img-h, 70vh) !important; height:auto !important; width:auto; max-width:100% !important;
+  object-fit:contain; break-inside:avoid;
+}
+.pg-flow table, .pg-flow figure, .pg-flow blockquote, .pg-flow pre, .pg-flow li, .pg-flow tr{break-inside:avoid}
+.pg-flow h1, .pg-flow h2, .pg-flow h3, .pg-flow h4, .pg-flow h5, .pg-flow h6{break-after:avoid}
+.pg-flow p{orphans:2; widows:2}
+.pg-flow > *{box-sizing:border-box}
+.pg-foot{flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:10px; padding:4px 0 2px}
+.pg-btn{
+  height:30px; min-width:46px; padding:0 12px; border-radius:999px; border:1px solid var(--line);
+  background:var(--panel); color:var(--ink-soft); font-size:13px; font-weight:800; line-height:1;
+}
+.pg-btn:hover{background:var(--accent-soft); color:var(--accent); border-color:var(--accent-2)}
+.pg-btn:active{transform:translateY(1px)}
+.pg-btn[disabled]{opacity:.35; cursor:not-allowed}
+.pg-btn[disabled]:hover{background:var(--panel); color:var(--ink-soft); border-color:var(--line)}
+.pg-count{min-width:86px; text-align:center; font-size:12.5px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+/* EPUB 을 한 쪽씩으로 볼 때 */
+.epub-wrap.paged{display:flex; flex-direction:column; height:100%; min-height:0; max-width:none; padding-bottom:0}
+.epub-wrap.paged .epub-bar{flex:0 0 auto; position:static; margin:0 auto 8px; width:100%; max-width:1060px}
+.epub-wrap.paged .pg-root{flex:1 1 auto; min-height:0; max-width:none}
+.epub-wrap.paged .pg-stage{padding:0 0 4px}
+.epub-wrap.paged .epub-end{display:none}
+.epub-wrap.paged .epub-foot{margin:2px 0 0}
+
+/* ===== 우측 아래 ↑ ↓ 빠른 이동 ===== */
+#quickNav{position:absolute; right:16px; bottom:20px; z-index:9; display:flex; flex-direction:column; gap:8px}
+#quickNav button{
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--line);
+  background:color-mix(in srgb, var(--panel) 92%, transparent); color:var(--ink-soft);
+  font-size:17px; font-weight:800; line-height:1; display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shadow); backdrop-filter:blur(4px); padding:0;
+}
+#quickNav button:hover{color:var(--accent); border-color:var(--accent-2); background:var(--panel)}
+#quickNav button:active{transform:translateY(1px)}
+
+#docView.image-mode #quickNav, #docView.page-mode #quickNav{display:none}
+@media (max-width:860px){
+  #docView.page-mode #docArea{padding:6px 6px 2px}
+  .pg-stage{padding:8px 8px 4px}
+  .pg-foot{gap:8px; padding:2px 0 0}
+  .pg-btn{height:28px; min-width:42px}
+  .pg-count{min-width:78px; font-size:12px}
+  .epub-wrap.paged .epub-bar{margin-bottom:6px}
+  #quickNav{right:10px; bottom:14px; gap:6px}
+  #quickNav button{width:38px; height:38px; font-size:16px}
+  .pg-flow p, .pg-flow li{orphans:1; widows:1}
+}
+@media print{
+  .pg-root{display:block !important; height:auto !important; max-width:none !important}
+  .pg-stage{display:block !important; padding:0 !important}
+  .pg-viewport{position:static !important; overflow:visible !important; box-shadow:none !important; border:0 !important; background:#fff !important}
+  .pg-flow{position:static !important; transform:none !important; width:auto !important; height:auto !important; column-width:auto !important; column-count:1 !important; column-fill:balance !important}
+  .pg-flow img, .pg-flow svg{max-height:none !important}
+  .pg-foot, #quickNav{display:none !important}
+  #docView.page-mode #docScroll{overflow:visible !important}
+  .epub-wrap.paged{display:block !important; height:auto !important}
+}
+
 @media print{
   #docView.image-mode #docArea{position:static !important; height:auto !important; min-height:0 !important}
   #docView.image-mode #docScroll{display:block !important}
@@ -894,6 +979,7 @@ html[data-theme="dark"] .jsh-epub-doc svg{filter:invert(1) hue-rotate(180deg)}
     <div class="actions">
       <button id="btnOpen" class="btn primary" title="문서 열기 (Ctrl+O)">📂 <span>문서 열기</span></button>
       <button id="btnFolder" class="btn" title="폴더 통째로 열기 (Ctrl+Shift+O)">🗂️ <span>폴더 열기</span></button>
+      <button id="btnMode" class="icon-btn wide" type="button" hidden title="한 쪽씩 / 위아래로 보기 바꾸기" aria-pressed="false"><span class="mode-ico" aria-hidden="true">📖</span> <span class="lbl">한 쪽씩</span></button>
       <span class="divider" aria-hidden="true"></span>
       <div class="font-group" title="본문 글자 크기">
         <button id="btnFontDown" class="icon-btn" aria-label="글자 작게">A−</button>
@@ -1010,6 +1096,10 @@ html[data-theme="dark"] .jsh-epub-doc svg{filter:invert(1) hue-rotate(180deg)}
         </div>
         <div id="docScroll"><div id="docArea"></div></div>
       </section>
+      <div id="quickNav" hidden role="group" aria-label="빠른 이동">
+        <button type="button" id="qnavTop" title="맨 위로" aria-label="맨 위로">↑</button>
+        <button type="button" id="qnavBottom" title="맨 아래로" aria-label="맨 아래로">↓</button>
+      </div>
     </main>
   </div>
 
@@ -1039,7 +1129,10 @@ html[data-theme="dark"] .jsh-epub-doc svg{filter:invert(1) hue-rotate(180deg)}
           <li>왼쪽 목록에서 문서를 누르면 바로 바뀝니다. 이름 칸에 글자를 넣어 걸러 볼 수 있습니다.</li>
           <li>글자 크기는 위의 <b>A− / A+</b>, 줄간격은 <b>↕</b>, 밤 모드는 <b>🌙 밤 모드</b>로 바꿉니다.</li>
           <li>인쇄는 <b>🖨</b> 또는 <kbd>Ctrl</kbd>+<kbd>P</kbd>입니다. 화면 꾸밈은 빠지고 문서만 인쇄됩니다.</li>
-          <li>문서마다 보던 스크롤 위치를 기억해, 다시 누르면 그 자리에서 이어집니다.</li><li>휴대폰에서 다른 앱에 갔다 오거나 브라우저가 화면을 새로 열어도 <b>열어 둔 문서가 그대로 남습니다</b> — 이 브라우저 안(IndexedDB)에 파일과 보던 쪽을 담아 두었다가 다시 펼칩니다. 50MB가 넘는 파일은 담지 않고, 위 <b>✕ 닫기</b>를 누르면 담아 둔 것도 함께 지웁니다.</li>
+          <li>문서마다 보던 스크롤 위치를 기억해, 다시 누르면 그 자리에서 이어집니다.</li>
+          <li>전자책(EPUB)과 글 문서(MD·TXT)는 위쪽 <b>📖 한 쪽씩</b> / <b>📜 위아래</b> 단추로 보기 방식을 바꿉니다. <b>한 쪽씩</b>은 화면 크기에 딱 맞춰 쪽을 나누어 좌우로 넘겨 봅니다. 단추에 지금 반대쪽 이름이 적혀 있습니다.</li>
+          <li>한 쪽씩 볼 때는 <b>◀ ▶</b>, 키보드 <kbd>←</kbd> <kbd>→</kbd>, 좌우로 미는 손짓, 화면 왼쪽·오른쪽 가장자리를 눌러도 넘어갑니다. 지금 몇 쪽인지(<b>3 / 7쪽</b>)도 함께 보입니다.</li>
+          <li>위아래로 스크롤되는 문서에서는 오른쪽 아래 <b>↑</b>(맨 위)·<b>↓</b>(맨 아래) 단추로 단숨에 오갑니다.</li><li>휴대폰에서 다른 앱에 갔다 오거나 브라우저가 화면을 새로 열어도 <b>열어 둔 문서가 그대로 남습니다</b> — 이 브라우저 안(IndexedDB)에 파일과 보던 쪽을 담아 두었다가 다시 펼칩니다. 50MB가 넘는 파일은 담지 않고, 위 <b>✕ 닫기</b>를 누르면 담아 둔 것도 함께 지웁니다.</li>
           <li>왼쪽 목록 아래 <b>「최근에 본 문서」</b>에서 최근 문서를 바로 다시 열 수 있습니다. 지금 목록에 열려 있는 문서는 <b>열림</b>으로 표시됩니다.</li>
           <li>문서를 보다가 위 가운데 <b>🏠 홈</b>을 누르면 첫 화면으로 돌아옵니다. 열어 둔 목록과 고치던 글은 지워지지 않아, 목록에서 다시 누르면 그 자리에서 이어집니다. (<kbd>Alt</kbd>+<kbd>Home</kbd>) 첫 화면에 있을 때는 버튼이 은은하게 가라앉아 있습니다.</li>
         </ul>
@@ -1053,7 +1146,7 @@ html[data-theme="dark"] .jsh-epub-doc svg{filter:invert(1) hue-rotate(180deg)}
         </ul>
         <h3>형식마다 이렇게 보입니다</h3>
         <ul>
-          <li><b>PDF</b> — 브라우저의 PDF 보기 기능을 쓰지 않고 <b>이 뷰어가 종이 쪽을 직접 그려</b> 보여 드립니다. 엣지·크롬의 「항상 PDF 내려받기」 설정과 상관없이 바로 열립니다. 쪽 넘김은 <b>◀ ▶</b> 또는 쪽 번호 입력, 크기는 <b>− ＋ 폭 맞춤</b>이며, 보이는 쪽만 그려 큰 책도 가볍게 넘어갑니다. 「새 창에서 크게 보기」·「⬇ 내려받기」도 그대로 쓸 수 있습니다.</li>
+          <li><b>PDF</b> — 브라우저의 PDF 보기 기능을 쓰지 않고 <b>이 뷰어가 종이 쪽을 직접 그려</b> 보여 드립니다. 엣지·크롬의 「항상 PDF 내려받기」 설정과 상관없이 바로 열립니다. 쪽 넘김은 <b>◀ ▶</b> 또는 쪽 번호 입력, 크기는 <b>− ＋ 폭 맞춤 · 한 화면</b>이며, 보이는 쪽만 그려 큰 책도 가볍게 넘어갑니다. <b>한 화면</b>을 누르면 한 쪽 전체가 화면 높이에 꼭 맞게 들어옵니다. 「새 창에서 크게 보기」·「⬇ 내려받기」도 그대로 쓸 수 있습니다.</li>
           <li><b>한글(HWPX)</b> — 문단과 표를 살려 보여 드립니다. <b>한글(HWP)</b>은 글자를 추출해 보여 드립니다.</li>
           <li><b>워드(DOCX)</b> — 제목·굵게·기울임·목록·표를 살려 보여 드립니다.</li>
           <li><b>엑셀(XLSX·CSV)</b> — 시트 탭을 눌러 바꾸며 표로 봅니다. CSV는 글자 인코딩을 알아서 맞춥니다.</li>
@@ -1065,7 +1158,8 @@ html[data-theme="dark"] .jsh-epub-doc svg{filter:invert(1) hue-rotate(180deg)}
         <h3>책 읽기 (EPUB)</h3>
         <ul>
           <li>책 위쪽 막대에서 <b>☰ 차례</b>를 누르면 책의 차례가 펼쳐집니다. 항목을 누르면 그 편으로 바로 갑니다.</li>
-          <li><b>◀ ▶</b>·키보드 <kbd>←</kbd> <kbd>→</kbd>·화면을 좌우로 미는 손짓으로 책장을 넘깁니다. 종이 넘기는 소리가 함께 납니다.</li>
+          <li>전자책은 처음에 <b>📖 한 쪽씩</b>으로 펼쳐집니다. 화면 높이·너비에 맞춰 쪽이 자동으로 나뉘고 위아래 스크롤이 생기지 않습니다. <b>📜 위아래</b>를 누르면 이어서 읽는 방식으로 바뀌고, 이 선택은 다음에도 기억합니다.</li>
+          <li><b>◀ ▶</b>·키보드 <kbd>←</kbd> <kbd>→</kbd>·화면을 좌우로 미는 손짓·가장자리 누르기로 책장을 넘깁니다. 편의 마지막 쪽에서 넘기면 다음 편 첫 쪽으로 이어지고, 매번 종이 넘기는 소리가 함께 납니다.</li>
           <li>소리는 위 <b>🔊</b> 단추로 끄고 켤 수 있습니다. 끈 상태는 이 브라우저가 기억합니다.</li>
           <li>책의 글씨체·색·그림은 책에 담긴 그대로 살리되, 이 화면의 밤 모드·글자 크기(A− A+)·보던 자리 기억도 함께 동작합니다.</li>
         </ul>
@@ -1074,7 +1168,7 @@ html[data-theme="dark"] .jsh-epub-doc svg{filter:invert(1) hue-rotate(180deg)}
         <h3>바탕화면에 두고 쓰기</h3>
         <p>이 HTML 파일을 바탕화면에 두고, 오른쪽 클릭 → <b>바로 가기 만들기</b>로 아이콘을 만들어 두시면 앱처럼 열 수 있습니다. 엣지에서 주소로 열 때는 오른쪽 위 <b>⋯ → 앱 → 이 사이트를 앱으로 설치</b>도 됩니다.</p>
         <h3>단축키</h3>
-        <p><kbd>Ctrl</kbd>+<kbd>O</kbd> 열기 · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> 폴더 · <kbd>Ctrl</kbd>+<kbd>S</kbd> 저장 · <kbd>Ctrl</kbd>+<kbd>P</kbd> 인쇄 · <kbd>Alt</kbd>+<kbd>Home</kbd> 첫 화면 · <kbd>/</kbd> 목록 찾기 · <kbd>←</kbd> <kbd>→</kbd> 책장 넘기기(EPUB) · <kbd>Esc</kbd> 닫기</p>
+        <p><kbd>Ctrl</kbd>+<kbd>O</kbd> 열기 · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> 폴더 · <kbd>Ctrl</kbd>+<kbd>S</kbd> 저장 · <kbd>Ctrl</kbd>+<kbd>P</kbd> 인쇄 · <kbd>Alt</kbd>+<kbd>Home</kbd> 첫 화면 · <kbd>/</kbd> 목록 찾기 · <kbd>←</kbd> <kbd>→</kbd> 책장·쪽 넘기기 · <kbd>Esc</kbd> 닫기</p>
       </div>
     </div>
   </div>
@@ -2938,7 +3032,8 @@ function renderHwp(bytes){
   const state = {
     files: [], currentId: null, filter: '', sort: 'name',
     theme: 'light', fontScale: 1, lineHeight: 1.95, seq: 0,
-    sound: true, epubPos: {},
+    sound: true, epubPos: {}, pagePos: {},
+    readMode: { epub: 'page', text: 'scroll' },
     blobUrls: [], recent: [], scroll: {}, viewCleanup: []
   };
 
@@ -3086,6 +3181,14 @@ const PaperSound = (function(){
     state.sound = store.get('jsh_dv_sound', true) !== false;
     state.epubPos = store.get('jsh_dv_epub_pos', {});
     if(!state.epubPos || typeof state.epubPos !== 'object' || Array.isArray(state.epubPos)) state.epubPos = {};
+    const savedReadMode = store.get('jsh_dv_readmode', null);
+    state.readMode = { epub: 'page', text: 'scroll' };
+    if(savedReadMode && typeof savedReadMode === 'object'){
+      if(savedReadMode.epub === 'scroll' || savedReadMode.epub === 'page') state.readMode.epub = savedReadMode.epub;
+      if(savedReadMode.text === 'page' || savedReadMode.text === 'scroll') state.readMode.text = savedReadMode.text;
+    }
+    state.pagePos = store.get('jsh_dv_page_pos', {});
+    if(!state.pagePos || typeof state.pagePos !== 'object' || Array.isArray(state.pagePos)) state.pagePos = {};
     PaperSound.setEnabled(state.sound);
 
     applyTheme(state.theme);
@@ -3215,6 +3318,22 @@ const PaperSound = (function(){
       applyLineHeight(next, true);
     });
     $('#btnPrint').addEventListener('click', () => window.print());
+    const modeBtn = document.getElementById('btnMode');
+    if(modeBtn) modeBtn.addEventListener('click', toggleReadMode);
+    const qTop = document.getElementById('qnavTop'), qBottom = document.getElementById('qnavBottom');
+    if(qTop) qTop.addEventListener('click', () => {
+      const t = scrollTarget();
+      if(t){ try{ t.scrollTop = 0; }catch(e){} }
+      if(activePdf) schedule(activePdf);
+      updateQuickNav();
+    });
+    if(qBottom) qBottom.addEventListener('click', () => {
+      const t = scrollTarget();
+      if(t){ try{ t.scrollTop = t.scrollHeight; }catch(e){} }
+      if(activePdf) schedule(activePdf);
+      updateQuickNav();
+    });
+    window.addEventListener('resize', () => { queueQuickNav(); updateModeBtn(); });
 
     $('#btnHelp').addEventListener('click', openHelp);
     $('#btnHelpClose').addEventListener('click', closeHelp);
@@ -3232,6 +3351,8 @@ const PaperSound = (function(){
       }
     });
     window.addEventListener('beforeprint', () => {
+      const printPager = currentPager();
+      if(printPager) printPager.freeze();
       const cur = currentEntry();
       if(cur && cur.editMode){
         printRestore = cur;
@@ -3240,6 +3361,8 @@ const PaperSound = (function(){
       if(state.theme === 'dark') applyTheme('light');
     });
     window.addEventListener('afterprint', () => {
+      const printPager = currentPager();
+      if(printPager) printPager.unfreeze();
       if(store.get('jsh_dv_theme', 'light') === 'dark') applyTheme('dark');
       const restore = printRestore;
       printRestore = null;
@@ -3272,6 +3395,88 @@ const PaperSound = (function(){
     document.documentElement.style.setProperty('--fs', state.fontScale);
     store.set('jsh_dv_font', state.fontScale);
     if(tell) toast('본문 글자 ' + Math.round(state.fontScale * 100) + '%');
+    remeasurePager();
+  }
+  /* 한 쪽씩 볼 때 글자·줄간격이 바뀌면 쪽을 곧바로 다시 나눕니다 */
+  function remeasurePager(){
+    const p = currentPager();
+    if(!p) return;
+    requestAnimationFrame(function(){
+      const keep = p.page;
+      p.measure(keep);
+      setTimeout(function(){ if(!p.dead) p.measure(p.page); }, 60);
+    });
+  }
+
+  /* ---------- 보기 모드: 📖 한 쪽씩 / 📜 위아래 ---------- */
+  function modeSlotOf(entry){
+    if(!entry) return '';
+    if(entry.kind === 'epub') return 'epub';
+    if(entry.kind === 'md' || entry.kind === 'txt') return 'text';
+    return '';
+  }
+  function readModeOf(entry){
+    const slot = modeSlotOf(entry);
+    if(!slot) return '';
+    return state.readMode[slot] === 'page' ? 'page' : 'scroll';
+  }
+  function updateModeBtn(){
+    const b = document.getElementById('btnMode');
+    if(!b) return;
+    const entry = currentEntry();
+    const mode = el.docView.hidden ? '' : readModeOf(entry);
+    if(!mode){ b.hidden = true; return; }
+    b.hidden = false;
+    const toPage = mode !== 'page';
+    const ico = b.querySelector('.mode-ico'), lbl = b.querySelector('.lbl');
+    if(ico) ico.textContent = toPage ? '📖' : '📜';
+    if(lbl) lbl.textContent = toPage ? '한 쪽씩' : '위아래';
+    b.setAttribute('aria-pressed', toPage ? 'false' : 'true');
+    b.title = toPage
+      ? '지금은 위아래로 봅니다 · 누르면 한 쪽씩(좌우 넘김)으로 바꿉니다'
+      : '지금은 한 쪽씩으로 봅니다 · 누르면 위아래로 바꿉니다';
+  }
+  function toggleReadMode(){
+    const entry = currentEntry();
+    if(!entry) return;
+    const slot = modeSlotOf(entry);
+    if(!slot) return;
+    if(entry.editMode){ toast('고치기를 끝내고(👁 보기) 바꿔 주세요.'); return; }
+    saveScrollNow();
+    const next = readModeOf(entry) === 'page' ? 'scroll' : 'page';
+    state.readMode[slot] = next;
+    store.set('jsh_dv_readmode', state.readMode);
+    updateModeBtn();
+    selectFile(entry, true);
+    toast(next === 'page' ? '📖 한 쪽씩 — 좌우로 넘겨 봅니다.' : '📜 위아래 — 위아래로 이어서 봅니다.', 2800);
+  }
+
+  /* ---------- 우측 아래 ↑ ↓ ---------- */
+  function scrollTarget(){
+    if(el.docView.hidden || !state.currentId) return null;
+    if(el.docView.classList.contains('image-mode')) return null;
+    if(el.docView.classList.contains('page-mode')) return null;
+    if(activePdf && activePdf.stage) return activePdf.stage;
+    return el.docScroll;
+  }
+  function updateQuickNav(){
+    const nav = document.getElementById('quickNav');
+    if(!nav) return;
+    const t = scrollTarget();
+    let show = false;
+    if(t){
+      try{ show = (t.scrollHeight - t.clientHeight) > 24; }catch(e){ show = false; }
+    }
+    nav.hidden = !show;
+    if(!show) return;
+    /* 문서가 보이는 영역의 오른쪽 아래에 — PDF 처럼 아래 막대가 있어도 겹치지 않게 */
+    try{
+      const stageEl = document.getElementById('stage');
+      const sr = t.getBoundingClientRect(), stg = stageEl.getBoundingClientRect();
+      const bottomGap = stg.bottom - sr.bottom + 14;
+      nav.style.bottom = Math.max(10, Math.round(bottomGap)) + 'px';
+      nav.style.right = (window.innerWidth <= 860 ? 12 : 18) + 'px';
+    }catch(e){}
   }
 
   function updateSideButtons(){
@@ -3283,6 +3488,7 @@ const PaperSound = (function(){
     document.documentElement.style.setProperty('--lh', v);
     store.set('jsh_dv_lh', v);
     if(tell) toast(v <= 1.75 ? '줄간격 좁게' : v >= 2.2 ? '줄간격 아주 넓게' : '줄간격 보통');
+    remeasurePager();
   }
   function fitToggleLabels(){
     const b = $('#btnSort');
@@ -3531,9 +3737,13 @@ const PaperSound = (function(){
     el.docView.classList.remove('edit-mode');
     if(el.docDirty) el.docDirty.hidden = true;
     el.welcome.hidden = false;
-    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode');
+    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode', 'page-mode');
+    try{ document.documentElement.dataset.pagemode = ''; }catch(e){}
     el.docArea.innerHTML = '';
+    el.docArea.scrollTop = 0;
     updateActive();
+    updateModeBtn();
+    updateQuickNav();
     renderSideRecent();
     updateHomeBtn();
     document.title = '정성헌 목사 문서뷰어';
@@ -3560,7 +3770,7 @@ const PaperSound = (function(){
     el.welcome.hidden = true;
     updateHomeBtn();
     el.docView.hidden = false;
-    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode');
+    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode', 'page-mode');
     el.docBadge.className = 'badge ' + entry.cls;
     el.docBadge.textContent = entry.label;
     el.docName.textContent = entry.name;
@@ -3581,6 +3791,8 @@ const PaperSound = (function(){
 
     el.docArea.innerHTML = view.html;
     if(view.mode) el.docView.classList.add(view.mode + '-mode');
+    el.docView.classList.toggle('page-mode', !!view.pageMode);
+    try{ document.documentElement.dataset.pagemode = view.pageMode ? '1' : ''; }catch(e){}
     if(view.meta){
       el.docMeta.textContent = view.meta + ' · ' + sizeText(entry);
       entry.metaLabel = view.meta;
@@ -3600,11 +3812,13 @@ const PaperSound = (function(){
     if(view.after){
       try{ view.after(el.docArea); }catch(e){}
     }
-    if(view.mode !== 'pdf' && view.mode !== 'image' && view.mode !== 'epub'){
+    if(view.mode !== 'pdf' && view.mode !== 'image' && view.mode !== 'epub' && !view.pageMode){
       scrollToSaved(entry);
     } else if(view.mode !== 'epub'){
       el.docScroll.scrollTop = 0;
     }
+    updateModeBtn();
+    updateQuickNav();
     touchRecent(entry);
     saveOpenDoc(entry);
     if(window.matchMedia('(max-width: 860px)').matches) el.app.classList.remove('side-open');
@@ -3616,12 +3830,22 @@ const PaperSound = (function(){
     if(!cur) return;
     if(el.docView.classList.contains('pdf-mode') || el.docView.classList.contains('image-mode')) return;
     if(el.docView.classList.contains('epub-mode')){ saveEpubNow(); return; }
+    if(el.docView.classList.contains('page-mode') && activeTextPager){
+      saveTextPage(cur, activeTextPager.page, activeTextPager.pages);
+      return;
+    }
     state.scroll[cur.key] = el.docScroll.scrollTop;
     persistScroll();
   }
   let scrollTimer = null, scrollSaveTimer = null;
+  let qnavRaf = 0;
+  function queueQuickNav(){
+    if(qnavRaf) return;
+    qnavRaf = requestAnimationFrame(function(){ qnavRaf = 0; updateQuickNav(); });
+  }
   function onDocScroll(){
     if(!state.currentId) return;
+    queueQuickNav();
     if(activeEpub && !activeEpub.placing) activeEpub.userMoved = true;
     clearTimeout(scrollSaveTimer);
     scrollSaveTimer = setTimeout(() => {
@@ -3685,6 +3909,7 @@ const PaperSound = (function(){
         '<span class="pdf-zoom" data-pdf="zoom">100%</span>' +
         '<button type="button" class="pdf-btn" data-pdf="in" title="크게 보기" aria-label="크게 보기">＋</button>' +
         '<button type="button" class="pdf-btn" data-pdf="fit" title="폭에 맞추기">폭 맞춤</button>' +
+        '<button type="button" class="pdf-btn" data-pdf="fitH" title="한 화면에 한 쪽 전체가 들어오게 (다시 누르면 폭 맞춤)">한 화면</button>' +
       '</div>' +
       '<div class="pdf-stage" data-pdf="stage">' +
         '<div class="pdf-status" data-pdf="status"><span class="spinner"></span> PDF를 여는 중…</div>' +
@@ -3724,7 +3949,7 @@ const PaperSound = (function(){
       zoomEl: area.querySelector('[data-pdf="zoom"]'),
       doc: null, numPages: 0, pageEls: [], tops: [], topsDirty: false,
       rendered: new Map(), pending: new Map(), want: new Set(),
-      base: 1, zoom: 1, scale: 1, ratio: 1.4142, pageW: 1,
+      base: 1, zoom: 1, scale: 1, ratio: 1.4142, pageW: 1, fitH: false, area: area,
       dpr: Math.min(window.devicePixelRatio || 1, 2),
       current: 1, first: false, dead: false, frame: 0, busy: false
     };
@@ -3735,7 +3960,8 @@ const PaperSound = (function(){
     area.querySelector('[data-pdf="next"]').addEventListener('click', () => goTo(v, v.current + 1));
     area.querySelector('[data-pdf="out"]').addEventListener('click', () => setZoom(v, v.zoom / 1.25));
     area.querySelector('[data-pdf="in"]').addEventListener('click', () => setZoom(v, v.zoom * 1.25));
-    area.querySelector('[data-pdf="fit"]').addEventListener('click', () => setZoom(v, 1));
+    area.querySelector('[data-pdf="fit"]').addEventListener('click', () => { setFitH(v, false); setZoom(v, 1); });
+    area.querySelector('[data-pdf="fitH"]').addEventListener('click', () => setFitH(v, !v.fitH));
     area.querySelector('[data-pdf="win"]').addEventListener('click', () => { try{ window.open(v.url, '_blank', 'noopener'); }catch(e){} });
 
     v.pageInput.addEventListener('keydown', e => {
@@ -3743,7 +3969,7 @@ const PaperSound = (function(){
     });
     v.pageInput.addEventListener('change', () => goTo(v, parseInt(v.pageInput.value, 10) || 1));
 
-    stage.addEventListener('scroll', () => schedule(v), { passive: true });
+    stage.addEventListener('scroll', () => { schedule(v); queueQuickNav(); }, { passive: true });
 
     const onResize = () => { if(!v.dead && v.numPages) relayout(v); };
     window.addEventListener('resize', onResize);
@@ -3792,6 +4018,7 @@ const PaperSound = (function(){
     v.firstW = vp1.width;
     if(v.dead) return;
     buildPages(v);
+    updateQuickNav();
     if(restorePagePending){
       const target = restorePagePending;
       restorePagePending = 0;
@@ -3821,8 +4048,27 @@ const PaperSound = (function(){
 
   function measure(v){
     const avail = Math.max(160, (v.stage.clientWidth || 360) - 24);
+    if(v.fitH){
+      /* 한 화면에 한 쪽 전체 — 쪽 높이가 화면 높이에 딱 맞게 */
+      const hAvail = Math.max(120, (v.stage.clientHeight || 480) - 26);
+      v.base = hAvail / Math.max(1, v.firstW * v.ratio);
+      v.scale = v.base;
+      return;
+    }
     v.base = avail / v.firstW;
     v.scale = v.base * v.zoom;
+  }
+
+  /* 한 화면 맞춤 켜고 끄기 */
+  function setFitH(v, on){
+    if(!v || v.dead) return;
+    v.fitH = !!on;
+    const b = v.area ? v.area.querySelector('[data-pdf="fitH"]') : null;
+    if(b){ b.classList.toggle('on', v.fitH); b.setAttribute('aria-pressed', v.fitH ? 'true' : 'false'); }
+    if(v.zoomEl) v.zoomEl.textContent = v.fitH ? '한 화면' : Math.round(v.zoom * 100) + '%';
+    if(!v.numPages){ return; }
+    relayout(v);
+    schedule(v);
   }
 
   function layout(v){
@@ -3836,7 +4082,7 @@ const PaperSound = (function(){
       el.style.height = h + 'px';
     }
     v.pagesEl.classList.toggle('wide', w > Math.max(120, (v.stage.clientWidth || 360) - 8));
-    if(v.zoomEl) v.zoomEl.textContent = Math.round(v.zoom * 100) + '%';
+    if(v.zoomEl) v.zoomEl.textContent = v.fitH ? '한 화면' : Math.round(v.zoom * 100) + '%';
     measureTops(v);
     v.topsDirty = false;
   }
@@ -3853,7 +4099,12 @@ const PaperSound = (function(){
 
   function setZoom(v, z){
     z = Math.max(1, Math.min(3, z));
-    if(Math.abs(z - v.zoom) < 0.02) return;
+    if(v.fitH){
+      v.fitH = false;
+      const b = v.area ? v.area.querySelector('[data-pdf="fitH"]') : null;
+      if(b){ b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }
+    }
+    if(Math.abs(z - v.zoom) < 0.02){ relayout(v); schedule(v); return; }
     v.zoom = z;
     relayout(v);
     schedule(v);
@@ -4655,6 +4906,290 @@ function openEpub(bytes, keepUrl){
 }
 
 /* ============================================================
+   한 쪽씩 보기 — 화면 크기에 맞춰 본문을 쪽으로 나누고 좌우로 넘깁니다
+   (CSS 다단 컬럼으로 나누고, 쪽 폭만큼 옆으로 밀어 보여 줍니다)
+   ============================================================ */
+function createPager(opts){
+  const vp = opts.viewport, flow = opts.flow, wrap = opts.wrap || null;
+  const st = { page: 0, pages: 1, W: 0, H: 0, dead: false, overflow: false };
+
+  const sentinel = document.createElement('span');
+  sentinel.className = 'pg-sentinel';
+  sentinel.setAttribute('aria-hidden', 'true');
+  sentinel.style.cssText = 'display:block;width:0;height:0;margin:0;padding:0;border:0;overflow:hidden';
+  flow.appendChild(sentinel);
+
+  function setPx(node, prop, val){
+    try{ node.style.setProperty(prop, val, 'important'); }
+    catch(e){ try{ node.style[prop] = val; }catch(e2){} }
+  }
+
+  /* 지금 화면에 딱 맞는 쪽 폭·높이로 다시 나눕니다 */
+  function measure(keepPage){
+    if(st.dead || st.frozen) return;
+    const W = Math.max(120, Math.floor(vp.clientWidth || 0));
+    const H = Math.max(100, Math.floor(vp.clientHeight || 0));
+    if(W < 60 || H < 60) return;
+    const padX = W < 460 ? 16 : (W < 760 ? 24 : 34);
+    st.W = W; st.H = H;
+
+    if(wrap){
+      setPx(wrap, 'padding-left', padX + 'px');
+      setPx(wrap, 'padding-right', padX + 'px');
+      setPx(wrap, 'padding-top', '6px');
+      setPx(wrap, 'padding-bottom', '6px');
+    }
+    setPx(flow, 'column-width', W + 'px');
+    setPx(flow, 'column-gap', '0px');
+    setPx(flow, 'column-fill', 'auto');
+    setPx(flow, 'column-rule', '0');
+    setPx(flow, '--pg-img-h', Math.max(80, H - 30) + 'px');
+
+    /* 1) 한 칸에 다 담았을 때의 전체 높이를 재어 쪽 수를 어림합니다 */
+    setPx(flow, 'width', W + 'px');
+    setPx(flow, 'height', 'auto');
+    const contentH = flow.scrollHeight || 0;
+    setPx(flow, 'height', H + 'px');
+    let n = Math.max(1, Math.ceil(contentH / H));
+
+    /* 2) 끝 표시가 놓인 칸을 보아 쪽 수를 확정합니다 (표·그림 때문에 어림이 모자랄 수 있음) */
+    let col = 0, off = 0;
+    for(let i = 0; i < 26; i++){
+      setPx(flow, 'width', (n * W) + 'px');
+      const fr = flow.getBoundingClientRect();
+      const sr = sentinel.getBoundingClientRect();
+      col = Math.round((sr.left - fr.left) / W);
+      off = sr.top - fr.top;
+      if(col >= n){ n = col + 1; continue; }
+      if(off > H + 1){ n += Math.max(1, Math.ceil((off - H) / H)); continue; }
+      break;
+    }
+    const pages = Math.max(1, Math.min(n, col + (off > 2 ? 1 : (col === 0 ? 1 : 0))));
+    st.pages = pages;
+    st.overflow = false;
+    const target = (keepPage == null) ? st.page : keepPage;
+    st.page = Math.max(0, Math.min(pages - 1, Number(target) || 0));
+    place();
+    report();
+  }
+
+  function place(){
+    flow.style.transform = 'translateX(' + (-st.page * st.W) + 'px)';
+  }
+
+  function report(){
+    if(st.onChange) st.onChange(st.page, st.pages);
+  }
+
+  function goTo(p, opts2){
+    const n = Math.max(0, Math.min(st.pages - 1, Number(p) || 0));
+    const moved = n !== st.page;
+    st.page = n;
+    place();
+    report();
+    if(moved && !(opts2 && opts2.silent)) PaperSound.turn();
+    return moved;
+  }
+
+  function step(delta){
+    if(st.dead) return false;
+    const to = st.page + delta;
+    if(to < 0 || to > st.pages - 1){
+      if(st.onEdge) st.onEdge(delta);
+      else toast(delta > 0 ? '마지막 쪽입니다.' : '첫 쪽입니다.');
+      return false;
+    }
+    st.page = to;
+    place();
+    report();
+    PaperSound.turn();
+    return true;
+  }
+
+  /* 끝의 그림이 늦게 붙어도 쪽 수가 어긋나지 않게 다시 잽니다 */
+  function watchImages(){
+    let imgs = [];
+    try{ imgs = Array.prototype.slice.call(flow.querySelectorAll('img,svg,canvas,video')); }catch(e){ imgs = []; }
+    for(const im of imgs){
+      if(im.tagName === 'IMG' && im.complete) continue;
+      const done = function(){ if(!st.dead) measure(st.page); };
+      try{
+        im.addEventListener('load', done, { once: true });
+        im.addEventListener('error', done, { once: true });
+        im.addEventListener('loadeddata', done, { once: true });
+      }catch(e){}
+    }
+  }
+
+  function refresh(keepPage){
+    measure(keepPage == null ? st.page : keepPage);
+    watchImages();
+    try{
+      if(document.fonts && document.fonts.ready){
+        document.fonts.ready.then(function(){ if(!st.dead) measure(st.page); }).catch(function(){});
+      }
+    }catch(e){}
+  }
+
+  /* 편 안의 어느 대목이 몇 쪽에 있는지 */
+  function pageOf(node){
+    if(!node || !st.W) return 0;
+    const fr = flow.getBoundingClientRect(), r = node.getBoundingClientRect();
+    return Math.max(0, Math.min(st.pages - 1, Math.round((r.left - fr.left) / st.W)));
+  }
+
+  /* 창 크기·접기·글자 크기가 바뀌면 다시 나눕니다 */
+  let rafId = 0;
+  let ro = null;
+  if(window.ResizeObserver){
+    ro = new ResizeObserver(function(){
+      if(st.dead || rafId) return;
+      rafId = requestAnimationFrame(function(){ rafId = 0; if(!st.dead) measure(st.page); });
+    });
+    try{ ro.observe(vp); }catch(e){ ro = null; }
+  }
+
+  st.viewport = vp;
+  st.flow = flow;
+  st.wrap = wrap;
+  st.onChange = opts.onChange || null;
+  st.onEdge = opts.onEdge || null;
+  st.measure = measure;
+  st.refresh = refresh;
+  st.goTo = goTo;
+  st.step = step;
+  st.pageOf = pageOf;
+  st.report = report;
+  /* 인쇄할 때는 쪽 나눔을 풀어 한 줄기 글로 찍습니다 */
+  st.freeze = function(){
+    st.frozen = true;
+    if(ro){ try{ ro.disconnect(); }catch(e){} }
+    try{ flow.style.cssText = ''; }catch(e){}
+    try{ if(wrap) wrap.style.cssText = ''; }catch(e){}
+  };
+  st.unfreeze = function(){
+    st.frozen = false;
+    if(ro){ try{ ro.observe(vp); }catch(e){} }
+    measure(st.page);
+  };
+  st.destroy = function(){
+    st.dead = true;
+    if(rafId){ try{ cancelAnimationFrame(rafId); }catch(e){} rafId = 0; }
+    if(ro){ try{ ro.disconnect(); }catch(e){} ro = null; }
+  };
+  return st;
+}
+
+let activeTextPager = null;
+function currentPager(){
+  if(activeEpub && activeEpub.active && activeEpub.pager) return activeEpub.pager;
+  if(activeTextPager) return activeTextPager;
+  return null;
+}
+function turnPage(delta){
+  const p = currentPager();
+  if(!p) return false;
+  p.step(delta);
+  return true;
+}
+
+/* 쪽 넘김 손짓 — 좌우로 밀기, 화면 가장자리 누르기 */
+function bindPagerGestures(vp, pager){
+  let tsX = 0, tsY = 0, tsAt = 0, tracking = false;
+  function onStart(e){
+    if(!e.touches || !e.touches[0]) return;
+    tsX = e.touches[0].clientX; tsY = e.touches[0].clientY; tsAt = Date.now(); tracking = true;
+  }
+  function onEnd(e){
+    if(!tracking) return;
+    tracking = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if(!t) return;
+    const dx = t.clientX - tsX, dy = t.clientY - tsY;
+    if(Date.now() - tsAt > 900) return;
+    if(Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) pager.step(dx < 0 ? 1 : -1);
+  }
+  function onClick(e){
+    const t = e.target;
+    if(t && t.closest && t.closest('a,button,select,input,textarea,label,summary')) return;
+    try{
+      const sel = window.getSelection && window.getSelection();
+      if(sel && String(sel).length) return;
+    }catch(err){}
+    const r = vp.getBoundingClientRect();
+    if(!r.width) return;
+    const x = (e.clientX || 0) - r.left;
+    if(x < r.width * 0.16) pager.step(-1);
+    else if(x > r.width * 0.84) pager.step(1);
+  }
+  vp.addEventListener('touchstart', onStart, { passive: true });
+  vp.addEventListener('touchend', onEnd, { passive: true });
+  vp.addEventListener('click', onClick);
+  state.viewCleanup.push(function(){
+    vp.removeEventListener('touchstart', onStart);
+    vp.removeEventListener('touchend', onEnd);
+    vp.removeEventListener('click', onClick);
+  });
+}
+
+/* 글 문서(MD·TXT)를 한 쪽씩으로 볼 때의 화면 틀 */
+function pageShellHtml(inner){
+  return '<div class="pg-root">' +
+    '<div class="pg-stage"><div class="pg-viewport" data-pg="viewport">' +
+      '<div class="pg-flow" data-pg="flow"><div class="pg-inner" data-pg="inner">' + inner + '</div></div>' +
+    '</div></div>' +
+    '<div class="pg-foot">' +
+      '<button type="button" class="pg-btn" data-pg="prev" title="앞 쪽 (←)" aria-label="앞 쪽">◀</button>' +
+      '<span class="pg-count" data-pg="count">1 / 1쪽</span>' +
+      '<button type="button" class="pg-btn" data-pg="next" title="뒤 쪽 (→)" aria-label="뒤 쪽">▶</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function startTextPager(area, entry){
+  const vp = area.querySelector('[data-pg="viewport"]');
+  const flow = area.querySelector('[data-pg="flow"]');
+  const inner = area.querySelector('[data-pg="inner"]');
+  if(!vp || !flow) return null;
+  const countEl = area.querySelector('[data-pg="count"]');
+  const prevB = area.querySelector('[data-pg="prev"]');
+  const nextB = area.querySelector('[data-pg="next"]');
+  const saved = state.pagePos[entry.key] || null;
+
+  const pager = createPager({
+    viewport: vp, flow: flow, wrap: inner,
+    onChange: function(page, pages){
+      if(countEl) countEl.textContent = (page + 1) + ' / ' + pages + '쪽';
+      if(prevB) prevB.disabled = page <= 0;
+      if(nextB) nextB.disabled = page >= pages - 1;
+      saveTextPage(entry, page, pages);
+    }
+  });
+  activeTextPager = pager;
+  pager.refresh(saved && saved.page ? saved.page : 0);
+  if(prevB) prevB.addEventListener('click', function(){ pager.step(-1); });
+  if(nextB) nextB.addEventListener('click', function(){ pager.step(1); });
+  bindPagerGestures(vp, pager);
+  state.viewCleanup.push(function(){ if(activeTextPager === pager) activeTextPager = null; pager.destroy(); });
+  return pager;
+}
+
+let textPageTimer = null;
+function saveTextPage(entry, page, pages){
+  if(!entry) return;
+  state.pagePos[entry.key] = { page: Math.max(0, page || 0), pages: pages || 0, at: Date.now() };
+  clearTimeout(textPageTimer);
+  textPageTimer = setTimeout(function(){
+    const keys = Object.keys(state.pagePos);
+    if(keys.length > 400){
+      keys.sort(function(a, b){ return (state.pagePos[b].at || 0) - (state.pagePos[a].at || 0); });
+      for(const k of keys.slice(400)) delete state.pagePos[k];
+    }
+    store.set('jsh_dv_page_pos', state.pagePos);
+  }, 500);
+}
+
+/* ============================================================
    EPUB 읽기 화면
    ============================================================ */
 let activeEpub = null;
@@ -4663,38 +5198,56 @@ function buildEpubView(entry){
   return (async function(){
     const bytes = new Uint8Array(await entry.file.arrayBuffer());
     const book = openEpub(bytes, function(url){ state.blobUrls.push(url); });
+    const paged = readModeOf(entry) === 'page';
     const bits = ['EPUB ' + (book.version.charAt(0) === '3' ? '3.0' : '2.0')];
     if(book.creators.length) bits.push(book.creators.join(', '));
     bits.push(book.spine.length + '편');
+    if(paged) bits.push('한 쪽씩');
     return {
       mode: 'epub',
-      html: epubShellHtml(book, entry),
+      pageMode: paged,
+      html: epubShellHtml(book, entry, paged),
       meta: bits.join(' · '),
       controls: [],
-      after: function(area){ startEpub(area, book, entry); }
+      after: function(area){ startEpub(area, book, entry, paged); }
     };
   })();
 }
 
-function epubShellHtml(book, entry){
+function epubShellHtml(book, entry, paged){
   const total = book.spine.length;
-  return '<div class="epub-wrap">' +
+  const bar =
     '<div class="epub-bar" role="toolbar" aria-label="책 넘기기">' +
       '<button type="button" class="epub-btn" data-epub="toc" title="차례 열기">☰ 차례</button>' +
-      '<button type="button" class="epub-btn" data-epub="prev" title="앞 편 (←)" aria-label="앞 편">◀</button>' +
+      '<button type="button" class="epub-btn" data-epub="prev" title="앞 쪽 (←)" aria-label="앞 쪽">◀</button>' +
       '<select class="epub-select" data-epub="select" aria-label="편 고르기"></select>' +
-      '<button type="button" class="epub-btn" data-epub="next" title="뒤 편 (→)" aria-label="뒤 편">▶</button>' +
+      '<button type="button" class="epub-btn" data-epub="next" title="뒤 쪽 (→)" aria-label="뒤 쪽">▶</button>' +
       '<span class="epub-count" data-epub="count">1 / ' + total + '</span>' +
-    '</div>' +
-    '<div class="epub-paper paper">' +
-      '<div class="jsh-epub-doc" data-epub="doc"><div class="epub-loading"><span class="spinner"></span> 책을 펴는 중…</div></div>' +
-      '<div class="epub-end">' +
-        '<button type="button" class="epub-btn" data-epub="prev">◀ 앞 편</button>' +
-        '<span class="epub-end-note" data-epub="endnote"></span>' +
-        '<button type="button" class="epub-btn" data-epub="next">뒤 편 ▶</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="epub-foot">← → 키 또는 좌우로 밀어 책장을 넘깁니다</div>' +
+    '</div>';
+  const body = paged
+    ? '<div class="pg-root">' +
+        '<div class="pg-stage"><div class="pg-viewport" data-pg="viewport">' +
+          '<div class="pg-flow" data-pg="flow">' +
+            '<div class="jsh-epub-doc" data-epub="doc"><div class="epub-loading"><span class="spinner"></span> 책을 펴는 중…</div></div>' +
+          '</div>' +
+        '</div></div>' +
+        '<div class="pg-foot">' +
+          '<button type="button" class="pg-btn" data-epub="prev" title="앞 쪽 (←)" aria-label="앞 쪽">◀</button>' +
+          '<span class="pg-count" data-epub="pgcount">1 / 1쪽</span>' +
+          '<button type="button" class="pg-btn" data-epub="next" title="뒤 쪽 (→)" aria-label="뒤 쪽">▶</button>' +
+        '</div>' +
+      '</div>'
+    : '<div class="epub-paper paper">' +
+        '<div class="jsh-epub-doc" data-epub="doc"><div class="epub-loading"><span class="spinner"></span> 책을 펴는 중…</div></div>' +
+        '<div class="epub-end">' +
+          '<button type="button" class="epub-btn" data-epub="prev">◀ 앞 편</button>' +
+          '<span class="epub-end-note" data-epub="endnote"></span>' +
+          '<button type="button" class="epub-btn" data-epub="next">뒤 편 ▶</button>' +
+        '</div>' +
+      '</div>';
+  return '<div class="epub-wrap' + (paged ? ' paged' : '') + '">' +
+    bar + body +
+    '<div class="epub-foot">' + (paged ? '← → 키 · 좌우로 밀기 · 화면 가장자리를 눌러도 책장이 넘어갑니다' : '← → 키 또는 좌우로 밀어 책장을 넘깁니다') + '</div>' +
     '<div class="epub-toc-scrim" data-epub="scrim" hidden></div>' +
     '<div class="epub-toc-panel" data-epub="panel" role="dialog" aria-modal="true" aria-label="차례" hidden>' +
       '<div class="epub-toc-head"><b>차례</b><button type="button" class="icon-btn" data-epub="tocClose" aria-label="차례 닫기">✕</button></div>' +
@@ -4703,7 +5256,7 @@ function epubShellHtml(book, entry){
   '</div>';
 }
 
-function startEpub(area, book, entry){
+function startEpub(area, book, entry, paged){
   const docEl = area.querySelector('[data-epub="doc"]');
   const selectEl = area.querySelector('[data-epub="select"]');
   const countEl = area.querySelector('[data-epub="count"]');
@@ -4711,6 +5264,7 @@ function startEpub(area, book, entry){
   const scrimEl = area.querySelector('[data-epub="scrim"]');
   const tocListEl = area.querySelector('[data-epub="tocList"]');
   const endNoteEl = area.querySelector('[data-epub="endnote"]');
+  const pgCountEl = area.querySelector('[data-epub="pgcount"]');
   if(!docEl || !selectEl || !panelEl) return;
 
   const bookStyle = document.createElement('style');
@@ -4728,9 +5282,24 @@ function startEpub(area, book, entry){
     area: area, book: book, entry: entry, chapters: chapters,
     docEl: docEl, selectEl: selectEl, countEl: countEl,
     panelEl: panelEl, scrimEl: scrimEl, tocListEl: tocListEl, chapterStyle: chapterStyle,
-    index: -1, title: '', active: true, placing: false, userMoved: false
+    index: -1, title: '', active: true, placing: false, userMoved: false,
+    paged: !!paged, pager: null
   };
   activeEpub = v;
+
+  /* 한 쪽씩 보기 — 화면에 맞춰 쪽을 나누고 좌우로 넘깁니다 */
+  if(v.paged){
+    const vpEl = area.querySelector('[data-pg="viewport"]');
+    const flowEl = area.querySelector('[data-pg="flow"]');
+    if(vpEl && flowEl){
+      v.pager = createPager({
+        viewport: vpEl, flow: flowEl, wrap: docEl,
+        onChange: function(page, pages){ onPageChange(page, pages); },
+        onEdge: function(delta){ stepChapter(delta); }
+      });
+      bindPagerGestures(vpEl, v.pager);
+    }
+  }
 
   selectEl.innerHTML = chapters.map(function(c){
     return '<option value="' + c.index + '">' + esc(c.label) + '</option>';
@@ -4757,12 +5326,27 @@ function startEpub(area, book, entry){
   }
   function closeToc(){ panelEl.hidden = true; scrimEl.hidden = true; }
 
+  /* 쪽이 바뀔 때 — 쪽 번호와 앞뒤 단추, 보던 자리 */
+  function onPageChange(page, pages){
+    if(pgCountEl) pgCountEl.textContent = (page + 1) + ' / ' + pages + '쪽';
+    const first = v.index <= 0 && page <= 0;
+    const last = v.index >= total - 1 && page >= pages - 1;
+    for(const b of Array.prototype.slice.call(area.querySelectorAll('[data-epub="prev"]'))) b.disabled = first;
+    for(const b of Array.prototype.slice.call(area.querySelectorAll('[data-epub="next"]'))) b.disabled = last;
+    clearTimeout(epubPosTimer);
+    epubPosTimer = setTimeout(saveEpubNow, 420);
+  }
+
   function updateBar(){
-    countEl.textContent = (v.index + 1) + ' / ' + total;
+    countEl.textContent = (v.index + 1) + ' / ' + total + (v.pager ? '편' : '');
     selectEl.value = String(v.index);
-    for(const b of Array.prototype.slice.call(area.querySelectorAll('[data-epub="prev"]'))) b.disabled = v.index <= 0;
-    for(const b of Array.prototype.slice.call(area.querySelectorAll('[data-epub="next"]'))) b.disabled = v.index >= total - 1;
-    if(endNoteEl) endNoteEl.textContent = (v.index >= total - 1) ? '마지막 편입니다' : ('다음 · ' + (chapters[v.index + 1] ? chapters[v.index + 1].label : ''));
+    if(!v.pager){
+      for(const b of Array.prototype.slice.call(area.querySelectorAll('[data-epub="prev"]'))) b.disabled = v.index <= 0;
+      for(const b of Array.prototype.slice.call(area.querySelectorAll('[data-epub="next"]'))) b.disabled = v.index >= total - 1;
+      if(endNoteEl) endNoteEl.textContent = (v.index >= total - 1) ? '마지막 편입니다' : ('다음 · ' + (chapters[v.index + 1] ? chapters[v.index + 1].label : ''));
+    } else if(endNoteEl){
+      endNoteEl.textContent = (v.index >= total - 1) ? '마지막 편입니다' : ('다음 · ' + (chapters[v.index + 1] ? chapters[v.index + 1].label : ''));
+    }
     const tocBtns = Array.prototype.slice.call(tocListEl.querySelectorAll('.epub-toc-item'));
     for(const b of tocBtns) b.classList.remove('current');
     let tocIdx = -1, tocDepth = -1;
@@ -4771,17 +5355,38 @@ function startEpub(area, book, entry){
     else { const cur = tocListEl.querySelector('[data-ch="' + v.index + '"]'); if(cur) cur.classList.add('current'); }
   }
 
-  function scrollToFrag(frag){
-    if(!frag) return;
+  function findFrag(frag){
+    if(!frag) return null;
     let target = null;
     try{ target = docEl.querySelector('#' + epubIdSelector(frag)); }catch(e){ target = null; }
     if(!target){
       try{ target = docEl.querySelector('[name="' + String(frag).replace(/["\\]/g, '\\$&') + '"]'); }catch(e2){ target = null; }
     }
-    if(target && target.scrollIntoView) target.scrollIntoView({ block: 'center' });
+    return target;
   }
 
-  function render(index, frag, ratio, withSound){
+  function scrollToFrag(frag){
+    const target = findFrag(frag);
+    if(!target) return;
+    if(v.pager){
+      const p = v.pager.pageOf(target);
+      requestAnimationFrame(function(){ if(v.active && v.pager) v.pager.goTo(p, { silent: true }); });
+      return;
+    }
+    if(target.scrollIntoView) target.scrollIntoView({ block: 'center' });
+  }
+
+  /* 앞뒤 편으로 — 한 쪽씩 볼 때는 편 끝과 편 첫머리를 이어 줍니다 */
+  function stepChapter(delta){
+    const next = v.index + delta;
+    if(next < 0){ toast('첫 편입니다.'); return false; }
+    if(next >= total){ toast('마지막 편입니다.'); return false; }
+    render(next, '', null, true, delta > 0 ? 0 : 'end');
+    return true;
+  }
+  v.stepChapter = stepChapter;
+
+  function render(index, frag, ratio, withSound, startAt){
     index = Math.max(0, Math.min(total - 1, Number(index) || 0));
     let ch;
     try{ ch = book.chapter(index); }
@@ -4801,6 +5406,21 @@ function startEpub(area, book, entry){
     if(ch.title && selectEl.options[index]) selectEl.options[index].textContent = ch.title;
     updateBar();
     if(changed && withSound) PaperSound.turn();
+
+    if(v.pager){
+      /* 새 편을 화면에 맞춰 다시 나누고, 첫 쪽(또는 편 끝·대목)으로 갑니다 */
+      v.pager.refresh(0);
+      let target = 0;
+      if(startAt === 'end') target = v.pager.pages - 1;
+      else if(typeof startAt === 'number') target = startAt;
+      else if(ratio > 0) target = Math.round(ratio * (v.pager.pages - 1));
+      if(frag){
+        const node = findFrag(frag);
+        if(node) target = v.pager.pageOf(node);
+      }
+      v.pager.goTo(target, { silent: true });
+      return;
+    }
 
     function place(){
       if(!v.active || v.userMoved) return;
@@ -4842,11 +5462,11 @@ function startEpub(area, book, entry){
     const tocBtn = t.closest('[data-toc]');
     if(tocBtn){
       const item = book.toc[Number(tocBtn.getAttribute('data-toc'))];
-      if(item && item.index >= 0){ closeToc(); render(item.index, item.frag, null, true); }
+      if(item && item.index >= 0){ closeToc(); render(item.index, item.frag, null, true, 0); }
       return;
     }
     const chBtn = t.closest('[data-ch]');
-    if(chBtn){ closeToc(); render(Number(chBtn.getAttribute('data-ch')), '', null, true); return; }
+    if(chBtn){ closeToc(); render(Number(chBtn.getAttribute('data-ch')), '', null, true, 0); return; }
     const link = t.closest('a');
     if(link && docEl.contains(link)){
       const path = link.getAttribute('data-epub-path');
@@ -4856,7 +5476,8 @@ function startEpub(area, book, entry){
         const i = book.indexOfPath(path);
         if(i >= 0){
           if(i === v.index && frag) scrollToFrag(frag);
-          else render(i, frag, null, true);
+          else if(i === v.index && v.pager){ v.pager.goTo(0, { silent: true }); }
+          else render(i, frag, null, true, 0);
         }
         return;
       }
@@ -4865,9 +5486,10 @@ function startEpub(area, book, entry){
   });
 
   selectEl.addEventListener('change', function(){
-    render(Number(selectEl.value) || 0, '', null, true);
+    render(Number(selectEl.value) || 0, '', null, true, 0);
   });
 
+  /* 좌우로 미는 손짓 — 위아래로 볼 때만 (한 쪽씩일 때는 화면 쪽에서 받습니다) */
   let tsX = 0, tsY = 0, tsAt = 0, tracking = false;
   function onTouchStart(e){
     if(!v.active || !e.touches || !e.touches[0]) return;
@@ -4882,37 +5504,57 @@ function startEpub(area, book, entry){
     if(Date.now() - tsAt > 900) return;
     if(Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) epubStep(dx < 0 ? 1 : -1);
   }
-  el.docScroll.addEventListener('touchstart', onTouchStart, { passive: true });
-  el.docScroll.addEventListener('touchend', onTouchEnd, { passive: true });
+  if(!v.pager){
+    el.docScroll.addEventListener('touchstart', onTouchStart, { passive: true });
+    el.docScroll.addEventListener('touchend', onTouchEnd, { passive: true });
+  }
 
   const saved = state.epubPos[entry.key] || null;
-  let startIdx = 0, startRatio = 0;
+  let startIdx = 0, startRatio = 0, startPage = 0;
   if(saved && saved.path){
     const i = book.indexOfPath(saved.path);
-    if(i >= 0){ startIdx = i; startRatio = Math.max(0, Math.min(1, saved.ratio || 0)); }
+    if(i >= 0){
+      startIdx = i;
+      startRatio = Math.max(0, Math.min(1, saved.ratio || 0));
+      startPage = Math.max(0, Math.floor(saved.page || 0));
+    }
   }
   el.docScroll.scrollTop = 0;
-  render(startIdx, '', startRatio, false);
+  render(startIdx, '', startRatio, false, v.pager ? startPage : undefined);
 
   state.viewCleanup.push(function(){
     saveEpubNow();
     v.active = false;
     if(activeEpub === v) activeEpub = null;
+    if(v.pager){ try{ v.pager.destroy(); }catch(e){} v.pager = null; }
     el.docScroll.removeEventListener('touchstart', onTouchStart);
     el.docScroll.removeEventListener('touchend', onTouchEnd);
   });
 }
 
 /* EPUB 화면에서 지금 보는 편과 자리를 브라우저에 기억 */
+let epubPosTimer = null;
 function saveEpubNow(){
   const v = activeEpub;
   if(!v || !v.active || v.index < 0) return;
   const sp = v.book.spine[v.index];
   if(!sp) return;
-  const sc = el.docScroll;
-  const max = Math.max(0, sc.scrollHeight - sc.clientHeight);
-  const ratio = max > 0 ? Math.max(0, Math.min(1, sc.scrollTop / max)) : 0;
-  state.epubPos[v.entry.key] = { path: sp.path, ratio: ratio, at: Date.now() };
+  const prev = state.epubPos[v.entry.key] || null;
+  const sameChap = !!(prev && prev.path === sp.path);
+  if(v.pager){
+    state.epubPos[v.entry.key] = {
+      path: sp.path, page: v.pager.page, pages: v.pager.pages,
+      ratio: sameChap ? (prev.ratio || 0) : 0, at: Date.now()
+    };
+  } else {
+    const sc = el.docScroll;
+    const max = Math.max(0, sc.scrollHeight - sc.clientHeight);
+    const ratio = max > 0 ? Math.max(0, Math.min(1, sc.scrollTop / max)) : 0;
+    state.epubPos[v.entry.key] = {
+      path: sp.path, ratio: ratio,
+      page: sameChap ? (prev.page || 0) : 0, at: Date.now()
+    };
+  }
   const keys = Object.keys(state.epubPos);
   if(keys.length > 200){
     keys.sort(function(a, b){ return (state.epubPos[b].at || 0) - (state.epubPos[a].at || 0); });
@@ -4921,10 +5563,11 @@ function saveEpubNow(){
   store.set('jsh_dv_epub_pos', state.epubPos);
 }
 
-/* 키보드에서 부르는 장 넘김 */
+/* 책장 넘김 — 한 쪽씩일 때는 쪽을, 위아래일 때는 편을 넘깁니다 */
 function epubStep(delta){
   if(!activeEpub || !activeEpub.active) return;
   const v = activeEpub;
+  if(v.pager){ v.pager.step(delta); return; }
   const next = v.index + delta;
   if(next < 0){ toast('첫 편입니다.'); return; }
   if(next >= v.book.spine.length){ toast('마지막 편입니다.'); return; }
@@ -4989,7 +5632,14 @@ function epubStep(delta){
           text = text.slice(0, MAX_TEXT);
           note = '<div class="doc-note">📄 파일이 커서 <b>앞부분만</b> 보여 드립니다. (전체 ' + fmtBytes(entry.size) + ')</div>';
         }
-        return { html: '<div class="paper"><div class="md-body">' + renderMarkdown(text) + '</div></div>' + note, meta: '마크다운' };
+        const mdBody = '<div class="md-body">' + renderMarkdown(text) + '</div>';
+        if(readModeOf(entry) === 'page'){
+          return {
+            html: pageShellHtml(mdBody + note), meta: '마크다운 · 한 쪽씩', pageMode: true,
+            after: area => startTextPager(area, entry)
+          };
+        }
+        return { html: '<div class="paper">' + mdBody + '</div>' + note, meta: '마크다운' };
       }
       case 'txt': {
         let text = await ensureText(entry);
@@ -4997,6 +5647,13 @@ function epubStep(delta){
         if(text.length > MAX_TEXT){
           text = text.slice(0, MAX_TEXT);
           note = '<div class="doc-note">📄 파일이 커서 <b>앞부분만</b> 보여 드립니다. (전체 ' + fmtBytes(entry.size) + ')</div>';
+        }
+        if(readModeOf(entry) === 'page'){
+          const pre = '<pre class="txt-pre">' + esc(String(text).replace(/\r\n?/g, '\n')) + '</pre>';
+          return {
+            html: pageShellHtml(pre + note), meta: '글 문서 · 한 쪽씩', pageMode: true,
+            after: area => startTextPager(area, entry)
+          };
         }
         return { html: renderPlainText(text) + note, meta: '글 문서' };
       }
@@ -5267,8 +5924,9 @@ function epubStep(delta){
   }
 
   function renderEditor(entry){
-    el.docView.classList.remove('pdf-mode', 'image-mode');
+    el.docView.classList.remove('pdf-mode', 'image-mode', 'page-mode');
     el.docView.classList.add('edit-mode');
+    updateModeBtn();
     const nameRow = entry.isNew
       ? '<label class="editor-name"><span>파일 이름</span><input id="noteName" type="text" value="' + esc(entry.name) + '" spellcheck="false" autocomplete="off" aria-label="저장할 파일 이름"></label>'
       : '';
@@ -5554,9 +6212,14 @@ function epubStep(delta){
       if(el.app.classList.contains('side-open')){ el.app.classList.remove('side-open'); return; }
       if(document.activeElement === el.search && el.search.value){ el.search.value = ''; state.filter = ''; el.searchClear.hidden = true; renderList(); return; }
     }
-    if(activeEpub && !typing && el.helpModal.hidden && !el.docView.hidden && el.docView.classList.contains('epub-mode')){
-      if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); epubStep(1); return; }
-      if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); epubStep(-1); return; }
+    if(!typing && el.helpModal.hidden && !el.docView.hidden){
+      const pager = currentPager();
+      if(pager){
+        if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); pager.step(1); return; }
+        if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); pager.step(-1); return; }
+        if(e.key === 'Home' && !e.ctrlKey && !e.altKey && !e.metaKey){ e.preventDefault(); pager.goTo(0); return; }
+        if(e.key === 'End' && !e.ctrlKey && !e.altKey && !e.metaKey){ e.preventDefault(); pager.goTo(pager.pages - 1); return; }
+      }
     }
     if(e.altKey && e.key === 'Home'){
       e.preventDefault();
