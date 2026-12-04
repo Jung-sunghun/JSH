@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>정성헌 목사 문서뷰어</title>
 <meta name="application-name" content="정성헌 목사 문서뷰어">
-<meta name="description" content="PC에서 PDF·한글·워드·엑셀·파워포인트·그림·글을 인터넷 없이 한 번에 열어 보는 문서뷰어. 이용코드와 광고가 없고, 파일은 이 컴퓨터 안에서만 열립니다.">
+<meta name="description" content="PC에서 PDF·EPUB·한글·워드·엑셀·파워포인트·그림·글을 인터넷 없이 한 번에 열어 보는 문서뷰어. 이용코드와 광고가 없고, 파일은 이 컴퓨터 안에서만 열립니다.">
 <meta name="theme-color" content="#12556f">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEN0lEQVR42sWXT2hcVRTGf+fc++ZPTKrTWlNKW7MQwbZKi9VFQQtdqAvBSp0WFxUFxYU2YlcuBBduBFemuBOKS9MGu3Djxo0gtCuRWoL4j7YWQ9ukdtL59969x8VM0mlnMknwgRfe4vEe93z3ft855zsCQLXqOH06VKqTO0Tce8CLECcwEkD4b8sQUtA/gW/MwmcLp6cuLcWU5eCHjx8Rn0yJc+MWMoiRXJcq4jwWwpxl6eTCzMlpqlUnABuPTB6WpHSGLMViCCCaw8n7bwKLos7hEyxtvjI/PTUjG18+vg3vfkL1AWKIgOsDL4LI+vCYGdFs0KeAOiXGm2ThCW9OT2hSqFirGVDpCy4i1NspaZYhCDYkqHSOCRiJ95QLCdYPwpFlQYqlSrTWCS/CIQupoaKDgrezjF07trB1UwWzOJQXA1TAUK7eWGD2yhwF7/tBqKiF1EQ45IHtxCiDgqdZ4MGxUb79+B0qGypAGCqNa/WUzSMO8Mzfmmff5KfcqN0m8e5eENIV+XYP+JU2jBYZKxe5r1QgWgMLsKIUBK4vtrj6j7Fzc4n7y0VGy0Wu3aoNktXS8n41MUUzQjQKopjYUAAqSj3L+GU+ZesIGMZQ0Qw7/d10rE35lZJS9gmoUGtnHbIkBwC9t4HZirs+NOI6aFVpt7u/kiMA5wuADs+DmGIY0da25zoACLOX/qJWb6CqgyoPqspj27dQKhXWvOuaRFjwjivXFtjz7ie0FuvgdGCtZ7HOqY/e5vXnDpCFRj4AtFsPxisb+OqDN7i5WMc5vVvd0im9IRovPLkTSHGq+VEQgaJ3vLR/H4PzynpyPQXimnvHqgAMw4twu9Hmi+/O0Whn6D2bW5em1w48zsaxkXW1Ub+69KSjg8Sxd2ILzbQfQDSjlHhGS4VO7qnkB6CXgmd3PdJ9WylA6Ca/5QfAACdCs5Xy9fkLyzdgA1pxiMbB3Q8zMb4Js/bajFIubkvooyVHDUAwo1ws8Ooze7sU9P1xhxrrUJFbFtBNsDQLfH/xj7tEaBhOlf2PbmO0XMBiwBDUSZ4aMBBI08Ds1RsDs2DPxDijI0V6m5/l1QucKIZQLjneOriHLMbl9mwGXoXEO2IWliuimOFU1qQLD2QrAVFRao0W9VabYqFCUggkfbq15VbQWxVvNxeoNVqDrGbvyjxwGdWJrkeT3uqWeMf12iLPf/h515QGZJU6Z4BIx5Rery0ONqVgqEKMl70ZZ9Ul71vWb8s7Jdbz86W/+fH3K6va8jvWfKgth2hRksTF0Dr7vw8mrjF7/lZ599O/SlI4KmaKxSXvK73Xambre4aMZuITIabH5mdOnlOqVTc/PTUTm42jhsxJUnSo5j0XgqpIUnSGzMVm4+j89NQM1apzXLxoVKuueebUhdLOp6Y7ic8mxMa6pTqn8Vx+I8YvzcKbC2dO/rA0lf8LyYkZR+qDBNgAAAAASUVORK5CYII=">
@@ -207,6 +207,7 @@ html[data-theme="dark"] .file-item.active .file-name{color:var(--accent-2)}
 .badge.ppt{background:#b7472a}
 .badge.txt{background:#6b7280}
 .badge.img{background:#7c3aed}
+.badge.epub{background:#2f7a5b}
 .badge.etc{background:#8a94a3}
 .file-info{flex:1 1 auto; min-width:0; display:block; overflow:hidden}
 .file-name{
@@ -322,7 +323,7 @@ html[data-theme="dark"] .hero h2 em::after{background:rgba(215,174,106,.2)}
 .formats{max-width:1000px; margin:24px auto 0; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
 .formats-label{font-size:12px; font-weight:700; color:var(--ink-faint); margin-right:4px}
 .chip{font-size:11px; font-weight:800; letter-spacing:.03em; padding:4px 8px; border-radius:6px; color:#fff; background:#8a94a3}
-.chip.pdf{background:#c0392b}.chip.hwp{background:#1c6fa8}.chip.doc{background:#2b5797}
+.chip.pdf{background:#c0392b}.chip.epub{background:#2f7a5b}.chip.hwp{background:#1c6fa8}.chip.doc{background:#2b5797}
 .chip.xls{background:#1e7145}.chip.ppt{background:#b7472a}.chip.txt{background:#6b7280}.chip.img{background:#7c3aed}
 .welcome-foot{max-width:1000px; margin:26px auto 0; text-align:center; font-size:11.5px; color:var(--ink-faint)}
 
@@ -664,6 +665,80 @@ html[data-theme="dark"] .toast{background:#e8e5de; color:#1c2430}
 .modal-body b{color:var(--ink)}
 .modal-body kbd{margin:0 1px}
 
+
+/* ===== EPUB 읽기 ===== */
+.epub-wrap{position:relative; max-width:920px; margin:0 auto; padding-bottom:8px}
+.epub-bar{
+  position:sticky; top:0; z-index:8; display:flex; align-items:center; gap:6px;
+  margin:0 0 16px; padding:7px 9px; border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  box-shadow:var(--shadow-sm);
+}
+.epub-btn{
+  flex:0 0 auto; height:32px; padding:0 11px; border-radius:8px; border:1px solid var(--line);
+  background:var(--panel-2); color:var(--ink-soft); font-size:12.5px; font-weight:700; white-space:nowrap;
+}
+.epub-btn:hover{color:var(--ink); border-color:#c9d2dc}
+.epub-btn[disabled]{opacity:.36; cursor:not-allowed}
+.epub-select{
+  flex:1 1 auto; min-width:0; height:32px; padding:0 8px; border-radius:8px;
+  border:1px solid var(--line); background:var(--panel); color:var(--ink);
+  font-size:12.5px; font-weight:600; text-overflow:ellipsis;
+}
+.epub-select:focus{outline:none; border-color:var(--accent-2); box-shadow:0 0 0 3px var(--accent-soft)}
+.epub-count{flex:0 0 auto; padding:0 3px; font-size:11.5px; font-weight:700; color:var(--ink-faint); font-variant-numeric:tabular-nums}
+.epub-paper{font-size:calc(17px * var(--fs)); line-height:1.9; padding:46px 56px 46px}
+.jsh-epub-doc{font-size:1em; line-height:1.9; color:var(--ink); word-break:keep-all !important; overflow-wrap:anywhere !important}
+.jsh-epub-doc > *:first-child{margin-top:0}
+.jsh-epub-doc img,.jsh-epub-doc svg{max-width:100% !important; height:auto !important}
+.jsh-epub-doc figure{margin:1.4em 0; text-align:center}
+.jsh-epub-doc figcaption{font-size:.82em; color:var(--ink-faint); margin-top:.5em; text-indent:0}
+.jsh-epub-doc table{max-width:100%; border-collapse:collapse}
+.jsh-epub-doc th,.jsh-epub-doc td{border:1px solid var(--line); padding:6px 9px; vertical-align:top}
+.jsh-epub-doc [dir="rtl"]{direction:rtl; unicode-bidi:isolate; font-family:"David Libre","Noto Serif Hebrew","Times New Roman",serif}
+.jsh-epub-doc a{color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+.jsh-epub-doc hr{border:0; border-top:1px solid var(--line-soft); margin:1.6em 0}
+html[data-theme="dark"] .jsh-epub-doc{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .jsh-epub-doc img,
+html[data-theme="dark"] .jsh-epub-doc svg{filter:invert(1) hue-rotate(180deg)}
+.epub-end{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:34px; padding-top:16px; border-top:1px solid var(--line-soft)}
+.epub-end-note{flex:1 1 auto; min-width:0; text-align:center; font-size:12px; color:var(--ink-faint); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.epub-foot{margin:10px 0 0; text-align:center; font-size:11.5px; color:var(--ink-faint)}
+.epub-loading{display:flex; align-items:center; justify-content:center; gap:10px; padding:40px 0; color:var(--ink-soft)}
+.epub-error{padding:24px 4px; color:var(--ink-soft); line-height:1.8}
+.epub-toc-scrim{position:fixed; inset:0; z-index:59; background:rgba(8,14,20,.42)}
+.epub-toc-panel{
+  position:fixed; inset:0; z-index:60; margin:auto; width:min(430px, 90vw); max-height:76vh;
+  display:flex; flex-direction:column; background:var(--panel); color:var(--ink);
+  border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden;
+}
+.epub-toc-head{display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--line-soft)}
+.epub-toc-head b{font-size:14px}
+.epub-toc-body{overflow:auto; padding:6px 8px 12px}
+.epub-toc-item{
+  display:block; width:100%; text-align:left; border:0; background:transparent;
+  padding:8px 10px; border-radius:8px; font-size:13.5px; line-height:1.5; color:var(--ink-soft);
+}
+.epub-toc-item:hover{background:var(--panel-2); color:var(--ink)}
+.epub-toc-item.d1{padding-left:26px; font-size:12.8px}
+.epub-toc-item.d2{padding-left:40px; font-size:12.4px}
+.epub-toc-item.d3{padding-left:54px; font-size:12px}
+.epub-toc-item.current{background:var(--accent-soft); color:var(--accent); font-weight:700}
+.epub-toc-item.off{opacity:.45}
+#btnSound.off{opacity:.5}
+@media (max-width:860px){
+  .epub-bar{padding:6px; gap:4px; border-radius:10px; margin-bottom:10px}
+  .epub-btn{padding:0 9px}
+  .epub-count{display:none}
+  .epub-foot{display:none}
+  .epub-end-note{display:none}
+}
+@media print{
+  .epub-bar,.epub-end,.epub-foot,.epub-toc-panel,.epub-toc-scrim{display:none !important}
+  .jsh-epub-doc{filter:none !important}
+}
+
 /* ===== 좁은 화면 ===== */
 @media (max-width: 1080px){
   .hero h2{font-size:32px}
@@ -826,6 +901,7 @@ html[data-theme="dark"] .toast{background:#e8e5de; color:#1c2430}
         <button id="btnLine" class="icon-btn" aria-label="줄간격" title="줄간격 바꾸기">↕</button>
       </div>
       <button id="btnTheme" class="icon-btn wide" title="밤 모드 / 낮 모드">🌙 <span class="lbl">밤 모드</span></button>
+      <button id="btnSound" class="icon-btn" type="button" title="책 넘기는 소리 끄기" aria-label="책 넘기는 소리" aria-pressed="true">🔊</button>
       <button id="btnPrint" class="icon-btn" title="인쇄 (Ctrl+P)">🖨</button>
       <button id="btnHelp" class="icon-btn" title="사용 안내">?</button>
     </div>
@@ -870,7 +946,7 @@ html[data-theme="dark"] .toast{background:#e8e5de; color:#1c2430}
         <div class="hero">
           <div class="hero-kicker"><span class="dot"></span> PC에서 바로 · 이용코드 없음 · 광고 없음</div>
           <h2>문서를 <em>한 번에</em>,<br class="narrow-br"> 편하게 봅니다</h2>
-          <p class="hero-desc">PDF · 한글 · 워드 · 엑셀 · 파워포인트 · 그림 · 글을 <b>한 목록</b>에 담아 눌러 가며 봅니다. <b>마우스 확대</b>와 <b>밤 모드</b>, <b>보던 곳 기억</b>까지. 파일은 이 컴퓨터 안에만 있고 어디로도 올라가지 않습니다.</p>
+          <p class="hero-desc">PDF · EPUB · 한글 · 워드 · 엑셀 · 파워포인트 · 그림 · 글을 <b>한 목록</b>에 담아 눌러 가며 봅니다. <b>마우스 확대</b>와 <b>밤 모드</b>, <b>보던 곳 기억</b>까지. 파일은 이 컴퓨터 안에만 있고 어디로도 올라가지 않습니다.</p>
           <div class="hero-actions">
             <button id="btnOpen2" class="btn hero-btn primary">📂 문서 열기</button>
             <button id="btnFolder2" class="btn hero-btn">🗂️ 폴더 통째로 열기</button>
@@ -908,7 +984,7 @@ html[data-theme="dark"] .toast{background:#e8e5de; color:#1c2430}
 
         <div class="formats">
           <span class="formats-label">지원 형식</span>
-          <span class="chip pdf">PDF</span><span class="chip hwp">HWPX</span><span class="chip hwp">HWP</span>
+          <span class="chip pdf">PDF</span><span class="chip epub">EPUB</span><span class="chip hwp">HWPX</span><span class="chip hwp">HWP</span>
           <span class="chip doc">DOCX</span><span class="chip xls">XLSX</span><span class="chip xls">CSV</span>
           <span class="chip ppt">PPTX</span><span class="chip txt">MD</span><span class="chip txt">TXT</span>
           <span class="chip img">PNG</span><span class="chip img">JPG</span><span class="chip img">WEBP</span><span class="chip img">GIF</span>
@@ -984,13 +1060,21 @@ html[data-theme="dark"] .toast{background:#e8e5de; color:#1c2430}
           <li><b>파워포인트(PPTX)</b> — 슬라이드별 카드와 발표자 노트를 보여 드립니다.</li>
           <li><b>글(MD·TXT)</b> — 제목·목록·표·인용을 살려 읽기 좋게 보여 드립니다.</li>
           <li><b>그림</b> — 마우스 휠로 확대하고 끌어서 옮겨 봅니다.</li>
+          <li><b>EPUB(전자책)</b> — EPUB 2.0과 3.0을 모두 엽니다. 표지·차례·삽화·표와 히브리어·헬라어가 책에 담긴 그대로 나옵니다. 위 <b>◀ ▶</b>나 <b>☰ 차례</b>, 편 고르기로 원하는 편에 바로 갑니다.</li>
+        </ul>
+        <h3>책 읽기 (EPUB)</h3>
+        <ul>
+          <li>책 위쪽 막대에서 <b>☰ 차례</b>를 누르면 책의 차례가 펼쳐집니다. 항목을 누르면 그 편으로 바로 갑니다.</li>
+          <li><b>◀ ▶</b>·키보드 <kbd>←</kbd> <kbd>→</kbd>·화면을 좌우로 미는 손짓으로 책장을 넘깁니다. 종이 넘기는 소리가 함께 납니다.</li>
+          <li>소리는 위 <b>🔊</b> 단추로 끄고 켤 수 있습니다. 끈 상태는 이 브라우저가 기억합니다.</li>
+          <li>책의 글씨체·색·그림은 책에 담긴 그대로 살리되, 이 화면의 밤 모드·글자 크기(A− A+)·보던 자리 기억도 함께 동작합니다.</li>
         </ul>
         <h3>안전과 개인정보</h3>
         <p>이 문서뷰어는 파일을 받는 서버가 없습니다. 연 파일은 이 컴퓨터의 브라우저 안에서만 열리고, 목록과 최근 기록은 이 브라우저 저장소에만 남습니다. <b>「목록 모두 비우기」</b>를 누르면 사라집니다.</p>
         <h3>바탕화면에 두고 쓰기</h3>
         <p>이 HTML 파일을 바탕화면에 두고, 오른쪽 클릭 → <b>바로 가기 만들기</b>로 아이콘을 만들어 두시면 앱처럼 열 수 있습니다. 엣지에서 주소로 열 때는 오른쪽 위 <b>⋯ → 앱 → 이 사이트를 앱으로 설치</b>도 됩니다.</p>
         <h3>단축키</h3>
-        <p><kbd>Ctrl</kbd>+<kbd>O</kbd> 열기 · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> 폴더 · <kbd>Ctrl</kbd>+<kbd>S</kbd> 저장 · <kbd>Ctrl</kbd>+<kbd>P</kbd> 인쇄 · <kbd>Alt</kbd>+<kbd>Home</kbd> 첫 화면 · <kbd>/</kbd> 목록 찾기 · <kbd>Esc</kbd> 닫기</p>
+        <p><kbd>Ctrl</kbd>+<kbd>O</kbd> 열기 · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> 폴더 · <kbd>Ctrl</kbd>+<kbd>S</kbd> 저장 · <kbd>Ctrl</kbd>+<kbd>P</kbd> 인쇄 · <kbd>Alt</kbd>+<kbd>Home</kbd> 첫 화면 · <kbd>/</kbd> 목록 찾기 · <kbd>←</kbd> <kbd>→</kbd> 책장 넘기기(EPUB) · <kbd>Esc</kbd> 닫기</p>
       </div>
     </div>
   </div>
@@ -999,7 +1083,7 @@ html[data-theme="dark"] .toast{background:#e8e5de; color:#1c2430}
 </div>
 
 <input type="file" id="fileInput" multiple hidden
-  accept=".pdf,.hwp,.hwpx,.docx,.doc,.xlsx,.xls,.csv,.tsv,.pptx,.ppt,.md,.markdown,.txt,.log,.json,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg">
+  accept=".pdf,.epub,.hwp,.hwpx,.docx,.doc,.xlsx,.xls,.csv,.tsv,.pptx,.ppt,.md,.markdown,.txt,.log,.json,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg">
 <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
 
 <script id="pdfjsLib">
@@ -2822,6 +2906,7 @@ function renderHwp(bytes){
 
   const KINDS = {
     pdf:  { kind: 'pdf',  label: 'PDF',  cls: 'pdf' },
+    epub: { kind: 'epub', label: 'EPUB', cls: 'epub' },
     hwp:  { kind: 'hwp',  label: 'HWP',  cls: 'hwp' },
     hwpx: { kind: 'hwpx', label: 'HWPX', cls: 'hwp' },
     docx: { kind: 'docx', label: 'DOCX', cls: 'doc' },
@@ -2853,11 +2938,111 @@ function renderHwp(bytes){
   const state = {
     files: [], currentId: null, filter: '', sort: 'name',
     theme: 'light', fontScale: 1, lineHeight: 1.95, seq: 0,
+    sound: true, epubPos: {},
     blobUrls: [], recent: [], scroll: {}, viewCleanup: []
   };
 
   const el = {};
   let dropDepth = 0;
+
+/* ============================================================
+   책장 넘기는 소리 — Web Audio 로 만드는 종이 넘김 소리
+   (외부 음원 없이 이 파일 안에서 합성합니다)
+   ============================================================ */
+const PaperSound = (function(){
+  let ctx = null, master = null, noise = null, enabled = true;
+
+  function makeNoise(c){
+    if(noise) return noise;
+    const len = Math.floor(c.sampleRate * 1.2);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const d = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for(let i = 0; i < len; i++){
+      const white = Math.random() * 2 - 1;
+      /* 종이의 사각거림은 고르지 않은 잡음이라, 핑크 잡음에 조금 섞습니다 */
+      b0 = 0.99886 * b0 + white * 0.0555179;
+      b1 = 0.99332 * b1 + white * 0.0750759;
+      b2 = 0.96900 * b2 + white * 0.1538520;
+      b3 = 0.86650 * b3 + white * 0.3104856;
+      b4 = 0.55000 * b4 + white * 0.5329522;
+      b5 = -0.7616 * b5 - white * 0.0168980;
+      const pink = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+      b6 = white * 0.115926;
+      d[i] = pink * 0.085 + white * 0.045;
+    }
+    noise = buf;
+    return buf;
+  }
+
+  function ensure(){
+    if(ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.5;
+      master.connect(ctx.destination);
+      makeNoise(ctx);
+    }catch(e){ ctx = null; }
+    return ctx;
+  }
+
+  function resume(c){
+    try{ if(c && c.state === 'suspended') c.resume(); }catch(e){}
+  }
+
+  /* 종이 한 장이 사각- 하고 넘어가는 소리 */
+  function turn(){
+    if(!enabled) return;
+    const c = ensure();
+    if(!c) return;
+    resume(c);
+    try{
+      const t0 = c.currentTime + 0.012;
+      const dur = 0.30 + Math.random() * 0.09;
+
+      const src = c.createBufferSource();
+      src.buffer = noise;
+      src.playbackRate.value = 0.92 + Math.random() * 0.2;
+      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 380;
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.85;
+      bp.frequency.setValueAtTime(700 + Math.random() * 200, t0);
+      bp.frequency.exponentialRampToValueAtTime(2500 + Math.random() * 500, t0 + dur * 0.4);
+      bp.frequency.exponentialRampToValueAtTime(1100, t0 + dur);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.22, t0 + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.1, t0 + dur * 0.55);
+      g.gain.exponentialRampToValueAtTime(0.0006, t0 + dur);
+      src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t0); src.stop(t0 + dur + 0.04);
+
+      /* 책장 끝이 살짝 스치는 두 번째 마디 */
+      const t1 = t0 + dur * 0.52;
+      const src2 = c.createBufferSource();
+      src2.buffer = noise;
+      src2.playbackRate.value = 1.25 + Math.random() * 0.35;
+      const bp2 = c.createBiquadFilter(); bp2.type = 'bandpass';
+      bp2.frequency.value = 2600 + Math.random() * 900; bp2.Q.value = 1.3;
+      const g2 = c.createGain();
+      g2.gain.setValueAtTime(0.0001, t1);
+      g2.gain.exponentialRampToValueAtTime(0.075, t1 + dur * 0.12);
+      g2.gain.exponentialRampToValueAtTime(0.0005, t1 + dur * 0.46);
+      src2.connect(bp2); bp2.connect(g2); g2.connect(master);
+      src2.start(t1); src2.stop(t1 + dur * 0.5);
+    }catch(e){}
+  }
+
+  return {
+    turn: turn,
+    setEnabled: function(on){ enabled = !!on; },
+    isEnabled: function(){ return enabled; },
+    warm: function(){ if(!enabled) return; const c = ensure(); resume(c); }
+  };
+})();
+
 
   function init(){
     el.app = $('#app');
@@ -2888,6 +3073,7 @@ function renderHwp(bytes){
     el.sideRecentList = $('#sideRecentList');
     el.themeBtn = $('#btnTheme');
     el.homeBtn = $('#btnHome');
+    el.soundBtn = $('#btnSound');
 
     state.theme = store.get('jsh_dv_theme', 'light');
     state.fontScale = store.get('jsh_dv_font', 1);
@@ -2897,10 +3083,15 @@ function renderHwp(bytes){
     if(!Array.isArray(state.recent)) state.recent = [];
     if(!state.scroll || typeof state.scroll !== 'object') state.scroll = {};
     state.sort = store.get('jsh_dv_sort', 'name');
+    state.sound = store.get('jsh_dv_sound', true) !== false;
+    state.epubPos = store.get('jsh_dv_epub_pos', {});
+    if(!state.epubPos || typeof state.epubPos !== 'object' || Array.isArray(state.epubPos)) state.epubPos = {};
+    PaperSound.setEnabled(state.sound);
 
     applyTheme(state.theme);
     applyFont(state.fontScale);
     applyLineHeight(state.lineHeight);
+    updateSoundBtn();
     if(store.get('jsh_dv_side', '') === '1') el.app.classList.add('side-collapsed');
 
     bindEvents();
@@ -2997,6 +3188,24 @@ function renderHwp(bytes){
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
       store.set('jsh_dv_theme', state.theme);
     });
+    if(el.soundBtn) el.soundBtn.addEventListener('click', () => {
+      state.sound = !state.sound;
+      PaperSound.setEnabled(state.sound);
+      store.set('jsh_dv_sound', state.sound);
+      updateSoundBtn();
+      if(state.sound) PaperSound.turn();
+    });
+    /* 처음 손짓(클릭·키) 안에서 소리 장치를 깨워, 브라우저의 자동재생 막힘을 피합니다 */
+    let soundWarmed = false;
+    const soundWarm = () => {
+      if(soundWarmed) return;
+      soundWarmed = true;
+      PaperSound.warm();
+      window.removeEventListener('pointerdown', soundWarm);
+      window.removeEventListener('keydown', soundWarm);
+    };
+    window.addEventListener('pointerdown', soundWarm, { passive: true });
+    window.addEventListener('keydown', soundWarm);
     $('#btnFontUp').addEventListener('click', () => applyFont(Math.min(1.7, Math.round((state.fontScale + 0.1) * 10) / 10), true));
     $('#btnFontDown').addEventListener('click', () => applyFont(Math.max(0.8, Math.round((state.fontScale - 0.1) * 10) / 10), true));
     $('#btnLine').addEventListener('click', () => {
@@ -3050,6 +3259,13 @@ function renderHwp(bytes){
     if(meta) meta.setAttribute('content', theme === 'dark' ? '#161c24' : '#12556f');
     el.themeBtn.innerHTML = theme === 'dark' ? '☀️ <span class="lbl">낮 모드</span>' : '🌙 <span class="lbl">밤 모드</span>';
     el.themeBtn.title = theme === 'dark' ? '낮 모드로 바꾸기' : '밤 모드로 바꾸기';
+  }
+  function updateSoundBtn(){
+    if(!el.soundBtn) return;
+    el.soundBtn.textContent = state.sound ? '🔊' : '🔇';
+    el.soundBtn.classList.toggle('off', !state.sound);
+    el.soundBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+    el.soundBtn.title = state.sound ? '책 넘기는 소리 끄기' : '책 넘기는 소리 켜기';
   }
   function applyFont(v, tell){
     state.fontScale = Math.max(0.8, Math.min(1.7, v));
@@ -3315,7 +3531,7 @@ function renderHwp(bytes){
     el.docView.classList.remove('edit-mode');
     if(el.docDirty) el.docDirty.hidden = true;
     el.welcome.hidden = false;
-    el.docView.classList.remove('pdf-mode', 'image-mode');
+    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode');
     el.docArea.innerHTML = '';
     updateActive();
     renderSideRecent();
@@ -3331,6 +3547,7 @@ function renderHwp(bytes){
   async function selectFile(entry, force){
     if(!entry) return;
     if(!force && state.currentId === entry.id && !el.docView.hidden){
+      if(el.docView.classList.contains('epub-mode')) return;   /* 책은 지금 보던 자리에 그대로 둡니다 */
       el.docScroll.scrollTop = state.scroll[entry.key] || 0;
       return;
     }
@@ -3343,7 +3560,7 @@ function renderHwp(bytes){
     el.welcome.hidden = true;
     updateHomeBtn();
     el.docView.hidden = false;
-    el.docView.classList.remove('pdf-mode', 'image-mode');
+    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode');
     el.docBadge.className = 'badge ' + entry.cls;
     el.docBadge.textContent = entry.label;
     el.docName.textContent = entry.name;
@@ -3383,9 +3600,9 @@ function renderHwp(bytes){
     if(view.after){
       try{ view.after(el.docArea); }catch(e){}
     }
-    if(view.mode !== 'pdf' && view.mode !== 'image'){
+    if(view.mode !== 'pdf' && view.mode !== 'image' && view.mode !== 'epub'){
       scrollToSaved(entry);
-    } else {
+    } else if(view.mode !== 'epub'){
       el.docScroll.scrollTop = 0;
     }
     touchRecent(entry);
@@ -3398,14 +3615,17 @@ function renderHwp(bytes){
     const cur = state.files.find(f => f.id === state.currentId);
     if(!cur) return;
     if(el.docView.classList.contains('pdf-mode') || el.docView.classList.contains('image-mode')) return;
+    if(el.docView.classList.contains('epub-mode')){ saveEpubNow(); return; }
     state.scroll[cur.key] = el.docScroll.scrollTop;
     persistScroll();
   }
   let scrollTimer = null, scrollSaveTimer = null;
   function onDocScroll(){
     if(!state.currentId) return;
+    if(activeEpub && !activeEpub.placing) activeEpub.userMoved = true;
     clearTimeout(scrollSaveTimer);
     scrollSaveTimer = setTimeout(() => {
+      if(activeEpub){ saveEpubNow(); return; }
       const cur = state.files.find(f => f.id === state.currentId);
       if(!cur) return;
       state.scroll[cur.key] = el.docScroll.scrollTop;
@@ -3663,6 +3883,7 @@ function renderHwp(bytes){
     n = Math.max(1, Math.min(v.numPages, Math.round(n) || 1));
     const el = v.pageEls[n - 1];
     if(!el) return;
+    if(n !== v.current) PaperSound.turn();
     v.current = n;
     if(v.pageInput) v.pageInput.value = n;
     v.stage.scrollTop = Math.max(0, el.offsetTop - 8);
@@ -3941,11 +4162,785 @@ function renderHwp(bytes){
     }catch(e){}
   }
 
+/* ============================================================
+   EPUB 2.0 · 3.0 — 책 안의 XHTML·CSS·그림·글꼴을 그대로 꺼내 읽기
+   ============================================================ */
+const EPUB_ROOT = '.jsh-epub-doc';
+const XLINK_NS = 'http://www.w3.org/1999/xlink';
+
+function epubClean(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+
+function epubSplitHref(href){
+  const h = String(href || '');
+  const i = h.indexOf('#');
+  return i < 0 ? { path: h, frag: '' } : { path: h.slice(0, i), frag: h.slice(i + 1) };
+}
+
+/* 책 안의 상대 주소(../images/a.jpg)를 압축 파일 안의 실제 경로로 바꿉니다 */
+function epubResolvePath(basePath, href){
+  let h = String(href || '').trim();
+  if(!h) return '';
+  if(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(h) || h.slice(0, 2) === '//') return '';
+  h = h.split('#')[0].split('?')[0];
+  if(!h) return '';
+  try{ h = decodeURIComponent(h); }catch(e){}
+  const baseDir = basePath ? basePath.replace(/[^/]*$/, '') : '';
+  const parts = (baseDir + h).split('/');
+  const out = [];
+  for(const seg of parts){
+    if(!seg || seg === '.') continue;
+    if(seg === '..'){ out.pop(); continue; }
+    out.push(seg);
+  }
+  return out.join('/');
+}
+
+const EPUB_MIME = {
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif',
+  webp: 'image/webp', svg: 'image/svg+xml', bmp: 'image/bmp', avif: 'image/avif',
+  ttf: 'font/ttf', otf: 'font/otf', woff: 'font/woff', woff2: 'font/woff2',
+  css: 'text/css', xhtml: 'application/xhtml+xml', html: 'text/html'
+};
+function epubMimeOf(path){
+  const ext = extOf(path || '');
+  return EPUB_MIME[ext] || 'application/octet-stream';
+}
+
+function epubIdSelector(id){ return String(id).replace(/([^\w-])/g, '\\$1'); }
+
+/* 책의 CSS가 문서뷰어 화면을 건드리지 않도록, 모든 규칙 앞에 .jsh-epub-doc 을 붙입니다 */
+function epubScopeSelector(sel, root){
+  const out = [];
+  for(let part of String(sel || '').split(',')){
+    part = part.trim();
+    if(!part) continue;
+    part = part.replace(/^:root\b/i, '').trim();
+    part = part.replace(/^(?:(?:html|body)\b[\s>+~]*)+/i, '').trim();
+    if(!part){ out.push(root); continue; }
+    out.push(root + ' ' + part);
+  }
+  return out.join(', ');
+}
+
+function epubScopeCss(css, root){
+  css = String(css || '').replace(/\/\*[\s\S]*?\*\//g, '');
+  return epubScopeBlock(css, root);
+}
+
+function epubScopeBlock(css, root){
+  let out = '', i = 0, guard = 0;
+  while(i < css.length && guard++ < 20000){
+    const brace = css.indexOf('{', i);
+    const semi = css.indexOf(';', i);
+    if(brace < 0){
+      const rest = css.slice(i).trim();
+      if(rest && rest.charAt(0) !== '@') out += rest;
+      break;
+    }
+    if(semi >= 0 && semi < brace){
+      const stmt = css.slice(i, semi + 1);
+      i = semi + 1;
+      if(/^\s*@(charset|namespace|import)/i.test(stmt)) continue;
+      out += stmt.trim() + '\n';
+      continue;
+    }
+    const prelude = css.slice(i, brace).trim();
+    let depth = 1, j = brace + 1;
+    while(j < css.length && depth > 0){
+      const ch = css.charAt(j);
+      if(ch === '{') depth++;
+      else if(ch === '}') depth--;
+      j++;
+    }
+    const body = css.slice(brace + 1, j - 1);
+    i = j;
+    if(!prelude) continue;
+    if(prelude.charAt(0) === '@'){
+      const name = prelude.split(/[\s({]/)[0].toLowerCase();
+      if(name === '@media' || name === '@supports' || name === '@layer' || name === '@container' || name === '@document'){
+        out += prelude + '{\n' + epubScopeBlock(body, root) + '}\n';
+      } else if(name === '@font-face' || name.indexOf('keyframes') >= 0){
+        out += prelude + '{' + body + '}\n';
+      } else if(name === '@page'){
+        /* 인쇄 쪽 규칙은 화면 읽기와 상관없으므로 버립니다 */
+      }
+      continue;
+    }
+    out += epubScopeSelector(prelude, root) + '{' + body + '}\n';
+  }
+  return out;
+}
+
+/* EPUB 한 권을 열어 장·차례·자원을 꺼내 주는 도구 */
+function openEpub(bytes, keepUrl){
+  const zip = Zip.open(bytes);
+
+  /* 1) container.xml → content.opf */
+  let opfPath = '';
+  try{
+    if(zip.has('META-INF/container.xml')){
+      const c = zip.xml('META-INF/container.xml');
+      const rf = firstTag(c, 'rootfile');
+      opfPath = (attr(rf, 'full-path') || '').trim();
+    }
+  }catch(e){ opfPath = ''; }
+  if(!opfPath || !zip.has(opfPath)){
+    const found = zip.names().filter(n => /\.opf$/i.test(n));
+    if(found.length) opfPath = found[0];
+  }
+  if(!opfPath || !zip.has(opfPath)) throw new Error('EPUB의 책 정보 파일(content.opf)을 찾지 못했습니다');
+
+  const opfDir = opfPath.replace(/[^/]*$/, '');
+  const pkg = zip.xml(opfPath);
+  const pkgEl = pkg.documentElement;
+  let version = (attr(pkgEl, 'version') || '2.0').trim();
+  if(!/^[23]/.test(version)) version = '2.0';
+
+  const metaEl = firstTag(pkg, 'metadata');
+  const title = epubClean(textContent(firstTag(metaEl, 'title')));
+  const creators = tags(metaEl, 'creator').map(e => epubClean(textContent(e))).filter(Boolean);
+  const publisher = epubClean(textContent(firstTag(metaEl, 'publisher')));
+  const language = epubClean(textContent(firstTag(metaEl, 'language')));
+  const date = epubClean(textContent(firstTag(metaEl, 'date')));
+
+  /* 2) manifest */
+  const items = new Map();
+  const byPath = new Map();
+  for(const it of childTags(firstTag(pkg, 'manifest'), 'item')){
+    const id = attr(it, 'id');
+    if(!id) continue;
+    const item = {
+      id: id,
+      path: epubResolvePath(opfDir, attr(it, 'href') || ''),
+      type: (attr(it, 'media-type') || '').toLowerCase(),
+      props: (attr(it, 'properties') || '').toLowerCase()
+    };
+    items.set(id, item);
+    if(item.path) byPath.set(item.path.toLowerCase(), item);
+  }
+  function itemOf(path){ return path ? (byPath.get(String(path).toLowerCase()) || null) : null; }
+
+  /* 3) spine — 읽는 순서 */
+  const spineEl = firstTag(pkg, 'spine');
+  const spine = [];
+  for(const ir of childTags(spineEl, 'itemref')){
+    const it = items.get(attr(ir, 'idref'));
+    if(!it || !it.path) continue;
+    if(/xhtml|html/.test(it.type) || !it.type){
+      spine.push({ path: it.path, type: it.type || 'application/xhtml+xml', id: it.id, linear: (attr(ir, 'linear') || 'yes').toLowerCase() !== 'no' });
+    }
+  }
+  if(!spine.length) throw new Error('EPUB의 본문 순서(spine)를 읽지 못했습니다');
+  const spineIndexByPath = new Map();
+  spine.forEach((sp, i) => { if(!spineIndexByPath.has(sp.path.toLowerCase())) spineIndexByPath.set(sp.path.toLowerCase(), i); });
+
+  /* 4) 자원(그림·글꼴) — 이 책을 보는 동안만 쓰는 blob 주소 */
+  const assetCache = new Map();
+  function assetUrl(path){
+    if(!path) return '';
+    const key = path.toLowerCase();
+    if(assetCache.has(key)) return assetCache.get(key);
+    let url = '';
+    try{
+      if(zip.has(path)){
+        const it = itemOf(path);
+        const blob = new Blob([zip.bytes(path)], { type: (it && it.type) || epubMimeOf(path) });
+        url = URL.createObjectURL(blob);
+        if(keepUrl) keepUrl(url);
+      }
+    }catch(e){ url = ''; }
+    assetCache.set(key, url);
+    return url;
+  }
+
+  /* 5) CSS — @import 를 풀어 넣고 url() 을 책 안의 자원으로 바꿉니다 */
+  function cssText(path, depth){
+    if(!path || depth > 4) return '';
+    let raw = '';
+    try{ raw = decodeText(zip.bytes(path)); }catch(e){ return ''; }
+    raw = raw.replace(/@import\s+(?:url\(\s*(['"]?)([^'")]+)\1\s*\)|(['"])([^'"]+)\2)\s*([^;]*);/gi,
+      function(m, q1, u1, q2, u2, media){
+        const p = epubResolvePath(path, u1 || u2 || '');
+        if(!p) return '';
+        const inner = cssText(p, depth + 1);
+        const mm = String(media || '').trim();
+        return mm ? '@media ' + mm + '{\n' + inner + '\n}' : inner;
+      });
+    raw = raw.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gi, function(m, q, href){
+      const h = String(href || '').trim();
+      if(!h || h.charAt(0) === '#' || /^(data:|blob:|about:)/i.test(h)) return m;
+      const p = epubResolvePath(path, h);
+      const url = p ? assetUrl(p) : '';
+      return url ? 'url("' + url + '")' : 'none';
+    });
+    return raw;
+  }
+
+  let bookCssCache = null;
+  function styleSheet(){
+    if(bookCssCache != null) return bookCssCache;
+    let all = '';
+    for(const it of items.values()){
+      if(it.type === 'text/css' && it.path) all += '\n' + cssText(it.path, 0);
+    }
+    bookCssCache = epubScopeCss(all, EPUB_ROOT);
+    return bookCssCache;
+  }
+
+  function parseLoose(path){
+    const text = decodeText(zip.bytes(path));
+    let doc = null;
+    try{
+      doc = new DOMParser().parseFromString(text, 'application/xhtml+xml');
+      if(doc && doc.getElementsByTagName('parsererror').length) doc = null;
+    }catch(e){ doc = null; }
+    if(!doc){
+      try{ doc = new DOMParser().parseFromString(text, 'text/html'); }catch(e2){ doc = null; }
+    }
+    return doc;
+  }
+
+  /* 6) 차례 — EPUB 3 는 nav.xhtml, EPUB 2 는 toc.ncx */
+  const toc = [];
+
+  function walkNavPoints(parent, base, depth){
+    if(depth > 6) return;
+    for(const np of childTags(parent, 'navPoint')){
+      const label = epubClean(textContent(firstTag(np, 'navLabel')));
+      const content = childTags(np, 'content')[0] || firstTag(np, 'content');
+      const sp = epubSplitHref(content ? (attr(content, 'src') || '') : '');
+      const p = sp.path ? epubResolvePath(base, sp.path) : base;
+      if(label) toc.push({ label: label, path: p, frag: sp.frag, depth: depth });
+      walkNavPoints(np, base, depth + 1);
+    }
+  }
+
+  function walkNavList(ol, base, depth){
+    if(depth > 6) return;
+    for(const li of childTags(ol, 'li')){
+      const a = childTags(li, 'a')[0] || childTags(li, 'span')[0];
+      if(a){
+        const label = epubClean(textContent(a));
+        const sp = epubSplitHref(attr(a, 'href') || '');
+        const p = sp.path ? epubResolvePath(base, sp.path) : base;
+        if(label) toc.push({ label: label, path: p, frag: sp.frag, depth: depth });
+      }
+      const sub = childTags(li, 'ol')[0];
+      if(sub) walkNavList(sub, base, depth + 1);
+    }
+  }
+
+  (function buildToc(){
+    let navItem = null;
+    for(const it of items.values()) if(/(^|\s)nav(\s|$)/.test(it.props) && it.path) navItem = it;
+    if(!navItem){
+      for(const ref of childTags(firstTag(pkg, 'guide'), 'reference')){
+        if((attr(ref, 'type') || '').toLowerCase() === 'toc'){
+          const it = itemOf(epubResolvePath(opfDir, attr(ref, 'href') || ''));
+          if(it) navItem = it;
+        }
+      }
+    }
+    if(navItem && navItem.path){
+      try{
+        const doc = parseLoose(navItem.path);
+        if(doc){
+          const navs = Array.prototype.slice.call(doc.getElementsByTagNameNS('*', 'nav'));
+          let tocNav = null;
+          for(const n of navs){ if(/\btoc\b/.test(attr(n, 'type') || '')){ tocNav = n; break; } }
+          if(!tocNav && navs.length) tocNav = navs[0];
+          const ol = tocNav ? (childTags(tocNav, 'ol')[0] || firstTag(tocNav, 'ol')) : null;
+          if(ol) walkNavList(ol, navItem.path, 0);
+        }
+      }catch(e){}
+    }
+    if(!toc.length){
+      const tocId = spineEl ? (attr(spineEl, 'toc') || '') : '';
+      let ncx = tocId ? items.get(tocId) : null;
+      if(!ncx){ for(const it of items.values()) if(/ncx/.test(it.type)) ncx = it; }
+      if(ncx && ncx.path){
+        try{
+          const doc = parseLoose(ncx.path);
+          const map = doc ? firstTag(doc, 'navMap') : null;
+          if(map) walkNavPoints(map, ncx.path, 0);
+        }catch(e){}
+      }
+    }
+  })();
+
+  const tocByPath = new Map();
+  for(const t of toc){
+    t.index = t.path && spineIndexByPath.has(t.path.toLowerCase()) ? spineIndexByPath.get(t.path.toLowerCase()) : -1;
+    if(t.index >= 0 && t.path && !tocByPath.has(t.path.toLowerCase())) tocByPath.set(t.path.toLowerCase(), t);
+  }
+
+  function chapters(){
+    return spine.map(function(sp, i){
+      const hit = tocByPath.get(sp.path.toLowerCase());
+      let label = hit ? hit.label : '';
+      if(!label){
+        if(/(^|\/)cover\.(x?html?)$/i.test(sp.path)) label = '표지';
+        else if(/(^|\/)title.?page\.(x?html?)$/i.test(sp.path)) label = '속표지';
+        else label = '제 ' + (i + 1) + '편';
+      }
+      return { index: i, label: label, path: sp.path };
+    });
+  }
+
+  function indexOfPath(path){
+    if(!path) return -1;
+    const key = String(path).toLowerCase();
+    return spineIndexByPath.has(key) ? spineIndexByPath.get(key) : -1;
+  }
+
+  /* 7) 한 편의 본문 — XHTML 을 읽어 그림·글꼴 주소를 바꾸고 안전하게 정리합니다 */
+  const chapterCache = new Map();
+  function chapter(index){
+    const sp = spine[index];
+    if(!sp) throw new Error('이 편을 찾지 못했습니다');
+    if(chapterCache.has(sp.path)) return chapterCache.get(sp.path);
+
+    const text = decodeText(zip.bytes(sp.path));
+    let doc = null;
+    try{
+      doc = new DOMParser().parseFromString(text, 'application/xhtml+xml');
+      if(doc && doc.getElementsByTagName('parsererror').length) doc = null;
+    }catch(e){ doc = null; }
+    if(!doc){
+      try{ doc = new DOMParser().parseFromString(text, 'text/html'); }catch(e2){ doc = null; }
+    }
+    if(!doc) throw new Error('이 편의 본문을 읽지 못했습니다');
+    const body = doc.body || firstTag(doc, 'body');
+    if(!body) throw new Error('이 편에 본문이 없습니다');
+
+    let title = epubClean(textContent(firstTag(doc, 'title')));
+    if(!title){
+      const h = body.querySelector('h1,h2,h3');
+      title = h ? epubClean(h.textContent) : '';
+    }
+
+    /* 편 안에 든 스타일도 모아서 문서뷰어 밖으로 새지 않게 합니다 */
+    let inlineCss = '';
+    for(const st of Array.prototype.slice.call(doc.getElementsByTagNameNS('*', 'style'))){
+      inlineCss += '\n' + st.textContent;
+      if(st.parentNode) st.parentNode.removeChild(st);
+    }
+    for(const lk of Array.prototype.slice.call(doc.querySelectorAll('link[rel~="stylesheet"]'))){
+      const p = epubResolvePath(sp.path, lk.getAttribute('href') || '');
+      /* 책 전체 스타일로 이미 넣은 CSS 는 다시 넣지 않습니다 */
+      const it = p ? itemOf(p) : null;
+      if(p && !(it && it.type === 'text/css')) inlineCss += '\n' + cssText(p, 0);
+    }
+    for(const bad of Array.prototype.slice.call(doc.querySelectorAll('script,iframe,object,embed,form,base,meta,link,input,button,noscript'))){
+      if(bad.parentNode) bad.parentNode.removeChild(bad);
+    }
+
+    function setAssetAttr(node, name, value){
+      const v = String(value || '').trim();
+      if(!v || v.charAt(0) === '#') return;
+      if(/^(data:|blob:|about:)/i.test(v) || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(v)) return;
+      const p = epubResolvePath(sp.path, v);
+      const url = p ? assetUrl(p) : '';
+      if(url) node.setAttribute(name, url);
+      else node.removeAttribute(name);
+    }
+
+    function setSrcset(node, value){
+      const list = String(value || '').split(',').map(function(part){
+        const bits = part.trim().split(/\s+/);
+        if(!bits[0]) return '';
+        const p = epubResolvePath(sp.path, bits[0]);
+        const url = p ? assetUrl(p) : '';
+        if(!url) return '';
+        return url + (bits[1] ? ' ' + bits[1] : '');
+      }).filter(Boolean);
+      if(list.length) node.setAttribute('srcset', list.join(', '));
+      else node.removeAttribute('srcset');
+    }
+
+    function fixStyle(value){
+      return String(value || '').replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gi, function(m, q, href){
+        const h = String(href || '').trim();
+        if(!h || h.charAt(0) === '#' || /^(data:|blob:|about:)/i.test(h)) return m;
+        const p = epubResolvePath(sp.path, h);
+        const url = p ? assetUrl(p) : '';
+        return url ? 'url("' + url + '")' : 'none';
+      });
+    }
+
+    for(const node of Array.prototype.slice.call(body.querySelectorAll('*'))){
+      const tag = String(node.localName || node.nodeName || '').toLowerCase();
+      for(const a of Array.prototype.slice.call(node.attributes || [])){
+        if(/^on/i.test(a.name)) node.removeAttribute(a.name);
+      }
+      if(tag === 'a'){
+        const href = node.getAttribute('href');
+        if(href != null){
+          const v = String(href).trim();
+          if(/^javascript:/i.test(v)) node.removeAttribute('href');
+          else if(/^(https?:|mailto:|tel:)/i.test(v)){
+            node.setAttribute('target', '_blank');
+            node.setAttribute('rel', 'noopener noreferrer');
+          } else if(v.charAt(0) === '#'){
+            node.setAttribute('href', '#');
+            node.setAttribute('data-epub-frag', v.slice(1));
+          } else {
+            const hp = epubSplitHref(v);
+            const p = epubResolvePath(sp.path, hp.path);
+            const it = p ? itemOf(p) : null;
+            if(p && it && /xhtml|html/.test(it.type)){
+              node.setAttribute('href', '#');
+              node.setAttribute('data-epub-path', p);
+              if(hp.frag) node.setAttribute('data-epub-frag', hp.frag);
+            } else if(it && /^image/.test(it.type)){
+              const url = assetUrl(p);
+              if(url) node.setAttribute('href', url);
+              else node.removeAttribute('href');
+            } else {
+              node.removeAttribute('href');
+            }
+          }
+        }
+      } else if(tag === 'img' || tag === 'source' || tag === 'audio' || tag === 'video' || tag === 'track' || tag === 'embed'){
+        for(const name of ['src', 'poster']){
+          if(node.hasAttribute(name)) setAssetAttr(node, name, node.getAttribute(name));
+        }
+        if(node.hasAttribute('srcset')) setSrcset(node, node.getAttribute('srcset'));
+        if(tag === 'audio' || tag === 'video') node.setAttribute('controls', 'controls');
+        if(tag === 'video') node.removeAttribute('autoplay');
+      } else if(tag === 'image' || tag === 'use'){
+        const xhref = node.getAttributeNS ? node.getAttributeNS(XLINK_NS, 'href') : null;
+        const target = xhref || node.getAttribute('href') || '';
+        if(target && target.charAt(0) !== '#'){
+          const p = epubResolvePath(sp.path, target);
+          const url = p ? assetUrl(p) : '';
+          if(url){
+            node.setAttribute('href', url);
+            if(xhref != null && node.setAttributeNS) node.setAttributeNS(XLINK_NS, 'xlink:href', url);
+          }
+        }
+      }
+      const style = node.getAttribute('style');
+      if(style && /url\(/i.test(style)) node.setAttribute('style', fixStyle(style));
+    }
+
+    const holder = document.createElement('div');
+    for(let n = body.firstChild; n; n = n.nextSibling) holder.appendChild(document.importNode(n, true));
+
+    const out = {
+      html: holder.innerHTML,
+      title: title,
+      styles: inlineCss ? epubScopeCss(inlineCss, EPUB_ROOT) : '',
+      className: (body.getAttribute('class') || '').trim(),
+      dir: (body.getAttribute('dir') || '').trim()
+    };
+    chapterCache.set(sp.path, out);
+    return out;
+  }
+
+  return {
+    title: title,
+    creators: creators,
+    publisher: publisher,
+    language: language,
+    date: date,
+    version: version,
+    spine: spine,
+    toc: toc,
+    chapters: chapters,
+    chapter: chapter,
+    indexOfPath: indexOfPath,
+    styleSheet: styleSheet
+  };
+}
+
+/* ============================================================
+   EPUB 읽기 화면
+   ============================================================ */
+let activeEpub = null;
+
+function buildEpubView(entry){
+  return (async function(){
+    const bytes = new Uint8Array(await entry.file.arrayBuffer());
+    const book = openEpub(bytes, function(url){ state.blobUrls.push(url); });
+    const bits = ['EPUB ' + (book.version.charAt(0) === '3' ? '3.0' : '2.0')];
+    if(book.creators.length) bits.push(book.creators.join(', '));
+    bits.push(book.spine.length + '편');
+    return {
+      mode: 'epub',
+      html: epubShellHtml(book, entry),
+      meta: bits.join(' · '),
+      controls: [],
+      after: function(area){ startEpub(area, book, entry); }
+    };
+  })();
+}
+
+function epubShellHtml(book, entry){
+  const total = book.spine.length;
+  return '<div class="epub-wrap">' +
+    '<div class="epub-bar" role="toolbar" aria-label="책 넘기기">' +
+      '<button type="button" class="epub-btn" data-epub="toc" title="차례 열기">☰ 차례</button>' +
+      '<button type="button" class="epub-btn" data-epub="prev" title="앞 편 (←)" aria-label="앞 편">◀</button>' +
+      '<select class="epub-select" data-epub="select" aria-label="편 고르기"></select>' +
+      '<button type="button" class="epub-btn" data-epub="next" title="뒤 편 (→)" aria-label="뒤 편">▶</button>' +
+      '<span class="epub-count" data-epub="count">1 / ' + total + '</span>' +
+    '</div>' +
+    '<div class="epub-paper paper">' +
+      '<div class="jsh-epub-doc" data-epub="doc"><div class="epub-loading"><span class="spinner"></span> 책을 펴는 중…</div></div>' +
+      '<div class="epub-end">' +
+        '<button type="button" class="epub-btn" data-epub="prev">◀ 앞 편</button>' +
+        '<span class="epub-end-note" data-epub="endnote"></span>' +
+        '<button type="button" class="epub-btn" data-epub="next">뒤 편 ▶</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="epub-foot">← → 키 또는 좌우로 밀어 책장을 넘깁니다</div>' +
+    '<div class="epub-toc-scrim" data-epub="scrim" hidden></div>' +
+    '<div class="epub-toc-panel" data-epub="panel" role="dialog" aria-modal="true" aria-label="차례" hidden>' +
+      '<div class="epub-toc-head"><b>차례</b><button type="button" class="icon-btn" data-epub="tocClose" aria-label="차례 닫기">✕</button></div>' +
+      '<div class="epub-toc-body" data-epub="tocList"></div>' +
+    '</div>' +
+  '</div>';
+}
+
+function startEpub(area, book, entry){
+  const docEl = area.querySelector('[data-epub="doc"]');
+  const selectEl = area.querySelector('[data-epub="select"]');
+  const countEl = area.querySelector('[data-epub="count"]');
+  const panelEl = area.querySelector('[data-epub="panel"]');
+  const scrimEl = area.querySelector('[data-epub="scrim"]');
+  const tocListEl = area.querySelector('[data-epub="tocList"]');
+  const endNoteEl = area.querySelector('[data-epub="endnote"]');
+  if(!docEl || !selectEl || !panelEl) return;
+
+  const bookStyle = document.createElement('style');
+  bookStyle.className = 'epub-book-style';
+  bookStyle.textContent = book.styleSheet();
+  const chapterStyle = document.createElement('style');
+  chapterStyle.className = 'epub-chapter-style';
+  area.insertBefore(bookStyle, area.firstChild);
+  area.insertBefore(chapterStyle, bookStyle.nextSibling);
+
+  const chapters = book.chapters();
+  const total = chapters.length;
+
+  const v = {
+    area: area, book: book, entry: entry, chapters: chapters,
+    docEl: docEl, selectEl: selectEl, countEl: countEl,
+    panelEl: panelEl, scrimEl: scrimEl, tocListEl: tocListEl, chapterStyle: chapterStyle,
+    index: -1, title: '', active: true, placing: false, userMoved: false
+  };
+  activeEpub = v;
+
+  selectEl.innerHTML = chapters.map(function(c){
+    return '<option value="' + c.index + '">' + esc(c.label) + '</option>';
+  }).join('');
+
+  if(book.toc.length){
+    tocListEl.innerHTML = book.toc.map(function(t, i){
+      const d = Math.min(3, t.depth || 0);
+      const off = t.index < 0;
+      return '<button type="button" class="epub-toc-item d' + d + (off ? ' off' : '') + '" data-toc="' + i + '"' + (off ? ' disabled' : '') + ' title="' + esc(t.label) + '">' + esc(t.label) + '</button>';
+    }).join('');
+  } else {
+    tocListEl.innerHTML = chapters.map(function(c, i){
+      return '<button type="button" class="epub-toc-item d0" data-ch="' + i + '">' + esc(c.label) + '</button>';
+    }).join('');
+  }
+
+  function openToc(){
+    panelEl.hidden = false; scrimEl.hidden = false;
+    setTimeout(function(){
+      const cur = panelEl.querySelector('.epub-toc-item.current');
+      if(cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'center' });
+    }, 0);
+  }
+  function closeToc(){ panelEl.hidden = true; scrimEl.hidden = true; }
+
+  function updateBar(){
+    countEl.textContent = (v.index + 1) + ' / ' + total;
+    selectEl.value = String(v.index);
+    for(const b of Array.prototype.slice.call(area.querySelectorAll('[data-epub="prev"]'))) b.disabled = v.index <= 0;
+    for(const b of Array.prototype.slice.call(area.querySelectorAll('[data-epub="next"]'))) b.disabled = v.index >= total - 1;
+    if(endNoteEl) endNoteEl.textContent = (v.index >= total - 1) ? '마지막 편입니다' : ('다음 · ' + (chapters[v.index + 1] ? chapters[v.index + 1].label : ''));
+    const tocBtns = Array.prototype.slice.call(tocListEl.querySelectorAll('.epub-toc-item'));
+    for(const b of tocBtns) b.classList.remove('current');
+    let tocIdx = -1, tocDepth = -1;
+    book.toc.forEach(function(t, i){ if(t.index === v.index && (t.depth || 0) > tocDepth){ tocDepth = t.depth || 0; tocIdx = i; } });
+    if(tocIdx >= 0){ const cur = tocListEl.querySelector('[data-toc="' + tocIdx + '"]'); if(cur) cur.classList.add('current'); }
+    else { const cur = tocListEl.querySelector('[data-ch="' + v.index + '"]'); if(cur) cur.classList.add('current'); }
+  }
+
+  function scrollToFrag(frag){
+    if(!frag) return;
+    let target = null;
+    try{ target = docEl.querySelector('#' + epubIdSelector(frag)); }catch(e){ target = null; }
+    if(!target){
+      try{ target = docEl.querySelector('[name="' + String(frag).replace(/["\\]/g, '\\$&') + '"]'); }catch(e2){ target = null; }
+    }
+    if(target && target.scrollIntoView) target.scrollIntoView({ block: 'center' });
+  }
+
+  function render(index, frag, ratio, withSound){
+    index = Math.max(0, Math.min(total - 1, Number(index) || 0));
+    let ch;
+    try{ ch = book.chapter(index); }
+    catch(err){
+      docEl.className = 'jsh-epub-doc';
+      docEl.innerHTML = '<div class="epub-error"><b>이 편을 열지 못했습니다.</b><p>' + esc(err && err.message ? err.message : '알 수 없는 이유') + '</p></div>';
+      return;
+    }
+    const changed = index !== v.index;
+    v.index = index;
+    v.title = ch.title || (chapters[index] ? chapters[index].label : '');
+    v.userMoved = false;
+    docEl.className = 'jsh-epub-doc' + (ch.className ? ' ' + ch.className : '');
+    if(ch.dir) docEl.setAttribute('dir', ch.dir); else docEl.removeAttribute('dir');
+    docEl.innerHTML = ch.html;
+    chapterStyle.textContent = ch.styles || '';
+    if(ch.title && selectEl.options[index]) selectEl.options[index].textContent = ch.title;
+    updateBar();
+    if(changed && withSound) PaperSound.turn();
+
+    function place(){
+      if(!v.active || v.userMoved) return;
+      v.placing = true;
+      if(ratio != null && ratio > 0){
+        const sc = el.docScroll;
+        sc.scrollTop = ratio * Math.max(0, sc.scrollHeight - sc.clientHeight);
+      } else if(frag){
+        scrollToFrag(frag);
+      } else {
+        el.docScroll.scrollTop = 0;
+      }
+      setTimeout(function(){ v.placing = false; }, 60);
+    }
+    requestAnimationFrame(place);
+    /* 그림이 늦게 붙어 글이 밀리는 동안에도 보던 자리를 지키도록 몇 번 더 맞춥니다 */
+    for(const wait of [90, 320, 800, 1500]) setTimeout(place, wait);
+    let pending = 0;
+    for(const img of Array.prototype.slice.call(docEl.querySelectorAll('img'))){
+      if(img.complete) continue;
+      pending++;
+      const done = function(){ if(--pending <= 0) place(); };
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    }
+  }
+
+  area.addEventListener('click', function(e){
+    const t = e.target;
+    if(!t || !t.closest) return;
+    const act = t.closest('[data-epub]');
+    if(act && area.contains(act)){
+      const name = act.getAttribute('data-epub');
+      if(name === 'prev'){ e.preventDefault(); epubStep(-1); return; }
+      if(name === 'next'){ e.preventDefault(); epubStep(1); return; }
+      if(name === 'toc'){ e.preventDefault(); openToc(); return; }
+      if(name === 'tocClose' || name === 'scrim'){ e.preventDefault(); closeToc(); return; }
+    }
+    const tocBtn = t.closest('[data-toc]');
+    if(tocBtn){
+      const item = book.toc[Number(tocBtn.getAttribute('data-toc'))];
+      if(item && item.index >= 0){ closeToc(); render(item.index, item.frag, null, true); }
+      return;
+    }
+    const chBtn = t.closest('[data-ch]');
+    if(chBtn){ closeToc(); render(Number(chBtn.getAttribute('data-ch')), '', null, true); return; }
+    const link = t.closest('a');
+    if(link && docEl.contains(link)){
+      const path = link.getAttribute('data-epub-path');
+      const frag = link.getAttribute('data-epub-frag') || '';
+      if(path){
+        e.preventDefault();
+        const i = book.indexOfPath(path);
+        if(i >= 0){
+          if(i === v.index && frag) scrollToFrag(frag);
+          else render(i, frag, null, true);
+        }
+        return;
+      }
+      if(frag){ e.preventDefault(); scrollToFrag(frag); }
+    }
+  });
+
+  selectEl.addEventListener('change', function(){
+    render(Number(selectEl.value) || 0, '', null, true);
+  });
+
+  let tsX = 0, tsY = 0, tsAt = 0, tracking = false;
+  function onTouchStart(e){
+    if(!v.active || !e.touches || !e.touches[0]) return;
+    tsX = e.touches[0].clientX; tsY = e.touches[0].clientY; tsAt = Date.now(); tracking = true;
+  }
+  function onTouchEnd(e){
+    if(!tracking || !v.active) return;
+    tracking = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if(!t) return;
+    const dx = t.clientX - tsX, dy = t.clientY - tsY;
+    if(Date.now() - tsAt > 900) return;
+    if(Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6) epubStep(dx < 0 ? 1 : -1);
+  }
+  el.docScroll.addEventListener('touchstart', onTouchStart, { passive: true });
+  el.docScroll.addEventListener('touchend', onTouchEnd, { passive: true });
+
+  const saved = state.epubPos[entry.key] || null;
+  let startIdx = 0, startRatio = 0;
+  if(saved && saved.path){
+    const i = book.indexOfPath(saved.path);
+    if(i >= 0){ startIdx = i; startRatio = Math.max(0, Math.min(1, saved.ratio || 0)); }
+  }
+  el.docScroll.scrollTop = 0;
+  render(startIdx, '', startRatio, false);
+
+  state.viewCleanup.push(function(){
+    saveEpubNow();
+    v.active = false;
+    if(activeEpub === v) activeEpub = null;
+    el.docScroll.removeEventListener('touchstart', onTouchStart);
+    el.docScroll.removeEventListener('touchend', onTouchEnd);
+  });
+}
+
+/* EPUB 화면에서 지금 보는 편과 자리를 브라우저에 기억 */
+function saveEpubNow(){
+  const v = activeEpub;
+  if(!v || !v.active || v.index < 0) return;
+  const sp = v.book.spine[v.index];
+  if(!sp) return;
+  const sc = el.docScroll;
+  const max = Math.max(0, sc.scrollHeight - sc.clientHeight);
+  const ratio = max > 0 ? Math.max(0, Math.min(1, sc.scrollTop / max)) : 0;
+  state.epubPos[v.entry.key] = { path: sp.path, ratio: ratio, at: Date.now() };
+  const keys = Object.keys(state.epubPos);
+  if(keys.length > 200){
+    keys.sort(function(a, b){ return (state.epubPos[b].at || 0) - (state.epubPos[a].at || 0); });
+    for(const k of keys.slice(200)) delete state.epubPos[k];
+  }
+  store.set('jsh_dv_epub_pos', state.epubPos);
+}
+
+/* 키보드에서 부르는 장 넘김 */
+function epubStep(delta){
+  if(!activeEpub || !activeEpub.active) return;
+  const v = activeEpub;
+  const next = v.index + delta;
+  if(next < 0){ toast('첫 편입니다.'); return; }
+  if(next >= v.book.spine.length){ toast('마지막 편입니다.'); return; }
+  v.selectEl.value = String(next);
+  v.selectEl.dispatchEvent(new Event('change'));
+}
+
   /* ---------- 형식별 보기 ---------- */
   async function buildView(entry){
     const file = entry.file;
     if(entry.kind === 'pdf'){
       return buildPdfView(entry);
+    }
+
+    if(entry.kind === 'epub'){
+      return buildEpubView(entry);
     }
 
     if(entry.kind === 'image'){
@@ -4558,6 +5553,10 @@ function renderHwp(bytes){
       if(cur && cur.editMode){ previewEntry(cur); return; }
       if(el.app.classList.contains('side-open')){ el.app.classList.remove('side-open'); return; }
       if(document.activeElement === el.search && el.search.value){ el.search.value = ''; state.filter = ''; el.searchClear.hidden = true; renderList(); return; }
+    }
+    if(activeEpub && !typing && el.helpModal.hidden && !el.docView.hidden && el.docView.classList.contains('epub-mode')){
+      if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); epubStep(1); return; }
+      if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); epubStep(-1); return; }
     }
     if(e.altKey && e.key === 'Home'){
       e.preventDefault();
