@@ -1155,6 +1155,20 @@ html[data-theme="dark"] mark.qh-cur{background:#c99400; color:#101418}
 .pdf-pages.one{align-items:center; justify-content:flex-start}
 .ds-busy{opacity:.55}
 
+/* ----- PDF 글자 리플로우 (한 쪽씩) ----- */
+.pdfref{word-break:keep-all; overflow-wrap:anywhere; font-size:calc(17px * var(--fs)); line-height:var(--lh,1.95); color:var(--ink)}
+.pdfref .pdfp{margin:.62em 0; text-align:justify; text-justify:inter-word}
+.pdfref .pdf-cont{margin-top:0}
+.pdfref .pdf-spl{margin-bottom:0}
+.pdfref .pdf-small{font-size:.93em; color:var(--ink-soft)}
+.pdfref .pdf-center{text-align:center; margin:.35em 0}
+.pdfref .pdfh{margin:1.15em 0 .5em; line-height:1.4; break-after:avoid; letter-spacing:-.01em}
+.pdfref .pdfh1{font-size:1.58em; font-weight:800}
+.pdfref .pdfh2{font-size:1.26em; font-weight:800; color:var(--accent)}
+.pdfref .pdfh3{font-size:1.1em; font-weight:800}
+.pdfref .pdf-anchor{display:block; height:0; margin:0; padding:0; border:0; overflow:hidden}
+.pdfref > *:first-child{margin-top:0}
+
 /* ----- 한 쪽씩: 글 문서(워드·한글·MD·TXT) ----- */
 .pg-doc{word-break:keep-all}
 .pg-flow .md-body{max-width:none}
@@ -1518,7 +1532,7 @@ html[data-theme="dark"] mark.qh-cur{background:#c99400; color:#101418}
         </ul>
         <h3>형식마다 이렇게 보입니다</h3>
         <ul>
-          <li><b>PDF</b> — 브라우저의 PDF 보기 기능을 쓰지 않고 <b>이 뷰어가 종이 쪽을 직접 그려</b> 보여 드립니다. 엣지·크롬의 「항상 PDF 내려받기」 설정과 상관없이 바로 열립니다. 쪽 넘김은 <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b> 또는 쪽 번호 입력, 크기는 <b>아래 − ＋ 폭 맞춤 · 한 화면</b>이나 <b>Ctrl＋마우스 휠</b>이며, 보이는 쪽만 그려 큰 책도 가볍게 넘어갑니다. <b>한 화면</b>을 누르면 한 쪽 전체가 화면 높이에 꼭 맞게 들어옵니다. 「새 창에서 크게 보기」·「⬇ 내려받기」도 아래 하단 바 왼쪽에 있습니다.</li>
+          <li><b>PDF</b> — PDF를 열면 <b>글자를 뽑아 전자책처럼 한 쪽씩</b> 펼칩니다. 글자를 키우거나 줄여도(<b>Ctrl＋마우스 휠</b>·<b>A＋/A−</b>·아래 <b>− ＋</b>) 위아래 스크롤이 생기지 않고, 한 창 안에서 쪽만 다시 나뉘어 <b>◀ 1 / N쪽 ▶</b>로 좌우로 넘어갑니다. 표·그림·조판 그대로 보시려면 아래 <b>「원본 쪽」</b>을 누릅니다(다시 글자로 보려면 <b>📖 글자로 보기</b>). PDF에 글자가 거의 없는 <b>그림(스캔) PDF</b>는 원본 그림 그대로 보여 드립니다. 쪽 넘김은 <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b>·<b>← →</b>, 위아래 보기에서는 쪽 번호 입력도 됩니다. 「새 창에서 크게 보기」·「⬇ 내려받기」도 아래 하단 바 왼쪽에 있습니다.</li>
           <li><b>한글(HWPX)</b> — 문단과 표를 살려 보여 드립니다. <b>한글(HWP)</b>은 글자를 추출해 보여 드립니다.</li>
           <li><b>워드(DOCX)</b> — 제목·굵게·기울임·목록·표를 살려 보여 드립니다.</li>
           <li><b>엑셀(XLSX·CSV)</b> — 시트 탭을 눌러 바꾸며 표로 봅니다. CSV는 글자 인코딩을 알아서 맞춥니다.</li>
@@ -3877,7 +3891,7 @@ const PaperSound = (function(){
     el.soundBtn.title = state.sound ? '책 넘기는 소리 끄기' : '책 넘기는 소리 켜기';
   }
   function applyFont(v, tell){
-    state.fontScale = Math.max(0.8, Math.min(1.7, v));
+    state.fontScale = Math.max(0.8, Math.min(2.5, v));
     document.documentElement.style.setProperty('--fs', state.fontScale);
     broadcastWide('font', state.fontScale, state.lineHeight);
     store.set('jsh_dv_font', state.fontScale);
@@ -3958,10 +3972,11 @@ const PaperSound = (function(){
     state.readMode[slot] = next;
     store.set('jsh_dv_readmode', state.readMode);
     updateModeBtn();
-    if(entry.kind === 'pdf' && activePdf){
-      /* PDF는 다시 열지 않고 그 자리에서 보기 방식을 바꿉니다 */
-      setPdfMode(activePdf, next);
+    if(entry.kind === 'pdf' && activePdf && next !== 'page'){
+      /* PDF를 원본 그대로 이어 볼 때는 다시 열지 않고 그 자리에서 바꿉니다 */
+      setPdfMode(activePdf, 'scroll');
     } else {
+      /* 글자로 한 쪽씩 볼 때는 PDF 글자를 다시 흘려야 하므로 새로 그립니다 */
       selectFile(entry, true);
     }
     toast(next === 'page' ? '📖 한 쪽씩 — 좌우로 넘겨 봅니다.' : '📜 위아래 — 위아래로 이어서 봅니다.', 2800);
@@ -4479,6 +4494,468 @@ const PaperSound = (function(){
     return pdfEnginePromise;
   }
 
+/* ============================================================
+   PDF 글자 리플로우 — PDF의 글자를 뽑아 전자책처럼 다시 흘려
+   한 창 안에서만 쪽이 나뉘고 좌우로 넘겨 읽습니다
+   ============================================================ */
+  function pdfMedian(nums){
+    const a = (nums || []).filter(function(v){ return typeof v === 'number' && isFinite(v); }).sort(function(x, y){ return x - y; });
+    if(!a.length) return 0;
+    const m = a.length >> 1;
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+
+  /* 표지처럼 한 글자씩 띄워 조판한 글씨는 토막을 붙여 읽기 좋게 만듭니다 */
+  function pdfUntrack(text){
+    const t0 = String(text == null ? '' : text);
+    if(/[.,!?;:]/.test(t0)) return t0;
+    const toks = t0.split(' ');
+    if(toks.length < 3) return t0;
+    let ones = 0, singles = 0;
+    for(let i = 0; i < toks.length; i++){
+      if(toks[i].length === 1) ones++;
+      if(toks[i].length <= 2) singles++;
+    }
+    if(ones === toks.length || (toks.length >= 4 && singles >= toks.length * 0.85)) return toks.join('');
+    return t0;
+  }
+
+  /* PDF.js 가 준 글자 조각들을 줄로 묶습니다 (같은 높이의 조각 = 한 줄) */
+  function pdfItemLines(items, vp){
+    const lib = window.pdfjsLib;
+    const arr = [];
+    for(let i = 0; i < items.length; i++){
+      const it = items[i];
+      const str = it && it.str;
+      if(!str || !str.replace(/[\s\u00a0]/g, '')) continue;
+      let tr = null;
+      try{ tr = lib.Util.transform(vp.transform, it.transform); }catch(e){ tr = null; }
+      if(!tr) continue;
+      const size = Math.hypot(tr[2], tr[3]) || it.height || 10;
+      if(!(size > 0)) continue;
+      arr.push({ str: str, x: tr[4], y: tr[5], size: size, w: it.width || 0 });
+    }
+    arr.sort(function(a, b){ return (a.y - b.y) || (a.x - b.x); });
+    const rows = [];
+    let cur = null;
+    for(let i = 0; i < arr.length; i++){
+      const a = arr[i];
+      const tol = Math.max(1.4, Math.min(a.size, cur ? cur.size0 : a.size) * 0.42);
+      if(cur && Math.abs(a.y - cur.y) <= tol){
+        cur.items.push(a);
+        if(a.size > cur.size0) cur.size0 = a.size;
+      } else {
+        cur = { y: a.y, size0: a.size, items: [a] };
+        rows.push(cur);
+      }
+    }
+    const out = [];
+    for(let r = 0; r < rows.length; r++){
+      const row = rows[r];
+      row.items.sort(function(a, b){ return a.x - b.x; });
+      /* 자간을 넓게 띄운 제목은 조각 사이가 고르게 벌어집니다 —
+         고른 간격은 자간으로 보고, 유난히 넓은 곳에만 낱말 사이 빈칸을 넣습니다 */
+      const gaps = [];
+      for(let i = 1; i < row.items.length; i++){
+        const g = row.items[i].x - (row.items[i - 1].x + (row.items[i - 1].w || 0));
+        if(g > -1) gaps.push(g);
+      }
+      const medGap = gaps.length >= 3 ? pdfMedian(gaps) : 0;
+      let text = '', prevEnd = null, x0 = null, x1 = 0, wsum = 0, ssum = 0, maxSize = 0;
+      for(let i = 0; i < row.items.length; i++){
+        const it = row.items[i];
+        const s = String(it.str);
+        if(prevEnd != null && text && !/\s$/.test(text) && !/^\s/.test(s)){
+          const gap = it.x - prevEnd;
+          const need = (medGap > 0)
+            ? (gap > Math.max(2.2, medGap * 1.9) && gap > it.size * 0.14)
+            : (gap > Math.max(1.1, it.size * 0.16));
+          if(need) text += ' ';
+        }
+        text += s;
+        prevEnd = it.x + (it.w || 0);
+        if(x0 == null) x0 = it.x;
+        if(prevEnd > x1) x1 = prevEnd;
+        const n = s.replace(/[\s\u00a0]/g, '').length || 1;
+        ssum += it.size * n; wsum += n;
+        if(it.size > maxSize) maxSize = it.size;
+      }
+      text = text.replace(/[\s\u00a0]+/g, ' ').trim();
+      if(!text) continue;
+      out.push({
+        text: text,
+        x0: x0 == null ? 0 : x0,
+        x1: x1,
+        y: row.y,
+        size: wsum ? Math.round((ssum / wsum) * 100) / 100 : Math.round(maxSize * 100) / 100
+      });
+    }
+    return out;
+  }
+
+  /* PDF 전체에서 줄을 뽑고, 가장 많이 쓰인 글자 크기(본문 크기)를 찾습니다 */
+  async function pdfExtractText(doc, onProgress){
+    const pages = [];
+    const hist = Object.create(null);
+    for(let p = 1; p <= doc.numPages; p++){
+      const page = await doc.getPage(p);
+      const vp = page.getViewport({ scale: 1 });
+      let tc = null;
+      try{ tc = await page.getTextContent(); }catch(e){ tc = null; }
+      const lines = pdfItemLines((tc && tc.items) || [], vp);
+      pages.push({ no: p, w: vp.width, h: vp.height, lines: lines });
+      for(let i = 0; i < lines.length; i++){
+        const k = lines[i].size.toFixed(1);
+        hist[k] = (hist[k] || 0) + lines[i].text.replace(/[\s\u00a0]/g, '').length;
+      }
+      try{ page.cleanup(); }catch(e){}
+      if(onProgress && (p % 20 === 0 || p === doc.numPages)) onProgress(p, doc.numPages);
+    }
+    let bodySize = 10, best = 0, total = 0;
+    for(const k in hist){
+      total += hist[k];
+      if(hist[k] > best){ best = hist[k]; bodySize = Number(k); }
+    }
+    return { pages: pages, bodySize: bodySize, chars: total };
+  }
+
+  /* 뽑은 줄을 문단·제목으로 다시 세우고 HTML로 만듭니다 */
+  function pdfReflowShape(model){
+    const body = model.bodySize || 10;
+    const pages = model.pages || [];
+    const nPages = Math.max(1, pages.length);
+
+    /* 쪽 번호·머리글·바닥글 걷어내기 */
+    const seen = Object.create(null);
+    for(let i = 0; i < pages.length; i++){
+      const pg = pages[i];
+      for(let j = 0; j < pg.lines.length; j++){
+        const ln = pg.lines[j];
+        const edge = ln.y < pg.h * 0.075 || ln.y > pg.h * 0.925;
+        if(!edge) continue;
+        if(ln.size >= body * 0.93) continue;
+        seen[ln.text] = (seen[ln.text] || 0) + 1;
+      }
+    }
+    const blocks = [];
+    let cur = null;
+    let prev = null;
+    let hCount = 0;
+
+    /* 줄이 바뀐 자리를 이어 붙입니다.
+       한글은 낱말 사이 빈칸이 줄 끝에서 사라지므로, 한글끼리는 붙이고
+       문장부호·영문·숫자 사이에서만 빈칸을 넣습니다 (한글 PDF 추출의 표준 방식) */
+    function addText(b, t){
+      if(!b.text){ b.text = t; return; }
+      const a = b.text;
+      const aEnd = a.slice(-1), bStart = String(t).slice(0, 1);
+      const hangul = /[\uac00-\ud7a3\u3131-\u318e]/;
+      let sep = '';
+      if(/[.!?,;:)\]}"”’』」、。]/.test(aEnd)) sep = ' ';
+      else if(/[-–—]$/.test(aEnd)) sep = '';
+      else if(/^[,.;:!?)\]}»”’"'、。·]/.test(bStart)) sep = '';
+      else if(hangul.test(aEnd) && hangul.test(bStart)) sep = '';
+      else sep = ' ';
+      b.text = a + sep + t;
+    }
+
+    /* 쪽마다 본문 여백·줄간격을 재고, 문서 전체의 여백도 함께 잡습니다
+       (서명만 있는 쪽처럼 본문이 거의 없는 쪽은 전체 여백을 빌려 씁니다) */
+    const stat = [];
+    for(let pi = 0; pi < pages.length; pi++){
+      const pg = pages[pi];
+      const bl = pg.lines.filter(function(l){ return l.size <= body * 1.15 && l.size >= body * 0.84; });
+      const ref = bl.length ? bl : pg.lines;
+      const left = pdfMedian(ref.map(function(l){ return l.x0; }));
+      let right = 0;
+      for(let i = 0; i < ref.length; i++) if(ref[i].x1 > right) right = ref[i].x1;
+      let leadSum = 0, leadN = 0;
+      for(let i = 1; i < ref.length; i++){
+        const d = ref[i].y - ref[i - 1].y;
+        if(d > 1 && d < body * 4){ leadSum += d; leadN++; }
+      }
+      stat.push({ left: left, right: right || pg.w, lead: leadN ? (leadSum / leadN) : body * 1.9, n: ref.length });
+    }
+    const docLeft = pdfMedian(stat.filter(function(x){ return x.n >= 6; }).map(function(x){ return x.left; })) || 0;
+    const docRight = pdfMedian(stat.filter(function(x){ return x.n >= 6; }).map(function(x){ return x.right; })) || 0;
+
+    for(let pi = 0; pi < pages.length; pi++){
+      const pg = pages[pi];
+      let lines = pg.lines;
+      if(!lines.length) continue;
+      /* 가장자리의 작은 글씨 = 쪽 번호·머리글 거르기 */
+      lines = lines.filter(function(ln){
+        const edge = ln.y < pg.h * 0.075 || ln.y > pg.h * 0.925;
+        if(!edge) return true;
+        if(ln.size >= body * 0.93) return true;
+        const bare = ln.text.replace(/[\s·•\-–—]/g, '');
+        if(bare && /^[0-9ivxlcdmIVXLCDM]{1,6}$/.test(bare)) return false;
+        if((seen[ln.text] || 0) >= Math.max(3, Math.round(nPages * 0.18))) return false;
+        return true;
+      });
+      if(!lines.length) continue;
+
+      const ps = stat[pi];
+      const left = (ps.n >= 6 || !docLeft) ? ps.left : docLeft;
+      const right = (ps.n >= 6 || !docRight) ? ps.right : docRight;
+      const lead = ps.lead;
+
+      const colW = Math.max(1, right - left);
+      for(let li = 0; li < lines.length; li++){
+        const ln = lines[li];
+        const isH = ln.size >= body * 1.13;
+        const small = ln.size < body * 0.92;
+        const gap = (prev && prev.page === pi) ? (ln.y - prev.y) : 0;
+        const indent = ln.x0 - left;
+        /* 가운데 맞춘 짧은 줄 — 추천사 서명·헌사·표제 같은 줄은 따로 세웁니다 */
+        const cLine = (ln.x1 - ln.x0) < colW * 0.72 &&
+          Math.abs(((ln.x0 + ln.x1) / 2) - ((left + right) / 2)) < colW * 0.09 &&
+          ln.size <= body * 1.13 && gap > 0;
+        let newPara = true;
+
+        if(cur && cur.type === 'p' && !isH && prev && !cLine && !cur.center){
+          if(prev.page !== pi){
+            /* 쪽이 바뀌어도 이어지는 글은 이어 붙입니다 (들여쓰기면 새 문단) */
+            newPara = indent > Math.max(1.6, ln.size * 0.5);
+          } else {
+            const sameSize = Math.abs(ln.size - cur.size) <= 0.25;
+            const gapBreak = gap > lead * 1.42;
+            const indentBreak = sameSize && indent > Math.max(1.6, ln.size * 0.5);
+            const shortBreak = sameSize && /[.!?…"”’』」)]\s*$/.test(prev.text) && prev.x1 < right - ln.size * 3.2;
+            newPara = !sameSize || gapBreak || indentBreak || shortBreak;
+          }
+        }
+
+        if(!newPara){
+          addText(cur, ln.text);
+        } else if(isH && cur && cur.type === 'h' && Math.abs(cur.size - ln.size) < 0.4 &&
+                  prev && prev.page === pi && gap < lead * 1.7){
+          addText(cur, ln.text);            /* 여러 줄로 된 제목 */
+        } else {
+          let level = 2;
+          if(isH){
+            const r = ln.size / body;
+            level = r >= 1.6 ? 1 : (r >= 1.24 ? 2 : 3);
+          }
+          cur = {
+            type: isH ? 'h' : 'p',
+            level: level,
+            page: pi,
+            size: ln.size,
+            small: small,
+            center: !isH && cLine,
+            cont: !!(prev && prev.page !== pi && !isH),
+            text: '',
+            id: isH ? ('pdf-h-' + (hCount++)) : ''
+          };
+          blocks.push(cur);
+          addText(cur, ln.text);
+        }
+        prev = { page: pi, y: ln.y, x1: ln.x1, text: ln.text, size: ln.size };
+      }
+    }
+
+    /* 문단이 쪽에서 끊긴 자리 표시 (이어지는 문단은 위 여백 0) */
+    for(let i = 1; i < blocks.length; i++){
+      if(blocks[i].cont) blocks[i - 1].splitEnd = true;
+    }
+
+    /* 쪽마다 목차가 가리킬 자리를 만듭니다 */
+    const anchors = [];
+    let lastPage = -1;
+    for(let i = 0; i < blocks.length; i++){
+      const b = blocks[i];
+      while(lastPage + 1 < b.page){
+        lastPage++;
+        anchors.push({ page: lastPage, before: i });
+      }
+      if(lastPage < b.page) lastPage = b.page;
+    }
+    while(lastPage + 1 < pages.length){
+      lastPage++;
+      anchors.push({ page: lastPage, before: blocks.length });
+    }
+
+    let html = '';
+    let ai = 0;
+    for(let i = 0; i <= blocks.length; i++){
+      while(ai < anchors.length && anchors[ai].before === i){
+        html += '<span class="pdf-anchor" id="pdf-p-' + (anchors[ai].page + 1) + '" aria-hidden="true"></span>';
+        ai++;
+      }
+      if(i === blocks.length) break;
+      const b = blocks[i];
+      const id = b.id ? ' id="' + b.id + '"' : '';
+      const label = pdfUntrack(b.text);
+      if(b.type === 'h'){
+        html += '<h' + b.level + ' class="pdfh pdfh' + b.level + '"' + id + '>' + esc(label) + '</h' + b.level + '>';
+      } else {
+        const cls = 'pdfp' + (b.small ? ' pdf-small' : '') + (b.center ? ' pdf-center' : '') +
+          (b.cont ? ' pdf-cont' : '') + (b.splitEnd ? ' pdf-spl' : '');
+        html += '<p class="' + cls + '"' + id + '>' + esc(label) + '</p>';
+      }
+    }
+
+    return { html: html, blocks: blocks, bodySize: body, chars: model.chars };
+  }
+
+  /* PDF 책갈피가 있으면 그것으로, 없으면 뽑아 낸 제목으로 목차를 만듭니다 */
+  async function pdfReflowOutline(doc, shaped){
+    const items = [];
+    let raw = null;
+    try{ raw = await doc.getOutline(); }catch(e){ raw = null; }
+    if(raw && raw.length){
+      async function walk(list, depth){
+        if(!list || depth > 6 || items.length >= 500) return;
+        for(const it of list){
+          if(items.length >= 500) return;
+          let page = 0;
+          try{ page = await pdfDestPage(doc, it.dest); }catch(e){ page = 0; }
+          const label = String(it.title || '').replace(/\s+/g, ' ').trim();
+          if(label) items.push({ label: pdfUntrack(label), level: Math.min(4, depth + 1), anchor: page ? ('pdf-p-' + page) : '' });
+          if(it.items && it.items.length) await walk(it.items, depth + 1);
+        }
+      }
+      await walk(raw, 0);
+    }
+    if(items.length >= 2) return items;
+    const out = [];
+    const blocks = shaped.blocks || [];
+    for(let i = 0; i < blocks.length; i++){
+      const b = blocks[i];
+      if(b.type !== 'h' || !b.id) continue;
+      const t = pdfUntrack(String(b.text || '').trim());
+      if(!t) continue;
+      out.push({ label: t.length > 70 ? t.slice(0, 70) + '…' : t, level: b.level, anchor: b.id });
+      if(out.length >= 400) break;
+    }
+    return out;
+  }
+
+  /* 한 문서의 PDF 글자 모델을 만들어 둡니다 (한 번 뽑아 두고 다시 씁니다) */
+  const pdfReflowCache = new Map();
+  async function pdfMakeReflow(entry, onProgress){
+    const hit = pdfReflowCache.get(entry.id);
+    if(hit) return hit;
+    const lib = await ensurePdfEngine();
+    const data = new Uint8Array(await entry.file.arrayBuffer());
+    const task = lib.getDocument({ data: data, isEvalSupported: true, useSystemFonts: true });
+    task.onPassword = function(updateCallback, reason){
+      let pw = '';
+      try{
+        pw = window.prompt(reason === 2 ? 'PDF 암호가 맞지 않습니다. 다시 넣어 주세요.' : '이 PDF는 암호가 걸려 있습니다. 암호를 넣어 주세요.') || '';
+      }catch(e){}
+      if(pw) updateCallback(pw);
+    };
+    const doc = await task.promise;
+    let built = null;
+    try{
+      const model = await pdfExtractText(doc, onProgress);
+      const shaped = pdfReflowShape(model);
+      const thin = !shaped.chars || shaped.chars < 400 || (shaped.chars / Math.max(1, doc.numPages)) < 25;
+      if(!thin){
+        const outline = await pdfReflowOutline(doc, shaped);
+        built = { enough: true, html: shaped.html, outline: outline, pages: doc.numPages, chars: shaped.chars, textPages: shaped.blocks.length };
+      } else {
+        built = { enough: false, chars: shaped.chars || 0 };
+      }
+    } finally {
+      try{ doc.destroy(); }catch(e){}
+    }
+    if(pdfReflowCache.size > 3) pdfReflowCache.clear();
+    pdfReflowCache.set(entry.id, built);
+    return built;
+  }
+
+  /* PDF를 글자로 한 쪽씩 보는 화면 */
+  function startPdfReflow(area, entry, built){
+    const vp = area.querySelector('[data-pg="viewport"]');
+    const flow = area.querySelector('[data-pg="flow"]');
+    const inner = area.querySelector('[data-pg="inner"]');
+    if(!vp || !flow) return null;
+    const countEl = document.querySelector('#docFoot [data-pg="count"]');
+    const prevB = document.querySelector('#docFoot [data-pg="prev"]');
+    const nextB = document.querySelector('#docFoot [data-pg="next"]');
+    const saved = state.pagePos[entry.key] || null;
+
+    function outlineNow(){
+      const items = (built.outline || []).map(function(it){
+        let page = 0;
+        try{
+          const node = it.anchor ? document.getElementById(it.anchor) : null;
+          if(node && pager) page = pager.pageOf(node) + 1;
+        }catch(e){ page = 0; }
+        return {
+          label: it.label, level: it.level, page: page,
+          nav: function(){
+            const node = it.anchor ? document.getElementById(it.anchor) : null;
+            if(node) jumpToElem(node, pager);
+            else if(pager) pager.goTo(0);
+          }
+        };
+      });
+      setOutline(items.length ? items : [], { switchTab: true });
+    }
+
+    const pager = createPager({
+      viewport: vp, flow: flow, wrap: inner,
+      onChange: function(page, pages){
+        if(countEl) countEl.textContent = (page + 1) + ' / ' + pages + '쪽';
+        if(prevB) prevB.disabled = page <= 0;
+        if(nextB) nextB.disabled = page >= pages - 1;
+        saveTextPage(entry, page, pages);
+        markOutlineForPage(page + 1);
+      }
+    });
+    activeTextPager = pager;
+    pager.refresh(saved && saved.page ? saved.page : 0);
+    outlineNow();
+    setTimeout(function(){ if(activeTextPager === pager && state.currentId === entry.id) outlineNow(); }, 170);
+    if(prevB) prevB.addEventListener('click', function(){ pager.step(-1); });
+    if(nextB) nextB.addEventListener('click', function(){ pager.step(1); });
+    bindPagerGestures(vp, pager);
+    state.viewCleanup.push(function(){ if(activeTextPager === pager) activeTextPager = null; pager.destroy(); });
+    return pager;
+  }
+
+  /* PDF 아래 하단 바 (글자 한 쪽씩) — 크기·원본 쪽·새 창·내려받기 */
+  function pdfReflowFootHtml(entry, url){
+    const name = esc(entry.name || '문서.pdf');
+    return {
+      left:
+        '<button type="button" class="pdf-btn" data-pdfz="out" title="글자 작게 (Ctrl＋휠 아래)" aria-label="글자 작게">−</button>' +
+        '<span class="pdf-zoom" data-pdfz="zoom">' + Math.round(state.fontScale * 100) + '%</span>' +
+        '<button type="button" class="pdf-btn" data-pdfz="in" title="글자 크게 (Ctrl＋휠 위)" aria-label="글자 크게">＋</button>' +
+        '<span class="df-sep" aria-hidden="true"></span>' +
+        '<button type="button" class="pdf-btn" data-pdf="orig" title="인쇄판 그대로 보기 (표·그림·조판)">원본 쪽</button>' +
+        '<button type="button" class="pdf-btn" data-pdf="win">새 창에서 크게 보기</button>' +
+        '<a class="pdf-btn" data-pdf="save" href="' + url + '" download="' + name + '">⬇ 내려받기</a>',
+      nav: pagerFootHtml('pg', '1 / 1쪽')
+    };
+  }
+
+  function bindPdfReflowFoot(entry){
+    const zin = document.querySelector('#docFoot [data-pdfz="in"]');
+    const zout = document.querySelector('#docFoot [data-pdfz="out"]');
+    const zlab = document.querySelector('#docFoot [data-pdfz="zoom"]');
+    const update = function(){
+      if(zlab) zlab.textContent = Math.round(state.fontScale * 100) + '%';
+    };
+    if(zin) zin.addEventListener('click', function(){ zoomCurrent(1); update(); });
+    if(zout) zout.addEventListener('click', function(){ zoomCurrent(-1); update(); });
+    const orig = document.querySelector('#docFoot [data-pdf="orig"]');
+    if(orig) orig.addEventListener('click', function(){
+      state.readMode.pdf = 'orig';
+      store.set('jsh_dv_readmode', state.readMode);
+      updateModeBtn();
+      selectFile(entry, true);
+      toast('원본 PDF 쪽 그대로 보여 드립니다. 「📖 한 쪽씩」을 누르면 글자로 다시 흘려 봅니다.', 3400);
+    });
+    const win = document.querySelector('#docFoot [data-pdf="win"]');
+    if(win) win.addEventListener('click', function(){ try{ openWideWindow(); }catch(e){} });
+    update();
+  }
+
   /* 하단 바 — 왼쪽: 크기 단추·새 창·내려받기 / 오른쪽 끝: 쪽 넘김 */
   function pdfFootHtml(entry, url){
     const name = esc(entry.name || '문서.pdf');
@@ -4489,6 +4966,7 @@ const PaperSound = (function(){
         '<button type="button" class="pdf-btn" data-pdf="in" title="크게 보기 (Ctrl＋휠 위)" aria-label="크게 보기">＋</button>' +
         '<button type="button" class="pdf-btn" data-pdf="fit" title="폭에 맞추기">폭 맞춤</button>' +
         '<button type="button" class="pdf-btn" data-pdf="fitH" title="한 화면에 한 쪽 전체가 들어오게 (다시 누르면 폭 맞춤)">한 화면</button>' +
+        '<button type="button" class="pdf-btn" data-pdf="reflow" title="글자로 다시 흘려 전자책처럼 한 쪽씩 봅니다 (글자를 키워도 한 창 안에)">📖 글자로 보기</button>' +
         '<span class="df-sep" aria-hidden="true"></span>' +
         '<button type="button" class="pdf-btn" data-pdf="win">새 창에서 크게 보기</button>' +
         '<a class="pdf-btn" data-pdf="save" href="' + url + '" download="' + name + '">⬇ 내려받기</a>',
@@ -4513,6 +4991,35 @@ const PaperSound = (function(){
     const blob = (file.type === 'application/pdf') ? file : new Blob([file], { type: 'application/pdf' });
     const url = URL.createObjectURL(blob);
     state.blobUrls.push(url);
+    const want = (state.readMode.pdf === 'scroll') ? 'scroll' : (state.readMode.pdf === 'orig' ? 'orig' : 'page');
+    if(want === 'page'){
+      let built = null;
+      try{
+        built = await pdfMakeReflow(entry, function(p, n){
+          const st = document.querySelector('#docArea .loading');
+          if(st) st.innerHTML = '<span class="spinner"></span> PDF 글자를 읽는 중… ' + p + ' / ' + n + '쪽';
+        });
+      }catch(err){
+        built = null;
+        console.warn('PDF 글자를 뽑지 못했습니다.', err);
+      }
+      if(state.currentId !== entry.id) return { mode: 'pdf', html: '', meta: '' };
+      if(built && built.enough){
+        return {
+          mode: 'pdf',
+          pageMode: true,
+          html: pageShellHtml('<div class="pdfref">' + built.html + '</div>'),
+          foot: pdfReflowFootHtml(entry, url),
+          meta: 'PDF · 글자로 한 쪽씩',
+          after: function(area){ bindPdfReflowFoot(entry); startPdfReflow(area, entry, built); }
+        };
+      }
+      if(built && !built.enough){
+        state.readMode.pdf = 'orig';
+        store.set('jsh_dv_readmode', state.readMode);
+        toast('이 PDF는 글자가 거의 없는 그림 문서라, 원본 쪽 그대로 보여 드립니다.', 4600);
+      }
+    }
     return {
       mode: 'pdf',
       html: pdfViewerHtml(),
@@ -4546,7 +5053,8 @@ const PaperSound = (function(){
       wheelAcc: 0, wheelRaf: 0
     };
     activePdf = v;
-    v.mode = readModeOf(entry) === 'scroll' ? 'scroll' : 'page';
+    const rmPdf = state.readMode.pdf;
+    v.mode = (rmPdf === 'scroll') ? 'scroll' : 'page';
     v.fitH = v.mode === 'page';
     try{ v.stage.classList.toggle('pdf-paged', v.fitH); }catch(e){}
     if(v.pagesEl) v.pagesEl.classList.add('one');
@@ -4559,11 +5067,13 @@ const PaperSound = (function(){
     if(bOut) bOut.addEventListener('click', () => setZoom(v, v.zoom / 1.25));
     if(bIn) bIn.addEventListener('click', () => setZoom(v, v.zoom * 1.25));
     if(bFit) bFit.addEventListener('click', () => { setPdfMode(v, 'scroll'); setZoom(v, 1); });
-    if(bFitH) bFitH.addEventListener('click', () => {
-      const next = v.fitH ? 'scroll' : 'page';
-      state.readMode.pdf = next;
+    if(bFitH) bFitH.addEventListener('click', () => setPdfMode(v, v.fitH ? 'scroll' : 'page'));
+    const bReflow = pdfCtl('reflow');
+    if(bReflow) bReflow.addEventListener('click', () => {
+      state.readMode.pdf = 'page';
       store.set('jsh_dv_readmode', state.readMode);
-      setPdfMode(v, next);
+      updateModeBtn();
+      selectFile(entry, true);
     });
     if(bWin) bWin.addEventListener('click', () => { try{ openWideWindow(); }catch(e){} });
     if(bFitH) bFitH.classList.toggle('on', v.fitH);
@@ -4689,6 +5199,8 @@ const PaperSound = (function(){
     if(!v || v.dead) return;
     v.mode = (mode === 'page') ? 'page' : 'scroll';
     v.fitH = v.mode === 'page';
+    state.readMode.pdf = v.fitH ? 'orig' : 'scroll';
+    store.set('jsh_dv_readmode', state.readMode);
     try{ v.stage.classList.toggle('pdf-paged', v.fitH); }catch(e){}
     if(v.pagesEl) v.pagesEl.classList.toggle('one', v.fitH);
     const b = pdfCtl('fitH');
@@ -6783,7 +7295,7 @@ function epubStep(delta){
     i = ((i % n) + n) % n;
     searchState.idx = i;
     const entry = currentEntry();
-    if(entry && entry.kind === 'pdf'){ goToPdfHit(i); return; }
+    if(entry && entry.kind === 'pdf' && activePdf){ goToPdfHit(i); return; }
     if(entry && entry.kind === 'epub'){ goToEpubHit(i); return; }
     const m = searchState.hits[i];
     if(!m) return;
@@ -8464,7 +8976,8 @@ function epubStep(delta){
       if(!vp || !flow) return;
       st.pager = makePager(vp, flow, inner);
       st.pager.measure(0);
-      st.page = 1; st.pages = st.pager.pages;
+      if(p.startPage && p.startPage > 1) st.pager.goTo(p.startPage - 1, true);
+      st.page = st.pager.page + 1; st.pages = st.pager.pages;
       setCounter();
       syncActive();
       var startEl = null;
@@ -9033,6 +9546,19 @@ function epubStep(delta){
       mode: 'pages', html: '', outline: []
     };
     if(entry.kind === 'pdf'){
+      let built = null;
+      try{ built = await pdfMakeReflow(entry); }catch(e){ built = null; }
+      if(built && built.enough){
+        base.mode = 'pages';
+        base.html = '<div class="pdfref">' + built.html + '</div>';
+        base.outline = (built.outline || []).map(function(it){
+          return { label: it.label, level: it.level, anchor: it.anchor };
+        }).filter(function(it){ return it.label && it.anchor; });
+        base.meta = 'PDF · 글자로 한 쪽씩';
+        const pp = state.pagePos[entry.key];
+        if(pp && pp.page) base.startPage = pp.page + 1;
+        return base;
+      }
       base.mode = 'pdf';
       base.pdfBytes = await entry.file.arrayBuffer();
       const libEl = document.getElementById('pdfjsLib');
