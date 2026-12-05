@@ -1740,9 +1740,15 @@ table.cmp td .sub{display:block;font-size:.86em;font-weight:700;color:var(--mute
   var rows = Array.prototype.slice.call(document.querySelectorAll('tr.kt-row'));
   var secs = Array.prototype.slice.call(document.querySelectorAll('section[data-era]'));
   var stat = document.getElementById('fStat');
+  function eraOf(el) {
+    var own = el.getAttribute('data-era');
+    if (own) return own;
+    var sec = el.closest ? el.closest('section[data-era]') : null;
+    return sec ? sec.getAttribute('data-era') : 'all';
+  }
   function vis(el, e, r) {
     return (e === 'all' || el.getAttribute('data-eval') === e) &&
-           (r === 'all' || el.getAttribute('data-era') === r);
+           (r === 'all' || eraOf(el) === r);
   }
   function apply() {
     var n = 0;
