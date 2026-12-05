@@ -476,7 +476,7 @@ html[data-theme="dark"] .mpop-top{background:#241A10}
 
 /* ── 여는 관문 — 언약의 성취와 땅의 주인 (2026-12-02 보강) ───────────────── */
 .kingbox{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
-  color:#FAF4E9;background:linear-gradient(152deg,#241708 0%,#4A2D12 46%,#7A4A22 100%);
+  color:#FAF4E9;background:linear-gradient(152deg,#20080F 0%,#44101E 46%,#7A2033 100%);
   border:1px solid #B8862B;box-shadow:var(--shadow-big)}
 .kingbox::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
   background:radial-gradient(circle,rgba(176,141,69,.34),rgba(176,141,69,0) 68%)}
@@ -619,6 +619,11 @@ html[data-theme="dark"] #hpguideBar{background:#3A1018}
   color:var(--pc,var(--bronze));text-decoration:underline;text-underline-offset:3px}
 .patcard .pcgo:hover{opacity:.8}
 .patcard .pk{padding-right:30px}
+@media(max-width:640px){
+  .covline{grid-template-columns:1fr;min-width:0}
+  .covnode{padding:7px 0}
+  .covnode+.covnode::before{content:"↓";left:10px;top:-9px;font-size:1em}
+}
 </style>
 </head>
 <body>
