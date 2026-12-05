@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>족장 언약실록(族長約言實錄) · Patriarchs and the Covenant</title>
+<meta name="description" content="아브라함에서 요셉까지 — 하나님이 주권적으로 맺으시고 신실하게 이어 가신 은혜 언약. 창세기 12~50장의 네 족장을 부르심·횃불 언약·할례 언약·모리아의 대속·벧엘의 사다리·실로 예언·요셉의 섭리 고백으로 풀어낸 구속사 서고. 개역개정 본문과 도표. 정성헌 목사, 대구선교교회.">
+<style>
+:root{
+  --fs:17px;
+  --bg:#FAF3E6; --bg2:#F1E6D2; --card:#FFFCF5; --ink:#2A2118; --muted:#6B5B49;
+  --line:#DFD0B8; --line2:#F0E4CF;
+  --olive:#8A5A2B; --olive-d:#5B3717; --olive-l:#F3E6D2; --olive-2:#A97843;
+  --crimson:#1F6F6B; --crimson-d:#14504D; --crimson-l:#DCEDEB;
+  --gold:#B8862B; --gold-d:#8A6218; --gold-l:#F8EDD6;
+  --stone:#6E6355; --stone-l:#EFE8DB;
+  --shadow:0 8px 24px rgba(62,56,34,.11);
+  --shadow-big:0 18px 44px rgba(62,56,34,.22);
+}
+html[data-theme="dark"]{
+  --bg:#17120D; --bg2:#211B14; --card:#251E16; --ink:#F2E8D8; --muted:#C0B29C;
+  --line:#3A2E1F; --line2:#2E241A;
+  --olive:#D9A46A; --olive-d:#F0C792; --olive-l:#241A10; --olive-2:#C08A50;
+  --crimson:#6FC0B8; --crimson-d:#8FD3CB; --crimson-l:#122A28;
+  --gold:#E6C276; --gold-d:#F2D79A; --gold-l:#241B0E;
+  --stone:#CFC0A6; --stone-l:#2A2118;
+  --shadow:0 8px 24px rgba(0,0,0,.44);
+  --shadow-big:0 18px 44px rgba(0,0,0,.58);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--olive-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.ic{font-style:normal}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--olive-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 286px;width:286px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 190px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#4A2C14 0%,#6B3F1D 55%,#8A5A2B 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.68em;letter-spacing:.1em;color:#F3D68C;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#DCE7CE}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--olive);color:var(--olive)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--crimson-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--olive-l);color:var(--olive-d)}
+.tocgroup a.on{background:var(--olive-l);color:var(--olive-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.6em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a .dot{flex:none;width:9px;height:9px;border-radius:50%}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 136px 8px 12px;background:rgba(244,241,228,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(21,23,19,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--olive);color:var(--olive)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--olive-l);color:var(--olive-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#2A1E05!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#FFF9EC!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:44px 0 38px;
+  background:radial-gradient(120% 140% at 8% 0%,#8A5A2B 0%,#6A3F1B 46%,#3E2410 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(176,141,69,.32),rgba(176,141,69,0) 68%)}
+.hero::before{content:"";position:absolute;left:-40px;bottom:-120px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(156,43,54,.22),rgba(156,43,54,0) 70%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.22em;font-weight:800;color:#F3D68C}
+.hero h1{margin-top:10px;font-size:2.12em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.6em;font-weight:700;letter-spacing:0;color:#F0DDB2;margin-left:3px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#EFE0C8}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#F6EEDF}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.2em;line-height:1.2;font-weight:800;color:#F6DCA8;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#EBDFC9;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--olive)}
+.axis:nth-child(2){border-top-color:var(--crimson)}
+.axis:nth-child(3){border-top-color:var(--gold)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--crimson-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--olive);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--crimson-d);background:var(--crimson-l);
+  border:1px solid #EBC9C8;border-radius:999px;padding:3px 11px}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+
+/* ── 지도 ───────────────────────────────────────────────── */
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  margin-top:16px;overflow:hidden}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;
+  border-bottom:1px solid var(--line);background:var(--bg2)}
+.stages{display:flex;flex-wrap:wrap;gap:5px}
+.stages button{font-size:.78em;font-weight:800;padding:.42em .72em;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.stages button:hover{border-color:var(--olive)}
+.stages button.on{background:var(--olive);border-color:var(--olive-d);color:#fff}
+.stages button .k{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:.02em}
+.zoombox{margin-left:auto;display:flex;align-items:center;gap:4px}
+.zoombox button{font-size:.8em;font-weight:800;min-width:32px;height:32px;padding:0 9px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
+.zoombox button:hover{border-color:var(--olive);color:var(--olive)}
+#zLbl{font-size:.76em;font-weight:800;color:var(--muted);min-width:3.4em;text-align:center}
+#soloClose{display:none;background:#dc2626;border-color:#b91c1c;color:#fff}
+#soloClose:hover{background:#b91c1c;color:#fff}
+.mapscroll{overflow:auto;max-height:76vh;background:#EFE7CE;cursor:grab;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mapscroll.dragging{cursor:grabbing}
+.mapscroll svg{display:block;width:100%;height:auto}
+.mapcard.solo{position:fixed;inset:0;z-index:900;margin:0;border-radius:0;display:flex;flex-direction:column}
+.mapcard.solo .mapscroll{flex:1 1 auto;max-height:none}
+.mapcard.solo #soloClose{display:inline-block}
+.mapfoot{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 14px;font-size:.79em;color:var(--muted);
+  border-top:1px solid var(--line);background:var(--card);line-height:1.65}
+.mapfoot .lgt{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.mapfoot .lgt i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px}
+.mapfoot .lgt i.dash{border-top-style:dashed}
+.mapfoot .lgt .star{width:auto;border:0;height:auto;font-size:1.05em;line-height:1;color:var(--stone)}
+.mapfoot .tip{margin-left:auto;font-weight:800;color:var(--crimson-d)}
+body.mapsolo{overflow:hidden}
+
+/* 지도 SVG 내부 */
+.mapsvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.mapsvg .sea{fill:#C7DBD6}
+.mapsvg .sea2{fill:#AECCC7}
+.mapsvg .river{fill:none;stroke:#7FA9A4;stroke-width:3.6;stroke-linecap:round}
+.mapsvg .river2{fill:none;stroke:#9CC0BA;stroke-width:1.2;stroke-linecap:round}
+.mapsvg .coast{fill:none;stroke:#9AB3A3;stroke-width:1.6}
+.mapsvg .desert{fill:#EDE1C2}
+.mapsvg .hill{fill:#E3D5B2;stroke:#CBB98C;stroke-width:1}
+.mapsvg .ridge{fill:none;stroke:#BFAE86;stroke-width:1.4;stroke-linecap:round}
+.mapsvg .wadi{fill:none;stroke:#C9B78D;stroke-width:1.1;stroke-dasharray:3 4}
+.mapsvg .route{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.mapsvg .route.thin{stroke-width:2.2}
+.mapsvg .lbl{font-weight:700;fill:#26301F;paint-order:stroke;stroke:#EFE7CE;stroke-width:3.4;stroke-linejoin:round}
+.mapsvg .lbl.city{font-size:13px}
+.mapsvg .lbl.big{font-size:15px;font-weight:800}
+.mapsvg .lbl.region{font-size:11.5px;fill:#857651;letter-spacing:.16em;font-weight:800;stroke-width:3}
+.mapsvg .lbl.water{font-size:14px;fill:#3B7470;font-style:italic;font-weight:800;letter-spacing:.06em;stroke:#C7DBD6}
+.mapsvg .lbl.tiny{font-size:11px;fill:#4C5747}
+.mapsvg .pin{cursor:pointer}
+.mapsvg .pin .pt{fill:var(--pc,#8A5A2B);stroke:#FFFCF5;stroke-width:2.2}
+.mapsvg .pin .pn{font-size:11.5px;font-weight:900;fill:#FFFCF5;text-anchor:middle;dominant-baseline:central}
+.mapsvg .pin .halo{fill:var(--pc,#8A5A2B);opacity:0;transition:opacity .12s}
+.mapsvg .pin.hub .pt{stroke:#EFD9A6;stroke-width:3}
+.mapsvg .pin.hub .ring{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.9}
+.mapsvg .pin.hub .pn{fill:#FFF6E6}
+.mapsvg .pin.s1{--pc:#8A5A2B}
+.mapsvg .pin.s2{--pc:#1F6F6B}
+.mapsvg .pin.s3{--pc:#A9803A}
+.mapsvg .pin.s4{--pc:#6E6355}
+.mapsvg .route.s1{stroke:#8A5A2B}
+.mapsvg .route.s2{stroke:#1F6F6B}
+.mapsvg .route.s3{stroke:#A9803A}
+.mapsvg .route.s4{stroke:#6E6355}
+.mapsvg .route.ret{stroke:#1F6F6B;stroke-dasharray:7 6;stroke-width:2.2;opacity:.75}
+.mapsvg .pin:hover .halo,.mapsvg .pin:focus .halo{opacity:.5}
+.mapsvg .pin:hover .pt,.mapsvg .pin:focus .pt{stroke-width:2.6}
+.mapsvg .pin:focus{outline:none}
+.mapsvg .ford{fill:none;stroke:#1F6F6B;stroke-width:2;stroke-dasharray:4 4}
+.mapsvg .arrow{fill:#1F6F6B}
+svg .dim{opacity:.15;transition:opacity .18s}
+svg .lit{opacity:1}
+
+/* ── 사건 카드 ───────────────────────────────────────────── */
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.evcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#1F6F6B);
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px}
+.evhead{display:flex;align-items:flex-start;gap:9px}
+.evno{flex:none;font-size:.72em;font-weight:900;letter-spacing:.03em;color:#fff;background:var(--c,#1F6F6B);
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.evhead h3{font-size:1.02em;font-weight:800;letter-spacing:-.02em;color:var(--c,#1F6F6B);line-height:1.4}
+.evhead .refs{margin-left:auto;flex:none;font-size:.74em;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.evbody{margin-top:9px;font-size:.88em;line-height:1.8}
+.evbody p+p{margin-top:8px}
+.evrow{display:grid;grid-template-columns:5.2em 1fr;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.evrow dt{font-size:.78em;font-weight:800;color:var(--c,#1F6F6B);letter-spacing:.02em;padding-top:.18em}
+.evrow dd{font-size:.86em;line-height:1.78}
+.qbox{margin-top:9px;padding:10px 13px;border-left:3px solid var(--c,#1F6F6B);
+  background:var(--bg);border-radius:0 9px 9px 0;font-size:.85em;line-height:1.82}
+.qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--c,#1F6F6B)}
+.kindbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.kindbar span{font-size:.79em;font-weight:800;border-radius:999px;padding:4px 12px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted)}
+.kindbar span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+/* ── 도표 ───────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;
+  background:var(--card);margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:640px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  position:sticky;top:0;z-index:1}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--c,#1F6F6B);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--olive)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td.zone{white-space:nowrap;font-size:.9em;font-weight:800}
+.stage-sep td{background:var(--bg2)!important;font-weight:800;font-size:.92em;color:var(--ink)}
+.king-table{min-width:720px}
+.king-table td.zone i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:.02em}
+
+/* 흐름 */
+.chain{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:0;align-items:stretch;margin-top:12px}
+.chain .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chain .box h4{font-size:.84em;font-weight:800;letter-spacing:.02em;margin-bottom:5px}
+.chain .box.b1 h4{color:var(--olive-d)}
+.chain .box.b2 h4{color:var(--crimson-d)}
+.chain .box.b3 h4{color:var(--gold-d)}
+.chain .box p{font-size:.83em;line-height:1.72}
+.chain .ar{display:flex;align-items:center;justify-content:center;color:var(--gold-d);font-weight:900;font-size:1.1em}
+
+/* 연표 */
+.flow{position:relative;margin-top:10px;padding-left:22px}
+.flow::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.flow .step{position:relative;padding:0 0 18px}
+.flow .step::before{content:"";position:absolute;left:-21px;top:7px;width:13px;height:13px;border-radius:50%;
+  background:var(--card);border:3px solid var(--gold)}
+.flow .step h4{font-size:.95em;font-weight:800;color:var(--olive-d);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.flow .step .when{font-size:.76em;font-weight:800;color:var(--crimson-d);background:var(--crimson-l);
+  border-radius:6px;padding:1px 7px}
+.flow .step p{margin-top:4px;font-size:.87em;line-height:1.78}
+.flow .step .refs{margin-top:3px;font-size:.79em;color:var(--muted)}
+
+/* 구속사 카드 */
+.rdgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.rd{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+  border-top:4px solid var(--c,#8A5A2B)}
+.rd h4{font-size:.94em;font-weight:800;color:var(--c,#8A5A2B);display:flex;gap:7px;align-items:center}
+.rd .pair{display:flex;gap:8px;align-items:center;margin-top:7px;font-size:.8em;font-weight:800;color:var(--muted);flex-wrap:wrap}
+.rd .pair span{background:var(--bg);border:1px solid var(--line2);border-radius:7px;padding:2px 8px}
+.rd p{margin-top:7px;font-size:.85em;line-height:1.78}
+
+/* 만든 이야기 · 사용안내 */
+.storyhead{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.storyhead>div:first-child{flex:1 1 320px;min-width:0}
+.storyhead .k{font-size:.72em;letter-spacing:.14em;font-weight:800;color:var(--crimson-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:250px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:3em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-l);
+  border-radius:0 10px 10px 0;font-size:.92em;line-height:1.82}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #E3CF9E;border-radius:14px;padding:16px 18px}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.8}
+.guide h3{font-size:1em;font-weight:800;margin-top:20px;color:var(--olive-d)}
+.guide h3:first-of-type{margin-top:4px}
+.guide p,.guide li{font-size:.9em;line-height:1.82}
+.guide ul{margin-top:6px}
+.guide li{position:relative;padding-left:15px;margin-top:4px}
+.guide li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* 꼬리 */
+.jh-foot{margin-top:48px;background:#3E2410;color:#EFE4D2;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#0D1109}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.7em;letter-spacing:.1em;color:#F3D68C;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#D8C7AE}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#C9B79C;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #E0C794;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(124,97,39,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #E0C794}
+.gopair .gobtn:hover{background:#F3E5C6}
+html[data-theme="dark"] .gopair{background:#241B0E;border-color:#4A3F22}
+html[data-theme="dark"] .gopair .gobtn{color:#F2D79A}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(20,26,14,.62)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--olive);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--crimson-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--olive-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--olive);background:var(--olive);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* 지도 표지 겹창 */
+#mpop{display:none;position:fixed;inset:0;z-index:2147482700}
+#mpop.on{display:block}
+.mpop-veil{position:absolute;inset:0;background:rgba(20,26,14,.6)}
+.mpop-scroll{position:absolute;inset:0;overflow-y:auto;padding:26px 14px;display:flex;justify-content:center;align-items:flex-start}
+.mpop-box{position:relative;width:100%;max-width:680px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:0 0 18px;box-shadow:0 24px 60px rgba(0,0,0,.38);overflow:hidden}
+.mpop-top{display:flex;align-items:flex-start;gap:10px;padding:16px 56px 12px 20px;background:var(--olive-l);
+  border-bottom:1px solid var(--line)}
+html[data-theme="dark"] .mpop-top{background:#241A10}
+.mpop-top .badge{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--olive);border-radius:7px;padding:3px 8px;margin-top:3px}
+.mpop-top h3{font-size:1.14em;font-weight:800;letter-spacing:-.02em;color:var(--olive-d);line-height:1.35}
+.mpop-top .mref{margin-top:3px;font-size:.8em;font-weight:800;color:var(--crimson-d)}
+.mpop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#dc2626;
+  border:1px solid #b91c1c;color:#fff;font-size:1.05em;font-weight:800;line-height:1;cursor:pointer;z-index:3}
+.mpop-x:hover{background:#b91c1c}
+.mpop-body{padding:14px 20px 0;font-size:.9em;line-height:1.85}
+.mpop-body p+p{margin-top:9px}
+.mpop-rows{margin:2px 0 0}
+.mpop-row{display:grid;grid-template-columns:6.4em 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line2)}
+.mpop-row:last-child{border-bottom:0}
+.mpop-row .k{font-size:.8em;font-weight:800;color:var(--crimson-d);padding-top:.16em}
+.mpop-row .v{font-size:.88em;line-height:1.78}
+.mpop-foot{display:flex;justify-content:flex-end;padding:14px 20px 0}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:120px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(20,26,14,.28);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(20,26,14,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .evgrid{grid-template-columns:1fr}
+  .rdgrid{grid-template-columns:1fr}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+  .chain{grid-template-columns:1fr;gap:8px}
+  .chain .ar{transform:rotate(90deg)}
+  .mapscroll{max-height:64vh}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hero{padding:32px 0 28px}
+  .hero h1{font-size:1.6em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:7px}
+  .stat b{font-size:1.08em}
+  .panel{padding:16px 14px}
+  .evcard{padding:14px 14px 15px}
+  .evhead{flex-wrap:wrap}
+  .evhead .refs{margin-left:0;width:100%;padding-top:0}
+  .evrow{grid-template-columns:1fr;gap:3px}
+  .evrow dt{padding-top:0}
+  .topbar{padding:7px 104px 7px 8px;gap:4px}
+  .topbar button{font-size:.76em;padding:.4em .58em}
+  .jh-nav{height:29px}
+  .jh-nav>button{font-size:.74em;padding:0 7px}
+  .mapbar{padding:8px 8px}
+  .stages button{font-size:.72em;padding:.38em .58em}
+  .zoombox{margin-left:0;width:100%;justify-content:flex-end}
+  .mapfoot{font-size:.74em}
+  .mapfoot .tip{margin-left:0}
+  .mpop-top{padding:14px 50px 10px 15px}
+  .mpop-body{padding:12px 15px 0}
+  .mpop-row{grid-template-columns:1fr;gap:2px}
+  .makerbox{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  aside.side,.gopair,.drawer-veil,svg .dim{transition:none}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar,.mapbar{display:none!important}
+  main{padding:0}
+  .mapscroll{max-height:none;overflow:visible}
+}
+
+/* ── 여는 관문 — 언약의 성취와 땅의 주인 (2026-12-02 보강) ───────────────── */
+.kingbox{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#FAF4E9;background:linear-gradient(152deg,#241708 0%,#4A2D12 46%,#7A4A22 100%);
+  border:1px solid #B8862B;box-shadow:var(--shadow-big)}
+.kingbox::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(176,141,69,.34),rgba(176,141,69,0) 68%)}
+.kingbox::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#A9762B,#EED39A,#A9762B)}
+.kingbox>*{position:relative;z-index:2}
+.kingbox .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F2D9A4;
+  border:1px solid rgba(235,208,149,.5);border-radius:999px;padding:2px 12px}
+.kingbox h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF6E6}
+.kingbox p{margin-top:11px;font-size:.92em;line-height:1.92;color:#F6EDDD}
+.kingbox p b{color:#FFE9C0}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(235,208,149,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(235,208,149,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#FFE9C0}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#F0E5D4}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(10,18,7,.36);border:1px solid rgba(235,208,149,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#FFFBF4}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F2D9A4}
+.kingbox .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(235,208,149,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#FFE9C0}
+.kingbox .krv-l{color:#F3D68C;border-bottom-color:rgba(243,214,140,.55);white-space:nowrap}
+.kingbox .krv-l:hover{color:#FFE9C0;background:rgba(235,208,149,.16)}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--olive-d)}
+@media(max-width:640px){.kingbox{padding:20px 16px 18px;border-radius:16px}.kingbox h2{font-size:1.2em}.kingbox .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}}
+
+</style>
+<style>
+/* ── 족장 언약실록 고유 배색과 부품 ─────────────────────────────────────
+   Coolors 기준: 사막 호박(#B8862B) · 딥 브론즈(#8A5A2B) · 웜 샌드(#FAF3E6)
+   · 로열 틸(#1F6F6B). 바탕과 상자의 대비를 뚜렷하게 두고, 항목은 저마다
+   다른 색으로 갈라 눈이 편하게 읽히도록 하였습니다. */
+:root{
+  --bronze:#8A5A2B; --bronze-d:#5B3717; --bronze-l:#F3E6D2;
+  --amber:#B8862B; --amber-d:#8A6218; --amber-l:#F8EDD6;
+  --teal:#1F6F6B; --teal-d:#14504D; --teal-l:#DCEDEB;
+}
+.hero .crumb{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-size:.78em;font-weight:800;
+  color:#F3D68C;background:rgba(255,255,255,.1);border:1px solid rgba(243,214,140,.45);border-radius:999px;padding:3px 12px}
+.hero .crumb:hover{background:rgba(255,255,255,.2);color:#FFF6E6}
+.kick .dotsep{color:#F3D68C}
+/* 네 사람의 자리 */
+.patgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:24px}
+.patcard{position:relative;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px 16px 17px;box-shadow:var(--shadow);border-top:5px solid var(--pc,var(--bronze));color:var(--ink);
+  transition:transform .15s ease, box-shadow .15s ease}
+.patcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-big);color:var(--ink)}
+.patcard .pno{position:absolute;right:14px;top:11px;font-size:1.5em;font-weight:900;line-height:1;
+  color:var(--pc,var(--bronze));opacity:.22}
+.patcard .pk{display:block;font-size:.68em;letter-spacing:.13em;font-weight:800;color:var(--pc,var(--bronze))}
+.patcard h3{margin-top:3px;font-size:1.06em;font-weight:800;letter-spacing:-.02em}
+.patcard h3 small{font-size:.68em;font-weight:700;color:var(--muted);letter-spacing:0}
+.patcard p{margin-top:7px;font-size:.83em;line-height:1.72;color:var(--muted)}
+.patcard .pv{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);
+  font-size:.79em;font-weight:800;color:var(--pc,var(--bronze));line-height:1.6}
+
+/* 언약의 한 줄기 — 도해 */
+.covwrap{margin-top:18px;padding:18px 16px 16px;border:1px solid rgba(235,208,149,.28);border-radius:16px;
+  background:rgba(10,18,7,.28);overflow-x:auto}
+.covline{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:0;min-width:840px}
+.covnode{position:relative;padding:0 9px}
+.covnode .cy{display:inline-block;font-size:.7em;font-weight:800;letter-spacing:.04em;color:#241708;
+  background:linear-gradient(160deg,#F2D79A,#DDB268);border-radius:999px;padding:2px 9px}
+.covnode .ct{margin-top:6px;font-size:.83em;font-weight:800;color:#FFF3D6;line-height:1.45}
+.covnode .cd{margin-top:5px;font-size:.75em;line-height:1.62;color:#E7DFCE}
+.covnode+.covnode::before{content:"›";position:absolute;left:-6px;top:16px;color:#DDB268;font-size:1.3em;font-weight:900}
+.covline .covnode:last-child .ct{color:#A9E0DA}
+.covline .covnode:last-child .cy{background:linear-gradient(160deg,#9FD8D2,#4E9E97);color:#08201E}
+
+/* 숫자 띠 */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.numcell{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--bg)}
+.numcell b{display:block;font-size:1.18em;font-weight:900;color:var(--teal-d);letter-spacing:-.02em;line-height:1.25}
+.numcell span{display:block;margin-top:3px;font-size:.76em;font-weight:700;color:var(--muted);line-height:1.55}
+
+/* 언약 네 마당 */
+.cov4{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:16px}
+.cvcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--bronze));
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px}
+.cvcard .ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cvcard .cn{font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--bronze));border-radius:7px;padding:2px 8px}
+.cvcard h3{font-size:1.02em;font-weight:800;color:var(--c,var(--bronze));letter-spacing:-.02em}
+.cvcard .cr{margin-left:auto;font-size:.76em;font-weight:800;color:var(--muted)}
+.cvcard p{margin-top:8px;font-size:.87em;line-height:1.8}
+.cvcard .sign{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:.8em;line-height:1.7;color:var(--muted)}
+.cvcard .sign b{color:var(--c,var(--bronze))}
+
+/* 원어 카드 */
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:16px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;box-shadow:var(--shadow)}
+.wcard .wh{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.wcard .heb{font-size:1.55em;font-weight:700;color:var(--teal-d);line-height:1.3;direction:rtl;unicode-bidi:embed}
+.wcard .tr{font-size:.84em;font-weight:800;color:var(--bronze)}
+.wcard .mean{font-size:.8em;font-weight:800;color:var(--muted)}
+.wcard p{margin-top:8px;font-size:.86em;line-height:1.8}
+.wcard .wref{margin-top:8px;font-size:.78em;font-weight:800;color:var(--teal-d)}
+.wcard .cav{display:inline-block;margin-top:7px;font-size:.72em;font-weight:800;color:var(--amber-d);
+  background:var(--amber-l);border:1px solid #E6CE96;border-radius:999px;padding:1px 8px}
+
+/* 구속사 대조 */
+.rd .pair span.old{background:var(--bronze-l);border-color:#E2CBA8}
+.rd .pair span.new{background:var(--teal-l);border-color:#B7DAD6}
+.rd .pair i{font-style:normal;color:var(--amber-d);font-weight:900}
+
+/* 인용 상자 — 언약 문서처럼 */
+.qbox.cov{border-left-width:5px;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.qbox.cov .qb-k{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--c,var(--bronze));margin-bottom:5px}
+
+/* 두 갈래 표시 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.duo .dc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.duo .dc h4{font-size:.86em;font-weight:800;color:var(--teal-d)}
+.duo .dc p{margin-top:5px;font-size:.84em;line-height:1.78}
+
+/* 성취의 사슬 */
+.chain5{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:0;align-items:stretch;margin-top:12px}
+.chain5 .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chain5 .box h4{font-size:.82em;font-weight:800;color:var(--teal-d);margin-bottom:4px}
+.chain5 .box p{font-size:.82em;line-height:1.72}
+.chain5 .ar{display:flex;align-items:center;justify-content:center;color:var(--amber-d);font-weight:900}
+
+@media (max-width:1024px){
+  .patgrid{grid-template-columns:1fr 1fr}
+  .cov4,.wgrid,.duo{grid-template-columns:1fr}
+  .chain5{grid-template-columns:1fr;gap:7px}
+  .chain5 .ar{transform:rotate(90deg)}
+}
+@media (max-width:640px){
+  .patgrid{grid-template-columns:1fr}
+  .covwrap{padding:14px 12px}
+  .numgrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#gate">본문으로</a>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>족장 언약실록</b>
+    <span>PATRIARCHS AND THE COVENANT</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">족장 언약실록(族長約言實錄)</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a class="tj" href="#gate"><span class="no">🚪</span><span>여는 관문 — 언약의 한 줄기</span></a>
+      <a href="#cards"><span class="no">✦</span><span>네 사람의 자리</span></a>
+      <a href="#world"><span class="no">1</span><span>언약의 무대 — 창 1~11장</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>네 족장</h3>
+      <a href="#abraham"><span class="no">2</span><span>아브라함 — 떠남에서 모리아까지</span></a>
+      <a href="#isaac"><span class="no">3</span><span>이삭 — 이어받은 맹세</span></a>
+      <a href="#jacob"><span class="no">4</span><span>야곱 — 이스라엘이 되다</span></a>
+      <a href="#joseph"><span class="no">5</span><span>요셉 — 선으로 바꾸신 섭리</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>한자리에 놓고</h3>
+      <a href="#line"><span class="no">6</span><span>구속사의 한 줄</span></a>
+      <a href="#words"><span class="no">7</span><span>원어 노트</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">8</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">9</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+  <div class="sidefoot">족장 언약실록(族長約言實錄)<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="crumb" href="./구약역사서고.html">← 구약역사서고(書庫) 대문으로</a>
+    <span class="kick">PATRIARCHS AND THE COVENANT · GENESIS 12–50</span>
+    <h1>족장 언약실록<span class="hanja">(族長約言實錄)</span></h1>
+    <p class="sub">아브라함에서 요셉까지 — 하나님이 맺으시고 이어 가신 은혜 언약의 처음 길</p>
+    <p class="lede">창세기의 족장사는 위인들의 성공담이 아닙니다. 하나님께서 <b>주권적으로 부르시고</b>, <b>홀로 맹세하시고</b>, <b>신실하게 이어 가신</b> 한 언약의 기록입니다. 갈대아 우르에서 떠난 한 사람에게 땅과 씨와 복을 약속하시고, 쪼갠 짐승 사이로 홀로 지나가시며 그 약속을 자기 이름으로 맹세하셨습니다. 그 언약이 이삭에게, 야곱에게, 요셉에게 — 그리고 애굽의 고난을 지나 시내 산과 다윗의 왕좌와 갈보리 십자가와 새 언약으로 이어집니다. 이 서고는 그 한 줄기를 성경 본문으로 따라갑니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>4</b><span>아브라함·이삭·야곱·요셉</span></div>
+      <div class="stat"><b>39장</b><span>창세기 12~50장</span></div>
+      <div class="stat"><b>7</b><span>언약의 일곱 마디</span></div>
+      <div class="stat"><b>12</b><span>야곱의 열두 아들</span></div>
+      <div class="stat"><b>400년</b><span>창 15:13의 예고</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ══════════ 여는 관문 ══════════ -->
+  <section class="sect" id="gate">
+    <div class="kingbox">
+      <span class="kb-kick">여는 관문 · 왜 족장사에서 시작하는가</span>
+      <h2>한 사람을 부르신 언약이<br>온 민족을 지나 십자가에 이르기까지</h2>
+      <p>성경은 창조와 타락 뒤에 곧바로 한 약속을 놓습니다. 뱀의 머리를 상하게 할 <b>여자의 후손</b>(창 3:15) — 인류가 스스로 회복할 수 없게 되었을 때, 하나님이 친히 <b>한 사람</b>을 통해 구원을 시작하시겠다고 선언하신 것입니다. 그러나 그 후손은 아담의 온 가문에서 저절로 나오지 않았습니다. 하나님은 노아의 시대를 지나, 셈의 계보를 지나, 갈대아 우르의 한 사람 아브람을 <b>불러 세우십니다</b>. 그리하여 창세기 3장 15절의 첫 약속이 창세기 12장의 한 집안에서 구체적인 모습을 갖기 시작합니다.</p>
+      <p>그래서 족장사는 “옛적 위인들의 이야기”가 아니라 <b>언약의 행전</b>입니다. 아브라함이 믿음이 좋아서 언약이 세워진 것이 아니라, 하나님이 먼저 부르시고 먼저 약속하시고 먼저 맹세하셨습니다. 이삭과 야곱과 요셉이 언약을 이어받은 것도 그들의 자질 때문이 아니라, 아버지들에게 하신 <b>하나님의 맹세</b> 때문입니다. 이 서고의 첫머리에 그 줄기를 펼쳐 둡니다.</p>
+
+      <div class="kbsteps">
+        <div class="kbstep"><span class="n">1</span><b>언약의 첫 씨앗 — 창 3:15</b><p>타락한 인류에게 주신 첫 복음. 여자의 후손이 뱀의 머리를 상하게 하리라는 약속이 온 성경의 첫 줄기입니다.</p></div>
+        <div class="kbstep"><span class="n">2</span><b>은혜로 부르심 — 창 12:1-3</b><p>아브람에게 땅과 큰 민족과 복과 이름과 복의 근원을 약속하시고, 그를 통해 땅의 모든 족속을 축복하시겠다 하십니다.</p></div>
+        <div class="kbstep"><span class="n">3</span><b>홀로 지나가신 언약 — 창 15장</b><p>쪼갠 짐승 사이로 연기 나는 화로와 타오르는 횃불이 홀로 지나가십니다. 언약의 보증은 사람이 아니라 하나님이십니다.</p></div>
+        <div class="kbstep"><span class="n">4</span><b>표징과 대속 — 창 17·22장</b><p>할례는 언약의 표징이 되고, 모리아 산에서는 이삭 대신 숫양이 드려집니다. 대속의 그림자가 여기서 처음 서 있습니다.</p></div>
+      </div>
+
+      <div class="kbsteps" style="margin-top:12px">
+        <div class="kbstep"><span class="n">5</span><b>이어지는 씨 — 창 26·28장</b><p>이삭에게 다시 맹세하시고, 야곱에게 벧엘의 사다리를 보이시며 “네 자손이 땅의 티끌 같이” 되리라 하십니다.</p></div>
+        <div class="kbstep"><span class="n">6</span><b>실로의 예언 — 창 49:10</b><p>유다에게서 규와 통치자의 지팡이가 떠나지 않고, 실로가 오시기까지 이르리라 하십니다. 왕권의 방향이 여기서 정해집니다.</p></div>
+        <div class="kbstep"><span class="n">7</span><b>고난을 선으로 — 창 50:20</b><p>요셉은 형들의 악을 하나님의 선으로 고백합니다. 섭리는 사람의 죄를 지나가시며 언약을 애굽에서 지킵니다.</p></div>
+        <div class="kbstep"><span class="n">8</span><b>그리스도 안에서 예 — 고후 1:20</b><p>다윗의 왕좌를 지나 갈보리 십자가와 새 언약으로. 아브라함에게 하신 약속은 그리스도 안에서 “예”가 됩니다.</p></div>
+      </div>
+
+      <div class="covwrap">
+        <div class="covline" role="img" aria-label="언약의 한 줄기 — 창세기 3장 15절에서 새 언약까지">
+          <div class="covnode"><span class="cy">창 3:15</span><p class="ct">여자의 후손</p><p class="cd">뱀의 머리를 상하게 할 씨</p></div>
+          <div class="covnode"><span class="cy">창 12:1-3</span><p class="ct">부르심과 약속</p><p class="cd">땅 · 씨 · 복 · 복의 근원</p></div>
+          <div class="covnode"><span class="cy">창 15</span><p class="ct">횃불 언약</p><p class="cd">홀로 지나가신 하나님</p></div>
+          <div class="covnode"><span class="cy">창 17·22</span><p class="ct">표징과 대속</p><p class="cd">할례 · 모리아의 숫양</p></div>
+          <div class="covnode"><span class="cy">창 28·49</span><p class="ct">이어지는 씨</p><p class="cd">벧엘의 사다리 · 실로</p></div>
+          <div class="covnode"><span class="cy">삼하 7</span><p class="ct">다윗 언약</p><p class="cd">영원한 왕좌</p></div>
+          <div class="covnode"><span class="cy">눅 22:20</span><p class="ct">새 언약</p><p class="cd">그리스도의 피</p></div>
+        </div>
+      </div>
+
+      <div class="kbverses">
+        <div class="kbv"><p>내가 너로 여자와 원수가 되게 하고 네 후손도 여자의 후손과 원수가 되게 하리니 여자의 후손은 네 머리를 상하게 할 것이요 너는 그의 발꿈치를 상하게 할 것이니라<cite>창 3:15</cite></p></div>
+        <div class="kbv"><p>내가 너로 큰 민족을 이루고 네게 복을 주어 네 이름을 창대하게 하리니 너는 복이 될지라<cite>창 12:2</cite></p></div>
+        <div class="kbv"><p>아브람이 여호와를 믿으니 여호와께서 이를 그의 의로 여기시고<cite>창 15:6</cite></p></div>
+      </div>
+      <p class="kbsig">족장의 언약은 한 집안의 이야기로 끝나지 않았습니다. 그 언약은 애굽의 노예 생활을 지나, 시내 산의 언약 백성을 지나, 다윗의 왕좌를 지나, <b>갈보리의 십자가에서 자기 피로 세운 새 언약</b>에 이르렀습니다. 이 서고는 그 한 줄기를 네 사람의 삶에서 따라갑니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 네 사람의 자리 ══════════ -->
+  <section class="sect" id="cards">
+    <div class="sechead"><h2>네 사람의 자리</h2><span class="tag">창 12–50장</span>
+      <p class="lead">네 족장은 저마다 다른 자리에서 같은 언약을 받았습니다. 부르심을 받은 자, 이어받은 자, 씨름한 자, 팔려 간 자 — 그 자리의 다름 속에서 언약을 이루시는 분은 한 분이십니다.</p>
+    </div>
+    <div class="patgrid">
+      <a class="patcard" href="#abraham" style="--pc:#8A5A2B">
+        <span class="pno">02</span><span class="pk">ABRAHAM · 창 11장 27절 – 25장 11절</span>
+        <h3>아브라함 <small>아브람</small></h3>
+        <p>갈대아 우르를 떠나 가나안으로. 언약을 처음 받고, 횃불 언약과 할례 언약을 지나 모리아 산에서 아들을 드리는 자리까지.</p>
+        <p class="pv">“아브람이 여호와를 믿으니 이를 그의 의로 여기시고” · 창 15:6</p>
+      </a>
+      <a class="patcard" href="#isaac" style="--pc:#1F6F6B">
+        <span class="pno">03</span><span class="pk">ISAAC · 창 21–27장</span>
+        <h3>이삭 <small>웃음</small></h3>
+        <p>약속의 아들로 태어나 제단에 올라갔다가 다시 받은 자. 아버지의 맹세를 이어받아 그랄에서 다시 확인받습니다.</p>
+        <p class="pv">“내가 네 아버지 아브라함에게 맹세한 것을 이루어” · 창 26:3</p>
+      </a>
+      <a class="patcard" href="#jacob" style="--pc:#B8862B">
+        <span class="pno">04</span><span class="pk">JACOB · 창 25–49장</span>
+        <h3>야곱 <small>이스라엘</small></h3>
+        <p>장자의 명분과 축복을 붙든 자. 벧엘의 사다리와 얍복의 씨름을 지나 열두 아들의 아버지, 이스라엘의 조상이 됩니다.</p>
+        <p class="pv">“네 이름을 다시는 야곱이라 부르지 않겠고 이스라엘이라” · 창 32:28</p>
+      </a>
+      <a class="patcard" href="#joseph" style="--pc:#6E6355">
+        <span class="pno">05</span><span class="pk">JOSEPH · 창 37–50장</span>
+        <h3>요셉 <small>더하심</small></h3>
+        <p>열일곱에 팔려 애굽의 총리가 되기까지. 그의 고난을 지나 언약의 가문이 애굽에서 살아남고, 뼈가 다시 약속의 땅으로 돌아갑니다.</p>
+        <p class="pv">“하나님은 그것을 선으로 바꾸사” · 창 50:20</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════ 1. 언약의 무대 — 창 1~11장 ══════════ -->
+  <section class="sect" id="world">
+    <div class="sechead"><h2>언약의 무대 — 창세기 1~11장</h2><span class="tag">창 1–11장</span>
+      <p class="lead">족장의 이야기는 창세기 12장에서 갑자기 시작되지 않습니다. 창조와 타락, 홍수와 바벨 — 그 무대 위에서 언약이 왜 필요한지가 먼저 그려집니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>하나님은 세상을 지으시고 사람을 자기 형상대로 만드셨습니다. 창세기 1장은 날마다 “보시기에 좋았더라” 하시고 마지막에 “심히 좋았더라” 하고 맺으며, 사람에게 <b>생육하고 번성하여 땅에 충만하라</b> 복을 주십니다. 그러나 창세기 3장에서 사람은 그 말씀을 의심하고 스스로 하나님처럼 되려 하여 언약의 관계를 깨뜨립니다. 그때 하나님이 주신 것이 저주만이 아니라 <b>약속</b>이었습니다 — 여자의 후손이 뱀의 머리를 상하게 하리라는 첫 복음입니다.</p>
+      <div class="qbox cov" style="--c:#8A5A2B" data-ref="창 3:15">
+        <span class="qb-k">첫 약속 · 원시복음</span>
+        내가 너로 여자와 원수가 되게 하고 네 후손도 여자의 후손과 원수가 되게 하리니 여자의 후손은 네 머리를 상하게 할 것이요 너는 그의 발꿈치를 상하게 할 것이니라 하시고
+        <cite>창 3:15</cite>
+      </div>
+      <p style="margin-top:10px">이 약속이 성경 전체의 방향을 정합니다. 구원은 사람이 위로 올라가 이루는 것이 아니라, 하나님이 <b>한 사람</b>을 보내어 이루시는 것입니다. 아브라함은 그 한 사람이 나올 가문의 출발점입니다.</p>
+      <p>이어지는 홍수는 죄가 얼마나 철저히 심판받는지를 보여 주고, 노아와 맺으신 언약은 심판 뒤에도 하나님이 세상을 붙드시는 분임을 보여 줍니다. 바벨에서는 사람이 하늘에 닿으려 이름을 세우려 하지만 흩어지고, 하나님은 그 흩어진 인류 가운데서 <b>한 사람</b>을 택하여 복의 통로로 세우십니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>창세기 1~11장 — 언약이 놓인 무대</caption>
+        <thead><tr><th style="width:5em">갈래</th><th style="width:8.4em">본문</th><th>이 자리에 담긴 일</th><th style="width:13em">족장사와 이어지는 곳</th></tr></thead>
+        <tbody>
+          <tr style="--c:#8A5A2B"><td class="no">①</td><td class="nm">창 1–2장</td><td>하나님이 하늘과 땅을 지으시고 사람을 형상대로 만드시며, 동산에서 생명과 순종의 자리를 주십니다.</td><td>창조와 복의 기초 — 언약의 주인이 누구신가</td></tr>
+          <tr style="--c:#1F6F6B"><td class="no">②</td><td class="nm">창 3–4장</td><td>타락과 추방, 그러나 여자의 후손을 약속하십니다. 가인과 아벨, 셋의 계보가 이어집니다.</td><td>창 3:15의 약속 — 아브라함에게 오는 씨</td></tr>
+          <tr style="--c:#B8862B"><td class="no">③</td><td class="nm">창 6–9장</td><td>홍수로 세상을 심판하시고 노아와 언약을 세우시며, 무지개를 그 언약의 표징으로 두십니다.</td><td>심판 뒤에도 남는 은혜 — 셈의 계보</td></tr>
+          <tr style="--c:#6E6355"><td class="no">④</td><td class="nm">창 10–11장</td><td>민족들이 갈라지고 바벨에서 언어가 흩어집니다. 셈에서 데라, 데라에게서 아브람이 납니다.</td><td>흩어진 인류 가운데 택한 한 사람</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">셈에서 아브람까지 — 한 줄로 이어진 계보</h3>
+      <div class="flow">
+        <div class="step"><h4>노아의 아들 셈 <span class="when">창 5:32 · 11:10</span></h4><p>홍수 뒤 노아의 세 아들 가운데 셈의 계보가 창세기 11장에 다시 세워집니다. 아브라함의 하나님은 “셈의 하나님”으로 불립니다.</p><p class="refs">창 9:26</p></div>
+        <div class="step"><h4>데라의 집 <span class="when">창 11:27-30</span></h4><p>데라는 아브람과 나홀과 하란을 낳고, 갈대아 우르에서 하란으로 옮겨 갑니다. 아브람의 아내 사래는 자식이 없었습니다.</p><p class="refs">창 11:31</p></div>
+        <div class="step"><h4>부르심 <span class="when">창 12:1-4</span></h4><p>데라가 죽은 뒤, 하나님께서 아브람에게 “너는 너의 고향과 친척과 아버지의 집을 떠나” 하십니다. 아브람이 일흔다섯 세에 하란을 떠납니다.</p><p class="refs">창 12:4 · 행 7:2-4</p></div>
+      </div>
+      <p class="note">창세기 11장의 족보는 이름의 목록이 아니라 <b>언약의 씨가 어디로 흘러가는지</b>를 보여 주는 물길입니다. 아담에서 셈으로, 셈에서 데라로, 데라에서 아브람으로 — 그리고 아브람에게서 이삭으로, 야곱으로, 유다로, 다윗으로, 그리스도로.</p>
+    </div>
+  </section>
+  <!-- ══════════ 2. 아브라함 ══════════ -->
+  <section class="sect" id="abraham">
+    <div class="sechead"><h2>아브라함 — 떠남에서 모리아까지</h2><span class="tag">창 11장 27절 – 25장 11절</span>
+      <p class="lead">한 사람이 고향을 떠나라는 말씀을 듣고 길을 나섭니다. 그 떠남 위에 언약이 세워지고, 그 언약이 네 마당을 지나 모리아 산의 대속으로 깊어집니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>아브라함의 이야기는 <b>“떠남”</b>으로 시작합니다. 하나님은 그에게 무엇을 얻으라고 하지 않고 무엇을 떠나라고 하십니다 — 고향과 친척과 아버지의 집. 그리고 그 떠남 뒤에 오는 땅을 보여 주시겠다고 하십니다. 이 명령에는 조건이 붙지 않았습니다. 아브라함의 믿음이 증명되면 주겠다는 것이 아니라, 하나님께서 먼저 정하시고 먼저 부르신 언약이었습니다.</p>
+      <div class="qbox cov" style="--c:#8A5A2B" data-ref="창 12:1-3">
+        <span class="qb-k">부르심과 일곱 겹 약속 · 창 12:1-3</span>
+        여호와께서 아브람에게 이르시되 너는 너의 고향과 친척과 아버지의 집을 떠나 내가 네게 보여 줄 땅으로 가라 내가 너로 큰 민족을 이루고 네게 복을 주어 네 이름을 창대하게 하리니 너는 복이 될지라 너를 축복하는 자에게는 내가 복을 내리고 너를 저주하는 자에게는 내가 저주하리니 땅의 모든 족속이 너로 말미암아 복을 얻을 것이라 하신지라
+        <cite>창 12:1-3</cite>
+      </div>
+      <p style="margin-top:10px">여기 담긴 약속은 다섯 갈래로 나누어 읽을 수 있습니다 — <b>땅</b>, <b>큰 민족</b>, <b>복</b>, <b>이름</b>, <b>복의 근원</b>. 이 다섯이 창세기 전체를 관통하며 이삭과 야곱에게 다시 확인되고, 마지막에는 온 세상을 향해 열립니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>창 12:1-3의 다섯 약속과 그 성취의 자리</caption>
+        <thead><tr><th style="width:5.2em">약속</th><th style="width:13em">본문의 말씀</th><th>이 약속이 열린 자리</th><th style="width:11.4em">성취를 가리키는 본문</th></tr></thead>
+        <tbody>
+          <tr style="--c:#8A5A2B"><td class="no">땅</td><td class="nm">“내가 네게 보여 줄 땅으로 가라”</td><td>가나안 땅에 들어가고, 세겜과 벧엘에서 제단을 쌓습니다. 이 땅은 나중에 이스라엘의 기업이 됩니다.</td><td class="ref">창 12:7 · 창 13:15 · 수 21:43</td></tr>
+          <tr style="--c:#1F6F6B"><td class="no">민족</td><td class="nm">“너로 큰 민족을 이루고”</td><td>이삭이 태어나고, 야곱에게서 열두 아들이 나고, 애굽에서 큰 민족이 됩니다.</td><td class="ref">창 46:3 · 출 1:7</td></tr>
+          <tr style="--c:#B8862B"><td class="no">복</td><td class="nm">“네게 복을 주어”</td><td>아브라함의 생애 곳곳에서 하나님이 그를 지키시고 붙드십니다. 복은 그의 성취가 아니라 하나님의 은혜입니다.</td><td class="ref">창 24:1 · 창 25:11</td></tr>
+          <tr style="--c:#6E6355"><td class="no">이름</td><td class="nm">“네 이름을 창대하게 하리니”</td><td>아브람이 아브라함이 되고, 사래가 사라가 됩니다. 이름을 바꾸시는 분이 언약의 주인입니다.</td><td class="ref">창 17:5 · 창 17:15</td></tr>
+          <tr style="--c:#14504D"><td class="no">복의 근원</td><td class="nm">“땅의 모든 족속이 너로 말미암아 복을 얻을 것이라”</td><td>이 약속이 이방을 향해 열리고, 마침내 그리스도 안에서 모든 민족이 복을 받습니다.</td><td class="ref">창 22:18 · 갈 3:8 · 갈 3:16</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">아브라함의 생애 — 열두 마당</h3>
+      <div class="flow">
+        <div class="step"><h4>하란을 떠나다 <span class="when">칠십오 세 · 창 12:4</span></h4><p>아버지 데라가 죽은 뒤, 아브람은 아내 사래와 조카 롯을 데리고 하란을 떠나 가나안으로 들어갑니다. 세겜에서 “이 땅을 네 자손에게 주리라”는 말씀을 듣고 제단을 쌓습니다.</p><p class="refs">창 12:4-7</p></div>
+        <div class="step"><h4>애굽에서의 실수 <span class="when">기근 때 · 창 12:10-20</span></h4><p>기근을 피해 애굽으로 내려가 사래를 누이라 하고, 바로가 그를 데려갑니다. 하나님이 재앙으로 막으시고 사래를 돌려보내십니다. 언약은 아브라함의 지혜가 아니라 하나님의 보호로 지켜집니다.</p><p class="refs">창 12:17-20</p></div>
+        <div class="step"><h4>롯과 갈라서다 <span class="when">창 13장</span></h4><p>목자의 다툼으로 롯과 헤어지고, 롯은 요단 들을 택해 소돔으로 갑니다. 롯이 떠난 뒤 하나님은 아브람에게 “눈을 들어 북쪽과 남쪽, 동쪽과 서쪽을 바라보라” 하시며 땅을 다시 약속하십니다.</p><p class="refs">창 13:14-17</p></div>
+        <div class="step"><h4>조카를 구하고 멜기세덱을 만나다 <span class="when">창 14장</span></h4><p>네 왕과 다섯 왕의 전쟁에서 롯이 사로잡히자, 아브람은 집에서 길리고 훈련된 삼백십팔 명을 거느리고 쫓아가 롯을 구합니다. 돌아오는 길에 살렘 왕 멜기세덱이 떡과 포도주를 가지고 나와 그를 축복합니다.</p><p class="refs">창 14:14-20</p></div>
+        <div class="step"><h4>횃불 언약 <span class="when">창 15장</span></h4><p>“나는 네 방패요 너의 지극히 큰 상급이니라.” 아브람이 상속자와 자손을 묻자, 하나님은 하늘의 별을 보이며 “네 자손이 이와 같으리라” 하십니다. 이어 쪼갠 짐승 사이로 홀로 지나가시며 언약을 세우십니다.</p><p class="refs">창 15:1-21</p></div>
+        <div class="step"><h4>하갈과 이스마엘 <span class="when">팔십육 세 · 창 16장</span></h4><p>사래가 여종 하갈을 아브람에게 주고, 하갈이 이스마엘을 낳습니다. 언약의 아들은 약속으로 오는 자라야 했으나, 사람은 약속을 앞질러 자기 손으로 이루려 했습니다.</p><p class="refs">창 16:1-16</p></div>
+        <div class="step"><h4>할례 언약 <span class="when">구십구 세 · 창 17장</span></h4><p>“나는 전능한 하나님이라 너는 내 앞에서 행하여 완전하라.” 하나님이 아브람을 아브라함으로, 사래를 사라로 부르시고, 이삭을 약속하시며, 할례를 언약의 표징으로 주십니다.</p><p class="refs">창 17:1-27</p></div>
+        <div class="step"><h4>소돔을 위한 중보 <span class="when">창 18–19장</span></h4><p>세 손님을 맞은 뒤, 아브라함은 소돔과 고모라를 향한 심판 앞에서 오십 명에서 열 명까지 간청합니다. 하나님은 의인 열 명으로도 멸하지 않으시겠다 하시고, 롯의 가정을 건지십니다.</p><p class="refs">창 18:22-33 · 창 19:29</p></div>
+        <div class="step"><h4>이삭의 출생 <span class="when">백 세 · 창 21:1-7</span></h4><p>“여호와께서 말씀하신 대로” 사라가 아들을 낳고, 이름을 이삭이라 합니다. 사라는 “하나님이 나를 웃게 하시니”라 고백합니다. 약속의 아들은 사람의 계산이 아니라 하나님의 때에 왔습니다.</p><p class="refs">창 21:1-7</p></div>
+        <div class="step"><h4>모리아 산의 대속 <span class="when">창 22:1-19</span></h4><p>하나님이 독자 이삭을 번제로 드리라 하시고, 아브라함이 순종하여 칼을 들었을 때 천사가 막습니다. 수풀에 걸린 숫양이 이삭을 대신하고, 아브라함은 그 땅을 “여호와 이레”라 부릅니다.</p><p class="refs">창 22:1-14</p></div>
+        <div class="step"><h4>사라를 장사하다 <span class="when">백이십칠 세 · 창 23장</span></h4><p>사라가 백이십칠 세에 죽자, 아브라함은 헷 사람 에브론에게 은 사백 세겔을 주고 마므레 앞 막벨라 밭 굴을 사서 장사합니다. 약속의 땅에서 산 첫 기업이 <b>무덤</b>이었다는 것이 이 이야기의 무게입니다.</p><p class="refs">창 23:1-20</p></div>
+        <div class="step"><h4>이삭의 아내 리브가 <span class="when">창 24장</span></h4><p>늙은 종이 메소보다미아로 가서 리브가를 만나고, 리브가는 “가겠나이다” 하고 응답합니다. 이삭이 리브가를 사라의 장막으로 들여 아내로 삼고 위로를 얻습니다.</p><p class="refs">창 24:58 · 창 24:67</p></div>
+        <div class="step"><h4>백칠십오 세에 잠들다 <span class="when">창 25:7-11</span></h4><p>아브라함이 높고 늙어 기운이 다하여 죽어 자기 열조에게로 돌아가고, 이삭과 이스마엘이 그를 막벨라 굴에 장사합니다. 하나님이 그 아들 이삭에게 복을 주십니다.</p><p class="refs">창 25:7-11</p></div>
+      </div>
+    </div>
+
+    <div class="cov4">
+      <div class="cvcard" style="--c:#8A5A2B">
+        <div class="ch"><span class="cn">첫째</span><h3>부르심의 언약</h3><span class="cr">창 12:1-3</span></div>
+        <p>하나님이 아브람을 부르시고 땅과 민족과 복을 약속하십니다. 아직 자식이 없고 땅도 없는 사람에게, 그것도 조건 없이 주신 말씀입니다.</p>
+        <div class="sign"><b>표징</b> — 제단을 쌓음(창 12:7) · <b>성취</b> — 가나안에 들어감</div>
+      </div>
+      <div class="cvcard" style="--c:#1F6F6B">
+        <div class="ch"><span class="cn">둘째</span><h3>횃불 언약</h3><span class="cr">창 15:1-21</span></div>
+        <p>아브람이 쪼갠 짐승들 위로 연기 나는 화로와 타오르는 횃불이 홀로 지나갑니다. 언약의 보증을 사람이 아니라 하나님이 자기 이름으로 지십니다.</p>
+        <div class="sign"><b>표징</b> — 쪼갠 고기 사이로 지나가신 횃불 · <b>성취</b> — 애굽의 사백 년과 사대 만의 귀환</div>
+      </div>
+      <div class="cvcard" style="--c:#B8862B">
+        <div class="ch"><span class="cn">셋째</span><h3>할례 언약</h3><span class="cr">창 17:1-27</span></div>
+        <p>“나는 전능한 하나님이라.” 이름이 바뀌고, 이삭이 약속되고, 할례가 언약의 표징으로 주어집니다. 언약은 마음에 새기기 전에 몸에 새겨집니다.</p>
+        <div class="sign"><b>표징</b> — 포피를 베는 할례 · <b>성취</b> — 그리스도 안에서 마음의 할례(롬 2:29)</div>
+      </div>
+      <div class="cvcard" style="--c:#14504D">
+        <div class="ch"><span class="cn">넷째</span><h3>모리아의 대속</h3><span class="cr">창 22:1-19</span></div>
+        <p>독자 이삭을 드리라는 시험 앞에서 아브라함이 순종하고, 하나님이 숫양을 준비하십니다. “여호와 이레” — 여호와의 산에서 준비되리라.</p>
+        <div class="sign"><b>표징</b> — 이삭 대신 드려진 숫양 · <b>성취</b> — 독생자를 주신 하나님(요 3:16)</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">횃불이 홀로 지나가다 — 창세기 15장</h3>
+      <p>창세기 15장은 성경에서 언약이 어떻게 세워지는지를 가장 선명하게 보여 주는 장면입니다. 아브람은 짐승을 쪼개어 마주 놓고, 그 사이로 지나가야 할 당사자로서 기다립니다. 그런데 지나간 것은 아브람이 아니라 <b>연기 나는 화로와 타오르는 횃불</b> — 하나님 자신의 임재였습니다.</p>
+      <div class="qbox cov" style="--c:#1F6F6B" data-ref="창 15:17-18">
+        <span class="qb-k">언약을 자르시는 하나님</span>
+        해가 져서 어두울 때에 연기 나는 화로가 보이며 타는 횃불이 쪼갠 고기 사이로 지나더라 그 날에 여호와께서 아브람과 더불어 언약을 세워 이르시되 내가 이 땅을 애굽 강에서부터 그 큰 강 유브라데까지 네 자손에게 주노니
+        <cite>창 15:17-18</cite>
+      </div>
+      <p style="margin-top:10px">구약에서 “언약을 맺다”는 말은 문자적으로 <b>“언약을 자르다”</b>(베리트 카라트)입니다. 쪼갠 짐승 사이로 지나가는 것은 “이 언약을 깨는 자는 이 짐승처럼 되리라”는 자기 저주의식이었습니다. 그런데 이 자리에서 홀로 지나가신 분은 하나님이십니다. 언약이 깨진다면 그 책임을 지실 분도 하나님이라는 뜻입니다. 그래서 이 언약은 아브라함의 성실이 아니라 <b>하나님의 신실</b> 위에 서 있습니다.</p>
+      <p>같은 자리에서 하나님은 앞일을 미리 말씀하십니다. 자손이 이방에서 객이 되어 사백 년 동안 괴롭힘을 받겠지만, 사대 만에 다시 이 땅으로 돌아오리라는 것입니다(창 15:13-16). 애굽의 노예 생활은 우연한 재앙이 아니라 언약의 예고였고, 출애굽은 그 예고의 성취였습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">약속을 앞질러 간 손 — 하갈과 이스마엘</h3>
+      <p>창세기 16장은 믿음의 사람이 약속을 기다리지 못한 기록입니다. 사래가 “여호와께서 내 출산을 허락하지 아니하셨으니”라며 여종을 주고, 아브람이 그 말을 들은 것입니다. 이스마엘이 태어나지만, 하나님은 그를 통해서가 아니라 <b>사라에게서 날 아들</b>을 통해 언약을 세우시겠다고 다시 말씀하십니다.</p>
+      <div class="qbox cov" style="--c:#B8862B" data-ref="창 17:19">
+        <span class="qb-k">언약의 아들은 약속으로</span>
+        하나님이 이르시되 아니라 네 아내 사라가 네게 아들을 낳으리니 너는 그 이름을 이삭이라 하라 내가 그와 내 언약을 세우리니 그의 후손에게 영원한 언약이 되리라
+        <cite>창 17:19</cite>
+      </div>
+      <p style="margin-top:10px">이 대목은 족장사를 도덕 교훈으로 읽지 않게 합니다. 아브라함도 실수하고, 사라도 의심하고, 야곱도 속이고, 요셉의 형들은 팝니다. 그럼에도 언약이 끊어지지 않는 것은 언약의 당사자가 하나님이시기 때문입니다. 신약은 이 점을 <b>“하나님이 미리 정하신 언약을 율법이 폐기하지 못한다”</b>고 풀어 갑니다(갈 3:17).</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">모리아 산 — “하나님이 자기를 위하여 친히 준비하시리라”</h3>
+      <p>창세기 22장은 아브라함의 이야기에서 가장 깊은 곳입니다. 하나님은 “네 아들 네 사랑하는 독자 이삭”을 데리고 모리아 땅으로 가서 번제로 드리라 하십니다. 이삭은 “번제할 어린 양은 어디 있나이까” 묻고, 아브라함은 “하나님이 자기를 위하여 친히 준비하시리라”고 답합니다. 그 고백대로 수풀에 걸린 숫양이 이삭을 대신합니다.</p>
+      <div class="qbox cov" style="--c:#14504D" data-ref="창 22:14">
+        <span class="qb-k">여호와 이레</span>
+        아브라함이 그 땅 이름을 여호와 이레라 하였으므로 오늘날까지 사람들이 이르기를 여호와의 산에서 준비되리라 하더라
+        <cite>창 22:14</cite>
+      </div>
+      <p style="margin-top:10px">히브리어 <span style="font-weight:800;color:var(--teal-d)">יְהוָה יִרְאֶה</span>(여호와 이레)는 “여호와께서 보신다” 또는 “여호와께서 준비하신다”로 읽힙니다. 본문 자신이 그 뜻을 “여호와의 산에서 준비되리라”로 풀어 줍니다. 이 자리에서 하나님이 아브라함에게 하신 것은 요구만이 아니었습니다. 하나님은 그에게 자식을 주시고, 다시 그 자식을 대속의 숫양으로 바꾸시며, <b>대속</b>이라는 말의 문법을 처음 세우십니다.</p>
+      <p>그래서 이 장면은 신약에서 두 방향으로 읽힙니다. 히브리서는 아브라함이 “하나님이 능히 이삭을 죽은 자 가운데서 다시 살리실 줄로 생각한지라 비유컨대 그를 죽은 자 가운데서 도로 받은 것”이라고 해석하고(히 11:19), 요한복음은 아브라함이 그리스도의 날을 보고 기뻐하였다고 증언합니다(요 8:56). 모리아의 숫양은 갈보리의 어린 양을 가리키는 그림자입니다.</p>
+      <div class="qbox cov" style="--c:#8A5A2B" data-ref="창 22:16-18">
+        <span class="qb-k">하나님이 자기 이름으로 맹세하시다</span>
+        내가 나를 가리켜 맹세하노니 네가 이같이 행하여 네 아들 네 독자도 아끼지 아니하였은즉 내가 네게 큰 복을 주고 네 씨가 크게 번성하여 하늘의 별과 같고 바닷가의 모래와 같게 하리니 네 씨가 그 대적의 성문을 차지하리라 또 네 씨로 말미암아 천하 만민이 복을 받으리니 이는 네가 나의 말을 준행하였음이니라
+        <cite>창 22:16-18</cite>
+      </div>
+      <p style="margin-top:10px">히브리서는 이 장면의 무게를 이렇게 짚습니다. “사람들은 자기보다 더 큰 자를 가리켜 맹세하되 맹세는 그들이 다투는 모든 것의 확실한 종결이니라 하나님이 아브라함에게 약속하실 때에 가리켜 맹세할 자가 자기보다 더 큰 이가 없으므로 자기를 가리켜 맹세하여”(히 6:16-17). 우리의 소망이 흔들리지 않는 이유는 우리의 결심이 아니라 <b>하나님이 자기 이름으로 하신 맹세</b>입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">성경이 밝힌 아브라함의 나이</h3>
+      <div class="numgrid">
+        <div class="numcell"><b>75세</b><span>하란을 떠남 · 창 12:4</span></div>
+        <div class="numcell"><b>86세</b><span>이스마엘을 낳음 · 창 16:16</span></div>
+        <div class="numcell"><b>99세</b><span>할례 언약 · 창 17:1</span></div>
+        <div class="numcell"><b>100세</b><span>이삭이 태어남 · 창 21:5</span></div>
+        <div class="numcell"><b>127세</b><span>사라의 향년 · 창 23:1</span></div>
+        <div class="numcell"><b>175세</b><span>아브라함의 향년 · 창 25:7</span></div>
+      </div>
+      <p class="note">위의 숫자는 모두 성경이 직접 밝힌 나이입니다. 사라가 죽었을 때 아브라함의 나이는 본문에 적혀 있지 않으므로 여기에 넣지 않았습니다. 족장 시대의 절대 연대는 학자마다 견해가 갈리므로 이 서고는 성경이 밝힌 나이와 사건의 차례만 따릅니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">약속의 땅에서 산 첫 기업은 무덤이었습니다</h3>
+      <p>사라가 죽었을 때 아브라함은 가나안 사람에게 땅을 삽니다. 하나님이 “이 땅을 네게 주리라” 하신 지 오래되었지만, 그가 실제로 소유한 첫 땅은 <b>아내를 장사할 밭과 굴</b>이었습니다. 은 사백 세겔을 정당하게 치렀고, 헷 사람들이 “당신은 우리 가운데 있는 하나님이 세우신 지도자이시니”라 부르는 자리에서도 값을 깎지 않았습니다.</p>
+      <p>이 무덤은 믿음의 방향을 보여 줍니다. 아브라함은 그 땅을 아직 다 받지 못했지만, 자기 뼈를 그 땅에 묻음으로 <b>하나님이 반드시 그 땅을 주실 것</b>을 믿는다고 고백한 셈입니다. 히브리서는 이 태도를 “이 땅에서는 외국인과 나그네”로 살면서 “더 나은 본향”을 찾은 믿음이라고 해석합니다(히 11:13-16).</p>
+      <div class="qbox cov" style="--c:#6E6355" data-ref="창 23:19">
+        <span class="qb-k">막벨라 밭 굴</span>
+        그 후에 아브라함이 그 아내 사라를 가나안 땅 마므레 앞 막벨라 밭 굴에 장사하였더라 (마므레는 곧 헤브론이라)
+        <cite>창 23:19</cite>
+      </div>
+      <p style="margin-top:10px">이 굴은 뒤에 이삭과 리브가, 야곱과 레아가 함께 묻히는 가문의 무덤이 됩니다(창 49:31). 언약의 가문은 살아 있는 동안만이 아니라 <b>죽은 뒤에도</b> 같은 약속의 땅을 바라보았습니다.</p>
+    </div>
+  </section>
+  <!-- ══════════ 3. 이삭 ══════════ -->
+  <section class="sect" id="isaac">
+    <div class="sechead"><h2>이삭 — 이어받은 맹세</h2><span class="tag">창 21–27장 · 35:27-29</span>
+      <p class="lead">약속의 아들로 태어나 제단에 올라갔다가 다시 받은 사람. 이삭의 이야기는 언약이 아버지의 공로가 아니라 하나님의 맹세로 이어진다는 것을 보여 줍니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>이삭은 족장들 가운데 가장 조용한 사람입니다. 그가 지은 우물과 제단, 그가 다시 판 아버지의 우물들이 그의 삶을 대신 말해 줍니다. 그러나 그의 이야기에서 가장 중요한 사건은 그가 한 일이 아니라 <b>그에게 일어난 일</b>입니다. 그는 약속의 아들로 태어났고, 제단에 올라갔고, 대신 드려진 숫양으로 살아났습니다.</p>
+      <div class="qbox cov" style="--c:#1F6F6B" data-ref="창 21:1-2">
+        <span class="qb-k">말씀하신 대로</span>
+        여호와께서 말씀하신 대로 사라를 돌보셨고 여호와께서 말씀하신 대로 사라에게 행하셨으므로 사라가 임신하고 하나님이 말씀하신 시기가 되어 노년의 아브라함에게 아들을 낳으매
+        <cite>창 21:1-2</cite>
+      </div>
+      <p style="margin-top:10px">이삭의 이름은 <b>웃음</b>입니다. 사라는 “하나님이 나를 웃게 하시니 듣는 자가 다 나와 함께 웃으리로다” 하였습니다(창 21:6). 불가능을 웃음으로 바꾸신 분이 하나님이셨습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">이삭의 생애 — 여덟 마당</h3>
+      <div class="flow">
+        <div class="step"><h4>약속의 아들로 태어나다 <span class="when">아브라함 백 세 · 창 21:1-7</span></h4><p>사라가 노년에 아들을 낳고 이름을 이삭이라 합니다. 젖을 떼는 날 큰 잔치가 베풀어집니다.</p><p class="refs">창 21:8</p></div>
+        <div class="step"><h4>모리아 산에 올라가다 <span class="when">창 22:1-19</span></h4><p>아버지에게 결박되어 제단 나무 위에 놓입니다. 칼이 들렸을 때 천사가 막고, 수풀의 숫양이 그를 대신합니다. 이삭은 자기 생명이 <b>대속</b>으로 보존된 사람입니다.</p><p class="refs">창 22:9-14</p></div>
+        <div class="step"><h4>리브가를 아내로 맞다 <span class="when">사십 세 · 창 24:1-67</span></h4><p>아버지의 늙은 종이 밧단 아람에서 리브가를 데려옵니다. 이삭이 그를 사라의 장막으로 들이고 사랑하며 어머니를 잃은 슬픔에서 위로를 얻습니다.</p><p class="refs">창 24:67</p></div>
+        <div class="step"><h4>쌍둥이의 아버지가 되다 <span class="when">육십 세 · 창 25:19-26</span></h4><p>리브가가 임신하지 못하므로 이삭이 여호와께 간구하고, 하나님이 그 간구를 들으십니다. “큰 자가 어린 자를 섬기리라”는 말씀과 함께 에서와 야곱이 태어납니다.</p><p class="refs">창 25:21-26</p></div>
+        <div class="step"><h4>장자의 명분 <span class="when">창 25:27-34</span></h4><p>에서는 사냥꾼이 되고 야곱은 장막에 거주합니다. 에서가 팥죽 한 그릇에 장자의 명분을 팔고, 성경은 그가 장자의 명분을 <b>가볍게 여겼다</b>고 적습니다.</p><p class="refs">창 25:34</p></div>
+        <div class="step"><h4>그랄에서 언약을 다시 받다 <span class="when">흉년 때 · 창 26:1-6</span></h4><p>애굽으로 내려가지 말라는 말씀과 함께, 아버지에게 맹세하신 것을 이루시겠다는 약속을 받습니다. 이삭이 언약을 이어받은 근거는 자기 공로가 아니라 아버지에게 하신 하나님의 맹세입니다.</p><p class="refs">창 26:3-5</p></div>
+        <div class="step"><h4>우물을 다시 파다 <span class="when">창 26:12-33</span></h4><p>그 땅에서 농사하여 백 배를 얻고 거부가 되지만, 블레셋 사람들이 아버지 때의 우물을 메웁니다. 이삭은 다툼마다 자리를 옮기며 에섹, 싯나, 르호봇을 지나 브엘세바에 이릅니다.</p><p class="refs">창 26:18-33</p></div>
+        <div class="step"><h4>야곱에게 축복하고 잠들다 <span class="when">백팔십 세 · 창 27장 · 35:27-29</span></h4><p>눈이 어두운 이삭이 야곱에게 축복하고, 뒤늦게 온 에서가 소리 높여 웁니다. 이삭은 백팔십 세에 죽어 에서와 야곱에게 장사됩니다.</p><p class="refs">창 27:27-29 · 창 35:28-29</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">“내가 네 아버지 아브라함에게 맹세한 것을 이루어”</h3>
+      <p>창세기 26장에서 하나님이 이삭에게 나타나신 장면은 언약 신학의 핵심을 담고 있습니다. 이삭은 흉년을 피해 그랄로 내려갔고, 하나님은 애굽으로 가지 말고 그 땅에 거하라 하시며 언약을 다시 세우십니다.</p>
+      <div class="qbox cov" style="--c:#1F6F6B" data-ref="창 26:3-5">
+        <span class="qb-k">아버지에게 하신 맹세를 이루시는 하나님</span>
+        이 땅에 거류하면 내가 너와 함께 있어 네게 복을 주고 내가 이 모든 땅을 너와 네 자손에게 주리라 내가 네 아버지 아브라함에게 맹세한 것을 이루어 네 자손을 하늘의 별과 같이 번성하게 하며 이 모든 땅을 네 자손에게 주리니 네 자손으로 말미암아 천하 만민이 복을 받으리라 이는 아브라함이 내 말을 순종하고 내 명령과 내 계명과 내 율례와 내 법도를 지켰음이라 하시니라
+        <cite>창 26:3-5</cite>
+      </div>
+      <p style="margin-top:10px">이 말씀에는 두 겹의 진리가 있습니다. 하나는 언약이 <b>아브라함에게 하신 맹세</b> 때문에 이어진다는 것이고, 다른 하나는 그 언약이 <b>순종의 길</b> 안에서 걸어간다는 것입니다. 이삭은 아버지의 하나님을 자기 하나님으로 받았고, 그 하나님은 이삭에게 “나는 네 아버지 아브라함의 하나님이니 두려워하지 말라” 하십니다(창 26:24).</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>이삭이 다시 판 우물들 — 다툼에서 넓힘으로</caption>
+        <thead><tr><th style="width:9em">우물</th><th style="width:11em">이름의 뜻</th><th>그 자리에서 일어난 일</th><th style="width:11em">본문</th></tr></thead>
+        <tbody>
+          <tr style="--c:#8A5A2B"><td class="no">에섹</td><td class="nm">다툼</td><td>그랄 목자들이 “이 물은 우리의 것이라” 하며 다투므로 이삭이 그 이름을 에섹이라 합니다.</td><td class="ref">창 26:20</td></tr>
+          <tr style="--c:#B8862B"><td class="no">싯나</td><td class="nm">대적함</td><td>다른 우물을 팠으나 다시 다투므로 싯나라 합니다. 이삭은 싸우지 않고 옮겨 갑니다.</td><td class="ref">창 26:21</td></tr>
+          <tr style="--c:#1F6F6B"><td class="no">르호봇</td><td class="nm">넓은 곳</td><td>다투지 아니하는 우물을 얻고 “이제는 여호와께서 우리를 위하여 넓게 하셨으니”라 고백합니다.</td><td class="ref">창 26:22</td></tr>
+          <tr style="--c:#14504D"><td class="no">브엘세바</td><td class="nm">맹세의 우물</td><td>그 밤에 여호와께서 나타나 “두려워하지 말라” 하시고, 이삭이 제단을 쌓고 여호와의 이름을 부릅니다. 아비멜렉과 맹세하여 그 성읍이 브엘세바가 됩니다.</td><td class="ref">창 26:23-33</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">축복과 눈물 — 창세기 27장</h3>
+      <p>이삭의 축복 장면은 사람의 연약함과 하나님의 주권이 한자리에 놓인 이야기입니다. 이삭은 눈이 어두워 야곱을 에서로 알고 축복하고, 뒤늦게 온 에서는 “아버지가 빌 복이 이 하나 뿐이리이까” 하며 소리를 높여 웁니다. 사람은 속이고 속고 하지만, 하나님은 그 가운데서도 야곱에게 주신 언약의 줄기를 끊지 않으십니다.</p>
+      <div class="qbox cov" style="--c:#B8862B" data-ref="창 27:28-29">
+        <span class="qb-k">이삭이 야곱에게 준 축복</span>
+        하나님은 하늘의 이슬과 땅의 기름짐이며 풍성한 곡식과 포도주를 네게 주시기를 원하노라 만민이 너를 섬기고 열국이 네게 굴복하리니 네가 형제들의 주가 되고 네 어머니의 아들들이 네게 굴복하며 너를 저주하는 자는 저주를 받고 너를 축복하는 자는 복을 받기를 원하노라
+        <cite>창 27:28-29</cite>
+      </div>
+      <p style="margin-top:10px">이 축복은 창세기 12장의 약속을 다시 말한 것입니다. “너를 축복하는 자는 복을 받고 너를 저주하는 자는 저주를 받으리라” — 하나님은 이삭의 입을 통해 아브라함에게 하신 언약을 아들에게 옮기십니다. 그래서 야곱이 벧엘로 가는 길에서 하나님을 만나고, 훗날 이삭은 야곱을 다시 불러 축복하며 가나안 여인을 아내로 맞이하지 말라고 당부합니다(창 28:1).</p>
+      <p class="note">에서가 사십 세에 헷 족속의 딸들을 아내로 맞이한 일(창 26:34)과, 그 일이 이삭과 리브가의 마음을 얼마나 괴롭혔는지도 본문이 그대로 적고 있습니다.</p>
+    </div>
+
+    <div class="numgrid">
+      <div class="numcell"><b>40세</b><span>리브가를 맞이함 · 창 25:20</span></div>
+      <div class="numcell"><b>60세</b><span>에서와 야곱이 태어남 · 창 25:26</span></div>
+      <div class="numcell"><b>100배</b><span>그랄에서 농사한 결실 · 창 26:12</span></div>
+      <div class="numcell"><b>180세</b><span>이삭의 향년 · 창 35:28</span></div>
+    </div>
+  </section>
+  <!-- ══════════ 4. 야곱 ══════════ -->
+  <section class="sect" id="jacob">
+    <div class="sechead"><h2>야곱 — 이스라엘이 되다</h2><span class="tag">창 25–49장</span>
+      <p class="lead">붙드는 자에서 씨름하는 자로, 속이는 자에서 이스라엘이 된 사람. 그의 생애는 언약이 사람의 성품을 이기고 끝까지 붙드는 이야기입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>야곱의 이름에는 <b>발꿈치를 잡은 자</b>라는 그림자가 있습니다. 그는 형의 발꿈치를 잡고 태어났고, 팥죽 한 그릇으로 장자의 명분을 사고, 아버지를 속여 축복을 가로챕니다. 그러나 그가 붙든 것은 축복 그 자체였습니다. 하나님은 그 붙듦을 버리지 않으시고, 도망자의 베개 위에서 <b>하늘에 닿은 사닥다리</b>를 보여 주십니다.</p>
+      <div class="qbox cov" style="--c:#B8862B" data-ref="창 28:12-15">
+        <span class="qb-k">벧엘 — 하늘의 문</span>
+        꿈에 본즉 사닥다리가 땅 위에 서 있는데 그 꼭대기가 하늘에 닿았고 또 본즉 하나님의 사자들이 그 위에서 오르락내리락 하고 또 본즉 여호와께서 그 위에 서서 이르시되 나는 여호와니 너의 조부 아브라함의 하나님이요 이삭의 하나님이라 네가 누워 있는 땅을 내가 너와 네 자손에게 주리니 네 자손이 땅의 티끌 같이 되어 네가 서쪽과 동쪽과 북쪽과 남쪽으로 퍼져나갈지며 땅의 모든 족속이 너와 네 자손으로 말미암아 복을 받으리라 내가 너와 함께 있어 네가 어디로 가든지 너를 지키며 너를 이끌어 이 땅으로 돌아오게 할지라 내가 네게 허락한 것을 다 이루기까지 너를 떠나지 아니하리라
+        <cite>창 28:12-15</cite>
+      </div>
+      <p style="margin-top:10px">이 꿈은 도망자가 잠든 자리에서 주어졌습니다. 하나님은 야곱의 잘못을 먼저 꾸짖지 않으시고, 자기 이름으로 언약을 다시 세우시고 <b>“너를 떠나지 아니하리라”</b> 약속하십니다. 야곱이 잠에서 깨어 고백한 말이 그 자리의 이름이 됩니다 — “여호와께서 과연 여기 계시거늘 내가 알지 못하였도다”, “이것은 다름 아닌 하나님의 집이요 이는 하늘의 문이로다”(창 28:16-17).</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">야곱의 생애 — 열두 마당</h3>
+      <div class="flow">
+        <div class="step"><h4>쌍둥이로 태어나다 <span class="when">이삭 육십 세 · 창 25:24-26</span></h4><p>먼저 나온 자는 붉고 털옷 같아 에서라 하고, 뒤에 나온 아우는 형의 발꿈치를 잡았으므로 야곱이라 합니다. 태중에서부터 “큰 자가 어린 자를 섬기리라”는 말씀이 주어졌습니다.</p><p class="refs">창 25:23</p></div>
+        <div class="step"><h4>장자의 명분을 사다 <span class="when">창 25:27-34</span></h4><p>에서가 피곤하여 돌아왔을 때 야곱이 팥죽을 주는 조건으로 장자의 명분을 요구합니다. 에서가 맹세하고 팔았고, 성경은 그가 장자의 명분을 가볍게 여겼다고 적습니다.</p><p class="refs">창 25:31-34</p></div>
+        <div class="step"><h4>아버지를 속여 축복을 받다 <span class="when">창 27:1-29</span></h4><p>리브가의 꾀와 야곱의 속임으로 이삭의 축복이 야곱에게 옵니다. 에서가 소리 높여 울지만 축복은 돌이켜지지 않고, 에서는 야곱을 미워합니다.</p><p class="refs">창 27:38-41</p></div>
+        <div class="step"><h4>벧엘의 사닥다리 <span class="when">하란으로 가는 길 · 창 28:10-22</span></h4><p>돌을 베개 삼아 누운 자리에서 하늘에 닿은 사닥다리와 하나님의 사자들을 봅니다. 하나님은 아브라함과 이삭에게 하신 언약을 야곱에게 다시 세우시고, 야곱은 그 돌을 기둥으로 세워 벧엘이라 부릅니다.</p><p class="refs">창 28:18-19</p></div>
+        <div class="step"><h4>라반의 집에서 이십 년 <span class="when">창 29–31장</span></h4><p>라헬을 위하여 칠 년을 섬겼으나 라반이 레아를 주고, 다시 칠 년을 섬깁니다. 두 여종을 더하여 열두 아들과 딸 디나가 태어납니다. 야곱은 “이십 년 동안 두 딸을 위하여 십사 년, 양 떼를 위하여 육 년”을 봉사하였다고 고백합니다.</p><p class="refs">창 29:20 · 창 31:41</p></div>
+        <div class="step"><h4>라반을 떠나다 <span class="when">창 31장</span></h4><p>하나님이 “네 조상의 땅 네 족속에게로 돌아가라 내가 너와 함께 있으리라” 하십니다. 야곱은 가족과 재물을 이끌고 떠나고, 라헬은 아버지의 드라빔을 몰래 가져갑니다. 하나님은 라반에게 현몽하여 야곱을 해하지 말라 하십니다.</p><p class="refs">창 31:3 · 창 31:24</p></div>
+        <div class="step"><h4>마하나임과 얍복의 씨름 <span class="when">창 32장</span></h4><p>“이는 하나님의 군대라” 하여 그 땅을 마하나임이라 부르고, 에서를 만나기 전날 밤 홀로 남아 어떤 사람과 날이 새도록 씨름합니다. 그는 축복하지 아니하면 가게 하지 않겠다 하고, 이름을 이스라엘로 받습니다.</p><p class="refs">창 32:2 · 창 32:24-28</p></div>
+        <div class="step"><h4>에서와 화해하다 <span class="when">창 33장</span></h4><p>야곱이 몸을 일곱 번 땅에 굽히며 나아가고, 에서가 달려와 그를 안고 목을 어긋맞추어 입맞추고 서로 웁니다. 야곱은 세겜에 장막을 치고 제단을 쌓아 “엘엘로헤이스라엘”이라 부릅니다.</p><p class="refs">창 33:3-4 · 창 33:20</p></div>
+        <div class="step"><h4>세겜의 아픔과 벧엘 재방문 <span class="when">창 34–35장</span></h4><p>디나가 욕을 당하고 시므온과 레위가 세겜 성을 칩니다. 하나님이 “일어나 벧엘로 올라가라” 하시자 야곱은 이방 신상들을 버리고 벧엘에서 제단을 쌓습니다. 하나님이 다시 나타나 그의 이름을 이스라엘로 확정하십니다.</p><p class="refs">창 35:1-12</p></div>
+        <div class="step"><h4>라헬의 죽음 <span class="when">에브랏 길 · 창 35:16-20</span></h4><p>베냐민을 낳다가 라헬이 죽고, 야곱은 그를 베들레헴 길에 장사하고 묘비를 세웁니다. 사랑한 아내의 무덤이 약속의 땅 길가에 남습니다.</p><p class="refs">창 35:18-20</p></div>
+        <div class="step"><h4>요셉을 잃고 다시 만나다 <span class="when">창 37 · 42–46장</span></h4><p>요셉이 팔려 가고 야곱은 오래 애통합니다. 흉년에 아들들이 애굽으로 가고, 마침내 “내 아들 요셉이 살았도다” 하며 애굽으로 내려갑니다. 하나님이 “두려워하지 말라” 하시고 함께 가십니다.</p><p class="refs">창 37:34 · 창 45:28 · 창 46:3</p></div>
+        <div class="step"><h4>열두 아들을 축복하고 잠들다 <span class="when">백사십칠 세 · 창 49장</span></h4><p>야곱이 아들들을 불러 각 사람의 분량대로 축복하고, 유다에게 실로의 예언을 줍니다. 그는 마므레 앞 막벨라 굴에 장사하라 유언하고 백사십칠 세에 잠듭니다.</p><p class="refs">창 47:28 · 창 49:1-33</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">얍복 나루 — 이름이 바뀌는 밤</h3>
+      <p>야곱의 생애에서 가장 깊은 밤은 에서를 만나기 전날입니다. 그는 가족을 먼저 건너보내고 홀로 남았습니다. 그 밤에 어떤 사람이 나타나 날이 새도록 그와 씨름합니다. 야곱이 이기지 못하자 그가 야곱의 허벅지 관절을 치고, 야곱은 매달려 축복을 구합니다.</p>
+      <div class="qbox cov" style="--c:#8A5A2B" data-ref="창 32:27-28">
+        <span class="qb-k">야곱에서 이스라엘로</span>
+        그 사람이 그에게 이르되 네 이름이 무엇이냐 그가 이르되 야곱이니이다 그가 이르되 네 이름을 다시는 야곱이라 부를 것이 아니요 이스라엘이라 부를 것이니 이는 네가 하나님과 및 사람들과 겨루어 이겼음이니라
+        <cite>창 32:27-28</cite>
+      </div>
+      <p style="margin-top:10px">이 밤에 야곱이 얻은 것은 승리가 아니라 <b>새 이름</b>이었습니다. 그리고 그는 절뚝이며 그 자리를 떠납니다. “내가 하나님과 대면하여 보았으나 내 생명이 보전되었다” — 그가 브니엘이라 부른 자리에서, 하나님은 그를 꺾으시고 동시에 붙드셨습니다. 언약의 사람은 자기 힘으로 이기는 사람이 아니라, 하나님께 매달려 축복을 구하는 사람입니다.</p>
+      <p class="note">‘이스라엘’이라는 이름의 어원은 학자들 사이에 견해가 나뉩니다(‘겨루다’에서 왔다는 설명, ‘다스리다’에서 왔다는 설명 등). 이 서고는 본문이 직접 밝힌 설명 — “하나님과 및 사람들과 겨루어 이겼음이니라” — 을 그대로 따릅니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>야곱의 열두 아들 — 어머니와 이름과 창세기 49장의 축복</caption>
+        <thead><tr><th style="width:4.2em">순</th><th style="width:5.4em">이름</th><th style="width:7.2em">어머니</th><th style="width:15em">이름에 담긴 말</th><th>창 49장의 축복</th></tr></thead>
+        <tbody>
+          <tr style="--c:#8A5A2B"><td class="no">1</td><td class="nm">르우벤</td><td>레아</td><td>“여호와께서 나의 괴로움을 돌보셨으니” (창 29:32)</td><td>장자이나 물의 끓음 같았은즉 탁월하지 못하리라 (창 49:3-4)</td></tr>
+          <tr style="--c:#8A5A2B"><td class="no">2</td><td class="nm">시므온</td><td>레아</td><td>“내가 사랑 받지 못함을 들으셨으므로” (창 29:33)</td><td>칼은 폭력의 도구 — 야곱 중에서 나누며 흩으리라 (창 49:5-7)</td></tr>
+          <tr style="--c:#8A5A2B"><td class="no">3</td><td class="nm">레위</td><td>레아</td><td>“내 남편이 지금부터 나와 연합하리로다” (창 29:34)</td><td>시므온과 함께 — 분노가 혹독하니 흩으리라 (창 49:5-7)</td></tr>
+          <tr style="--c:#B8862B"><td class="no">4</td><td class="nm">유다</td><td>레아</td><td>“내가 이제는 여호와를 찬송하리로다” (창 29:35)</td><td>사자 새끼 · 규와 통치자의 지팡이 · 실로가 오시기까지 (창 49:8-12)</td></tr>
+          <tr style="--c:#1F6F6B"><td class="no">5</td><td class="nm">단</td><td>빌하 (라헬의 시녀)</td><td>“하나님이 내 억울함을 푸시려고” (창 30:6)</td><td>길섶의 뱀이요 샛길의 독사 — 그의 백성을 심판하리로다 (창 49:16-17)</td></tr>
+          <tr style="--c:#1F6F6B"><td class="no">6</td><td class="nm">납달리</td><td>빌하</td><td>“내가 언니와 크게 경쟁하여 이겼다” (창 30:8)</td><td>놓인 암사슴이라 아름다운 소리를 발하는도다 (창 49:21)</td></tr>
+          <tr style="--c:#6E6355"><td class="no">7</td><td class="nm">갓</td><td>실바 (레아의 시녀)</td><td>“복되도다” (창 30:11)</td><td>군대의 추격을 받으나 도리어 그 뒤를 추격하리로다 (창 49:19)</td></tr>
+          <tr style="--c:#6E6355"><td class="no">8</td><td class="nm">아셀</td><td>실바</td><td>“기쁘도다 모든 딸들이 나를 기쁜 자라 하리로다” (창 30:13)</td><td>기름진 먹을 것 — 왕의 수라상을 차리리로다 (창 49:20)</td></tr>
+          <tr style="--c:#8A5A2B"><td class="no">9</td><td class="nm">잇사갈</td><td>레아</td><td>“하나님이 내게 그 값을 주셨다” (창 30:18)</td><td>양의 우리 사이에 꿇어앉은 건장한 나귀 (창 49:14-15)</td></tr>
+          <tr style="--c:#8A5A2B"><td class="no">10</td><td class="nm">스불론</td><td>레아</td><td>“하나님이 내게 후한 선물을 주시도다” (창 30:20)</td><td>해변에 거주하리니 배 매는 해변이라 (창 49:13)</td></tr>
+          <tr style="--c:#B8862B"><td class="no">11</td><td class="nm">요셉</td><td>라헬</td><td>“여호와는 다시 다른 아들을 내게 더하시기를” (창 30:24)</td><td>무성한 가지 · 활이 굳세며 이스라엘의 반석인 목자의 손을 힘입음 (창 49:22-26)</td></tr>
+          <tr style="--c:#1F6F6B"><td class="no">12</td><td class="nm">베냐민</td><td>라헬</td><td>라헬이 “베노니”라 하였으나 아버지가 “베냐민”이라 부름 (창 35:18)</td><td>물어뜯는 이리 — 아침에는 빼앗은 것을 먹고 (창 49:27)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="padding:0 4px">열두 아들의 어머니는 레아·빌하·실바·라헬 넷입니다. 레아가 르우벤·시므온·레위·유다·잇사갈·스불론과 딸 디나를 낳았고, 라헬의 시녀 빌하가 단·납달리를, 레아의 시녀 실바가 갓·아셀을, 라헬이 요셉·베냐민을 낳았습니다(창 35:23-26). 이름의 뜻은 본문이 각 이름을 지을 때 적어 둔 말을 그대로 옮긴 것입니다.</p>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">실로가 오시기까지 — 창세기 49:10</h3>
+      <p>야곱의 축복은 가족의 유산을 나누는 유언이면서, 동시에 <b>왕권의 방향</b>을 정하는 예언입니다. 유다는 넷째 아들이었지만, 규와 통치자의 지팡이가 그에게 맡겨지고 그 지팡이가 <b>실로</b>가 오실 때까지 떠나지 않는다고 선언됩니다.</p>
+      <div class="qbox cov" style="--c:#14504D" data-ref="창 49:10">
+        <span class="qb-k">유다의 왕권과 실로</span>
+        규가 유다를 떠나지 아니하며 통치자의 지팡이가 그 발 사이에서 떠나지 아니하기를 실로가 오시기까지 이르리니 그에게 모든 백성이 복종하리로다
+        <cite>창 49:10</cite>
+      </div>
+      <p style="margin-top:10px">‘실로’(שִׁילֹה)는 성경에서 가장 해석이 어려운 말 가운데 하나입니다. 전통적으로는 지명 ‘실로’로 읽어 “실로에 왕권이 이르기까지”로, 또는 ‘그에게 속한 자’·‘그의 것이 돌아갈 자’로 읽어 <b>오실 통치자</b>를 가리키는 말로 이해해 왔습니다. 어느 쪽으로 읽든 방향은 같습니다 — 유다 지파에서 왕이 나오고, 그 왕권이 마지막 한 분에게 이릅니다.</p>
+      <p>이 예언은 사무엘하 7장의 다윗 언약에서 구체화되고, 시편 2편과 이사야 11장의 “이새의 줄기”를 지나, 요한계시록의 “유대 지파의 사자 다윗의 뿌리”(계 5:5)에서 성취됩니다. 야곱의 유언은 한 가문의 유산 분배가 아니라 <b>그리스도에게로 가는 왕의 길</b>을 여는 말씀이었습니다.</p>
+    </div>
+
+    <div class="numgrid">
+      <div class="numcell"><b>20년</b><span>라반의 집에서 봉사 · 창 31:38</span></div>
+      <div class="numcell"><b>14년</b><span>두 딸을 위하여 · 창 31:41</span></div>
+      <div class="numcell"><b>6년</b><span>양 떼를 위하여 · 창 31:41</span></div>
+      <div class="numcell"><b>130세</b><span>애굽에 이르렀을 때 · 창 47:9</span></div>
+      <div class="numcell"><b>147세</b><span>야곱의 향년 · 창 47:28</span></div>
+    </div>
+  </section>
+  <!-- ══════════ 5. 요셉 ══════════ -->
+  <section class="sect" id="joseph">
+    <div class="sechead"><h2>요셉 — 선으로 바꾸신 섭리</h2><span class="tag">창 37–50장</span>
+      <p class="lead">열일곱의 꿈이 미움과 구덩이와 노예와 옥을 지나 애굽의 총리가 됩니다. 그러나 이 이야기의 주인공은 요셉이 아니라, 그의 고난을 지나 언약의 가문을 살리신 하나님입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>요셉의 이야기는 <b>“여호와께서 요셉과 함께 하시므로”</b>라는 한 문장으로 요약됩니다. 그 문장은 보디발의 집에서도, 감옥에서도 똑같이 반복됩니다(창 39:2·3·21·23). 상황은 바뀌지만 함께 하시는 분은 바뀌지 않습니다. 요셉이 총리가 된 뒤에도 그는 자기 지혜를 자랑하지 않고 “내가 아니라 하나님께서”(창 41:16)라고 말합니다.</p>
+      <div class="qbox cov" style="--c:#6E6355" data-ref="창 39:9">
+        <span class="qb-k">유혹 앞에서</span>
+        이 집에는 나보다 큰 이가 없으며 주인이 아무것도 내게 금하지 아니하였어도 금한 것은 당신뿐이니 당신은 그의 아내임이라 그런즉 내가 어찌 이 큰 악을 행하여 하나님께 죄를 지으리이까
+        <cite>창 39:9</cite>
+      </div>
+      <p style="margin-top:10px">요셉의 순결은 사람을 의식한 것이 아니라 <b>하나님께 죄를 짓는 일</b>이라는 인식에서 나왔습니다. 그 고백 때문에 그는 옷을 빼앗기고 옥에 갇히지만, 그 옥에서도 하나님이 그와 함께 하십니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">요셉의 생애 — 열 마당</h3>
+      <div class="flow">
+        <div class="step"><h4>열일곱의 꿈 <span class="when">창 37:2-11</span></h4><p>요셉이 열일곱 세에 곡식 단과 해와 달과 열한 별이 자기에게 절하는 꿈을 꾸고 형들에게 말합니다. 형들은 시기하고 아버지는 그 말을 간직해 둡니다.</p><p class="refs">창 37:2 · 창 37:9 · 창 37:11</p></div>
+        <div class="step"><h4>구덩이와 은 이십 <span class="when">창 37:18-36</span></h4><p>형들이 요셉을 죽이려다 유다의 말로 구덩이에 던지고, 미디안 상인들이 지나갈 때 이스마엘 사람들에게 은 이십에 팝니다. 채색옷에 피를 적셔 아버지에게 가져갑니다.</p><p class="refs">창 37:24 · 창 37:28</p></div>
+        <div class="step"><h4>보디발의 집 <span class="when">창 39:1-6</span></h4><p>바로의 신하 친위대장 보디발이 요셉을 사고, 요셉이 그의 집 총무가 됩니다. “여호와께서 요셉과 함께 하시므로 그가 형통한 자가 되어” 주인의 집이 복을 받습니다.</p><p class="refs">창 39:2-5</p></div>
+        <div class="step"><h4>누명과 옥 <span class="when">창 39:7-23</span></h4><p>보디발의 아내가 요셉을 유혹하고, 거절당하자 그를 무고하여 옥에 갇힙니다. 그러나 간수장이 그의 손에 맡긴 것을 다 위탁할 만큼 하나님이 그와 함께 하십니다.</p><p class="refs">창 39:20-23</p></div>
+        <div class="step"><h4>꿈을 해석하다 <span class="when">창 40–41장</span></h4><p>술 맡은 자와 떡 맡은 자의 꿈을 해석하며 “해석은 하나님께 있지 아니하니이까”라고 말하고, 이 년 뒤 바로의 꿈을 해석하여 일곱 해 풍년 뒤 일곱 해 흉년을 알립니다.</p><p class="refs">창 40:8 · 창 41:1 · 창 41:25</p></div>
+        <div class="step"><h4>애굽의 총리 <span class="when">서른 세 · 창 41:41-57</span></h4><p>바로가 요셉을 애굽 온 땅의 총리로 세우고, 요셉은 곡식을 모아 흉년을 지납니다. 장남을 므낫세, 차남을 에브라임이라 하며 하나님의 위로와 번성을 고백합니다.</p><p class="refs">창 41:46 · 창 41:51-52</p></div>
+        <div class="step"><h4>형들이 절하다 <span class="when">창 42–44장</span></h4><p>흉년에 형들이 곡식을 사러 오고, 요셉 앞에 엎드려 절합니다. 요셉은 그들을 알아보되 알리지 않고 시므온을 결박하고 베냐민을 시험합니다.</p><p class="refs">창 42:6-8 · 창 42:24</p></div>
+        <div class="step"><h4>유다가 자기 몸을 내놓다 <span class="when">창 44:18-34</span></h4><p>베냐민의 은잔 사건에서 유다가 나아가 “주의 종으로 그 아이를 대신하여 머물러 있어 내 주의 종이 되게 하시고” 간청합니다. 언약의 왕권이 유다에게 있음을 예고하는 듯한 대언입니다.</p><p class="refs">창 44:33</p></div>
+        <div class="step"><h4>“나는 요셉이라” <span class="when">창 45장</span></h4><p>요셉이 울며 자신을 밝히고, 형들에게 “하나님이 생명을 구원하시려고 나를 당신들보다 먼저 보내셨나이다” 합니다. 야곱이 “내 아들 요셉이 지금까지 살아 있으니” 하며 기운을 얻습니다.</p><p class="refs">창 45:3-8 · 창 45:28</p></div>
+        <div class="step"><h4>고센에 살다가 잠들다 <span class="when">백십 세 · 창 46–50장</span></h4><p>야곱의 가족 칠십 명이 애굽에 이르고 고센에 거주합니다. 요셉은 두 아들을 데려가 야곱에게 축복을 받고, 백십 세에 죽으면서 “하나님이 반드시 당신들을 돌보시리니 내 해골을 메고 올라가겠다” 맹세시킵니다.</p><p class="refs">창 46:27 · 창 47:11 · 창 50:24-26</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">“하나님은 그것을 선으로 바꾸사”</h3>
+      <p>야곱이 죽은 뒤 형들은 요셉이 앙갚음할까 두려워합니다. 요셉은 그들이 엎드린 앞에서 이렇게 말합니다. 이 한 문장이 족장사의 마지막 신학적 정점입니다.</p>
+      <div class="qbox cov" style="--c:#14504D" data-ref="창 50:20">
+        <span class="qb-k">요셉의 구속사적 고백</span>
+        당신들은 나를 해하려 하였으나 하나님은 그것을 선으로 바꾸사 오늘과 같이 많은 백성의 생명을 구원하게 하시려 하셨나니
+        <cite>창 50:20</cite>
+      </div>
+      <p style="margin-top:10px">여기서 요셉은 두 가지를 동시에 말합니다. 형들의 악은 <b>악</b>이었고, 하나님은 그 악을 <b>선으로 바꾸셨습니다</b>. 사람의 죄를 가볍게 여기지도 않고, 그 죄가 하나님의 뜻을 이기지도 못합니다. 이 고백은 신약의 “모든 것이 합력하여 선을 이룬다”(롬 8:28)는 말씀과 만나며, 가장 깊은 곳에서는 십자가에서 성취됩니다 — 사람의 손으로 십자가에 못 박힌 그 죽음이 온 세상의 생명이 되었기 때문입니다.</p>
+      <div class="duo">
+        <div class="dc"><h4>형들의 악</h4><p>미움과 시기와 거짓과 매매. 성경은 그것을 선한 의도로 미화하지 않습니다. 요셉도 “당신들은 나를 해하려 하였으나”라고 분명히 말합니다.</p></div>
+        <div class="dc"><h4>하나님의 선</h4><p>그 악을 지나 언약의 가문을 애굽에서 살리고, 결국 이스라엘을 한 민족으로 세웁니다. 섭리는 죄의 책임을 지우지 않으면서 죄를 이깁니다.</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">언약의 씨앗이 애굽에 심기다</h3>
+      <p>요셉이 애굽으로 팔린 사건은 언약의 위기처럼 보이지만, 하나님이 미리 말씀하신 길이었습니다. 창세기 15장에서 하나님은 자손이 이방에서 객이 되어 사백 년 동안 괴롭힘을 받겠다고 하셨고(창 15:13), 야곱이 애굽으로 내려가기 전 밤에는 브엘세바에서 “애굽으로 내려가기를 두려워하지 말라 내가 거기서 너로 큰 민족을 이루게 하리라” 하십니다(창 46:3).</p>
+      <div class="qbox cov" style="--c:#8A5A2B" data-ref="창 46:3-4">
+        <span class="qb-k">브엘세바의 밤</span>
+        하나님이 이르시되 나는 하나님이라 네 아버지의 하나님이니 애굽으로 내려가기를 두려워하지 말라 내가 거기서 너로 큰 민족을 이루게 하리라 내가 너와 함께 애굽으로 내려가겠고 반드시 너를 인도하여 다시 올라올 것이며 요셉이 그의 손으로 네 눈을 감기리라
+        <cite>창 46:3-4</cite>
+      </div>
+      <p style="margin-top:10px">그래서 요셉의 마지막 유언은 죽음에 대한 것이 아니라 <b>약속에 대한 것</b>입니다. “나는 죽을 것이나 하나님이 당신들을 돌보시고 당신들을 이 땅에서 인도하여 내사 아브라함과 이삭과 야곱에게 맹세하신 땅에 이르게 하시리라”(창 50:24). 그는 자기 해골을 메고 올라가라고 맹세시킵니다(창 50:25). 애굽에서 총리로 살았던 사람의 유언이 “나를 약속의 땅으로 데려가 달라”는 것이었습니다.</p>
+      <div class="chain5">
+        <div class="box"><h4>창 50:24-25</h4><p>요셉이 이스라엘 자손에게 맹세시킵니다 — “하나님이 반드시 당신들을 돌보시리니 내 해골을 메고 올라가겠다.”</p></div>
+        <div class="ar">›</div>
+        <div class="box"><h4>출 13:19</h4><p>모세가 요셉의 해골을 메고 나옵니다. 사백 년의 노예 생활을 지나 언약의 맹세가 출애굽의 행렬 속에서 지켜집니다.</p></div>
+        <div class="ar">›</div>
+        <div class="box"><h4>수 24:32</h4><p>이스라엘 자손이 요셉의 뼈를 세겜에 장사합니다. 야곱이 산 밭이 요셉 자손의 기업이 됩니다.</p></div>
+      </div>
+    </div>
+
+    <div class="numgrid">
+      <div class="numcell"><b>17세</b><span>꿈을 꾸고 팔리던 때 · 창 37:2</span></div>
+      <div class="numcell"><b>20세겔</b><span>형들이 받은 값 · 창 37:28</span></div>
+      <div class="numcell"><b>2년</b><span>감옥에서 더 기다린 때 · 창 41:1</span></div>
+      <div class="numcell"><b>30세</b><span>바로 앞에 섰을 때 · 창 41:46</span></div>
+      <div class="numcell"><b>7+7년</b><span>풍년과 흉년 · 창 41:29-30</span></div>
+      <div class="numcell"><b>70명</b><span>애굽에 이른 야곱의 집 · 창 46:27</span></div>
+      <div class="numcell"><b>110세</b><span>요셉의 향년 · 창 50:26</span></div>
+    </div>
+  </section>
+  <!-- ══════════ 6. 구속사의 한 줄 ══════════ -->
+  <section class="sect" id="line">
+    <div class="sechead"><h2>구속사의 한 줄</h2><span class="tag">신약이 읽는 족장사</span>
+      <p class="lead">신약은 족장의 이야기를 옛이야기로 두지 않습니다. 아브라함에게 하신 약속이 그리스도 안에서 “예”가 되었다고 증언합니다. 여덟 자리에 그 줄을 놓았습니다.</p>
+    </div>
+
+    <div class="rdgrid">
+      <div class="rd" style="--c:#8A5A2B">
+        <h4>① 여자의 후손</h4>
+        <div class="pair"><span class="old">창 3:15</span><i>→</i><span class="new">갈 4:4</span></div>
+        <p>뱀의 머리를 상하게 할 여자의 후손. “때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고” — 첫 약속이 한 아이의 탄생으로 성취됩니다.</p>
+      </div>
+      <div class="rd" style="--c:#1F6F6B">
+        <h4>② 믿음으로 의롭다 함</h4>
+        <div class="pair"><span class="old">창 15:6</span><i>→</i><span class="new">롬 4:3</span></div>
+        <p>“아브람이 여호와를 믿으니 여호와께서 이를 그의 의로 여기시고.” 바울은 이 한 절로 칭의의 복음을 세웁니다. 의는 행위가 아니라 믿음으로 받습니다.</p>
+      </div>
+      <div class="rd" style="--c:#B8862B">
+        <h4>③ 할례의 표</h4>
+        <div class="pair"><span class="old">창 17:10-11</span><i>→</i><span class="new">골 2:11 · 롬 4:11</span></div>
+        <p>몸에 새긴 언약의 표징이 그리스도 안에서 “손으로 하지 아니한 할례” — 곧 육의 몸을 벗는 것으로 성취됩니다.</p>
+      </div>
+      <div class="rd" style="--c:#14504D">
+        <h4>④ 이삭의 대속</h4>
+        <div class="pair"><span class="old">창 22:1-14</span><i>→</i><span class="new">히 11:19 · 요 8:56</span></div>
+        <p>히브리서는 아브라함이 이삭을 “죽은 자 가운데서 도로 받은 것”과 같다고 말하고, 요한복음은 그가 그리스도의 날을 보고 기뻐하였다고 증언합니다. 숫양은 어린 양을 가리킵니다.</p>
+      </div>
+      <div class="rd" style="--c:#8A5A2B">
+        <h4>⑤ 하늘에 닿은 사닥다리</h4>
+        <div class="pair"><span class="old">창 28:12</span><i>→</i><span class="new">요 1:51</span></div>
+        <p>하나님의 사자들이 오르락내리락 하던 그 사닥다리를 예수께서 자기 자신에게 적용하십니다 — “하나님의 사자들이 인자 위에 오르락 내리락 하는 것을 보리라.”</p>
+      </div>
+      <div class="rd" style="--c:#B8862B">
+        <h4>⑥ 유다와 다말</h4>
+        <div class="pair"><span class="old">창 38:24-30</span><i>→</i><span class="new">마 1:3</span></div>
+        <p>족장사의 가장 어두운 이야기 가운데 하나가 메시아의 족보에 들어 있습니다. “유다는 다말에게서 베레스와 세라를 낳고.” 은혜는 깨끗한 가문이 아니라 깨어진 사람을 통해 흐릅니다.</p>
+      </div>
+      <div class="rd" style="--c:#14504D">
+        <h4>⑦ 실로 — 유다의 사자</h4>
+        <div class="pair"><span class="old">창 49:10</span><i>→</i><span class="new">계 5:5 · 삼하 7:16</span></div>
+        <p>유다의 규와 통치자의 지팡이가 실로에게 이릅니다. 그 왕권은 다윗에게 “영원히 견고한 왕위”로 약속되고, 마지막에는 “유대 지파의 사자”에게서 완성됩니다.</p>
+      </div>
+      <div class="rd" style="--c:#6E6355">
+        <h4>⑧ 악을 선으로</h4>
+        <div class="pair"><span class="old">창 50:20</span><i>→</i><span class="new">롬 8:28</span></div>
+        <p>형들의 악을 하나님이 선으로 바꾸셨습니다. 하나님을 사랑하는 자에게 모든 것이 합력하여 선을 이룬다는 신약의 고백이 여기서 자랍니다.</p>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>신약이 족장의 언약을 풀어 가는 자리</caption>
+        <thead><tr><th style="width:10.4em">신약 본문</th><th style="width:13.4em">가리키는 족장의 자리</th><th>그 본문이 말하는 것</th></tr></thead>
+        <tbody>
+          <tr style="--c:#8A5A2B"><td class="nm">롬 4:1-25</td><td>창 15:6</td><td>아브라함이 믿음으로 의롭다 함을 얻었고, 그 의는 할례 받기 전에 주어졌습니다. 그래서 믿음으로 오는 모든 자에게 같은 의가 주어집니다.</td></tr>
+          <tr style="--c:#1F6F6B"><td class="nm">갈 3:6-29</td><td>창 12:3 · 15:6</td><td>“네 자손”은 여럿이 아니라 한 사람 곧 그리스도를 가리킵니다. 이방이 믿음으로 아브라함의 복에 참여합니다.</td></tr>
+          <tr style="--c:#B8862B"><td class="nm">히 6:13-20</td><td>창 22:16-17</td><td>하나님이 자기보다 더 큰 자가 없으므로 자기를 가리켜 맹세하셨습니다. 그 맹세가 우리 소망의 닻입니다.</td></tr>
+          <tr style="--c:#14504D"><td class="nm">히 11:8-22</td><td>창 12·15·17·22·27·48·50장</td><td>아브라함·이삭·야곱·요셉의 믿음을 한 줄로 세웁니다. 그들은 약속을 멀리서 보고 환영하며 나그네로 살았습니다.</td></tr>
+          <tr style="--c:#8A5A2B"><td class="nm">눅 1:72-73</td><td>창 22:16-18</td><td>“우리 조상을 긍휼히 여기시며 그 거룩한 언약을 기억하셨으니 곧 우리 조상 아브라함에게 하신 맹세라.” 그리스도의 오심이 그 맹세의 성취입니다.</td></tr>
+          <tr style="--c:#6E6355"><td class="nm">마 22:32</td><td>출 3:6</td><td>“나는 아브라함의 하나님이요 이삭의 하나님이요 야곱의 하나님이로라.” 하나님은 죽은 자의 하나님이 아니라 산 자의 하나님이십니다.</td></tr>
+          <tr style="--c:#14504D"><td class="nm">요 8:56</td><td>창 22:14</td><td>“너희 조상 아브라함은 나의 때 볼 것을 즐거워하다가 보고 기뻐하였느니라.” 그리스도께서 모리아의 자리를 자기 날로 밝히십니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:.98em;font-weight:800;color:var(--bronze-d)">그리스도 안에서 “예”가 되다</h3>
+      <div class="qbox cov" style="--c:#1F6F6B" data-ref="고후 1:20">
+        <span class="qb-k">약속의 성취</span>
+        하나님의 약속은 얼마든지 그리스도 안에서 예가 되니 그런즉 그로 말미암아 우리가 아멘 하여 하나님께 영광을 돌리게 되느니라
+        <cite>고후 1:20</cite>
+      </div>
+      <p style="margin-top:10px">아브라함에게 주신 땅과 씨와 복의 약속은 이 땅의 영토와 혈통과 재물로 다 이루어지지 않았습니다. 성경은 그 약속이 <b>한 사람</b>에게서 성취되었다고 말합니다. “너희가 그리스도의 것이면 곧 아브라함의 자손이요 약속대로 유업을 이을 자니라”(갈 3:29). 족장사는 그래서 우리의 이야기이기도 합니다 — 믿음으로 그 약속에 참여한 모든 사람이 아브라함의 자손이 되었기 때문입니다.</p>
+      <div class="qbox cov" style="--c:#14504D" data-ref="눅 22:20">
+        <span class="qb-k">새 언약</span>
+        이 잔은 내 피로 세우는 새 언약이니 곧 너희를 위하여 붓는 것이니라
+        <cite>눅 22:20</cite>
+      </div>
+      <p style="margin-top:10px">창세기 15장의 횃불 언약에서 하나님이 홀로 지나가신 그 자리는, 마지막 밤에 그리스도께서 자기 피로 새 언약을 세우신 자리로 이어집니다. 언약의 보증은 언제나 하나님이 지십니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 원어 노트 ══════════ -->
+  <section class="sect" id="words">
+    <div class="sechead"><h2>원어 노트</h2><span class="tag">히브리어 여섯 마디</span>
+      <p class="lead">원어의 울림을 살펴보면 본문의 결이 더 선명해집니다. 다만 어원에 근거를 두지 않은 설명은 단정하지 않고, 성경이 스스로 밝힌 뜻과 함께 적었습니다.</p>
+    </div>
+
+    <div class="wgrid">
+      <div class="wcard">
+        <div class="wh"><span class="heb">בְּרִית</span><span class="tr">베리트</span><span class="mean">언약</span></div>
+        <p>구약에서 “언약을 맺다”는 관용구는 <b>“베리트를 자르다”</b>(카라트 베리트)입니다. 짐승을 쪼개어 그 사이로 지나가는 의식에서 나온 말로, 언약이 깨지면 그 짐승처럼 된다는 자기 저주를 담았습니다. 창세기 15장에서는 하나님 홀로 그 사이를 지나가십니다.</p>
+        <p class="wref">창 15:17-18 · 창 17:7</p>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">זֶרַע</span><span class="tr">제라</span><span class="mean">씨 · 자손</span></div>
+        <p>‘씨’는 한 알의 씨앗이면서 그 씨앗에서 나올 온 자손을 함께 가리키는 말입니다. 그래서 “네 자손”이 때로는 한 사람을, 때로는 많은 백성을 가리킵니다. 바울은 이 단수의 넓이를 살려 “한 사람 곧 그리스도”로 읽습니다.</p>
+        <p class="wref">창 12:7 · 창 22:17-18 · 갈 3:16</p>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">אֵל שַׁדַּי</span><span class="tr">엘 샤다이</span><span class="mean">전능한 하나님</span></div>
+        <p>창세기 17장에서 하나님이 아브람에게 처음 이 이름으로 자신을 알리십니다. 우리말 성경은 “전능한 하나님”으로 옮겼습니다. ‘샤다이’의 어원은 히브리어 안에서 확정되지 않았습니다(‘산’·‘품’·‘충분함’ 등 여러 견해). 이 서고는 본문이 밝힌 뜻을 따릅니다.</p>
+        <p class="wref">창 17:1 · 창 28:3 · 창 35:11</p>
+        <span class="cav">어원 미확정</span>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">יְהוָה יִרְאֶה</span><span class="tr">여호와 이레</span><span class="mean">여호와께서 보시고 준비하심</span></div>
+        <p>모리아 산에서 하나님이 숫양을 준비하신 뒤 아브라함이 그 땅에 붙인 이름입니다. 본문이 그 뜻을 직접 풀어 줍니다 — “여호와의 산에서 준비되리라.” 하나님은 보시고, 보시는 그 자리에서 준비하십니다.</p>
+        <p class="wref">창 22:8 · 창 22:14</p>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">בֵּית־אֵל</span><span class="tr">벧엘</span><span class="mean">하나님의 집</span></div>
+        <p>야곱이 돌을 기둥으로 세우고 부은 자리입니다. “여호와께서 과연 여기 계시거늘 내가 알지 못하였도다 … 이것은 다름 아닌 하나님의 집이요 이는 하늘의 문이로다.” 그곳의 옛 이름은 루스였습니다.</p>
+        <p class="wref">창 28:16-19 · 창 35:6-7</p>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">שִׁילֹה</span><span class="tr">실로</span><span class="mean">해석이 갈리는 말</span></div>
+        <p>창세기 49:10의 “실로가 오시기까지”에 나오는 말입니다. 지명으로 읽는 전통과 ‘그에게 속한 자’로 읽는 이해가 오래 공존해 왔습니다. 이 서고는 그 두 이해를 함께 적고, 유다 지파의 왕권이 다윗을 지나 그리스도에게 이른다는 방향을 따릅니다.</p>
+        <p class="wref">창 49:10 · 계 5:5</p>
+        <span class="cav">해석 여러 갈래</span>
+      </div>
+    </div>
+
+    <p class="note">히브리어 표기는 자음과 모음 부호를 함께 적었습니다. 원어의 의미를 다룰 때는 사전적 어원보다 <b>본문 안에서 그 말이 쓰인 자리</b>를 먼저 보아야 합니다. 위의 설명도 그 원칙을 따랐고, 확정되지 않은 것은 확정되지 않았다고 밝혔습니다.</p>
+  </section>
+  <!-- ══════════ 8. 사용안내 ══════════ -->
+  <section class="sect" id="guide">
+    <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+    <div class="panel guide">
+      <h3>차례와 이동</h3>
+      <ul>
+        <li>왼쪽 <b>목차</b>에서 자리를 고르면 그 자리로 바로 갑니다. 지금 읽는 자리는 목차에서 색으로 표시됩니다.</li>
+        <li>휴대폰·태블릿에서는 위쪽 <b>☰ 목차</b>를 눌러 목차 서랍을 엽니다.</li>
+        <li>오른쪽 끝 <b>UP</b>은 이 서고의 첫 화면으로, <b>◀ 전</b>·<b>후 ▶</b>는 브라우저의 지난 화면·다음 화면으로 옮겨 갑니다.</li>
+        <li>양쪽에 붙은 <b>↑·↓ 알약 단추</b>는 본문과 목차를 각각 맨 위·맨 아래로 움직입니다. 휴대폰에서는 본문 쪽 단추 하나만 띄웁니다.</li>
+      </ul>
+
+      <h3>성경구절 팝업</h3>
+      <ul>
+        <li>본문에 적힌 <b>창 15:6</b>처럼 성경구절 표기를 누르면, 그 구절이 <b>개역개정</b>으로 창에 뜹니다. 여러 절을 한 번에 적은 곳(예: 창 12:1-3)도 그대로 펼쳐집니다.</li>
+        <li>인용 상자 아래의 출처(예: <cite>창 22:14</cite>)도 눌러집니다. 창을 닫으려면 오른쪽 위 <b>✕</b>나 바깥을 누르거나 <b>Esc</b>를 누릅니다.</li>
+        <li>이 서고가 인용하는 창세기 12~50장의 모든 절과, 신약의 관련 본문이 같은 팝업으로 열립니다.</li>
+      </ul>
+
+      <h3>읽기 편하게</h3>
+      <ul>
+        <li>위쪽 <b>A−</b>·<b>A+</b>로 글자 크기를 바꿉니다. 이 서고에서 정한 크기는 다음에 열 때도 기억됩니다.</li>
+        <li><b>◐ 다크</b>를 누르면 밤에 읽기 편한 어두운 바탕으로 바뀝니다.</li>
+        <li>표가 화면보다 넓으면 표 안에서 옆으로 밀어 볼 수 있습니다.</li>
+      </ul>
+
+      <h3>대문으로 돌아가기</h3>
+      <ul>
+        <li>첫 화면 위쪽의 <b>← 구약역사서고 대문</b>을 누르면 열네 자리 목록으로 돌아갑니다.</li>
+        <li>이 서고는 단독 주소로도 열립니다. 주소를 받은 분은 이 서고에서 시작하셔도 됩니다.</li>
+      </ul>
+
+      <h3>휴대폰에서</h3>
+      <ul>
+        <li>위쪽 <b>📱 홈 화면 바로가기 안내</b>를 누르면 크롬·삼성 인터넷·Safari에 바로가기를 만드는 순서가 나옵니다.</li>
+        <li>카카오톡에서 링크를 열었다면 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>를 먼저 누르십시오.</li>
+      </ul>
+
+      <h3>최신판으로 보기</h3>
+      <ul>
+        <li>PC에서 고친 내용이 보이지 않으면 <b>Ctrl+F5</b>로 새로고침합니다.</li>
+        <li>휴대폰은 브라우저의 새로고침을 누르거나, 다음 앱이면 맨 아래 <b>↻</b>를 누릅니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. 만든 이야기 ══════════ -->
+  <section class="sect" id="story">
+    <div class="sechead"><h2>만든 이야기</h2><span class="tag">만든이</span></div>
+    <div class="panel">
+      <div class="storyhead">
+        <div>
+          <p class="k">만든 이야기</p>
+          <h3>네 사람의 생애를 한 줄기 언약 위에 세우다</h3>
+        </div>
+        <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+          <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+          <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+          <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+          <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c56612@daum.net</span></div>
+        </div>
+      </div>
+
+      <div class="storybody">
+        <p>창세기 12장부터 50장까지를 설교하려면 인물의 생애가 먼저 손에 잡혀야 합니다. 아브라함이 언제 어디로 갔고, 이삭이 무엇을 다시 팠고, 야곱이 어디서 이름을 바꾸었고, 요셉이 몇 살에 팔려 몇 해 만에 총리가 되었는지 — 그 차례가 서면 본문이 스스로 말하기 시작합니다. 그래서 이 서고는 <b>네 사람의 생애</b>를 먼저 연표로 세우고, 그 위에 언약의 신학을 얹었습니다.</p>
+        <p>족장사를 읽는 두 가지 위험이 있습니다. 하나는 위인전으로 읽는 것이고, 다른 하나는 도덕 교훈의 모음으로 읽는 것입니다. 아브라함도 속이고, 이삭도 속고, 야곱도 속이고, 요셉의 형들은 사람을 팝니다. 그 이야기에서 우리가 얻을 교훈을 세우다 보면 언약은 사라지고 사람의 성품만 남습니다. 이 서고는 그 반대로 갔습니다. <b>하나님이 무엇을 약속하시고 무엇을 이루셨는가</b>를 첫 자리에 두고, 사람의 실수는 그 언약이 얼마나 신실한지를 드러내는 배경으로 읽었습니다.</p>
+        <p>그래서 첫머리에 <b>‘여는 관문’</b>을 두었습니다. 창세기 3장 15절의 첫 약속에서 출발하여 창 12장의 부르심, 창 15장의 횃불 언약, 창 17장의 할례, 창 22장의 대속, 창 28장과 49장의 이어짐을 지나, 다윗 언약과 새 언약에 이르는 한 줄기를 도해와 표로 펼쳤습니다. 이 도해 하나만 보아도 이 서고가 어디서 시작해 어디로 가는지가 잡히도록 하였습니다.</p>
+        <p>아브라함은 네 마당으로 나누었습니다 — 부르심의 언약, 횃불 언약, 할례 언약, 모리아의 대속. 각 마당마다 본문을 개역개정으로 그대로 인용하고, 그 자리에 담긴 일과 신약의 성취를 함께 적었습니다. 이삭은 언약을 <b>이어받은 자</b>로, 야곱은 <b>씨름하여 이름을 얻은 자</b>로, 요셉은 <b>고난을 지나 섭리를 고백한 자</b>로 세웠습니다. 열두 아들의 표에는 어머니와 이름에 담긴 말과 창세기 49장의 축복을 한 줄에 모아, 창세기 49장을 펼칠 때 바로 옆에 두고 볼 수 있게 하였습니다.</p>
+        <p>원어는 여섯 마디만 골랐습니다. 베리트(언약), 제라(씨), 엘 샤다이(전능한 하나님), 여호와 이레, 벧엘, 실로입니다. 어원을 가지고 설교를 세우는 일은 조심해야 하므로, 본문이 스스로 밝힌 뜻을 먼저 적고 학자들 사이에 견해가 갈리는 곳은 그렇다고 밝혔습니다. 성경 인용은 모두 개역개정을 따랐고, 창세기 12~50장의 모든 절이 구절 팝업으로 열리도록 공통 팝업 자료를 넓혔습니다.</p>
+        <p>족장들의 생애는 우리의 생애와 닮았습니다. 기다리지 못해 앞질러 가고, 붙들고 싶어 속이고, 두려워 숨고, 억울하게 갇힙니다. 그러나 그 모든 자리에서 하나님이 먼저 찾아오시고, 먼저 말씀하시고, 자기 이름으로 맹세하셨습니다. 이 서고를 펼치실 때 그 신실하심이 설교의 바탕이 되기를 바랍니다.</p>
+        <blockquote class="verse">하나님의 약속은 얼마든지 그리스도 안에서 예가 되니 그런즉 그로 말미암아 우리가 아멘 하여 하나님께 영광을 돌리게 되느니라<cite>고후 1:20</cite></blockquote>
+        <p>약속하신 분이 신실하시다면, 오늘 우리가 붙드는 언약도 헛되지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="jh-foot" aria-label="만든이 안내">
+    <div class="wrap" style="padding:0">
+      <div class="fbrand">족장 언약실록(族長約言實錄)<span>PATRIARCHS AND THE COVENANT</span></div>
+      <div class="fmeta">
+        <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+        <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net<br>
+        <a href="./구약역사서고.html" style="color:#F3D68C;font-weight:800;text-decoration:underline">← 구약역사서고(書庫) 대문으로</a>
+      </div>
+      <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. 족장 시대의 절대 연대와 원어 어원 가운데 확정되지 않은 것은 본문 안에서 그 사실을 밝혔습니다.</p>
+    </div>
+  </footer>
+</div>
+</main>
+</div><!-- /layout -->
+
+<nav class="gopair left" id="goSide" aria-label="목차 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="목차 맨 위로" title="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="목차 맨 아래로" title="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<nav class="gopair" id="goMain" aria-label="본문 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="본문 맨 위로" title="본문 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="본문 맨 아래로" title="본문 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<!-- 홈 화면 바로가기 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+/* 족장 언약실록 — 화면 도구 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* ── 글자 크기 · 밝게/어둡게 ───────────────────────────── */
+  var FS_KEY = 'patriarchs_fs', TH_KEY = 'patriarchs_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* ── 목차 서랍 ─────────────────────────────────────────── */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* ── 이동 ─────────────────────────────────────────────── */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ── ↑·↓ 캡슐 ─────────────────────────────────────────── */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* ── 상단 UP · ◀ 전 / 후 ▶ ─────────────────────────────── */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* ── 지금 읽는 자리 표시 ───────────────────────────────── */
+  var targets = $$('main section[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 홈 화면 바로가기 안내 ─────────────────────────────── */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc = hpModal.querySelector('.hpguide-scroll');
+    if (sc) sc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+    hpModal.addEventListener('click', function (e) {
+      if (window.innerWidth > 1024) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('button,a,input,select,textarea,label')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+</script>
+<script src="./js/krv-pop.js?v=20261205a" defer></script>
+<script src="./js/mokhoe-board.js?v=20261205a" defer></script>
+</body>
+</html>
