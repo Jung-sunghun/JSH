@@ -101,6 +101,7 @@
     '공유/포로귀환재건실록.html': ['exile-return', '구약역사 · 포로·귀환 재건실록'],
     '공유/섭리와열방실록.html': ['providence-nations', '구약역사 · 섭리와 열방실록'],
     '공유/신구약중간사.html': ['intertestamental', '구약역사 · 신·구약 중간사'],
+    '공유/신구약족보도해.html': ['genealogy-diagram', '구약역사 · 신구약 족보도해'],
     'JAEGUN/index.html': ['jae', '재건총회 자료실'],
     'JAEGUN/재건총회헌법1.html': ['jae-law1', '재건총회 헌법 1 (웨민 제외)'],
     'JAEGUN/재건총회헌법2.html': ['jae-law2', '재건총회 헌법 2 (웨민 포함)']

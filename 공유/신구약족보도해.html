@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>신구약 족보도해(新舊約 族譜圖解) · Genealogy from Adam to Christ</title>
+<meta name="description" content="아담에서 노아와 셈을 지나 아브라함·이삭·야곱·유다, 다윗의 왕가와 바벨론 포로를 건너 예수 그리스도에 이르는 신·구약 족보의 도해 — 창세기 5장·11장의 열 사람과 수명, 룻기 4장의 열 이름, 마태복음 1장과 누가복음 3장의 1:1 정밀 대조, 족보에 이름을 남긴 네 여인, 그리고 그리스도 안의 영적 족보. 구약역사서고 16번. 정성헌 목사, 대구선교교회.">
+<style>
+
+
+
+
+:root{
+  --fs:17px;
+  --bg:#faf4e4; --bg2:#efe6cf; --card:#fffcf2; --ink:#2b1b12; --muted:#6c5947;
+  --line:#dccdb0; --line2:#e8dbc0;
+  /* 주색 에이지드 마호가니 · 보조 로즈우드 · 강조 올리브 세이지 · 앤티크 골드 · 바탕 양피지 크림 */
+  --olive:#6f2b2b; --olive-d:#3e1516; --olive-l:#f7e6e0; --olive-2:#a0564a;
+  --crimson:#6f2b2b; --crimson-d:#3e1516; --crimson-l:#f7e6e0;
+  --gold:#a87e2c; --gold-d:#7a5a1b; --gold-l:#faf0d4;
+  --stone:#6c5947; --stone-l:#e8dbc0;
+  --brick:#5c6b45; --brick-d:#3e4a2c; --brick-l:#edf0df;
+  --shadow:0 8px 24px rgba(43,27,18,.10);
+  --shadow-big:0 18px 44px rgba(26,12,10,.22);
+}
+html[data-theme="dark"]{
+  --bg:#120d0a; --bg2:#1a1410; --card:#201812; --ink:#f2e9d9; --muted:#c1af99;
+  --line:#392c21; --line2:#2c2118;
+  --olive:#d9a08d; --olive-d:#ecc0ae; --olive-l:#3e1516; --olive-2:#b9806c;
+  --crimson:#b9c68f; --crimson-d:#cfdca8; --crimson-l:#262a1b;
+  --gold:#e0c283; --gold-d:#eed6a6; --gold-l:#332718;
+  --stone:#cdbba4; --stone-l:#2c2118;
+  --brick:#b9c68f; --brick-d:#cfdca8; --brick-l:#262a1b;
+  --shadow:0 8px 24px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.58);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--olive-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.ic{font-style:normal}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--olive-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 286px;width:286px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 190px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#3e1516 0%,#6f2b2b 55%,#a0564a 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.68em;letter-spacing:.1em;color:#e8d3a6;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#e4d8c8}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--olive);color:var(--olive)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--crimson-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--olive-l);color:var(--olive-d)}
+.tocgroup a.on{background:var(--olive-l);color:var(--olive-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.6em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--olive-d)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 136px 8px 12px;background:rgba(250,244,228,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(18,13,10,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--olive);color:var(--olive)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--olive-l);color:var(--olive-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#241a0c!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#fffbf0!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:44px 0 38px;
+  background:radial-gradient(125% 145% at 8% 0%,#a0564a 0%,#4a1d1c 46%,#1a0c0a 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(228,205,152,.30),rgba(228,205,152,0) 68%)}
+.hero::before{content:"";position:absolute;left:-40px;bottom:-120px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(160,86,74,.24),rgba(111,43,43,0) 70%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .crumb{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-size:.78em;font-weight:800;
+  color:#e8d3a6;background:rgba(255,255,255,.1);border:1px solid rgba(232,211,166,.45);border-radius:999px;padding:3px 12px}
+.hero .crumb:hover{background:rgba(255,255,255,.2);color:#fff8ea}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.2em;font-weight:800;color:#e8d3a6}
+.hero h1{margin-top:10px;font-size:2.12em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.58em;font-weight:700;letter-spacing:0;color:#f0e2c2;margin-left:4px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#e8dfce}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#f6f0e2}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.18em;line-height:1.2;font-weight:800;color:#f0ddb4;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#f0e7dc;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--olive)}
+.axis:nth-child(2){border-top-color:var(--crimson)}
+.axis:nth-child(3){border-top-color:var(--gold)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--crimson-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--olive);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--crimson-d);background:var(--crimson-l);
+  border:1px solid #d6c2b0;border-radius:999px;padding:3px 11px}
+html[data-theme="dark"] .sechead .tag{border-color:#4e201e}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel p+p{margin-top:10px}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+
+/* ── 여는 관문 ──────────────────────────────────────────── */
+.lampbox{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#f6f0e4;background:linear-gradient(152deg,#140908 0%,#4a1d1c 46%,#8a3a30 100%);
+  border:1px solid #a87e2c;box-shadow:var(--shadow-big)}
+.lampbox::before{content:"";position:absolute;right:-80px;top:-90px;width:270px;height:270px;border-radius:50%;
+  background:radial-gradient(circle,rgba(228,205,152,.32),rgba(228,205,152,0) 68%)}
+.lampbox::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#a87e2c,#f3e3c0,#a87e2c)}
+.lampbox>*{position:relative;z-index:2}
+.lampbox .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#f0ddb4;
+  border:1px solid rgba(230,208,168,.5);border-radius:999px;padding:2px 12px}
+.lampbox h2{margin-top:12px;font-size:1.4em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#fcf4e6}
+.lampbox p{margin-top:11px;font-size:.92em;line-height:1.92;color:#efe8dc}
+.lampbox p b{color:#f6e7c2}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(230,208,168,.26);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(230,208,168,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#f6e7c2}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#e9e2d6}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(20,9,7,.40);border:1px solid rgba(230,208,168,.22);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#fffcf2}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#f0ddb4}
+.lampbox .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(230,208,168,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#f6e7c2}
+.lampbox .krv-l{color:#f0ddb4;border-bottom-color:rgba(240,221,180,.55);white-space:nowrap}
+.lampbox .krv-l:hover{color:#f9edd6;background:rgba(230,208,168,.16)}
+
+/* 등불의 사슬 */
+.lampchain{margin-top:18px;padding:18px 16px 16px;border:1px solid rgba(230,208,168,.26);border-radius:16px;
+  background:rgba(20,9,7,.36)}
+.lampgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px}
+.lpnode{position:relative;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(230,208,168,.18)}
+.lpnode .cy{display:inline-block;font-size:.68em;font-weight:800;letter-spacing:.03em;color:#241a0c;
+  background:linear-gradient(160deg,#f0ddba,#c9a868);border-radius:999px;padding:1px 8px}
+.lpnode .ct{margin-top:6px;font-size:.84em;font-weight:800;color:#f9eeda;line-height:1.45}
+.lpnode .cd{margin-top:4px;font-size:.74em;line-height:1.6;color:#e3dbcf}
+.lpnode:last-child{background:rgba(160,86,74,.18);border-color:rgba(217,160,141,.46)}
+.lpnode:last-child .cy{background:linear-gradient(160deg,#f0ddba,#bf9c55);color:#241a0c}
+
+/* ── 사건 카드 ───────────────────────────────────────────── */
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.evcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#6f2b2b);
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px}
+.evhead{display:flex;align-items:flex-start;gap:9px}
+.evno{flex:none;font-size:.72em;font-weight:900;letter-spacing:.03em;color:#fff;background:var(--c,#6f2b2b);
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.evhead h3{font-size:1.02em;font-weight:800;letter-spacing:-.02em;color:var(--c,#6f2b2b);line-height:1.4}
+.evhead .refs{margin-left:auto;flex:none;font-size:.74em;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.evbody{margin-top:9px;font-size:.88em;line-height:1.8}
+.evbody p+p{margin-top:8px}
+.evrow{display:grid;grid-template-columns:5.2em 1fr;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.evrow dt{font-size:.78em;font-weight:800;color:var(--c,#6f2b2b);letter-spacing:.02em;padding-top:.18em}
+.evrow dd{font-size:.86em;line-height:1.78}
+.qbox{margin-top:9px;padding:10px 13px;border-left:3px solid var(--c,#6f2b2b);
+  background:var(--bg);border-radius:0 9px 9px 0;font-size:.85em;line-height:1.82}
+.panel>.qbox,.evbody>.qbox{margin-top:11px}
+.qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--c,#6f2b2b)}
+.qbox .qb-k{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--c,#6f2b2b);margin-bottom:5px}
+.kindbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.kindbar span{font-size:.79em;font-weight:800;border-radius:999px;padding:4px 12px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted)}
+.kindbar span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+/* ── 도표 ───────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;
+  background:var(--card);margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:640px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  position:sticky;top:0;z-index:1}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--c,#6f2b2b);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--olive)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td.zone{white-space:nowrap;font-size:.9em;font-weight:800}
+table.gt td.good{color:var(--olive-2);font-weight:800}
+table.gt td.bad{color:var(--brick);font-weight:800}
+.stage-sep td{background:var(--bg2)!important;font-weight:800;font-size:.92em;color:var(--ink)}
+.dark-table{min-width:760px}
+
+/* 흐름 */
+.flow{position:relative;margin-top:10px;padding-left:22px}
+.flow::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.flow .step{position:relative;padding:0 0 18px}
+.flow .step::before{content:"";position:absolute;left:-21px;top:7px;width:13px;height:13px;border-radius:50%;
+  background:var(--card);border:3px solid var(--gold)}
+.flow .step.good::before{border-color:var(--olive-2)}
+.flow .step.bad::before{border-color:var(--brick)}
+.flow .step h4{font-size:.95em;font-weight:800;color:var(--olive-d);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.flow .step .when{font-size:.76em;font-weight:800;color:var(--crimson-d);background:var(--crimson-l);
+  border-radius:6px;padding:1px 7px}
+.flow .step p{margin-top:4px;font-size:.87em;line-height:1.78}
+.flow .step .refs{margin-top:3px;font-size:.79em;color:var(--muted)}
+
+/* 구속사 카드 */
+.rdgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.rd{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+  border-top:4px solid var(--c,#a87e2c)}
+.rd h4{font-size:.94em;font-weight:800;color:var(--c,#a87e2c);display:flex;gap:7px;align-items:center}
+.rd .pair{display:flex;gap:8px;align-items:center;margin-top:7px;font-size:.8em;font-weight:800;color:var(--muted);flex-wrap:wrap}
+.rd .pair span{background:var(--bg);border:1px solid var(--line2);border-radius:7px;padding:2px 8px}
+.rd .pair span.old{background:var(--brick-l);border-color:#dfd6c6}
+.rd .pair span.new{background:var(--olive-l);border-color:#d5c5b4}
+.rd .pair i{font-style:normal;color:var(--gold-d);font-weight:900}
+.rd p{margin-top:7px;font-size:.85em;line-height:1.78}
+
+/* 개혁 물결 카드 */
+.cov4{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:16px}
+.cvcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--olive));
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px}
+.cvcard .ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cvcard .cn{font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--olive));border-radius:7px;padding:2px 8px}
+.cvcard h3{font-size:1.02em;font-weight:800;color:var(--c,var(--olive));letter-spacing:-.02em}
+.cvcard .cr{margin-left:auto;font-size:.76em;font-weight:800;color:var(--muted)}
+.cvcard p{margin-top:8px;font-size:.87em;line-height:1.8}
+.cvcard .sign{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:.8em;line-height:1.7;color:var(--muted)}
+.cvcard .sign b{color:var(--c,var(--olive))}
+
+/* 숫자 띠 */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.numcell{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--bg)}
+.numcell b{display:block;font-size:1.16em;font-weight:900;color:var(--crimson-d);letter-spacing:-.02em;line-height:1.25}
+.numcell span{display:block;margin-top:3px;font-size:.76em;font-weight:700;color:var(--muted);line-height:1.55}
+
+/* 곡선 */
+.curvewrap{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 12px 6px;overflow-x:auto}
+.curvewrap svg{display:block;width:100%;height:auto;min-width:660px}
+.curvesvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.curvesvg .grid{stroke:var(--line);stroke-width:1}
+.curvesvg .ax{stroke:var(--stone);stroke-width:1.2}
+.curvesvg .yt{font-size:11px;fill:var(--muted);font-weight:700}
+.curvesvg .xt{font-size:11px;fill:var(--muted);font-weight:700}
+.curvesvg .band{fill:var(--gold-l);opacity:.55}
+.curvesvg .pline{fill:none;stroke:var(--crimson);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.curvesvg .mk{stroke:var(--card);stroke-width:2}
+.curvesvg .mk.good{fill:var(--gold)}
+.curvesvg .mk.bad{fill:var(--brick)}
+.curvesvg .mk.mid{fill:var(--slate)}
+.curvesvg .kn{font-size:12px;font-weight:800;fill:var(--ink)}
+.curvesvg .kn.good{fill:var(--gold-d)}
+.curvesvg .kn.bad{fill:var(--brick)}
+.curvesvg .evt{font-size:10.5px;font-weight:800;fill:var(--crimson-d)}
+.curvesvg .evline{stroke:var(--crimson-d);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+.curvesvg .lg{font-size:11px;font-weight:800}
+
+/* 원어 카드 */
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:16px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;box-shadow:var(--shadow)}
+.wcard .wh{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.wcard .heb{font-size:1.55em;font-weight:700;color:var(--crimson-d);line-height:1.3;direction:rtl;unicode-bidi:embed}
+.wcard .tr{font-size:.84em;font-weight:800;color:var(--olive)}
+.wcard .mean{font-size:.8em;font-weight:800;color:var(--muted)}
+.wcard p{margin-top:8px;font-size:.86em;line-height:1.8}
+.wcard .wref{margin-top:8px;font-size:.78em;font-weight:800;color:var(--crimson-d)}
+.wcard .cav{display:inline-block;margin-top:7px;font-size:.72em;font-weight:800;color:var(--gold-d);
+  background:var(--gold-l);border:1px solid #e4d2aa;border-radius:999px;padding:1px 8px}
+
+/* 두 갈래 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.duo .dc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.duo .dc h4{font-size:.86em;font-weight:800;color:var(--crimson-d)}
+.duo .dc p{margin-top:5px;font-size:.84em;line-height:1.78}
+
+/* 성취의 사슬 */
+.chain5{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:0;align-items:stretch;margin-top:12px}
+.chain5 .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chain5 .box h4{font-size:.82em;font-weight:800;color:var(--crimson-d);margin-bottom:4px}
+.chain5 .box p{font-size:.82em;line-height:1.72}
+.chain5 .ar{display:flex;align-items:center;justify-content:center;color:var(--gold-d);font-weight:900}
+
+/* 만든 이야기 · 사용안내 */
+.storyhead{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.storyhead>div:first-child{flex:1 1 320px;min-width:0}
+.storyhead .k{font-size:.72em;letter-spacing:.14em;font-weight:800;color:var(--crimson-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:250px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:3em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-l);
+  border-radius:0 10px 10px 0;font-size:.92em;line-height:1.82}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #e4d2aa;border-radius:14px;padding:16px 18px}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.8}
+.guide h3{font-size:1em;font-weight:800;margin-top:20px;color:var(--olive-d)}
+.guide h3:first-of-type{margin-top:4px}
+.guide p,.guide li{font-size:.9em;line-height:1.82}
+.guide ul{margin-top:6px}
+.guide li{position:relative;padding-left:15px;margin-top:4px}
+.guide li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* 꼬리 */
+.jh-foot{margin-top:48px;background:#3e1516;color:#eae4d4;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#0f0806}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.7em;letter-spacing:.1em;color:#e8d3a6;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#d4c3b2}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#bba891;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #ddcba4;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(122,90,27,.26);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #ddcba4}
+.gopair .gobtn:hover{background:#f1e5c6}
+html[data-theme="dark"] .gopair{background:#241a0c;border-color:#3a2c1e}
+html[data-theme="dark"] .gopair .gobtn{color:#f0ddba}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(10,4,3,.64)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--olive);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--crimson-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--olive-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--olive);background:var(--olive);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:120px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(10,4,3,.30);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(10,4,3,.52);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .evgrid,.rdgrid,.cov4,.wgrid,.duo{grid-template-columns:1fr}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+  .chain5{grid-template-columns:1fr;gap:8px}
+  .chain5 .ar{transform:rotate(90deg)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hero{padding:32px 0 28px}
+  .hero h1{font-size:1.6em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:7px}
+  .stat b{font-size:1.05em}
+  .panel{padding:16px 14px}
+  .evcard{padding:14px 14px 15px}
+  .evhead{flex-wrap:wrap}
+  .evhead .refs{margin-left:0;width:100%;padding-top:0}
+  .evrow{grid-template-columns:1fr;gap:3px}
+  .evrow dt{padding-top:0}
+  .topbar{padding:7px 104px 7px 8px;gap:4px}
+  .topbar button{font-size:.76em;padding:.4em .58em}
+  .jh-nav{height:29px}
+  .jh-nav>button{font-size:.74em;padding:0 7px}
+  .makerbox{width:100%}
+  .lampbox{padding:20px 16px 18px;border-radius:16px}
+  .lampbox h2{font-size:1.2em}
+  .lampbox .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}
+  .numgrid{grid-template-columns:1fr 1fr}
+  .curvewrap svg{min-width:560px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  aside.side,.gopair,.drawer-veil,.curvesvg .dim{transition:none}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar{display:none!important}
+  main{padding:0}
+  .curvewrap{overflow:visible}
+}
+
+/* ══════════ 10 북이스라엘 왕조실록 — 이 서고에만 쓰는 부품 ══════════ */
+:root{--good:#3e6b54;--bad:#5c6b45;--mid:#a87e2c;--plum:#6f2b2b;--plum-d:#3e1516}
+html[data-theme="dark"]{--good:#a9cbae;--bad:#b9c68f;--mid:#e0c283;--plum:#d9a08d;--plum-d:#ecc0ae}
+
+/* 필터 */
+.filterbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.frow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.frow+.frow{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.frow .fl-k{font-size:.76em;font-weight:800;color:var(--muted);flex:0 0 auto;min-width:5.2em}
+.fbtn{font-size:.82em;font-weight:800;padding:.42em .82em;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.fbtn:hover{border-color:var(--plum);color:var(--plum)}
+.fbtn.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.fbtn .n{font-size:.88em;opacity:.78;margin-left:4px;font-weight:700}
+.fstat{margin-top:10px;font-size:.82em;font-weight:800;color:var(--plum)}
+.fstat b{font-size:1.05em}
+.freset{margin-left:auto;font-size:.78em;font-weight:800;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
+.freset:hover{color:var(--bad)}
+section.eragone{display:none}
+
+/* 일람표 */
+table.kt{min-width:900px}
+table.kt td.nm b{display:block;font-size:1em}
+table.kt td.nm span{display:block;font-size:.86em;font-weight:700;color:var(--muted)}
+table.kt td.age,table.kt td.yr{white-space:nowrap;text-align:center}
+table.kt td.bc{white-space:nowrap;font-size:.92em;color:var(--muted);text-align:center}
+table.kt tr.hide{display:none}
+.pill{display:inline-block;font-size:.86em;font-weight:800;border-radius:999px;padding:1px 9px;border:1px solid}
+.pill.good{color:var(--good);border-color:var(--good);background:rgba(62,107,84,.09)}
+.pill.bad{color:var(--bad);border-color:var(--bad);background:rgba(92,107,69,.09)}
+.pill.mid{color:var(--mid);border-color:var(--mid);background:rgba(168,126,44,.14)}
+
+/* 시대 띠 (격자 안 머리줄) */
+.erarow{grid-column:1/-1;display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px;
+  padding-bottom:7px;border-bottom:2px solid var(--line);scroll-margin-top:64px}
+.rgrid>.erarow:first-child{margin-top:4px}
+.erarow h3{font-size:1.04em;font-weight:800;letter-spacing:-.02em;color:var(--plum);display:flex;align-items:center;gap:8px}
+.erarow h3::before{content:"";width:5px;height:19px;border-radius:3px;background:var(--gold)}
+.erarow .era-tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #e0d0ac;border-radius:999px;padding:2px 10px}
+html[data-theme="dark"] .erarow .era-tag{border-color:#3a2c1e}
+.erarow p{flex:1 1 100%;font-size:.85em;line-height:1.7;color:var(--muted)}
+
+/* 왕 카드 */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.rcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--plum));
+  border-radius:15px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px;
+  display:flex;flex-direction:column}
+.rcard.hide{display:none}
+.rhead{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.rno{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--plum));
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.rhead h3{font-size:1.06em;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--c,var(--plum))}
+.rhead .ren{margin-left:auto;font-size:.72em;font-weight:800;color:var(--muted);letter-spacing:.02em;padding-top:4px}
+.rtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.rtag{font-size:.71em;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid var(--line);
+  background:var(--bg);color:var(--muted)}
+.rtag.good{color:#fff;background:var(--good);border-color:var(--good)}
+.rtag.bad{color:#fff;background:var(--bad);border-color:var(--bad)}
+.rtag.mid{color:#33260e;background:var(--mid);border-color:var(--mid)}
+html[data-theme="dark"] .rtag.mid{color:#241a0c}
+.rtag.era{color:var(--plum);border-color:var(--plum);background:var(--olive-l)}
+dl.rdl{margin-top:10px}
+dl.rdl>div{display:grid;grid-template-columns:5em 1fr;gap:9px;padding:6px 0;border-top:1px dashed var(--line)}
+dl.rdl>div:first-child{border-top:0;padding-top:2px}
+dl.rdl dt{font-size:.77em;font-weight:800;color:var(--c,var(--plum));padding-top:.18em;letter-spacing:-.01em}
+dl.rdl dd{font-size:.855em;line-height:1.78}
+html[data-theme="dark"] .rcard .rhead h3,
+html[data-theme="dark"] dl.rdl dt,
+html[data-theme="dark"] .lesson b{color:var(--ink);color:color-mix(in srgb, var(--c,var(--plum)) 42%, #ffffff)}
+.rcard .qbox{margin-top:9px;padding:9px 12px;font-size:.84em}
+.lesson{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--olive-l);font-size:.84em;line-height:1.76}
+.lesson b{color:var(--olive-d);display:block;font-size:.9em;letter-spacing:.04em;margin-bottom:2px}
+
+/* 계보 띠 */
+.chainbox{margin-top:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);
+  padding:14px 16px;box-shadow:var(--shadow)}
+.chainstrip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.84em;line-height:1.5}
+.chainstrip .node{padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);
+  font-weight:800;white-space:nowrap}
+.chainstrip .node.good{border-color:var(--good);color:var(--good)}
+.chainstrip .node.bad{border-color:var(--bad);color:var(--bad)}
+.chainstrip .node.mid{border-color:var(--mid);color:var(--gold-d);background:var(--gold-l)}
+.chainstrip .node.root{border-color:var(--plum);color:var(--plum);background:var(--olive-l)}
+.chainstrip .ar{color:var(--gold-d);font-weight:900}
+.chainstrip .brk{color:var(--bad);font-weight:900;font-size:.9em}
+.chainnote{margin-top:10px;font-size:.82em;line-height:1.75;color:var(--muted)}
+.chainnote b{color:var(--ink)}
+
+/* 비교표 */
+table.cmp{min-width:820px}
+table.cmp td.rk{white-space:nowrap;font-weight:800}
+table.cmp td .sub{display:block;font-size:.86em;font-weight:700;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:.8em;font-weight:800;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+@media (max-width:1024px){
+  .rgrid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  dl.rdl>div{grid-template-columns:1fr;gap:2px}
+  dl.rdl dt{padding-top:0}
+  .frow .fl-k{flex:1 1 100%;min-width:0}
+}
+
+/* 왕조 블록 — 아홉 왕조 계보 띠 */
+.dynblock{margin-top:14px;border:1px solid var(--line);border-left:6px solid var(--c,var(--plum));
+  border-radius:15px;background:var(--card);padding:14px 16px;box-shadow:var(--shadow)}
+.dynhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dynno{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--plum));border-radius:7px;padding:2px 8px}
+.dynhead h3{font-size:1.02em;font-weight:800;color:var(--c,var(--plum));letter-spacing:-.02em}
+.dynhead .dynspan{margin-left:auto;font-size:.76em;font-weight:800;color:var(--muted)}
+.dynblock p.dynsay{margin-top:7px;font-size:.87em;line-height:1.8}
+.dynblock .chainstrip{margin-top:9px}
+.dynblock .chainnote{margin-top:9px}
+html[data-theme="dark"] .dynhead h3{color:var(--ink);color:color-mix(in srgb, var(--c,var(--plum)) 45%, #ffffff)}
+
+
+/* ══════════ 11 포로·귀환 재건실록 — 이 서고에만 쓰는 부품 ══════════ */
+:root{--good:#4a6b4e;--bad:#5c6b45;--mid:#a87e2c;--plum:#6f2b2b;--plum-d:#3e1516}
+html[data-theme="dark"]{--good:#b4c9a8;--bad:#b9c68f;--mid:#e0c283;--plum:#d9a08d;--plum-d:#ecc0ae}
+.evcard dl.evrow:first-of-type{margin-top:9px}
+.evrow dt{color:var(--c,#6f2b2b)}
+table.gt td.zone{white-space:nowrap;font-size:.9em}
+.pill{display:inline-block;font-size:.82em;font-weight:800;border-radius:999px;padding:1px 9px;border:1px solid}
+.pill.good{color:var(--good);border-color:var(--good);background:rgba(74,107,62,.10)}
+.pill.mid{color:var(--mid);border-color:var(--mid);background:rgba(168,126,44,.14)}
+.filterbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.frow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fbtn{font-size:.82em;font-weight:800;padding:.42em .82em;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.fbtn:hover{border-color:var(--plum);color:var(--plum)}
+.fbtn.on{background:var(--plum);border-color:var(--plum);color:#fff}
+html[data-theme="dark"] .fbtn.on{color:#120d0a}
+.fbtn .n{font-size:.88em;opacity:.78;margin-left:4px;font-weight:700}
+.fstat{margin-top:10px;font-size:.82em;font-weight:800;color:var(--plum)}
+.fstat b{font-size:1.05em}
+.freset{margin-left:auto;font-size:.78em;font-weight:800;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
+.freset:hover{color:var(--bad)}
+.rcard.hide{display:none}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.rcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--plum));
+  border-radius:15px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px;display:flex;flex-direction:column}
+.rhead{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.rno{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--plum));border-radius:7px;padding:3px 7px;margin-top:2px}
+.rhead h3{font-size:1.06em;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--c,var(--plum))}
+.rhead .ren{margin-left:auto;font-size:.72em;font-weight:800;color:var(--muted);letter-spacing:.02em;padding-top:4px}
+.rtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.rtag{font-size:.71em;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+.rtag.era{color:var(--plum);border-color:var(--plum);background:var(--olive-l)}
+dl.rdl{margin-top:10px}
+dl.rdl>div{display:grid;grid-template-columns:4.4em 1fr;gap:9px;padding:6px 0;border-top:1px dashed var(--line)}
+dl.rdl>div:first-child{border-top:0;padding-top:2px}
+dl.rdl dt{font-size:.77em;font-weight:800;color:var(--c,var(--plum));padding-top:.18em;letter-spacing:-.01em}
+dl.rdl dd{font-size:.855em;line-height:1.78}
+html[data-theme="dark"] .rcard .rhead h3,html[data-theme="dark"] dl.rdl dt{color:color-mix(in srgb, var(--c,var(--plum)) 45%, #ffffff)}
+.lesson{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--olive-l);font-size:.84em;line-height:1.76}
+.lesson b{color:var(--olive-d);display:block;font-size:.9em;letter-spacing:.04em;margin-bottom:2px}
+.chainbox{margin-top:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);padding:14px 16px;box-shadow:var(--shadow)}
+.chainstrip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.84em;line-height:1.5}
+.chainstrip .node{padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;white-space:nowrap}
+.chainstrip .node.good{border-color:var(--good);color:var(--good)}
+.chainstrip .node.bad{border-color:var(--bad);color:var(--bad)}
+.chainstrip .node.mid{border-color:var(--mid);color:var(--gold-d);background:var(--gold-l)}
+.chainstrip .node.root{border-color:var(--plum);color:var(--plum);background:var(--olive-l)}
+.chainstrip .ar{color:var(--gold-d);font-weight:900}
+.chainnote{margin-top:10px;font-size:.82em;line-height:1.75;color:var(--muted)}
+.chainnote b{color:var(--ink)}
+@media (max-width:1024px){
+  .evgrid,.rgrid,.cov4,.wgrid,.duo{grid-template-columns:1fr}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+}
+
+
+/* ══════════ 14 섭리와 열방실록 — 이 서고에만 쓰는 부품 ══════════ */
+.partband{margin:34px 0 4px;padding:20px 24px;border-radius:16px;
+  background:radial-gradient(120% 150% at 10% 0%,#8a3a30 0%,#4a1d1c 46%,#1a0c0a 100%);
+  color:#faf0d4;border-bottom:4px solid var(--gold);box-shadow:var(--shadow-big)}
+.partband .pk{font-size:.72em;letter-spacing:.18em;font-weight:900;color:#f0ddb4}
+.partband h2{margin-top:5px;font-size:1.32em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.partband p{margin-top:7px;font-size:.88em;line-height:1.78;color:#f2e9d9}
+.gridcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.gridcmp .cmp{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--olive);
+  border-radius:12px;padding:13px 15px;box-shadow:var(--shadow)}
+.gridcmp .cmp .cmphead{font-size:.86em;font-weight:900;color:var(--olive-d);letter-spacing:.02em}
+.gridcmp .cmp ul{margin-top:6px}
+.gridcmp .cmp li{position:relative;padding-left:13px;font-size:.845em;line-height:1.8}
+.gridcmp .cmp li+li{margin-top:4px}
+.gridcmp .cmp li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--gold)}
+html[data-theme="dark"] .gridcmp .cmp{border-left-color:var(--olive)}
+html[data-theme="dark"] .gridcmp .cmp .cmphead{color:#ecc0ae}
+table.timeline td{vertical-align:top;font-size:.86em;line-height:1.7}
+table.timeline td.zone{font-weight:800;white-space:nowrap;color:var(--olive-d)}
+table.timeline thead th{font-size:.82em}
+@media (max-width:1024px){
+  .gridcmp{grid-template-columns:1fr}
+}
+
+
+/* ══════════ 15 신·구약 중간사 — 이 서고에만 쓰는 부품 ══════════ */
+.partband{margin:34px 0 4px;padding:20px 24px;border-radius:16px;
+  background:radial-gradient(120% 150% at 10% 0%,#8a3a30 0%,#4a1d1c 46%,#1a0c0a 100%);
+  color:#faf0d4;border-bottom:4px solid var(--gold);box-shadow:var(--shadow-big)}
+.partband .pk{font-size:.72em;letter-spacing:.18em;font-weight:900;color:#f0ddb4}
+.partband h2{margin-top:5px;font-size:1.32em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.partband p{margin-top:7px;font-size:.88em;line-height:1.78;color:#f2e9d9}
+.gridcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.gridcmp .cmp{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--olive);
+  border-radius:12px;padding:13px 15px;box-shadow:var(--shadow)}
+.gridcmp .cmp .cmphead{font-size:.86em;font-weight:900;color:var(--olive-d);letter-spacing:.02em}
+.gridcmp .cmp ul{margin-top:6px}
+.gridcmp .cmp li{position:relative;padding-left:13px;font-size:.845em;line-height:1.8}
+.gridcmp .cmp li+li{margin-top:4px}
+.gridcmp .cmp li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--gold)}
+html[data-theme="dark"] .gridcmp .cmp .cmphead{color:#ecc0ae}
+table.timeline td{vertical-align:top;font-size:.86em;line-height:1.7}
+table.timeline td.zone{font-weight:800;white-space:nowrap;color:var(--olive-d)}
+table.timeline thead th{font-size:.82em}
+/* 네 제국의 계단 — 시대 띠 */
+.eraband{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-top:16px}
+.eraband .eb{border:1px solid var(--line);border-top:5px solid var(--olive);border-radius:12px;
+  background:var(--card);padding:12px 13px;box-shadow:var(--shadow)}
+.eraband .eb .ey{font-size:.72em;font-weight:900;letter-spacing:.04em;color:var(--muted)}
+.eraband .eb b{display:block;margin-top:3px;font-size:.98em;font-weight:900;color:var(--olive-d);line-height:1.4}
+.eraband .eb p{margin-top:5px;font-size:.8em;line-height:1.7;color:var(--ink)}
+.eraband .eb.cy{border-top-color:var(--gold)}
+.eraband .eb.al{border-top-color:var(--brick)}
+.eraband .eb.mk{border-top-color:var(--stone)}
+.eraband .eb.rm{border-top-color:var(--olive-2)}
+@media (max-width:1024px){
+  .gridcmp{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .statrow{grid-template-columns:repeat(2,1fr)!important;gap:7px}
+  .stat b{font-size:1.04em}
+  .stat span{font-size:.68em;line-height:1.5}
+}
+
+
+
+/* ══════════ 16 신구약 족보도해 — 이 서고에만 쓰는 부품 ══════════ */
+.partband{margin:34px 0 4px;padding:20px 24px;border-radius:16px;
+  background:radial-gradient(120% 150% at 10% 0%,#8a3a30 0%,#4a1d1c 46%,#140908 100%);
+  color:#faf0d4;border-bottom:4px solid var(--gold);box-shadow:var(--shadow-big)}
+.partband .pk{font-size:.72em;letter-spacing:.18em;font-weight:900;color:#f0ddb4}
+.partband h2{margin-top:5px;font-size:1.32em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.partband p{margin-top:7px;font-size:.88em;line-height:1.78;color:#f2e9d9}
+/* 도해 상자 */
+.svgwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 12px 8px;margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  box-shadow:var(--shadow)}
+.svgwrap svg{display:block;width:100%;height:auto;min-width:700px}
+.svghint{display:none;margin-top:6px;font-size:.8em;font-weight:700;color:var(--muted)}
+/* 단계 카드 */
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stage{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--rose,var(--olive));
+  border-radius:13px;padding:13px 15px 14px;box-shadow:var(--shadow)}
+.stage .sn{display:flex;align-items:center;gap:8px}
+.stage .sn b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:50%;background:var(--rose,var(--olive));color:#fff;font-size:.78em;font-weight:900}
+.stage .sn span{font-size:.73em;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+.stage h3{margin-top:7px;font-size:1em;font-weight:900;letter-spacing:-.02em;color:var(--olive-d);line-height:1.4}
+.stage .sref{margin-top:4px;font-size:.78em;font-weight:800;color:var(--gold-d)}
+.stage p{margin-top:6px;font-size:.83em;line-height:1.75}
+.stage .snames{margin-top:7px;font-size:.79em;line-height:1.7;color:var(--muted)}
+/* 족보 표 — 숫자 열 */
+table.gen td{font-variant-numeric:tabular-nums}
+table.gen td.num{text-align:right;white-space:nowrap;font-weight:700;color:var(--ink)}
+table.gen td.sum{text-align:right;white-space:nowrap;font-weight:900;color:var(--olive)}
+table.gen tr.hl td{background:var(--gold-l)}
+table.gen tr.hl td.nm{color:var(--gold-d)}
+/* 두 줄기 대조 */
+.twof{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.twof .tw{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;box-shadow:var(--shadow)}
+.twof .tw.a{border-left:5px solid var(--olive)}
+.twof .tw.b{border-left:5px solid var(--brick)}
+.twof .tw h4{font-size:.92em;font-weight:900;color:var(--olive-d)}
+.twof .tw .twk{margin-top:2px;font-size:.76em;font-weight:800;color:var(--muted)}
+.twof .tw ul{margin-top:8px}
+.twof .tw li{position:relative;padding-left:13px;font-size:.845em;line-height:1.8}
+.twof .tw li+li{margin-top:4px}
+.twof .tw li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+html[data-theme="dark"] .twof .tw h4{color:#ecc0ae}
+.tnote{margin-top:8px;font-size:.82em;line-height:1.75;color:var(--muted)}
+.subsect{margin-top:26px}
+.subsect>h3{font-size:1.02em;font-weight:900;letter-spacing:-.02em;color:var(--olive-d);
+  padding-bottom:6px;border-bottom:2px solid var(--line);margin-bottom:2px}
+html[data-theme="dark"] .subsect>h3{color:#ecc0ae}
+@media (max-width:1024px){
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .twof{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .svgwrap svg{min-width:720px}
+  .svghint{display:block}
+}
+@media (max-width:560px){
+  .stages{grid-template-columns:1fr}
+  .statrow{grid-template-columns:repeat(2,1fr)!important;gap:7px}
+  .stat b{font-size:1.04em}
+  .stat span{font-size:.68em;line-height:1.5}
+}
+
+
+</style>
+</head>
+<body>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>신구약 족보도해</b>
+    <span>GENEALOGY · ADAM TO CHRIST</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">신구약 족보도해(新舊約 族譜圖解)</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a class="tj" href="#gate"><span class="no">🚪</span><span>여는 관문 — 이름이 아니라 약속의 강물</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>제1부 · 한 줄기로 흐르는 약속</h3>
+      <a href="#ov"><span class="no">1</span><span>한눈에 보는 구속사 족보 도해</span></a>
+      <a href="#adam"><span class="no">2</span><span>아담에서 노아까지 열 사람 — 창 5장</span></a>
+      <a href="#shem"><span class="no">3</span><span>셈에서 아브라함까지 열 사람 — 창 11장</span></a>
+      <a href="#fathers"><span class="no">4</span><span>아브라함에서 유다까지 — 좁혀진 길</span></a>
+      <a href="#david"><span class="no">5</span><span>다윗의 집 — 꺼지지 않은 등불</span></a>
+      <a href="#women"><span class="no">6</span><span>족보에 이름을 남긴 네 여인</span></a>
+      <a href="#exile"><span class="no">7</span><span>포로를 건너간 계보</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>제2부 · 두 개의 족보, 한 분 그리스도</h3>
+      <a href="#matthew"><span class="no">8</span><span>마태복음 1장 — 왕의 족보</span></a>
+      <a href="#luke"><span class="no">9</span><span>누가복음 3장 — 인자의 족보</span></a>
+      <a href="#compare"><span class="no">10</span><span>두 족보 1:1 정밀 대조</span></a>
+      <a href="#spirit"><span class="no">11</span><span>그리스도 안의 영적 족보</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>한자리에 놓고</h3>
+      <a href="#timeline"><span class="no">12</span><span>연대기적 족보 요약표</span></a>
+      <a href="#words"><span class="no">13</span><span>원어 여섯 마디</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">14</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">15</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+
+  <div class="sidefoot">신구약 족보도해(新舊約 族譜圖解)<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="crumb" href="./구약역사서고.html">← 구약역사서고(書庫) 대문으로</a>
+    <span class="kick">GENEALOGY · FROM ADAM TO CHRIST</span>
+    <h1>신구약 족보도해<span class="hanja">(新舊約 族譜圖解)</span></h1>
+    <p class="sub">사람의 이름만 적힌 줄 알았던 족보, 한 분 예수 그리스도를 향해 흐른 약속의 강물</p>
+    <p class="lede">성경의 첫 책은 다섯째 장에서 계보를 적습니다. “이것은 아담의 계보를 적은 책이니라”(창 5:1). 그리고 신약의 첫 책은 이렇게 시작합니다. “아브라함과 다윗의 자손 예수 그리스도의 계보라”(마 1:1). 창세기의 <b>열 사람</b>과 다시 <b>열 사람</b>, 룻기의 <b>열 이름</b>, 다윗의 왕가와 바벨론의 사슬, 그리고 마태의 <b>열네 대 세 구획</b>과 누가의 <b>거슬러 올라간 계보</b> — 이 모든 줄기가 한 분에게로 흐릅니다. 성경의 마지막 책도 같은 이름으로 그를 부릅니다. “나는 다윗의 뿌리요 자손이니”(계 22:16).</p>
+    <div class="statrow">
+      <div class="stat"><b>창 5 → 마 1</b><span>이 서고의 범위</span></div>
+      <div class="stat"><b>10 + 10</b><span>창 5장 · 11장의 열 사람</span></div>
+      <div class="stat"><b>14 × 3</b><span>마태의 세 구획</span></div>
+      <div class="stat"><b>2</b><span>마태 · 누가의 두 족보</span></div>
+      <div class="stat"><b>한 분</b><span>예수 그리스도</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ══════════ 여는 관문 ══════════ -->
+  <section class="sect" id="gate">
+    <div class="sechead"><h2>여는 관문 — 이름이 아니라 약속의 강물</h2><span class="tag">창 5:1 → 마 1:1 → 계 22:16 · 족보를 읽는 자리</span>
+      <p class="lead">성경은 계보로 시작하고, 그 계보는 한 분에게서 멈춥니다. 이 서고는 족보를 읽는 자리를 바꾸어 세웁니다 — 인명록이 아니라, 약속이 흘러온 강물로.</p>
+    </div>
+
+    <div class="lampbox">
+      <span class="kb-kick">여는 관문 · 사람의 이름만 적힌 줄 알았던 족보</span>
+      <h2>이 족보는 사람의 명단이 아니라,<br>한 분 예수 그리스도를 향해 흐른 약속의 강물입니다</h2>
+      <p>성경의 첫 책 다섯째 장은 이렇게 열립니다. “이것은 아담의 계보를 적은 책이니라” 그리고 신약의 첫 책 첫 문장은 이렇습니다. “아브라함과 다윗의 자손 예수 그리스도의 계보라” 성경이 계보로 시작해서 계보로 신약을 여는 것입니다. 그리고 성경의 마지막 책에서 그리스도는 자신을 이렇게 부르십니다. “나는 다윗의 뿌리요 자손이니” 첫 책의 계보와 마지막 책의 그 이름이 같은 분을 가리킵니다.</p>
+      <p>우리는 족보를 읽을 때 눈이 미끄러집니다. 이름이 낯설고, 되풀이되는 “낳고”가 길고, 숫자가 많기 때문입니다. 그러나 성경은 족보를 결코 곁가지로 두지 않았습니다. 창세기 5장과 11장, 노아의 아들들의 기록(창 10장), 이스마엘과 에서의 계보(창 25·36장), 출애굽한 지파의 명단(출 6장), 룻기의 마지막 다섯 절, 역대상 1~9장, 귀환한 이들의 명부(스 2·느 7장), 그리고 마태복음 1장과 누가복음 3장 — 성경은 이렇게 여러 번 계보를 적습니다. 그 까닭은 하나입니다. <b>계보는 언약이 끊기지 않았다는 하나님의 문서</b>이기 때문입니다.</p>
+      <p>그 약속은 에덴에서 시작되었습니다. 죄가 들어온 그 자리에서 하나님이 먼저 약속을 주셨습니다. “여자의 후손은 네 머리를 상하게 할 것이요” 그 후손은 여럿이 아니라 <b>한 사람</b>이었습니다. 사도 바울은 그 점을 이렇게 풀어 놓습니다. “여럿을 가리켜 그 자손들이라 하지 아니하시고 오직 한 사람을 가리켜 네 자손이라 하셨으니 곧 그리스도라” 그러므로 아담에게서 시작된 계보는 사람의 가계를 자랑하는 기록이 아니라, <b>그 한 사람이 오실 길을 표시해 둔 지도</b>입니다.</p>
+
+      <div class="kbverses">
+        <div class="kbv"><p>내가 너로 여자와 원수가 되게 하고 네 후손도 여자의 후손과 원수가 되게 하리니 여자의 후손은 네 머리를 상하게 할 것이요 너는 그의 발꿈치를 상하게 할 것이니라 하시고<cite>창 3:15 — 족보의 첫 약속</cite></p></div>
+        <div class="kbv"><p>이것은 아담의 계보를 적은 책이니라 하나님이 사람을 창조하실 때에 하나님의 모양대로 지으시되<cite>창 5:1 — 족보의 첫 문장</cite></p></div>
+        <div class="kbv"><p>아브라함과 다윗의 자손 예수 그리스도의 계보라<cite>마 1:1 — 신약의 첫 문장</cite></p></div>
+        <div class="kbv"><p>나 예수는 교회들을 위하여 내 사자를 보내어 이것들을 너희에게 증언하게 하였노라 나는 다윗의 뿌리요 자손이니 곧 광명한 새벽 별이라 하시더라<cite>계 22:16 — 성경의 마지막 이름</cite></p></div>
+      </div>
+
+      <p>그래서 같은 족보를 두 자리에서 읽을 수 있습니다. 한 자리는 이름과 숫자를 확인하는 자리이고, 다른 자리는 그 이름들 사이로 흐르는 약속을 보는 자리입니다. 이 서고는 두 번째 자리에 서되, 첫 번째 자리의 사실을 그대로 존중합니다. 이름은 본문에 적힌 대로 적고, 숫자는 본문이 준 숫자만 더하고, 해석이 갈리는 자리는 갈린다고 밝힙니다.</p>
+
+      <div style="margin-top:22px">
+        <p style="font-size:.92em;font-weight:800;color:#f6e7c2;margin-bottom:8px">족보를 읽는 두 자리 — 같은 이름들을 어디에 놓고 읽는가</p>
+        <div class="tblwrap" style="background:rgba(20,9,7,.40);border-color:rgba(230,208,168,.26);margin-top:0">
+          <table class="gt" style="min-width:760px;color:#f4f1ea">
+            <thead><tr><th style="background:rgba(255,255,255,.08);color:#f6e7c2">읽는 자리</th><th style="background:rgba(255,255,255,.08);color:#f6e7c2">인명록으로 읽으면</th><th style="background:rgba(255,255,255,.08);color:#f6e7c2">약속의 강물로 읽으면 (이 서고)</th></tr></thead>
+            <tbody>
+              <tr><td class="nm" style="color:#f6e7c2">시작</td><td style="color:#efe8dc">아담이라는 한 사람의 이름</td><td style="color:#efe8dc">‘여자의 후손’을 주신 약속의 출발</td></tr>
+              <tr><td class="nm" style="color:#f6e7c2">중심</td><td style="color:#efe8dc">누가 누구를 낳았는가</td><td style="color:#efe8dc">누가 그 약속을 받고 이어받았는가</td></tr>
+              <tr><td class="nm" style="color:#f6e7c2">빈 자리</td><td style="color:#efe8dc">빠진 이름, 낯선 이름</td><td style="color:#efe8dc">빠진 이름도 하나님의 통치 안에 있다</td></tr>
+              <tr><td class="nm" style="color:#f6e7c2">끊김</td><td style="color:#efe8dc">죄와 심판과 포로로 끊어진 가계</td><td style="color:#efe8dc">끊어지지 않고 한 줄기로 이어진 은혜</td></tr>
+              <tr><td class="nm" style="color:#f6e7c2">여인</td><td style="color:#efe8dc">당시 기록에 잘 남지 않는 이름</td><td style="color:#efe8dc">이방 여인 넷이 은혜로 들어온 자리</td></tr>
+              <tr><td class="nm" style="color:#f6e7c2">왕</td><td style="color:#efe8dc">왕조의 계승표</td><td style="color:#efe8dc">다윗에게 주신 영원한 왕위의 언약</td></tr>
+              <tr><td class="nm" style="color:#f6e7c2">끝</td><td style="color:#efe8dc">다윗의 집에서 멈춘 계보</td><td style="color:#efe8dc">‘아브라함과 다윗의 자손’ 그리스도</td></tr>
+              <tr><td class="nm" style="color:#f6e7c2">남는 것</td><td style="color:#efe8dc">족보에 대한 지식</td><td style="color:#efe8dc">약속을 이루신 하나님을 향한 예배</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="kbsteps">
+        <div class="kbstep"><span class="n">1</span><b>계보는 언약의 문서입니다</b><p>“내가 내 언약을 나와 너 및 네 대대 후손 사이에 세워서 영원한 언약을 삼고” 계보가 중요한 것은 혈통 자체가 아니라, 그 혈통에 언약이 걸려 있기 때문입니다.</p></div>
+        <div class="kbstep"><span class="n">2</span><b>약속의 씨는 한 줄기로 좁혀집니다</b><p>여자의 후손(창 3:15) → 아브라함의 씨(창 12:3) → 이삭(창 21:12) → 야곱(창 28:14) → 유다(창 49:10) → 다윗(삼하 7:16). 넓게 시작된 약속이 한 집안, 한 지파, 한 왕가로 좁혀져 갑니다.</p></div>
+        <div class="kbstep"><span class="n">3</span><b>그 줄기는 사람의 손으로 끊기지 않았습니다</b><p>아달랴가 왕의 자손을 멸절하려 했을 때 요아스가 성전에서 여섯 해를 숨었고(왕하 11:1-3), 바벨론의 사슬이 왕조를 끊은 듯했을 때 여호야긴은 옥에서 나왔습니다(왕하 25:27).</p></div>
+        <div class="kbstep"><span class="n">4</span><b>이방이 그 줄기에 접붙여졌습니다</b><p>마태의 족보에는 다말·라합·룻·우리야의 아내가 서 있습니다(마 1:3-6). 율법의 자랑이 아니라 은혜의 자리입니다. 이방이 들어올 문이 처음부터 족보 안에 열려 있었습니다.</p></div>
+        <div class="kbstep"><span class="n">5</span><b>두 족보가 한 분을 가리킵니다</b><p>마태는 아브라함에서 내려오고, 누가는 예수님에서 거슬러 올라갑니다. 방향도 이름도 다르지만 두 줄기가 만나는 자리는 같습니다 — 다윗, 그리고 그리스도.</p></div>
+        <div class="kbstep"><span class="n">6</span><b>육의 족보가 영의 족보로 열립니다</b><p>“영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 자녀가 되는 권세를 주셨으니” 이제 족보는 혈통이 아니라 믿음으로 이어집니다. 요 1:12-13 · 갈 3:29</p></div>
+      </div>
+
+      <div class="lampchain">
+        <div class="lampgrid" aria-label="언약의 씨가 좁혀진 다섯 자리">
+          <div class="lpnode"><span class="cy">창 3:15</span><p class="ct">여자의 후손</p><p class="cd">에덴에서 주신 첫 약속 — 머리를 상하게 할 자</p></div>
+          <div class="lpnode"><span class="cy">창 12:3</span><p class="ct">땅의 모든 족속</p><p class="cd">아브라함을 통해 열방에 열린 복</p></div>
+          <div class="lpnode"><span class="cy">창 49:10</span><p class="ct">실로</p><p class="cd">유다에게서 떠나지 않는 규 — 한 지파로 좁혀짐</p></div>
+          <div class="lpnode"><span class="cy">삼하 7:16</span><p class="ct">영원한 왕위</p><p class="cd">다윗의 집을 향한 언약 — 한 왕가로 좁혀짐</p></div>
+          <div class="lpnode"><span class="cy">마 1:1</span><p class="ct">그 계보</p><p class="cd">약속이 사람으로 오신 자리</p></div>
+        </div>
+      </div>
+
+      <p class="kbsig">이 서고의 이름은 <b>족보도해(族譜圖解)</b>입니다. 도해(圖解)는 그림으로 풀어 놓는다는 뜻입니다. 그래서 이 서고는 이름들을 글로만 나열하지 않고 도해로 펼치고, 숫자들을 표로 세우고, 두 족보를 나란히 놓아 대조합니다. 그러나 그림이 결론이 아닙니다. 그림 끝에 서 있는 한 분이 결론입니다 — <b>아브라함과 다윗의 자손 예수 그리스도</b>.</p>
+    </div>
+
+    <div class="panel">
+      <p>이 서고를 읽는 방법을 먼저 말씀드립니다. 족보에는 성경이 직접 적은 것과, 성경이 준 숫자를 우리가 더해서 얻은 것과, 해석하는 이에 따라 갈리는 것이 섞여 있습니다. 그래서 모든 문장에 표시를 붙였습니다. <span class="pill good">성경</span>은 본문이 직접 그렇게 적은 것, <span class="pill mid">계산</span>은 본문의 수치만으로 더하고 빼서 얻은 것(그 계산이 무엇을 뜻하는지는 본문이 말하지 않습니다), <span class="pill">견해</span>는 해석이 갈리는 자리입니다.</p>
+      <p>이 서고가 하지 않은 일도 밝혀 둡니다. 족보의 모든 이름을 빠짐없이 주석하지 않았습니다. 이름의 뜻을 언어학적으로 확정하지 않았고(성경이 직접 밝힌 뜻만 적었습니다), 마태와 누가의 차이를 하나의 정답으로 정리하지 않았습니다. 그 자리들은 <b>견해</b>로 표시하고, 성경이 확정하지 않은 것을 우리가 확정하지 않았습니다.</p>
+    </div>
+  </section>
+
+  <div class="partband">
+    <p class="pk">제1부 · 한 줄기로 흐르는 약속</p>
+    <h2>열 사람, 다시 열 사람, 그리고 열 이름 — 언약의 줄기가 좁혀져 가다</h2>
+    <p>창세기 5장의 열 사람과 11장의 열 사람, 룻기 4장의 열 이름. 그 세 개의 열이 겹쳐지면서 한 줄기가 됩니다. 이 줄기가 이스라엘의 역사를 통과해 그리스도에게 이릅니다.</p>
+  </div>
+
+  <!-- ══════════ 1. 한눈에 보는 구속사 족보 도해 ══════════ -->
+  <section class="sect" id="ov">
+    <div class="sechead"><h2>한눈에 보는 구속사 족보 도해</h2><span class="tag">창 5 · 창 11 · 창 49 · 삼하 7 · 왕하 25 · 마 1</span>
+      <p class="lead">아담에서 그리스도까지 열네 자리를 한 장에 놓았습니다. 이 도해를 먼저 보시고, 그다음 각 자리의 본문으로 내려가시면 족보가 한 줄로 잡힙니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>이 도해에는 세 가지 규칙이 있습니다. 첫째, <b>모든 이름을 다 적지 않았습니다.</b> 창세기 5장에도 “자녀들을 낳았으며”라는 말씀이 여러 번 나오지만, 성경이 이름을 적어 준 아들만 세웠습니다. 둘째, <b>도해에 적은 숫자와 연대는 본문이 준 것</b>입니다. 셋째, 두 족보(마태·누가)의 서로 다른 이름은 이 도해에서 하나로 합치지 않고, 뒤의 대조 절에서 나란히 놓았습니다.</p>
+      <p>그래서 이 도해는 ‘계보의 전부’가 아니라 <b>‘언약의 줄기’</b>입니다. 성경이 적어 준 이름 가운데 약속의 표지가 서 있는 자리만 골라 이었습니다. 그 자리에 서지 않은 이름들도 하나님의 통치 밖에 있지 않습니다. 다만 이 도해가 보이려는 것은 한 가지입니다 — 그 줄기가 끊기지 않았다는 것.</p>
+    </div>
+
+    <div class="svgwrap"><svg viewBox="0 0 1240 470" role="img" aria-label="아담에서 예수 그리스도까지 열네 자리로 이은 구속사 족보 도해 — 창세기 5장·11장, 창세기 12~49장, 사무엘하 7장, 열왕기하 25장, 마태복음 1장"><defs><linearGradient id="gspine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7a5a1b"/><stop offset="55%" stop-color="#a87e2c"/><stop offset="100%" stop-color="#6f2b2b"/></linearGradient><marker id="gar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a87e2c"/></marker></defs><text x="20" y="30" font-size="14" font-weight="800" fill="#6f2b2b">앞줄기 — 아담에서 이삭까지 (창 5장 · 11장 · 12~21장)</text><text x="20" y="276" font-size="14" font-weight="800" fill="#5c6b45">뒷줄기 — 야곱에서 그리스도까지 (창 28~49장 · 삼하 7장 · 왕하 25장 · 마 1장)</text><g><rect x="20.0" y="58" width="152" height="96" rx="12" fill="var(--card)" stroke="#a87e2c" stroke-width="1.6"/><rect x="20.0" y="58" width="6" height="96" rx="3" fill="#a87e2c"/><text x="35.0" y="78" font-size="11" font-weight="900" fill="#6c5947">01</text><text x="56.0" y="79" font-size="14.5" font-weight="800" fill="#2b1b12">아담</text><text x="35.0" y="102" font-size="10.5" font-weight="800" fill="#a87e2c">창 5:1-5</text><text x="35.0" y="124" font-size="10.5" fill="#6c5947">계보의 첫 이름</text><text x="35.0" y="142" font-size="10.5" fill="#6c5947">첫 사람, 언약의 시작</text></g><g><rect x="194.7" y="58" width="152" height="96" rx="12" fill="var(--card)" stroke="#a87e2c" stroke-width="1.6"/><rect x="194.7" y="58" width="6" height="96" rx="3" fill="#a87e2c"/><text x="209.7" y="78" font-size="11" font-weight="900" fill="#6c5947">02</text><text x="230.7" y="79" font-size="14.5" font-weight="800" fill="#2b1b12">셋</text><text x="209.7" y="102" font-size="10.5" font-weight="800" fill="#a87e2c">창 5:3</text><text x="209.7" y="124" font-size="10.5" fill="#6c5947">아담의 형상과 같은 아들</text><text x="209.7" y="142" font-size="10.5" fill="#6c5947">약속의 씨가 이어지다</text></g><g><rect x="369.3" y="58" width="152" height="96" rx="12" fill="var(--card)" stroke="#a87e2c" stroke-width="1.6"/><rect x="369.3" y="58" width="6" height="96" rx="3" fill="#a87e2c"/><text x="384.3" y="78" font-size="11" font-weight="900" fill="#6c5947">03</text><text x="405.3" y="79" font-size="14.5" font-weight="800" fill="#2b1b12">노아</text><text x="384.3" y="102" font-size="10.5" font-weight="800" fill="#a87e2c">창 5:29 · 6:8</text><text x="384.3" y="124" font-size="10.5" fill="#6c5947">심판 가운데서 은혜</text><text x="384.3" y="142" font-size="10.5" fill="#6c5947">홍수를 건넌 집</text></g><g><rect x="544.0" y="58" width="152" height="96" rx="12" fill="var(--card)" stroke="#a87e2c" stroke-width="1.6"/><rect x="544.0" y="58" width="6" height="96" rx="3" fill="#a87e2c"/><text x="559.0" y="78" font-size="11" font-weight="900" fill="#6c5947">04</text><text x="580.0" y="79" font-size="14.5" font-weight="800" fill="#2b1b12">셈</text><text x="559.0" y="102" font-size="10.5" font-weight="800" fill="#a87e2c">창 11:10</text><text x="559.0" y="124" font-size="10.5" fill="#6c5947">홍수 후 이 년</text><text x="559.0" y="142" font-size="10.5" fill="#6c5947">저주가 아닌 축복의 줄기</text></g><g><rect x="718.7" y="58" width="152" height="96" rx="12" fill="var(--card)" stroke="#a87e2c" stroke-width="1.6"/><rect x="718.7" y="58" width="6" height="96" rx="3" fill="#a87e2c"/><text x="733.7" y="78" font-size="11" font-weight="900" fill="#6c5947">05</text><text x="754.7" y="79" font-size="14.5" font-weight="800" fill="#2b1b12">데라</text><text x="733.7" y="102" font-size="10.5" font-weight="800" fill="#a87e2c">창 11:26</text><text x="733.7" y="124" font-size="10.5" fill="#6c5947">우르에서 하란으로</text><text x="733.7" y="142" font-size="10.5" fill="#6c5947">갈대아에서 가나안을 향해</text></g><g><rect x="893.3" y="58" width="152" height="96" rx="12" fill="var(--card)" stroke="#a87e2c" stroke-width="1.6"/><rect x="893.3" y="58" width="6" height="96" rx="3" fill="#a87e2c"/><text x="908.3" y="78" font-size="11" font-weight="900" fill="#6c5947">06</text><text x="929.3" y="79" font-size="14.5" font-weight="800" fill="#2b1b12">아브라함</text><text x="908.3" y="102" font-size="10.5" font-weight="800" fill="#a87e2c">창 12:1-3</text><text x="908.3" y="124" font-size="10.5" fill="#6c5947">복의 근원</text><text x="908.3" y="142" font-size="10.5" fill="#6c5947">"땅의 모든 족속이"</text></g><g><rect x="1068.0" y="58" width="152" height="96" rx="12" fill="var(--card)" stroke="#a87e2c" stroke-width="1.6"/><rect x="1068.0" y="58" width="6" height="96" rx="3" fill="#a87e2c"/><text x="1083.0" y="78" font-size="11" font-weight="900" fill="#6c5947">07</text><text x="1104.0" y="79" font-size="14.5" font-weight="800" fill="#2b1b12">이삭</text><text x="1083.0" y="102" font-size="10.5" font-weight="800" fill="#a87e2c">창 21:12</text><text x="1083.0" y="124" font-size="10.5" fill="#6c5947">약속의 아들</text><text x="1083.0" y="142" font-size="10.5" fill="#6c5947">"이삭에게서 나는 자"</text></g><g><rect x="1068.0" y="300" width="152" height="96" rx="12" fill="var(--card)" stroke="#5c6b45" stroke-width="1.6"/><rect x="1068.0" y="300" width="6" height="96" rx="3" fill="#5c6b45"/><text x="1083.0" y="320" font-size="11" font-weight="900" fill="#6c5947">08</text><text x="1104.0" y="321" font-size="14.5" font-weight="800" fill="#2b1b12">야곱</text><text x="1083.0" y="344" font-size="10.5" font-weight="800" fill="#a87e2c">창 28:13-14</text><text x="1083.0" y="366" font-size="10.5" fill="#6c5947">이스라엘</text><text x="1083.0" y="384" font-size="10.5" fill="#6c5947">열두 지파의 아버지</text></g><g><rect x="893.3" y="300" width="152" height="96" rx="12" fill="var(--card)" stroke="#5c6b45" stroke-width="1.6"/><rect x="893.3" y="300" width="6" height="96" rx="3" fill="#5c6b45"/><text x="908.3" y="320" font-size="11" font-weight="900" fill="#6c5947">09</text><text x="929.3" y="321" font-size="14.5" font-weight="800" fill="#2b1b12">유다</text><text x="908.3" y="344" font-size="10.5" font-weight="800" fill="#a87e2c">창 49:10</text><text x="908.3" y="366" font-size="10.5" fill="#6c5947">규를 잡은 지파</text><text x="908.3" y="384" font-size="10.5" fill="#6c5947">"실로가 오시기까지"</text></g><g><rect x="718.7" y="300" width="152" height="96" rx="12" fill="var(--card)" stroke="#5c6b45" stroke-width="1.6"/><rect x="718.7" y="300" width="6" height="96" rx="3" fill="#5c6b45"/><text x="733.7" y="320" font-size="11" font-weight="900" fill="#6c5947">10</text><text x="754.7" y="321" font-size="14.5" font-weight="800" fill="#2b1b12">다윗</text><text x="733.7" y="344" font-size="10.5" font-weight="800" fill="#a87e2c">삼하 7:16</text><text x="733.7" y="366" font-size="10.5" fill="#6c5947">영원한 왕위의 언약</text><text x="733.7" y="384" font-size="10.5" fill="#6c5947">등불이 꺼지지 않은 집</text></g><g><rect x="544.0" y="300" width="152" height="96" rx="12" fill="var(--card)" stroke="#5c6b45" stroke-width="1.6"/><rect x="544.0" y="300" width="6" height="96" rx="3" fill="#5c6b45"/><text x="559.0" y="320" font-size="11" font-weight="900" fill="#6c5947">11</text><text x="580.0" y="321" font-size="14.5" font-weight="800" fill="#2b1b12">여고냐</text><text x="559.0" y="344" font-size="10.5" font-weight="800" fill="#a87e2c">왕하 25:27-30</text><text x="559.0" y="366" font-size="10.5" fill="#6c5947">사슬에서 풀린 왕</text><text x="559.0" y="384" font-size="10.5" fill="#6c5947">포로를 건너간 계보</text></g><g><rect x="369.3" y="300" width="152" height="96" rx="12" fill="var(--card)" stroke="#5c6b45" stroke-width="1.6"/><rect x="369.3" y="300" width="6" height="96" rx="3" fill="#5c6b45"/><text x="384.3" y="320" font-size="11" font-weight="900" fill="#6c5947">12</text><text x="405.3" y="321" font-size="14.5" font-weight="800" fill="#2b1b12">스룹바벨</text><text x="384.3" y="344" font-size="10.5" font-weight="800" fill="#a87e2c">학 2:23 · 마 1:12</text><text x="384.3" y="366" font-size="10.5" fill="#6c5947">성전을 세운 인장</text><text x="384.3" y="384" font-size="10.5" fill="#6c5947">귀환의 자리</text></g><g><rect x="194.7" y="300" width="152" height="96" rx="12" fill="var(--card)" stroke="#5c6b45" stroke-width="1.6"/><rect x="194.7" y="300" width="6" height="96" rx="3" fill="#5c6b45"/><text x="209.7" y="320" font-size="11" font-weight="900" fill="#6c5947">13</text><text x="230.7" y="321" font-size="12.5" font-weight="800" fill="#2b1b12">요셉 · 마리아</text><text x="209.7" y="344" font-size="10.5" font-weight="800" fill="#a87e2c">마 1:16 · 눅 1:31</text><text x="209.7" y="366" font-size="10.5" fill="#6c5947">법적 아버지와 어머니</text><text x="209.7" y="384" font-size="10.5" fill="#6c5947">약속이 잉태되다</text></g><g><rect x="20.0" y="300" width="152" height="96" rx="12" fill="url(#gspine)" stroke="#5c6b45" stroke-width="2.4"/><rect x="20.0" y="300" width="6" height="96" rx="3" fill="#f0ddb4"/><text x="35.0" y="320" font-size="11" font-weight="900" fill="#f6e7c2">14</text><text x="56.0" y="321" font-size="14.5" font-weight="800" fill="#fff8ea">예수 그리스도</text><text x="35.0" y="344" font-size="10.5" font-weight="800" fill="#f0ddb4">마 1:1</text><text x="35.0" y="366" font-size="10.5" fill="#f0ddb4">아브라함과 다윗의 자손</text><text x="35.0" y="384" font-size="10.5" fill="#f0ddb4">약속의 강물이 이른 곳</text></g><line x1="174.0" y1="106.0" x2="190.7" y2="106.0" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar)"/><line x1="348.7" y1="106.0" x2="365.3" y2="106.0" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar)"/><line x1="523.3" y1="106.0" x2="540.0" y2="106.0" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar)"/><line x1="698.0" y1="106.0" x2="714.7" y2="106.0" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar)"/><line x1="872.7" y1="106.0" x2="889.3" y2="106.0" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar)"/><line x1="1047.3" y1="106.0" x2="1064.0" y2="106.0" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar)"/><line x1="1144.0" y1="158" x2="1144.0" y2="294" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar)"/><line x1="1066.0" y1="348.0" x2="1049.3" y2="348.0" stroke="#5c6b45" stroke-width="2.2" marker-end="url(#gar)"/><line x1="891.3" y1="348.0" x2="874.7" y2="348.0" stroke="#5c6b45" stroke-width="2.2" marker-end="url(#gar)"/><line x1="716.7" y1="348.0" x2="700.0" y2="348.0" stroke="#5c6b45" stroke-width="2.2" marker-end="url(#gar)"/><line x1="542.0" y1="348.0" x2="525.3" y2="348.0" stroke="#5c6b45" stroke-width="2.2" marker-end="url(#gar)"/><line x1="367.3" y1="348.0" x2="350.7" y2="348.0" stroke="#5c6b45" stroke-width="2.2" marker-end="url(#gar)"/><line x1="192.7" y1="348.0" x2="176.0" y2="348.0" stroke="#5c6b45" stroke-width="2.2" marker-end="url(#gar)"/><text x="20" y="440" font-size="11.5" fill="#6c5947">이 도해는 본문에 적힌 이름 가운데 언약의 줄기를 보이는 자리만 골라 이은 것입니다. 모든 이름을 다 적은 도해가 아닙니다.</text></svg></div>
+    <p class="svghint">도해는 손가락으로 옆으로 밀어서 보실 수 있습니다.</p>
+    <p class="tnote">위 도해의 성경 표기는 그 자리의 본문입니다. 13번 자리의 ‘요셉 · 마리아’는 마태복음이 요셉을 통해, 누가복음이 마리아의 자리에서 그리스도를 이어 준다는 뜻이며, 그 차이는 <a href="#compare">10번 두 족보 대조</a>에서 자세히 다룹니다.</p>
+
+    <div class="stages">
+      <div class="stage" style="--rose:#6f2b2b">
+        <div class="sn"><b>1</b><span>창세기 5장</span></div>
+        <h3>아담에서 노아까지 — 열 사람</h3>
+        <p class="sref">창 5:1-32 · ‘죽었더라’의 반복</p>
+        <p>계보의 첫 열 사람입니다. 이 표에는 사람의 수명과 죽음이 함께 적혀 있습니다. 그 반복 속에서 에녹과 노아 두 사람만 다른 문장으로 빠져나갑니다.</p>
+        <p class="snames">아담 · 셋 · 에노스 · 게난 · 마할랄렐 · 야렛 · 에녹 · 므두셀라 · 라멕 · 노아</p>
+      </div>
+      <div class="stage" style="--rose:#8a3a30">
+        <div class="sn"><b>2</b><span>창세기 11장</span></div>
+        <h3>셈에서 아브라함까지 — 다시 열 사람</h3>
+        <p class="sref">창 11:10-26 · 홍수 후 이 년</p>
+        <p>홍수로 세상이 지워진 뒤, 계보는 셈에게서 다시 시작됩니다. 이 열 사람의 끝에 아브라함이 서 있고, 거기서 언약의 이야기가 본격적으로 열립니다.</p>
+        <p class="snames">셈 · 아르박삿 · 셀라 · 에벨 · 벨렉 · 르우 · 스룩 · 나홀 · 데라 · 아브람</p>
+      </div>
+      <div class="stage" style="--rose:#5c6b45">
+        <div class="sn"><b>3</b><span>창세기 12~49장</span></div>
+        <h3>아브라함에서 유다까지 — 좁혀진 길</h3>
+        <p class="sref">창 12:3 · 21:12 · 28:14 · 49:10</p>
+        <p>아브라함의 두 아들, 이삭의 두 아들, 야곱의 열두 아들 가운데서 약속의 줄기는 하나로 좁혀집니다. 그 끝에 유다와 ‘실로’의 예언이 있습니다.</p>
+        <p class="snames">아브라함 · 이삭 · 야곱 · 유다 · 베레스</p>
+      </div>
+      <div class="stage" style="--rose:#a87e2c">
+        <div class="sn"><b>4</b><span>룻기 4장 · 사무엘하 7장</span></div>
+        <h3>베레스에서 다윗까지 — 열 이름</h3>
+        <p class="sref">룻 4:18-22 · 삼하 7:12-16</p>
+        <p>룻기는 베레스에서 다윗까지를 다시 열 이름으로 세웁니다. 그 다윗에게 하나님이 왕위를 영원히 세우시겠다는 언약을 주십니다.</p>
+        <p class="snames">베레스 · 헤스론 · 람 · 암미나답 · 나손 · 살몬 · 보아스 · 오벳 · 이새 · 다윗</p>
+      </div>
+      <div class="stage" style="--rose:#5f4a2a">
+        <div class="sn"><b>5</b><span>열왕기 · 역대상</span></div>
+        <h3>다윗의 왕가에서 포로까지 — 등불</h3>
+        <p class="sref">왕상 11:36 · 왕하 8:19 · 25:27-30</p>
+        <p>스무 왕의 계보가 이어지고, 아달랴의 살육과 바벨론의 사슬이 그 줄기를 끊으려 합니다. 그러나 성경은 그 집에 ‘등불’이 있었다고 말합니다.</p>
+        <p class="snames">솔로몬 · 르호보암 · … · 히스기야 · 요시야 · 여고냐</p>
+      </div>
+      <div class="stage" style="--rose:#6f2b2b">
+        <div class="sn"><b>6</b><span>마태복음 1장 · 누가복음 3장</span></div>
+        <h3>두 족보에서 한 분으로</h3>
+        <p class="sref">마 1:1-17 · 눅 3:23-38</p>
+        <p>마태는 아브라함에서 내려오고 누가는 예수님에서 올라갑니다. 방향도 이름도 다르지만 두 줄기가 멈추는 자리는 같습니다 — 예수 그리스도.</p>
+        <p class="snames">스룹바벨 · 스알디엘 · 요셉 · 마리아 · 예수</p>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>열네 자리 — 도해에 놓인 자리와 그 자리의 본문</caption>
+        <thead><tr><th>자리</th><th>이름</th><th>본문</th><th>그 자리에 선 약속의 표지</th></tr></thead>
+        <tbody>
+          <tr><td class="no">01</td><td class="nm">아담</td><td class="ref">창 5:1-5</td><td>‘하나님의 모양대로’ 지어진 첫 사람, 계보의 첫 이름</td></tr>
+          <tr><td class="no">02</td><td class="nm">셋</td><td class="ref">창 5:3</td><td>아담의 형상과 같은 아들 — 가인의 길이 아닌 줄기</td></tr>
+          <tr><td class="no">03</td><td class="nm">노아</td><td class="ref">창 5:29 · 6:8</td><td>심판 가운데서 은혜를 입은 자, 홍수를 건넌 집</td></tr>
+          <tr><td class="no">04</td><td class="nm">셈</td><td class="ref">창 11:10</td><td>‘셈의 족보’ — 저주가 아니라 축복의 줄기</td></tr>
+          <tr><td class="no">05</td><td class="nm">데라</td><td class="ref">창 11:26-31</td><td>우르를 떠나 하란에 이른 자리, 부르심의 문턱</td></tr>
+          <tr><td class="no">06</td><td class="nm">아브라함</td><td class="ref">창 12:1-3</td><td>“땅의 모든 족속이 너로 말미암아 복을 얻을 것이라”</td></tr>
+          <tr><td class="no">07</td><td class="nm">이삭</td><td class="ref">창 21:12</td><td>“이삭에게서 나는 자라야 네 씨라 부를 것임이니라”</td></tr>
+          <tr><td class="no">08</td><td class="nm">야곱</td><td class="ref">창 28:13-14</td><td>이스라엘이라는 이름, 열두 지파의 아버지</td></tr>
+          <tr><td class="no">09</td><td class="nm">유다</td><td class="ref">창 49:10</td><td>“규가 유다를 떠나지 아니하며” · “실로가 오시기까지”</td></tr>
+          <tr><td class="no">10</td><td class="nm">다윗</td><td class="ref">삼하 7:12-16</td><td>“네 왕위가 영원히 견고하리라” — 영원한 왕위의 언약</td></tr>
+          <tr><td class="no">11</td><td class="nm">여고냐</td><td class="ref">왕하 25:27-30</td><td>사슬에서 풀린 왕 — 포로가 계보를 끊지 못한 자리</td></tr>
+          <tr><td class="no">12</td><td class="nm">스룹바벨</td><td class="ref">학 2:23 · 마 1:12</td><td>“너를 인장으로 삼으리니” — 귀환의 자리</td></tr>
+          <tr><td class="no">13</td><td class="nm">요셉 · 마리아</td><td class="ref">마 1:16 · 눅 1:31</td><td>법적 아버지와 어머니 — 약속이 잉태된 자리</td></tr>
+          <tr><td class="no">14</td><td class="nm">예수 그리스도</td><td class="ref">마 1:1 · 눅 3:23</td><td>“아브라함과 다윗의 자손” — 약속의 강물이 이른 곳</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="tnote">이 표의 본문 표기는 각 자리를 대표하는 절입니다. 한 사람에게 여러 본문이 걸리는 경우(예: 다윗 — 삼상 16장, 삼하 7장, 시 89편)는 그 가운데 언약의 표지가 가장 분명한 곳을 골랐습니다.</p>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">도해가 보이는 것과 보이지 않는 것</span>
+        <p>도해가 보이는 것은 <b>줄기</b>입니다. 아담에게서 시작된 약속이 노아를 지나 아브라함에게, 유다를 지나 다윗에게, 포로를 지나 그리스도에게 이르렀다는 사실입니다. 이 줄기는 사람이 만든 것이 아니라 하나님이 지키신 것입니다.</p>
+        <p>도해가 보이지 않는 것은 <b>그 줄기 밖의 사람들</b>입니다. 그러나 성경은 그들도 잊지 않습니다. 이스마엘에게도 복을 주셨고(창 17:20), 에서에게도 땅을 주셨습니다. 약속의 줄기가 좁아지는 것은 다른 사람들을 버리는 일이 아니라, <b>그 좁은 길을 통해 모든 사람에게 이르는 복</b>을 준비하는 일이었습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 창세기 5장 — 아담에서 노아까지 ══════════ -->
+  <section class="sect" id="adam">
+    <div class="sechead"><h2>아담에서 노아까지 열 사람 — 창세기 5장</h2><span class="tag">창 5:1-32 · 열 사람 · 여덟 번의 ‘죽었더라’</span>
+      <p class="lead">성경의 첫 계보입니다. 이 명단에는 이름만이 아니라 나이와 죽음이 함께 적혀 있습니다. 그 반복 속에서 두 사람만 다른 문장으로 빠져나갑니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>창세기 5장은 세 부분으로 되어 있습니다. 먼저 머리말이 사람의 창조를 다시 확인합니다 — “하나님이 사람을 창조하실 때에 하나님의 모양대로 지으시되”(창 5:1). 그다음 열 사람의 계보가 이어지고, 마지막에 노아의 아들들이 나옵니다. 그러므로 이 계보는 ‘아담이 이렇게 살았다’는 이야기가 아니라, <b>‘하나님이 지으신 사람에게서 이 줄기가 나왔다’</b>는 선언으로 시작합니다.</p>
+      <p>각 사람의 기록은 거의 같은 틀을 반복합니다. “아담은 백삼십 세에”로 시작하고, “팔백 년을 지내며 자녀들을 낳았으며”로 이어지고, “그는 구백삼십 세를 살고 죽었더라”로 닫힙니다. 세 개의 숫자(낳을 때의 나이, 그 후 산 해, 향수)와 한 개의 문장(죽었더라)이 사람마다 되풀이됩니다. 히브리어 본문에서도 이 틀은 거의 같은 말로 반복되며, 숫자는 정확히 적혀 있습니다. 성경이 이토록 기계적으로 보이는 이유는 분명합니다. <b>이 명단의 관심은 사람의 업적이 아니라 사람의 죽음</b>이기 때문입니다. 성경은 이 장에서 누가 무엇을 했는지를 말하지 않고, 누가 얼마나 살았고 어떻게 죽었는지만 말합니다.</p>
+      <p>그래서 이 장은 인류의 첫 번째 통계이자 첫 번째 장례 기록입니다. “죽었더라”는 문장이 아담부터 라멕까지 여덟 번 반복되고, 노아의 죽음은 홍수 이야기가 끝난 뒤에 한 번 더 기록됩니다(창 9:29). 그런데 이 반복 가운데 <b>두 사람</b>만 이 문장을 갖지 않습니다. 에녹은 데려가심을 입었고, 노아는 심판 가운데서 은혜를 입었습니다. 이 두 사람이 이 장의 복선입니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt gen">
+        <caption>창세기 5장의 열 사람 — 본문이 적은 세 개의 수</caption>
+        <thead><tr><th>이름</th><th>아들을 낳을 때</th><th>그 후 산 해</th><th>향수</th><th>본문</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td class="nm">아담</td><td class="num">130세</td><td class="num">800년</td><td class="sum">930세</td><td class="ref">창 5:3-5</td></tr>
+          <tr><td class="nm">셋</td><td class="num">105세</td><td class="num">807년</td><td class="sum">912세</td><td class="ref">창 5:6-8</td></tr>
+          <tr><td class="nm">에노스</td><td class="num">90세</td><td class="num">815년</td><td class="sum">905세</td><td class="ref">창 5:9-11</td></tr>
+          <tr><td class="nm">게난</td><td class="num">70세</td><td class="num">840년</td><td class="sum">910세</td><td class="ref">창 5:12-14</td></tr>
+          <tr><td class="nm">마할랄렐</td><td class="num">65세</td><td class="num">830년</td><td class="sum">895세</td><td class="ref">창 5:15-17</td></tr>
+          <tr><td class="nm">야렛</td><td class="num">162세</td><td class="num">800년</td><td class="sum">962세</td><td class="ref">창 5:18-20</td></tr>
+          <tr><td class="nm">에녹</td><td class="num">65세</td><td class="num">300년</td><td class="sum">365세</td><td class="ref">창 5:21-24</td></tr>
+          <tr><td class="nm">므두셀라</td><td class="num">187세</td><td class="num">782년</td><td class="sum">969세</td><td class="ref">창 5:25-27</td></tr>
+          <tr><td class="nm">라멕</td><td class="num">182세</td><td class="num">595년</td><td class="sum">777세</td><td class="ref">창 5:28-31</td></tr>
+          <tr><td class="nm">노아</td><td class="num">500세 후</td><td class="num">홍수 후 350년</td><td class="sum">950세</td><td class="ref">창 5:32 · 9:28-29</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote"><span class="pill good">성경</span> 위 표의 세 수는 모두 본문이 적은 것입니다. 아홉 사람은 ‘낳을 때의 나이 + 그 후 산 해’가 향수와 정확히 맞습니다. 노아만 ‘홍수 후에 삼백오십 년을 살았고’(창 9:28)로 적혀 있어, 홍수 때의 나이 육백 세(창 7:6)와 합쳐 950세가 됩니다.</p>
+
+    <div class="subsect">
+      <h3>‘죽었더라’ — 여덟 번의 반복과 두 번의 예외</h3>
+    </div>
+    <div class="panel">
+      <p>아담(5:5), 셋(5:8), 에노스(5:11), 게난(5:14), 마할랄렐(5:17), 야렛(5:20), 므두셀라(5:27), 라멕(5:31) — 여덟 사람의 기록이 모두 같은 문장으로 닫힙니다. 그런데 에녹의 기록에는 그 문장이 없습니다. 대신 이렇게 적힙니다. “에녹이 하나님과 동행하더니 하나님이 그를 데려가시므로 세상에 있지 아니하였더라” 히브리어 본문의 이 문장은 ‘그가 없었다’라는 뜻으로, 죽음이 아니라 <b>옮겨짐</b>을 가리킵니다. 히브리서는 그 뜻을 이렇게 풀어 줍니다. “믿음으로 에녹은 죽음을 보지 않고 옮겨졌으니 하나님이 그를 옮기심으로 다시 보이지 아니하였느니라”</p>
+      <p>에녹은 이 계보에서 특별한 자리에 있습니다. 유다서는 그를 ‘아담의 칠대 손’이라 부릅니다(유 1:14). 그리고 그의 기록에는 같은 동사가 두 번 나옵니다 — “하나님과 동행하며”(5:22), “하나님과 동행하더니”(5:24). 계보의 다른 사람들은 ‘살았더라’와 ‘죽었더라’로 기억되지만, 에녹은 ‘동행하였다’로 기억됩니다. 성경이 그를 칭찬하는 말은 이것 하나입니다. <b>그는 하나님과 함께 걸었습니다.</b></p>
+      <p>노아도 같은 자리에 있습니다. 계보의 마지막에 선 그는 홍수 심판의 한가운데서 은혜를 입은 사람입니다. “그러나 노아는 여호와께 은혜를 입었더라” 그리고 그의 기록은 이렇게 시작합니다. “이것이 노아의 족보니라 노아는 의인이요 당대에 완전한 자라 그는 하나님과 동행하였으며” 에녹이 데려가심으로 계보에서 빠져나갔고, 노아는 심판을 건너 계보를 이어 갔습니다. 한 사람은 하늘로, 한 사람은 방주로 — 두 사람 다 <b>죽음의 문장 없이</b> 다음 장으로 넘어갑니다.</p>
+      <div class="qbox">
+        <span class="qb-k">이 장이 남기는 질문</span>
+        <p>창세기 5장은 사람이 오래 살았다는 기록이 아닙니다. 아무리 오래 살아도 “죽었더라”로 끝난다는 기록입니다. 그 긴 명단 끝에서 두 사람만이 다른 문장을 받습니다. 그래서 이 장은 조용히 묻습니다 — <b>당신의 이름은 어느 문장으로 닫히겠습니까.</b></p>
+        <p>그리고 이 장의 마지막 이름 노아에게서 계보는 다시 시작됩니다. 죽음의 명단이 끝나는 자리에서 새 계보가 열리는 것 — 그것이 창세기 11장의 첫 소식입니다.</p>
+      </div>
+    </div>
+
+    <div class="subsect">
+      <h3>세대가 겹친 자리 — 본문의 수치로 계산해 보면</h3>
+    </div>
+    <div class="panel">
+      <p>창세기 5장은 각 사람이 아들을 낳은 나이를 적어 주기 때문에, 아담을 원년으로 놓고 출생과 사망의 해를 계산할 수 있습니다. 이 계산은 성경이 명령한 것이 아니라 <b>본문의 수치를 더한 결과</b>입니다. 그러나 그 결과는 이 계보를 읽는 눈을 바꾸어 놓습니다. 사람들이 생각보다 훨씬 촘촘하게 겹쳐 살았기 때문입니다.</p>
+      <div class="tblwrap">
+        <table class="gt gen">
+          <caption>본문 수치로 계산한 겹침 <span class="pill mid">계산</span></caption>
+          <thead><tr><th>계산된 사실</th><th>수치</th><th>거기에 담긴 뜻</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">아담과 라멕</td><td class="num">라멕의 출생 후 56년을 아담이 더 살았다</td><td>아담은 여덟 대 뒤의 후손 라멕의 얼굴을 보았습니다. 이 계보는 여러 세대가 한 시대에 겹친 기록입니다.</td></tr>
+            <tr><td class="nm">에노스와 노아</td><td class="num">노아의 출생 후 84년을 에노스가 더 살았다</td><td>홍수를 건넌 노아는 아담의 손자 에노스를 직접 보았습니다.</td></tr>
+            <tr><td class="nm">므두셀라와 홍수</td><td class="num">므두셀라의 사망 연도와 홍수 연도가 같다</td><td>본문은 그가 홍수에 죽었다고 말하지 않습니다. 수치가 그렇게 겹칠 뿐입니다.</td></tr>
+            <tr><td class="nm">라멕과 홍수</td><td class="num">라멕은 홍수 5년 전에 죽은 것으로 계산된다</td><td>노아의 아버지는 방주를 짓는 세월을 보지 못하고 먼저 세상을 떠났습니다.</td></tr>
+            <tr><td class="nm">노아가 본 조상</td><td class="num">에노스 · 게난 · 마할랄렐 · 야렛 · 므두셀라 · 라멕</td><td>노아는 여섯 세대의 조상을 직접 만났습니다. 홍수 이전의 기억이 그에게 살아 있었습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote"><span class="pill mid">계산</span> 이 계산은 각 사람이 아들을 낳은 나이가 본문에 그대로 적혀 있다는 전제 위에 서 있습니다. 본문은 이 겹침들을 해석하지 않으며, ‘몇 년을 함께 살았다’는 문장을 따로 적지 않습니다. 그러므로 위 표는 <b>본문을 더한 결과</b>이지 본문의 가르침이 아닙니다. 다만 이 계산이 보여 주는 것은 분명합니다 — 이 계보는 멀고 낯선 옛이야기가 아니라, <b>손에 잡히는 몇 겹의 세대</b>입니다.</p>
+      <div class="qbox">
+        <span class="qb-k">숫자가 말하지 않는 것</span>
+        <p>이 계산으로 우리가 얻는 것은 연표가 아니라 <b>가까움</b>입니다. 아담이 라멕을 보았고, 셈이 홍수를 건너 아브라함의 시대까지 살았습니다. 그래서 족보는 ‘아주 먼 옛날의 이름들’이 아니라, <b>입에서 입으로 전해질 수 있었던 기억</b>입니다.</p>
+        <p>그러나 이 계산으로 연대를 확정할 수는 없습니다. 본문이 적지 않은 것을 우리가 채워 넣으면 안 됩니다. 숫자는 겹침을 보여 주고, 겹침은 계보의 실재를 보여 주고, 계보의 실재는 약속의 신실하심을 보여 줍니다. 거기서 멈추는 것이 이 서고의 태도입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 창세기 11장 — 셈에서 아브라함까지 ══════════ -->
+  <section class="sect" id="shem">
+    <div class="sechead"><h2>셈에서 아브라함까지 열 사람 — 창세기 11장</h2><span class="tag">창 11:10-32 · 홍수 후 이 년 · 바벨탑 뒤의 계보</span>
+      <p class="lead">홍수로 세상이 지워진 뒤, 계보는 셈에게서 다시 시작됩니다. 바벨탑 이야기 바로 뒤에 이 명단이 놓인 것이 이 장의 첫 번째 메시지입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>창세기 11장은 세 부분입니다. 하나가 되었던 인류가 바벨에서 흩어지는 이야기(11:1-9), 그 뒤에 오는 셈의 계보(11:10-26), 그리고 데라의 계보(11:27-32)입니다. 순서가 중요합니다. <b>흩어짐 다음에 계보가 옵니다.</b> 하나님은 온 땅을 흩으셨지만, 그 흩어진 세상 가운데 한 줄기를 남겨 두셨습니다. 심판 뒤에도 언약의 줄기는 끊기지 않습니다.</p>
+      <p>이 계보의 머리말은 홍수를 기준으로 시간을 잡습니다. “셈은 백 세 곧 홍수 후 이 년에 아르박삿을 낳았고” 세상의 시간을 다시 세는 기준점이 홍수이고, 그 기준점에서 계보가 출발합니다. 노아의 기록이 “오백 세 된 후에”(창 5:32) 아들들을 낳았다고 말하므로, 홍수 때 셈은 98세였습니다(<span class="pill mid">계산</span>). 홍수를 건넌 사람이 그 시대의 증인으로 남아 새 계보의 첫 자리에 섰습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt gen">
+        <caption>창세기 11장의 열 사람 — 본문이 적은 세 개의 수</caption>
+        <thead><tr><th>이름</th><th>아들을 낳을 때</th><th>그 후 산 해</th><th>향수</th><th>본문</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td class="nm">셈</td><td class="num">100세</td><td class="num">500년</td><td class="sum">600세</td><td class="ref">창 11:10-11</td></tr>
+          <tr><td class="nm">아르박삿</td><td class="num">35세</td><td class="num">403년</td><td class="sum">438세</td><td class="ref">창 11:12-13</td></tr>
+          <tr><td class="nm">셀라</td><td class="num">30세</td><td class="num">403년</td><td class="sum">433세</td><td class="ref">창 11:14-15</td></tr>
+          <tr><td class="nm">에벨</td><td class="num">34세</td><td class="num">430년</td><td class="sum">464세</td><td class="ref">창 11:16-17</td></tr>
+          <tr><td class="nm">벨렉</td><td class="num">30세</td><td class="num">209년</td><td class="sum">239세</td><td class="ref">창 11:18-19</td></tr>
+          <tr><td class="nm">르우</td><td class="num">32세</td><td class="num">207년</td><td class="sum">239세</td><td class="ref">창 11:20-21</td></tr>
+          <tr><td class="nm">스룩</td><td class="num">30세</td><td class="num">200년</td><td class="sum">230세</td><td class="ref">창 11:22-23</td></tr>
+          <tr><td class="nm">나홀</td><td class="num">29세</td><td class="num">119년</td><td class="sum">148세</td><td class="ref">창 11:24-25</td></tr>
+          <tr><td class="nm">데라</td><td class="num">70세</td><td class="num">—</td><td class="sum">205세</td><td class="ref">창 11:26 · 32</td></tr>
+          <tr><td class="nm">아브람</td><td class="num">—</td><td class="num">—</td><td class="sum">175세</td><td class="ref">창 25:7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote"><span class="pill good">성경</span> 이 표의 수는 본문이 적은 것입니다. 창세기 5장과 달리 이 계보에는 ‘죽었더라’가 반복되지 않고, 대신 각 사람의 향수가 적혀 있습니다. 데라는 하란에서 205세에 죽었고(창 11:32), 아브람은 175세에 죽었습니다(창 25:7).</p>
+
+    <div class="panel">
+      <p>두 계보를 나란히 놓으면 한 가지가 눈에 들어옵니다. 창세기 5장의 수명은 900년대에 머물다가, 이 계보에 들어오면 400년대, 200년대로 내려갑니다(<span class="pill mid">계산</span>). 그 이유를 본문이 설명하지는 않습니다. 다만 홍수 이후의 삶이 이전과 같지 않다는 사실은 이 숫자들 안에 새겨져 있습니다. 아담에게 주어진 긴 생명은 인류의 시작을 위한 것이었고, 이제 계보는 <b>더 짧은 삶 속에서 더 빨리 이어져야 하는 줄기</b>가 되었습니다.</p>
+      <p>그리고 이 계보에는 이름 하나에 설명이 붙어 있습니다. 벨렉입니다. “에벨은 두 아들을 낳고 하나의 이름을 벨렉이라 하였으니 그 때에 세상이 나뉘었음이요” 이름 자체가 사건을 기억합니다. 흩어짐의 시대에 계보가 이어진다는 것 — 그것이 이 명단이 놓인 자리입니다.</p>
+      <div class="qbox">
+        <span class="qb-k">홍수에서 언약까지 놓인 열 개의 디딤돌</span>
+        <p>셈에서 아브람까지 열 사람은 심판과 부르심 사이에 놓인 디딤돌입니다. 이 디딤돌 위를 걸어 하나님이 아브라함에게 이르십니다. “너는 너의 고향과 친척과 아버지의 집을 떠나 내가 네게 보여 줄 땅으로 가라”</p>
+        <p>이 열 사람의 이름은 대부분 다시 나오지 않습니다. 그러나 그 이름들이 없으면 아브라함도 없습니다. 성경은 위대한 한 사람의 이야기를 시작하기 전에, 그를 낳은 <b>열 사람의 이름</b>을 먼저 적어 둡니다. 은혜는 늘 한 사람에게서 갑자기 시작되지 않고, 오래 이어진 줄기를 통해 옵니다.</p>
+      </div>
+    </div>
+
+    <div class="subsect">
+      <h3>이 계보에서 조심해서 읽어야 할 세 자리</h3>
+    </div>
+    <div class="panel">
+      <p><b>첫째, 데라의 나이와 아브람의 나이입니다.</b> 창세기 11장 26절은 “데라는 칠십 세에 아브람과 나홀과 하란을 낳았더라”고 적고, 창세기 12장 4절은 “아브람이 하란을 떠날 때에 칠십오 세였더라”고 적습니다. 그런데 사도행전 7장 4절은 아브라함이 “그의 아버지가 죽으매” 하란을 떠났다고 전합니다. 데라가 70세에 아브람을 낳고 205세에 죽었다면(창 11:32) 아브람은 135세에 하란을 떠나야 하는데, 본문은 75세라고 합니다. <span class="pill">견해</span> 이 차이는 아브람이 데라의 맏아들이 아니었고, 70세는 세 아들 가운데 첫째가 태어난 때를 가리킨다고 설명됩니다. 이 서고는 그 설명을 확정하지 않고, <b>본문 사이의 긴장을 그대로 적어 둡니다</b>.</p>
+      <p><b>둘째, 누가복음에 한 이름이 더 있다는 점입니다.</b> 누가복음 3장 36절은 “그 위는 가이난이요 그 위는 아박삿이요”라고 적어, 셀라와 아르박삿 사이에 ‘가이난’을 한 이름 넣습니다. 창세기 11장에는 그 이름이 없습니다. <span class="pill">견해</span> 이 차이는 히브리어 본문과 헬라어 역본(70인역)의 차이에서 온 것으로 설명됩니다. 이 서고는 두 본문을 다 적고, 어느 한쪽을 지우지 않습니다.</p>
+      <p><b>셋째, 아브람의 이름이 바뀐 자리입니다.</b> 창세기 17장에서 하나님이 그의 이름을 아브라함으로 바꾸십니다. “이제 후로는 네 이름을 아브람이라 하지 아니하고 아브라함이라 하리니 이는 내가 너를 여러 민족의 아버지가 되게 함이니라” 이름의 변경은 신분의 변경입니다. 이 한 사람에게서 <b>여러 민족</b>이 나온다는 뜻이 이름 안에 새겨집니다. 그래서 창세기 11장의 계보는 ‘아브람’으로 끝나지만, 실제로 그 이름은 다음 장부터 ‘아브라함’으로 불립니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 아브라함에서 유다까지 ══════════ -->
+  <section class="sect" id="fathers">
+    <div class="sechead"><h2>아브라함에서 유다까지 — 좁혀지는 길</h2><span class="tag">창 12:3 · 21:12 · 25:23 · 28:14 · 38장 · 49:10</span>
+      <p class="lead">아브라함에게 주신 약속은 그의 모든 아들에게 가지 않았습니다. 이삭에게, 야곱에게, 유다에게로 좁혀져 갑니다. 좁아지는 것은 줄어드는 일이 아니라 깊어지는 일입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>하나님이 아브라함을 부르실 때 주신 약속은 한 사람의 가문을 넘어섭니다. “땅의 모든 족속이 너로 말미암아 복을 얻을 것이라” 그런데 그 약속이 이어지는 방식은 놀랍도록 좁습니다. 아브라함에게는 이스마엘도 있었고, 이삭에게는 에서도 있었고, 야곱에게는 열두 아들이 있었습니다. 그러나 약속의 줄기는 그 가운데 <b>하나</b>를 지나갑니다.</p>
+      <p>이 좁힘은 사람의 선택이 아니라 하나님의 선언으로 이루어집니다. 이스마엘에 대해서도 하나님이 복을 주시겠다고 하셨지만(창 17:20), 약속의 아들은 이삭이었습니다. “이삭에게서 나는 자라야 네 씨라 부를 것임이니라” 야곱과 에서에 대해서도 본문은 그 차이를 미리 정하십니다. “큰 자가 어린 자를 섬기리라” 그리고 그 선택은 인간의 조건이 아니라 하나님의 뜻에서 나옵니다.</p>
+      <p>야곱은 그 줄기의 이름이 됩니다. 얍복 나루에서 그는 새 이름을 받습니다. “네 이름을 다시는 야곱이라 부를 것이 아니요 이스라엘이라 부를 것이니” 이 이름에서 열두 지파가 나오고, 그 열두 지파에서 이스라엘 민족이 나옵니다. 그러나 이 서고가 따라가는 줄기는 그 열두 아들 가운데 또 하나로 좁혀집니다 — <b>유다</b>입니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>약속의 줄기가 좁혀진 세 자리</caption>
+        <thead><tr><th>아버지</th><th>아들들</th><th>줄기가 지나간 자리</th><th>본문</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">아브라함</td><td>이스마엘 · 이삭</td><td>“이삭에게서 나는 자라야 네 씨라 부를 것임이니라” — 이삭</td><td class="ref">창 21:12 · 17:20</td></tr>
+          <tr><td class="nm">이삭</td><td>에서 · 야곱</td><td>“큰 자가 어린 자를 섬기리라” — 야곱</td><td class="ref">창 25:23 · 28:13-15</td></tr>
+          <tr><td class="nm">야곱</td><td>열두 아들</td><td>“규가 유다를 떠나지 아니하며” — 유다</td><td class="ref">창 49:8-12 · 대상 5:2</td></tr>
+          <tr><td class="nm">유다</td><td>베레스 · 세라</td><td>“베레스의 계보는 이러하니라” — 베레스</td><td class="ref">창 38:29-30 · 룻 4:18</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p>유다가 이 자리에 선 것은 그의 도덕이 뛰어났기 때문이 아닙니다. 창세기 38장은 유다의 실패를 숨기지 않고 적습니다. 며느리 다말에게서 낳은 아들 베레스가 그 계보에 들어옵니다. 그 이야기가 이 서고의 여섯째 자리(<a href="#women">족보에 이름을 남긴 네 여인</a>)에 다시 나옵니다. 성경은 언약의 줄기를 기록할 때 그 줄기에 선 사람들의 부끄러움도 함께 기록합니다. 이것이 족보가 자랑이 아닌 이유입니다.</p>
+      <p>그리고 그 유다에게 예언이 주어집니다. 장면은 야곱의 마지막 축복입니다. “유다야 너는 네 형제의 찬송이 될지라 네 손이 네 원수의 목을 잡을 것이요 네 아버지의 아들들이 네 앞에 절하리로다” 이어서 이 예언이 나옵니다. “규가 유다를 떠나지 아니하며 통치자의 지팡이가 그 발 사이에서 떠나지 아니하기를 실로가 오시기까지 이르리니” ‘규’는 왕권의 상징이고, ‘실로’는 오실 자를 가리키는 이름입니다. 이 한 문장이 유다 지파를 언약의 중심으로 세웁니다. 역대상은 그 뜻을 이렇게 요약합니다. “유다는 형제보다 뛰어나고 주권자가 유다에게서 났으나”</p>
+      <div class="qbox">
+        <span class="qb-k">좁아지는 것이 줄어드는 것이 아닙니다</span>
+        <p>열방을 향한 약속이 한 집안으로, 그 집안이 한 아들로, 열두 지파가 한 지파로, 그 지파가 한 왕가로 좁혀집니다. 사람의 눈에는 줄어드는 것처럼 보입니다. 그러나 이 좁힘은 <b>복을 모든 민족에게 정확히 전달하기 위한 통로</b>였습니다.</p>
+        <p>그리고 신약은 이 좁은 길의 끝을 이렇게 증언합니다. “우리 주께서는 유다로부터 나신 것이 분명하도다 이 지파에는 모세가 제사장들에 관하여 말한 것이 하나도 없고” 좁혀진 길이 곧 <b>이름이 붙은 한 사람</b>에서 끝납니다. 그 이름이 예수입니다.</p>
+      </div>
+    </div>
+
+    <div class="subsect">
+      <h3>룻기 4장 — 베레스에서 다윗까지 열 이름</h3>
+    </div>
+    <div class="panel">
+      <p>룻기는 모압 여인 룻의 이야기로 시작하지만, 마지막 다섯 절에서 갑자기 계보로 끝납니다. 그 계보가 바로 이 서고의 줄기입니다. “베레스의 계보는 이러하니라 베레스는 헤스론을 낳고” 이렇게 열 이름이 이어진 뒤, 마지막 문장이 이렇게 닫힙니다. “오벳은 이새를 낳고 이새는 다윗을 낳았더라” 룻기가 결국 다윗의 계보를 준비한 책이라는 사실이 마지막 절에서 드러납니다.</p>
+      <p>이 열 이름은 마태복음 1장 3~6절의 첫 부분과 <b>이름이 정확히 일치</b>합니다. 마태는 이 명단 위에 네 여인의 이름을 덧붙였습니다. 그것이 이 계보가 신약으로 넘어가는 자리입니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>룻기 4:18-22의 열 이름 — 베레스에서 다윗까지</caption>
+        <thead><tr><th>순서</th><th>이름</th><th>본문이 밝힌 자리</th><th>참고</th></tr></thead>
+        <tbody>
+          <tr><td class="no">1</td><td class="nm">베레스</td><td>유다와 다말의 아들</td><td class="ref">창 38:29-30 · 마 1:3</td></tr>
+          <tr><td class="no">2</td><td class="nm">헤스론</td><td>베레스의 아들</td><td class="ref">룻 4:18</td></tr>
+          <tr><td class="no">3</td><td class="nm">람</td><td>헤스론의 아들</td><td class="ref">룻 4:19 · 마 1:3-4</td></tr>
+          <tr><td class="no">4</td><td class="nm">암미나답</td><td>람의 아들</td><td class="ref">룻 4:19</td></tr>
+          <tr><td class="no">5</td><td class="nm">나손</td><td>암미나답의 아들, 유다 지파의 지파장</td><td class="ref">룻 4:20 · 민 1:7</td></tr>
+          <tr><td class="no">6</td><td class="nm">살몬</td><td>나손의 아들, 라합에게서 보아스를 낳음</td><td class="ref">룻 4:20 · 마 1:5</td></tr>
+          <tr><td class="no">7</td><td class="nm">보아스</td><td>살몬의 아들, 룻의 남편</td><td class="ref">룻 4:21 · 4:13</td></tr>
+          <tr><td class="no">8</td><td class="nm">오벳</td><td>보아스와 룻의 아들</td><td class="ref">룻 4:21-22</td></tr>
+          <tr><td class="no">9</td><td class="nm">이새</td><td>오벳의 아들</td><td class="ref">룻 4:22</td></tr>
+          <tr><td class="no">10</td><td class="nm">다윗</td><td>이새의 아들, 이 계보의 도착점</td><td class="ref">룻 4:22 · 삼상 16:13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">‘본문이 밝힌 자리’ 가운데 몇몇은 이 서고가 다른 본문을 함께 확인한 것입니다(베레스·살몬·나손). 룻기 4장 자체는 이름과 ‘낳고’만 적고, 민수기 1장 7절이 나손의 자리를 지파장으로 밝힙니다.</p>
+
+    <div class="panel">
+      <p>이 열 이름 가운데 광야 세대에 속한 사람이 하나 있습니다. 나손입니다. 민수기 1장 7절은 그를 “유다 지파에서는 암미나답의 아들 나손”이라 적습니다. 즉 이 계보는 <b>애굽에서 나온 세대를 통과합니다.</b> 광야에서 죽은 세대 가운데서도 이 줄기는 살아 남았습니다. 그리고 그 손자 살몬이 여리고의 라합을 아내로 맞습니다(마 1:5). 출애굽의 세대와 가나안 정복의 세대가 한 계보 안에서 이어집니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. 다윗의 집 — 꺼지지 않은 등불 ══════════ -->
+  <section class="sect" id="david">
+    <div class="sechead"><h2>다윗의 집 — 꺼지지 않은 등불</h2><span class="tag">룻 4:22 · 삼상 16 · 삼하 7 · 왕상 11:36 · 왕하 25</span>
+      <p class="lead">한 목동이 왕이 되고, 그에게 영원한 왕위의 언약이 주어집니다. 그 뒤로 스무 왕의 시대가 흐르고, 그 집은 두 번 끊어질 뻔합니다. 그러나 성경은 그 집에 ‘등불’이 있었다고 말합니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>다윗은 이 계보에서 특별한 자리입니다. 룻기의 계보가 그에게서 끝나고, 마태의 계보가 그에게서 갈라지며, 예수님은 스스로를 “다윗의 자손”이라 불리게 하십니다. 그런데 그가 왕이 된 방식은 왕가의 계승이 아니었습니다. 사무엘은 그의 형들이 아니라 그를 기름부었습니다. 그 이유를 하나님이 이렇게 말씀하십니다. “사람은 외모를 보거니와 나 여호와는 중심을 보느니라” 이 계보의 왕은 사람이 고른 왕이 아니라 하나님이 택하신 왕입니다.</p>
+      <p>그리고 그에게 주어진 언약이 이 서고의 중심입니다. 다윗은 성전을 짓겠다고 했지만, 하나님은 그에게 집을 지어 주시겠다고 하십니다. “내가 네 몸에서 날 네 씨를 네 뒤에 세워 그의 나라를 견고하게 하리라” 그리고 이어서 이렇게 말씀하십니다. “네 집과 네 나라가 내 앞에서 영원히 보전되고 네 왕위가 영원히 견고하리라 하셨다 하라” 이 언약 때문에 다윗의 집은 단순한 왕조가 아니라 <b>약속이 걸린 집</b>이 됩니다. 시편도 이 언약을 노래합니다. “네 몸의 소생을 네 왕위에 둘지라”</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>남유다 스무 왕 — 다윗의 집과 마태복음 1장의 계보</caption>
+        <thead><tr><th>왕</th><th>계보의 자리</th><th>본문</th><th>마태복음 1장</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">르호보암</td><td>솔로몬의 아들</td><td class="ref">왕상 11장 43절~12장</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">아비야</td><td>르호보암의 아들</td><td class="ref">왕상 15:1-8</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">아사</td><td>아비야의 아들</td><td class="ref">왕상 15:9-24</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">여호사밧</td><td>아사의 아들</td><td class="ref">왕상 22:41-50</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">여호람</td><td>여호사밧의 아들</td><td class="ref">왕하 8:16-24</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">아하시야</td><td>여호람의 아들</td><td class="ref">왕하 8:25-29</td><td class="ref">생략됨</td></tr>
+          <tr><td class="nm">아달랴</td><td>아하시야의 어머니 · 여왕</td><td class="ref">왕하 11:1-16</td><td class="ref">계보 밖</td></tr>
+          <tr><td class="nm">요아스</td><td>아하시야의 아들</td><td class="ref">왕하 11-12장</td><td class="ref">생략됨</td></tr>
+          <tr><td class="nm">아마샤</td><td>요아스의 아들</td><td class="ref">왕하 14:1-20</td><td class="ref">생략됨</td></tr>
+          <tr><td class="nm">웃시야</td><td>아마샤의 아들 (아사랴)</td><td class="ref">왕하 15:1-7</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">요담</td><td>웃시야의 아들</td><td class="ref">왕하 15:32-38</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">아하스</td><td>요담의 아들</td><td class="ref">왕하 16:1-20</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">히스기야</td><td>아하스의 아들</td><td class="ref">왕하 18-20장</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">므낫세</td><td>히스기야의 아들</td><td class="ref">왕하 21:1-18</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">아몬</td><td>므낫세의 아들</td><td class="ref">왕하 21:19-26</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">요시야</td><td>아몬의 아들</td><td class="ref">왕하 22-23장</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">여호아하스</td><td>요시야의 아들 (살룸)</td><td class="ref">왕하 23:31-35</td><td class="ref">계보 밖</td></tr>
+          <tr><td class="nm">여호야김</td><td>요시야의 아들</td><td class="ref">왕하 23장 36절~24장</td><td class="ref">생략됨</td></tr>
+          <tr><td class="nm">여호야긴</td><td>여호야김의 아들 (여고냐)</td><td class="ref">왕하 24:8-17 · 25:27-30</td><td class="good">계보에 있음</td></tr>
+          <tr><td class="nm">시드기야</td><td>요시야의 아들 · 여호야긴의 숙부</td><td class="ref">왕하 24장 17절~25장</td><td class="ref">계보 밖</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">‘계보 밖’은 그 왕이 계보에 없을 뿐 아니라, 계보가 그를 지나가지도 않았다는 뜻입니다. 아달랴는 요아스의 대로, 여호아하스와 시드기야는 여호야긴의 대로 이어집니다. ‘생략됨’은 실제 조상인데 마태가 이름을 적지 않은 경우입니다 — 아하시야·요아스·아마샤·여호야김 넷입니다(마 1:8 · 1:11).</p>
+
+    <div class="panel">
+      <p>이 표에서 눈에 띄는 것이 있습니다. 마태복음 1장 8절은 “요람은 웃시야를 낳고”라고 적습니다. 그런데 열왕기를 따라가면 요람과 웃시야 사이에 <b>아하시야·요아스·아마샤</b> 세 왕이 있습니다. 마태가 셋을 건너뛴 것입니다. 같은 방식으로 1장 11절은 “요시야는 여고냐와 그의 형제들을 낳으니라”고 적어 <b>여호야김</b>을 건너뜁니다. <span class="pill">견해</span> 그 이유에 대해서는 설명이 갈립니다. 열네 대씩 세 구획을 맞추기 위해서라는 설명, 그리고 생략된 세 왕이 모두 아달랴의 혈통에 닿아 있다는 점을 중시하는 설명이 있습니다(왕하 8:26 — 아하시야의 어머니가 아달랴입니다). 이 서고는 어느 설명도 확정하지 않고, <b>마태가 이름을 줄여 계보를 요약했다</b>는 사실만 적어 둡니다.</p>
+      <p>그리고 이 왕조에는 두 번의 위기가 있습니다. 첫째는 아달랴입니다. “아하시야의 어머니 아달랴가 그의 아들이 죽은 것을 보고 일어나 왕의 자손을 모두 멸절하였으나” 그때 아하시야의 누이 여호세바가 요아스를 빼내어 숨겼습니다. “요아스가 그와 함께 여호와의 성전에 육 년을 숨어 있는 동안에 아달랴가 나라를 다스렸더라” 다윗의 집은 <b>성전 안에 숨은 한 아이</b>로 살아남았습니다. 사람의 손으로는 끊어진 자리에서 하나님이 그 줄기를 지키셨습니다.</p>
+      <p>성경은 그 까닭을 ‘등불’이라는 말로 설명합니다. 솔로몬의 우상숭배 뒤에도 하나님이 한 지파를 남기신 이유가 이것입니다. “내 종 다윗이 항상 내 앞에 등불을 가지고 있게 하리라” 그리고 여호람의 악함에도 유다를 멸하지 않으신 이유가 이것입니다. “여호와께서 그의 종 다윗을 위하여 유다 멸하기를 즐겨하지 아니하셨으니 이는 그와 그의 자손에게 항상 등불을 주겠다고 말씀하셨음이더라” 이 등불은 왕조의 정치적 생존이 아니라 <b>다윗에게 하신 약속의 불씨</b>입니다.</p>
+      <div class="qbox">
+        <span class="qb-k">등불은 왕조가 아니라 언약이었습니다</span>
+        <p>남유다의 스무 왕 가운데 성경이 칭찬하는 왕은 많지 않습니다. 그러나 그 집이 완전히 꺼지지 않은 이유는 왕들의 성실이 아니라 하나님의 약속이었습니다. 이것이 이 계보의 성격을 결정합니다. <b>이 족보는 사람의 자격을 자랑하는 명단이 아니라 하나님의 신실하심을 증언하는 문서입니다.</b></p>
+        <p>그래서 마태복음은 이 왕들의 이름을 적으면서도 그들의 죄를 숨기지 않습니다. 족보에 이름이 있다는 것이 구원을 뜻하지 않습니다. 다만 약속이 그 줄기를 지나갔다는 것입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. 족보에 이름을 남긴 네 여인 ══════════ -->
+  <section class="sect" id="women">
+    <div class="sechead"><h2>족보에 이름을 남긴 네 여인</h2><span class="tag">마 1:3 · 1:5 · 1:6 — 다말 · 라합 · 룻 · 우리야의 아내</span>
+      <p class="lead">고대의 계보는 아버지에서 아들로 적혔습니다. 그런데 마태의 족보에는 여인의 이름이 네 번 나옵니다. 그 넷이 이 계보의 성격을 말해 줍니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>마태복음 1장은 이렇게 적습니다. “유다는 다말에게서 베레스와 세라를 낳고” 그리고 “살몬은 라합에게서 보아스를 낳고 보아스는 룻에게서 오벳을 낳고” 그리고 “다윗은 우리야의 아내에게서 솔로몬을 낳고” 그분들의 이름을 적는 방식이 각각 다릅니다. 다말과 라합과 룻은 이름으로, 밧세바는 ‘우리야의 아내’로 적힙니다. 이 차이에도 뜻이 있습니다.</p>
+      <p>이 네 사람은 모두 유대인의 계보에서 ‘당연한’ 자리에 있지 않았습니다. 한 사람은 며느리였고, 한 사람은 여리고의 기생이었고, 한 사람은 모압 여인이었고, 한 사람은 남편이 살아 있는데 왕의 아이를 가진 여인이었습니다. 그런데 하나님은 그 넷을 지나 다윗의 집과 그리스도의 계보를 세우셨습니다. <b>족보의 첫머리부터 은혜가 자격을 대신하고 있었습니다.</b></p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>마태복음 1장에 이름을 남긴 네 여인</caption>
+        <thead><tr><th>여인</th><th>성경의 자리</th><th>본문이 말하는 것</th><th>족보에 남긴 뜻</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">다말</td><td>유다의 며느리</td><td>유다가 “그는 나보다 옳도다”라고 고백합니다(창 38:26). 혈통은 본문이 밝히지 않습니다.</td><td>실패한 집안에서도 약속의 줄기는 이어집니다</td></tr>
+          <tr><td class="nm">라합</td><td>여리고의 기생</td><td>정탐꾼을 숨긴 여인(수 2장). 히브리서와 야고보서가 그 믿음과 행함을 증언합니다(히 11:31 · 약 2:25).</td><td>가나안 사람이 언약의 백성 가운데로 들어옵니다</td></tr>
+          <tr><td class="nm">룻</td><td>모압 여인</td><td>“어머니의 백성이 나의 백성이 되고”(룻 1:16). 시어머니를 따라 베들레헴에 왔습니다.</td><td>이방 여인이 다윗의 증조모가 됩니다</td></tr>
+          <tr><td class="nm">밧세바</td><td>헷 사람 우리야의 아내</td><td>마태는 이름 대신 ‘우리야의 아내’라 적습니다(마 1:6). 역대상은 그를 ‘밧수아’로 부릅니다(대상 3:5).</td><td>죄의 자리에서도 하나님의 뜻이 이루어집니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote"><span class="pill good">성경</span> 다말의 혈통을 ‘가나안 여인’이라고 단정하는 설명이 널리 퍼져 있으나, 창세기 38장은 그 혈통을 밝히지 않습니다. 유다의 아내가 가나안 사람이었다는 사실(창 38:2)만 본문에 있습니다. 이 서고는 다말의 혈통을 단정하지 않습니다.</p>
+
+    <div class="panel">
+      <p><b>다말</b>의 이야기는 불편합니다. 유다는 며느리를 자기 아들 셀라에게 주지 않았고, 다말은 유다를 속여 아이를 가집니다. 그러나 본문이 남긴 마지막 말은 유다의 고백입니다. “유다가 그것들을 알아보고 이르되 그는 나보다 옳도다” 이 고백 위에 베레스가 태어나고, 그 베레스에게서 다윗이 나옵니다. 족보는 도덕적 성공담이 아니라 <b>회개의 자리에서도 이어지는 은혜</b>를 적습니다.</p>
+      <p><b>라합</b>은 여리고 성이 무너질 때 살아남은 사람입니다. 그녀는 이스라엘의 하나님이 참 하나님이심을 고백하고 정탐꾼을 숨겼습니다(수 2:11의 요지). 마태는 그녀가 살몬에게서 보아스를 낳았다고 적습니다. 여리고의 기생이 다윗의 할머니가 된 것입니다. 그리고 <b>룻</b>은 모압 여인으로서 베들레헴에 와서 보아스의 아내가 되고, 오벳을 낳습니다. 이방 여인 둘이 다윗의 집에 들어온 것입니다.</p>
+      <p><b>밧세바</b>의 자리는 가장 조심스럽습니다. 마태는 그녀의 이름을 적지 않고 “우리야의 아내에게서”라고 적습니다. 이 표현은 죄를 지운 자리(삼하 11장)를 기억하게 합니다. 그러나 그 자리에서 솔로몬이 태어나고, 그 솔로몬에게서 왕조가 이어집니다. 성경은 죄를 미화하지 않으면서도 <b>죄의 결과까지 하나님의 뜻 안에서 사용하시는 분</b>을 보여 줍니다.</p>
+      <div class="qbox">
+        <span class="qb-k">네 이름 다음에 오는 한 이름</span>
+        <p>마태의 족보는 여인의 이름을 네 번 적은 뒤, 마지막에 마리아를 적습니다. “야곱은 마리아의 남편 요셉을 낳았으니 마리아에게서 그리스도라 칭하는 예수가 나시니라” 여기서 계보의 문장이 바뀝니다. 앞에서는 모두 ‘낳고’였는데, 예수님에 대해서는 ‘나시니라’입니다. 요셉이 예수를 낳았다고 적지 않은 것입니다.</p>
+        <p>그래서 이 족보의 마지막 여인은 다른 넷과 다릅니다. 넷은 은혜로 그 자리에 들어온 사람들이고, 마리아는 <b>그 은혜가 사람으로 오신 자리</b>입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 포로를 건너간 계보 ══════════ -->
+  <section class="sect" id="exile">
+    <div class="sechead"><h2>포로를 건너간 계보</h2><span class="tag">왕하 25:27-30 · 대상 3:17-19 · 학 2:23 · 마 1:12</span>
+      <p class="lead">열왕기의 마지막 장면은 성전의 불이 아니라 바벨론의 식탁입니다. 사슬에 묶인 왕이 옥에서 나와 왕의 앞에서 양식을 먹습니다. 그 한 장면이 계보의 다음 장을 엽니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>열왕기는 유다의 멸망을 기록하며 끝납니다. 성전이 불타고 성벽이 무너지고 백성이 사로잡혀 갑니다. 그런데 그 책의 <b>마지막 네 절</b>은 예상 밖의 장면입니다. “유다의 왕 여호야긴이 사로잡혀 간 지 삼십칠 년 곧 바벨론의 왕 에윌므로닥이 즉위한 원년 십이월 그 달 이십칠일에 유다의 왕 여호야긴을 옥에서 내놓아 그 머리를 들게 하고” 그리고 “그가 쓸 것은 날마다 왕에게서 받는 양이 있어서 종신토록 끊이지 아니하였더라” 성경의 역사서가 이렇게 끝나는 것은 의도적입니다. <b>다윗의 집이 완전히 사라지지 않았다</b>는 신호입니다.</p>
+      <p>역대상은 그 뒤를 이어 줍니다. 여고냐에게 아들들이 있었습니다. “사로잡혀 간 여고냐의 아들들은 그의 아들 스알디엘과” 그리고 그 다음 세대에 스룹바벨이 나옵니다. 이 사람이 바벨론에서 돌아와 성전을 다시 세웁니다(스 3:2 · 5:2). 그리고 학개는 그에게 놀라운 말씀을 전합니다. “스알디엘의 아들 내 종 스룹바벨아 여호와가 말하노라 그 날에 내가 너를 세우고 너를 인장으로 삼으리니” 인장은 왕의 권위를 대신하는 물건입니다. 포로기의 총독에게 왕의 인장이라는 말씀이 주어진 것입니다.</p>
+    </div>
+
+    <div class="subsect">
+      <h3>이 자리에서 조심해서 읽어야 할 두 가지</h3>
+    </div>
+    <div class="panel">
+      <p><b>첫째, 스룹바벨의 아버지입니다.</b> 역대상 3장 19절은 “브다야의 아들들은 스룹바벨과 시므이요”라고 적어 그를 브다야의 아들로 두고, 학개 1장 1절과 마태복음 1장 12절은 그를 <b>스알디엘의 아들</b>로 적습니다. 역대상 3장 17~18절을 보면 스알디엘과 브다야는 형제입니다. <span class="pill">견해</span> 형이 후사 없이 죽었을 때 동생이 그 이름을 이어 주는 혼인(레위라이트 혼인)으로 설명하는 견해가 있습니다. 이 서고는 그 설명을 확정하지 않고, <b>두 본문이 모두 성경이라는 사실</b>을 그대로 적어 둡니다.</p>
+      <p><b>둘째, 여호야긴에게 주어진 예언입니다.</b> 예레미야는 그에 대하여 무거운 말씀을 전합니다. “너희는 이 사람이 자식이 없겠고 그의 평생 동안 형통하지 못할 자라 기록하라 이는 그의 자손 중 형통하여 다윗의 왕위에 앉아 유다를 다스릴 사람이 다시는 없을 것임이라 하시니라” 그런데 마태복음은 여고냐에게서 스알디엘을, 스알디엘에게서 스룹바벨을 이어 그리스도까지 계보를 놓습니다. <span class="pill">견해</span> 이 긴장을 설명하는 길이 여럿입니다. 그 예언이 여호야긴의 아들 가운데 <b>왕위에 앉는 사람이 없다</b>는 뜻으로 이해되고, 예수님이 혈통으로는 마리아에게서 나시고 법적으로는 요셉의 계보를 이어받으셨다는 설명이 오래 전해졌습니다. 또 다른 설명은 그 저주가 스룹바벨에게 주신 ‘인장’의 약속(학 2:23) 안에서 풀렸다고 봅니다. 이 서고는 어느 한쪽을 정답으로 두지 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>그러나 이 자리의 핵심은 설명이 아니라 방향입니다. 포로기는 계보가 끊긴 것처럼 보이는 자리이고, 그 자리에서 하나님은 <b>끊어진 그루터기에서 한 싹</b>을 약속하십니다. 이사야는 이렇게 외칩니다. “이새의 줄기에서 한 싹이 나며 그 뿌리에서 한 가지가 나서 결실할 것이요” 예레미야도 같은 말씀을 전합니다. “내가 다윗에게 한 의로운 가지를 일으킬 것이라 그가 왕이 되어 지혜롭게 다스리며 세상에서 정의와 공의를 행할 것이며” 스가랴는 그를 ‘싹’이라 부릅니다. “보라 싹이라 이름하는 사람이 자기 곳에서 돋아나서 여호와의 전을 건축하리라” 그리고 미가 선지자는 그가 날 자리를 미리 적어 둡니다. “베들레헴 에브라다야 너는 유다 족속 중에 작을지라도 이스라엘을 다스릴 자가 네게서 내게로 나올 것이라 그의 근본은 상고에, 영원에 있느니라”</p>
+      <div class="qbox">
+        <span class="qb-k">포로는 계보를 끊지 못했습니다</span>
+        <p>포로는 나라를 끊고, 성전을 끊고, 왕위를 끊었습니다. 그러나 언약의 줄기는 끊지 못했습니다. 오히려 포로기는 계보가 <b>더 분명하게 보이는 자리</b>가 됩니다. 지금은 왕도 성전도 없이 이름만 남았는데, 그 이름들이 마태복음 1장 12절에서 다시 이어지기 때문입니다.</p>
+        <p>“바벨론으로 사로잡혀 간 후에 여고냐는 스알디엘을 낳고 스알디엘은 스룹바벨을 낳고” 이 한 문장이 포로기 전체를 건너뜁니다. 성경이 마태복음 1장에서 포로를 <b>한 문장으로</b> 지나가는 것은 잊어서가 아니라, 이미 다 적어 두었기 때문입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="partband">
+    <p class="pk">제2부 · 두 개의 족보, 한 분 그리스도</p>
+    <h2>열네 대, 열네 대, 열네 대 — 그리고 하나님의 아들</h2>
+    <p>신약은 두 개의 족보로 그리스도를 소개합니다. 마태는 왕으로 오신 분을, 누가는 인자로 오신 분을 보여 줍니다. 두 족보는 서로 다르게 적혔지만 같은 분에게서 멈춥니다.</p>
+  </div>
+
+  <!-- ══════════ 8. 마태복음 1장 — 왕의 족보 ══════════ -->
+  <section class="sect" id="matthew">
+    <div class="sechead"><h2>마태복음 1장 — 왕의 족보</h2><span class="tag">마 1:1-17 · 3구획 × 14대 · 아브라함과 다윗의 자손</span>
+      <p class="lead">마태는 복음서를 족보로 엽니다. 그리고 그 족보를 세 구획으로 나누어 열네 대씩 세웁니다. 이 구조 자체가 메시지입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>마태복음의 첫 문장은 이렇습니다. “아브라함과 다윗의 자손 예수 그리스도의 계보라” 여기서 ‘계보’라는 말은 헬라어로 <b>게네시스</b>(γένεσις)입니다. 창세기의 히브리어 제목이 ‘톨레돗’(계보)인 것과 나란히 놓으면, 마태가 의도적으로 <b>새로운 창세기</b>를 여는 것임을 알 수 있습니다. 첫 창조의 책이 계보로 시작했고, 새 창조의 책도 계보로 시작합니다. <span class="pill">견해</span> 이 대응을 두고 학자들의 설명은 조금씩 다르지만, ‘계보’라는 단어가 두 책의 첫 문장에 나란히 놓인 것은 본문의 사실입니다.</p>
+      <p>마태는 이 계보를 세 구획으로 나누고, 마지막에 그 수를 이렇게 정리합니다. “그런즉 모든 대 수가 아브라함부터 다윗까지 열네 대요 다윗부터 바벨론으로 사로잡혀 갈 때까지 열네 대요 바벨론으로 사로잡혀 간 후부터 그리스도까지 열네 대더라” 아브라함에서 다윗까지, 다윗에서 바벨론 포로까지, 포로에서 그리스도까지 — 각각 열네 대입니다. 이 세 구획은 이스라엘 역사의 세 시대를 그대로 반영합니다. <b>족장의 시대, 왕의 시대, 포로 이후의 시대.</b></p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>마태복음 1장의 세 구획 — 열네 대씩</caption>
+        <thead><tr><th>구획</th><th>시작</th><th>이름들</th><th>본문</th></tr></thead>
+        <tbody>
+          <tr><td class="zone">제1구획<br>아브라함 → 다윗</td><td class="nm">아브라함</td><td>아브라함 · 이삭 · 야곱 · 유다 · 베레스 · 헤스론 · 람 · 암미나답 · 나손 · 살몬 · 보아스 · 오벳 · 이새 · 다윗</td><td class="ref">마 1:2-6</td></tr>
+          <tr><td class="zone">제2구획<br>다윗 → 포로</td><td class="nm">솔로몬</td><td>솔로몬 · 르호보암 · 아비야 · 아사 · 여호사밧 · 요람 · 웃시야 · 요담 · 아하스 · 히스기야 · 므낫세 · 아몬 · 요시야 · 여고냐</td><td class="ref">마 1:6-11</td></tr>
+          <tr><td class="zone">제3구획<br>포로 → 그리스도</td><td class="nm">여고냐</td><td>여고냐 · 스알디엘 · 스룹바벨 · 아비훗 · 엘리아김 · 아소르 · 사독 · 아킴 · 엘리웃 · 엘르아살 · 맛단 · 야곱 · 요셉 · 예수</td><td class="ref">마 1:12-16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote"><span class="pill mid">계산</span> 열네 대씩 세 구획을 세면 마흔두 자리가 되지만, 여고냐가 둘째 구획의 끝과 셋째 구획의 시작에 함께 세어지므로 실제 이름은 마흔한 사람입니다. 다윗은 첫째 구획의 끝에, 솔로몬은 둘째 구획의 시작에 놓입니다.</p>
+
+    <div class="panel">
+      <p>이 구조에 대해서는 오래된 설명이 하나 있습니다. 히브리어로 다윗의 이름은 자음 세 글자(<b>דוד</b>)인데, 각 글자의 수를 더하면 4 + 6 + 4 = <b>14</b>가 됩니다. 그래서 열네 대씩 세 구획은 ‘다윗’이라는 이름을 세 번 새긴 구조라는 설명입니다. <span class="pill">견해</span> 이 설명은 본문이 직접 밝힌 것이 아니라 전해 내려오는 해석입니다. 다만 열네 대라는 수가 <b>다윗의 이름값과 겹친다</b>는 사실은 이 계보가 다윗에게 걸린 언약을 겨냥하고 있음을 보여 줍니다. 열네는 일곱의 두 배이기도 합니다.</p>
+      <p>그런데 이 계보에는 이름이 빠진 자리가 있습니다. 위의 <a href="#david">다윗의 집</a> 표에서 본 것처럼, 마태는 요람과 웃시야 사이의 세 왕(아하시야·요아스·아마샤)과 요시야와 여고냐 사이의 여호야김을 적지 않습니다. <span class="pill">견해</span> 열네 대를 맞추기 위한 요약이라는 설명, 그리고 생략된 왕들이 아달랴의 혈통에 닿아 있다는 설명이 있습니다. 어느 쪽이든 <b>마태의 계보가 모든 조상을 나열한 목록이 아니라 요약된 계보</b>라는 점은 분명합니다. 그러므로 마태의 계보에 없다고 해서 그 사람이 다윗의 집이 아닌 것은 아닙니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>마태의 계보에서 가장 조용하고 가장 중요한 자리는 마지막 문장입니다. “야곱은 마리아의 남편 요셉을 낳았으니 마리아에게서 그리스도라 칭하는 예수가 나시니라” 앞의 마흔한 번은 모두 “낳고”였는데, 여기서만 동사가 바뀝니다. 요셉이 예수를 ‘낳았다’고 적지 않습니다. 마태는 족보의 형식을 지키면서도 <b>예수님이 요셉의 혈육이 아니심</b>을 문장 하나로 지켜 냅니다. 그리고 그 사실을 다음 절에서 이렇게 풀어 놓습니다. “그에게 잉태된 자는 성령으로 된 것이라”</p>
+      <p>그러므로 마태의 족보는 두 가지를 동시에 말합니다. 예수님은 <b>다윗의 법적 계승자</b>이시고(요셉을 통해), 동시에 <b>성령으로 잉태되신 분</b>이십니다. 족보의 형식이 이 두 사실을 다 담아 냅니다. 그래서 마태는 이 사건을 선지자의 말씀과 연결합니다. “보라 처녀가 잉태하여 아들을 낳을 것이요 그의 이름은 임마누엘이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라”</p>
+      <div class="qbox">
+        <span class="qb-k">왕의 족보가 선포하는 것</span>
+        <p>마태의 족보는 ‘예수님이 어떤 사람인가’를 증명하는 문서입니다. 그분은 <b>아브라함에게 주신 약속의 자손</b>이고, <b>다윗에게 주신 왕위의 계승자</b>입니다. 전통적으로 유대인을 향해 쓴 것으로 이해되는 이 복음서의 첫 장이 두 이름을 부르는 이유가 여기 있습니다.</p>
+        <p>“이는 그가 자기 백성을 그들의 죄에서 구원할 자이심이라 하니라” 왕으로 오신 분의 사역이 왕좌가 아니라 <b>죄에서의 구원</b>으로 밝혀집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. 누가복음 3장 — 인자의 족보 ══════════ -->
+  <section class="sect" id="luke">
+    <div class="sechead"><h2>누가복음 3장 — 인자의 족보</h2><span class="tag">눅 3:23-38 · 예수 → 다윗 → 아담 → 하나님</span>
+      <p class="lead">누가는 족보를 반대 방향으로 적습니다. 예수님에서 시작해 아담을 지나 하나님에게서 멈춥니다. 이 방향이 누가의 복음을 이끕니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>누가복음 3장은 예수님의 세례와 함께 시작해, 곧바로 족보로 이어집니다. 그 첫 문장이 이렇습니다. “예수께서 가르치심을 시작하실 때에 삼십 세쯤 되시니라 사람들이 아는 대로는 요셉의 아들이니 요셉의 위는 헬리요” ‘사람들이 아는 대로는’이라는 표현이 조심스럽습니다. 누가는 요셉이 예수님의 아버지로 <b>여겨졌다</b>고 적으면서, 그 계보를 따라 올라갑니다.</p>
+      <p>그리고 이 계보는 아담에서 멈추지 않습니다. 마지막 문장이 이렇습니다. “그 위는 에노스요 그 위는 셋이요 그 위는 아담이요 그 위는 하나님이시니라” 마태의 계보는 아브라함에서 시작하지만, 누가의 계보는 <b>하나님까지</b> 올라갑니다. 이 구조가 누가복음의 성격을 보여 줍니다. 예수님은 유대인의 왕이실 뿐 아니라 <b>온 인류의 구주</b>이십니다. 아담의 후손에게 해당되는 구원이 아담의 창조자에게서 시작된 것입니다.</p>
+      <p>이 계보에는 예수님과 하나님을 포함해 <b>일흔일곱 이름</b>이 나옵니다(<span class="pill mid">계산</span>). 창세기 5장과 11장의 이름들이 여기에 다시 나오고, 다윗 이후의 이름들은 마태와 전혀 다릅니다. 같은 예수님의 계보인데 왜 이렇게 다른지가 다음 절의 주제입니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>누가복음 3장의 계보 — 마태와 갈라지는 자리</caption>
+        <thead><tr><th>구간</th><th>누가복음 3장</th><th>마태복음 1장</th></tr></thead>
+        <tbody>
+          <tr><td class="zone">아담 → 아브라함</td><td>아담 · 셋 · 에노스 · 가이난 · 마할랄렐 · 야렛 · 에녹 · 므두셀라 · 레멕 · 노아 · 셈 · 아박삿 · 가이난 · 살라 · 헤버 · 벨렉 · 르우 · 스룩 · 나홀 · 데라 · 아브라함</td><td>아브라함에서 시작 (그 위로 올라가지 않음)</td></tr>
+          <tr><td class="zone">아브라함 → 다윗</td><td>이삭 · 야곱 · 유다 · 베레스 · 헤스론 · 아니 · 아미나답 · 나손 · 살몬 · 보아스 · 오벳 · 이새 · 다윗</td><td>이삭 · 야곱 · 유다 · 베레스 · 헤스론 · 람 · 암미나답 · 나손 · 살몬 · 보아스 · 오벳 · 이새 · 다윗</td></tr>
+          <tr><td class="zone">다윗 → 스룹바벨</td><td>나단 · 맛다다 · 멘나 · … · 네리 · 스알디엘 · 스룹바벨</td><td>솔로몬 · 르호보암 · … · 여고냐 · 스알디엘 · 스룹바벨</td></tr>
+          <tr><td class="zone">스룹바벨 → 예수</td><td>레사 · 요아난 · … · 헬리 · 요셉 · 예수</td><td>아비훗 · 엘리아김 · … · 야곱 · 요셉 · 예수</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote"><span class="pill good">성경</span> 누가복음에는 셀라와 아르박삿 사이에 ‘가이난’이 한 이름 더 있고(눅 3:36), 헤스론과 암미나답 사이에 ‘아니’가 있습니다(눅 3:33). 창세기 11장과 마태복음 1장에는 그 이름들이 없습니다. 이 차이는 사본과 역본의 차이에서 온 것으로 설명됩니다(<span class="pill">견해</span>).</p>
+
+    <div class="panel">
+      <p><b>나단</b>이라는 이름이 이 계보의 열쇠입니다. 다윗에게는 예루살렘에서 태어난 아들들이 여럿 있었고, 그 가운데 나단과 솔로몬이 있습니다(대상 3:5). 마태는 솔로몬의 왕통을 따라가고, 누가는 나단의 계통을 따라갑니다. 그래서 두 계보는 다윗에서 갈라져 스룹바벨에서 다시 만납니다. 두 계보가 스알디엘과 스룹바벨에서 겹치는 것은 우연이 아니라, <b>포로 이후의 한 자리에서 다시 하나가 되었다</b>는 뜻입니다.</p>
+      <p>그리고 스알디엘의 아버지가 서로 다릅니다. 마태는 여고냐의 아들로, 누가는 네리의 아들로 적습니다. <span class="pill">견해</span> 여기에 대해서도 여러 설명이 있습니다. 마태가 왕위의 법적 계보를, 누가가 혈통의 계보를 적었다는 설명, 그리고 레위라이트 혼인으로 한 사람이 두 아버지를 가졌다는 설명이 대표적입니다. 이 서고는 어느 설명도 확정하지 않습니다.</p>
+      <div class="qbox">
+        <span class="qb-k">누가의 족보가 선포하는 것</span>
+        <p>누가의 족보는 ‘예수님이 누구를 위한 구주인가’를 말합니다. 아브라함에서 멈추지 않고 아담까지, 아담에서 멈추지 않고 하나님까지 올라가기 때문에, 이 족보의 사정거리는 <b>온 인류</b>입니다.</p>
+        <p>그래서 누가복음의 천사는 이렇게 선포합니다. “오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라” 다윗의 동네에서, 온 인류를 위한 구주가 나셨습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. 두 족보 1:1 정밀 대조 ══════════ -->
+  <section class="sect" id="compare">
+    <div class="sechead"><h2>두 족보 1:1 정밀 대조</h2><span class="tag">마 1:1-17 ↔ 눅 3:23-38 · 열네 가지 자리</span>
+      <p class="lead">같은 예수님의 계보인데 이름도 방향도 다릅니다. 이 절은 그 차이를 하나도 숨기지 않고 나란히 놓습니다. 그리고 그 차이가 무엇을 뜻하는지도 함께 적습니다.</p>
+    </div>
+
+    <div class="svgwrap"><svg viewBox="0 0 980 448" role="img" aria-label="마태복음 1장과 누가복음 3장의 두 족보 도해 — 아브라함에서 그리스도로, 하나님에서 그리스도로 흐르는 두 줄기가 다윗에서 만나다"><defs><marker id="gar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a87e2c"/></marker><linearGradient id="gspine2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7a5a1b"/><stop offset="100%" stop-color="#6f2b2b"/></linearGradient></defs><text x="60" y="28" font-size="13.5" font-weight="800" fill="#6f2b2b">마태복음 1장 — 아브라함에서 그리스도로 (하향식, 열네 대씩 세 구획)</text><text x="560" y="28" font-size="13.5" font-weight="800" fill="#5c6b45">누가복음 3장 — 하나님에서 그리스도로 (상향식으로 적은 족보)</text><rect x="60" y="56" width="360" height="70" rx="11" fill="var(--card)" stroke="#6f2b2b" stroke-width="1.5"/><text x="76" y="83" font-size="15" font-weight="800" fill="#2b1b12">아브라함</text><text x="76" y="102" font-size="10.5" font-weight="800" fill="#a87e2c">창 11:26 · 12:1-3</text><text x="76" y="119" font-size="10.5" fill="#6c5947">족보의 출발점</text><rect x="60" y="140" width="360" height="70" rx="11" fill="var(--card)" stroke="#a87e2c" stroke-width="2.4"/><text x="76" y="167" font-size="15" font-weight="800" fill="#2b1b12">다윗</text><text x="76" y="186" font-size="10.5" font-weight="800" fill="#a87e2c">삼하 7:12-16</text><text x="76" y="203" font-size="10.5" fill="#6c5947">왕위 언약의 자리</text><rect x="60" y="224" width="360" height="70" rx="11" fill="var(--card)" stroke="#6f2b2b" stroke-width="1.5"/><text x="76" y="251" font-size="15" font-weight="800" fill="#2b1b12">여고냐</text><text x="76" y="270" font-size="10.5" font-weight="800" fill="#a87e2c">왕하 25:27-30 · 마 1:11-12</text><text x="76" y="287" font-size="10.5" fill="#6c5947">포로기의 매듭</text><rect x="60" y="308" width="360" height="70" rx="11" fill="url(#gspine2)" stroke="#6f2b2b" stroke-width="1.5"/><text x="76" y="335" font-size="15" font-weight="800" fill="#fff8ea">예수 그리스도</text><text x="76" y="354" font-size="10.5" font-weight="800" fill="#f0ddb4">마 1:1 · 1:16</text><text x="76" y="371" font-size="10.5" fill="#f6e7c2">아브라함과 다윗의 자손</text><line x1="240" y1="129" x2="240" y2="135" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar2)"/><line x1="240" y1="213" x2="240" y2="219" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar2)"/><line x1="240" y1="297" x2="240" y2="303" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar2)"/><rect x="560" y="56" width="360" height="70" rx="11" fill="var(--card)" stroke="#5c6b45" stroke-width="1.5"/><text x="576" y="83" font-size="15" font-weight="800" fill="#2b1b12">하나님</text><text x="576" y="102" font-size="10.5" font-weight="800" fill="#a87e2c">눅 3:38</text><text x="576" y="119" font-size="10.5" fill="#6c5947">족보의 끝</text><rect x="560" y="140" width="360" height="70" rx="11" fill="var(--card)" stroke="#a87e2c" stroke-width="2.4"/><text x="576" y="167" font-size="15" font-weight="800" fill="#2b1b12">아담</text><text x="576" y="186" font-size="10.5" font-weight="800" fill="#a87e2c">눅 3:38 · 창 5:1</text><text x="576" y="203" font-size="10.5" fill="#6c5947">첫 사람</text><rect x="560" y="224" width="360" height="70" rx="11" fill="var(--card)" stroke="#5c6b45" stroke-width="1.5"/><text x="576" y="251" font-size="15" font-weight="800" fill="#2b1b12">다윗</text><text x="576" y="270" font-size="10.5" font-weight="800" fill="#a87e2c">눅 3:31</text><text x="576" y="287" font-size="10.5" fill="#6c5947">왕위 언약의 자리</text><rect x="560" y="308" width="360" height="70" rx="11" fill="url(#gspine2)" stroke="#5c6b45" stroke-width="1.5"/><text x="576" y="335" font-size="15" font-weight="800" fill="#fff8ea">예수 그리스도</text><text x="576" y="354" font-size="10.5" font-weight="800" fill="#f0ddb4">눅 3:23</text><text x="576" y="371" font-size="10.5" fill="#f6e7c2">요셉의 아들로 여겨지신 분</text><line x1="740" y1="129" x2="740" y2="135" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar2)"/><line x1="740" y1="213" x2="740" y2="219" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar2)"/><line x1="740" y1="297" x2="740" y2="303" stroke="#a87e2c" stroke-width="2.2" marker-end="url(#gar2)"/><line x1="424" y1="187" x2="556" y2="187" stroke="#a87e2c" stroke-width="1.8" stroke-dasharray="6 5"/><text x="490" y="169" font-size="11.5" font-weight="800" fill="#a87e2c" text-anchor="middle">한 사람 다윗</text><text x="490" y="183" font-size="10.5" fill="#6c5947" text-anchor="middle">두 족보가 만나는 자리</text><text x="60" y="412" font-size="11" fill="#6c5947">누가의 본문은 그리스도에서 시작해 하나님까지 거슬러 올라갑니다. 도해는 두 줄기의 흐름을 보이도록 같은 방향으로 놓았습니다.</text><text x="60" y="432" font-size="11" fill="#6c5947">마태는 다윗의 아들 솔로몬의 왕통을, 누가는 다윗의 아들 나단의 계통을 적습니다(마 1:6 · 눅 3:31).</text></svg></div>
+    <p class="svghint">도해는 손가락으로 옆으로 밀어서 보실 수 있습니다.</p>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>마태복음 1장과 누가복음 3장 — 열네 자리 대조</caption>
+        <thead><tr><th>자리</th><th>마태복음 1장</th><th>누가복음 3장</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">방향</td><td>아브라함 → 예수 (내려옴)</td><td>예수 → 아담 → 하나님 (올라감)</td></tr>
+          <tr><td class="nm">시작</td><td>아브라함 — 유대인의 조상</td><td>예수 — ‘요셉의 아들로 여겨지신’ 분</td></tr>
+          <tr><td class="nm">끝</td><td>예수 그리스도</td><td>하나님 — “그 위는 아담이요 그 위는 하나님이시니라”</td></tr>
+          <tr><td class="nm">구조</td><td>세 구획 × 열네 대 (3 × 14)</td><td>하나로 이어진 사슬</td></tr>
+          <tr><td class="nm">이름 수</td><td>마흔한 사람 · 마흔두 자리 <span class="pill mid">계산</span></td><td>일흔일곱 이름 <span class="pill mid">계산</span></td></tr>
+          <tr><td class="nm">다윗 이후</td><td>솔로몬 — 왕의 계통</td><td>나단 — 다윗의 다른 아들</td></tr>
+          <tr><td class="nm">스알디엘의 아버지</td><td>여고냐</td><td>네리</td></tr>
+          <tr><td class="nm">여인의 이름</td><td>다말 · 라합 · 룻 · 우리야의 아내</td><td>없음</td></tr>
+          <tr><td class="nm">생략된 조상</td><td>있음 — 아하시야·요아스·아마샤·여호야김</td><td>없음 — 이름을 줄이지 않음</td></tr>
+          <tr><td class="nm">요셉의 자리</td><td>족보의 고리 (마리아의 남편)</td><td>족보의 고리 (‘아들이 되시니’)</td></tr>
+          <tr><td class="nm">예수님의 호칭</td><td>그리스도 · 아브라함과 다윗의 자손</td><td>하나님의 아들 · 아담의 후손</td></tr>
+          <tr><td class="nm">강조 (전통적 이해)</td><td>언약의 성취 — 왕으로 오신 메시아</td><td>구원의 보편성 — 인자로 오신 구주</td></tr>
+          <tr><td class="nm">읽는 이</td><td>유대 그리스도인</td><td>이방 그리스도인</td></tr>
+          <tr><td class="nm">두 족보가 만나는 자리</td><td colspan="2">다윗 · 스알디엘 · 스룹바벨 · 요셉 · <b>예수 그리스도</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">‘강조’와 ‘읽는 이’ 두 줄은 본문이 직접 밝힌 것이 아니라 전통적으로 그렇게 읽어 온 이해입니다(<span class="pill">견해</span>). 나머지 줄은 두 본문을 나란히 놓고 확인한 사실입니다.</p>
+
+    <div class="twof">
+      <div class="tw a">
+        <h4>마태복음 1장이 보이는 것</h4>
+        <p class="twk">왕의 족보 · 언약의 성취</p>
+        <ul>
+          <li>아브라함과 다윗 — 유대인이 기다린 두 이름에서 시작합니다.</li>
+          <li>열네 대씩 세 구획 — 족장 시대, 왕의 시대, 포로 이후의 시대.</li>
+          <li>왕통(솔로몬)을 따라가 왕위의 법적 계승을 보입니다.</li>
+          <li>여인 넷을 넣어 은혜의 자리를 드러냅니다.</li>
+          <li>‘낳고’가 ‘나시니라’로 바뀌는 마지막 문장으로 성령 잉태를 지킵니다.</li>
+        </ul>
+      </div>
+      <div class="tw b">
+        <h4>누가복음 3장이 보이는 것</h4>
+        <p class="twk">인자의 족보 · 구원의 보편성</p>
+        <ul>
+          <li>예수님에서 시작해 하나님에게서 끝납니다.</li>
+          <li>아담을 지나므로 이 족보의 사정거리가 온 인류입니다.</li>
+          <li>나단 계통을 따라가 다윗의 다른 줄기를 보입니다.</li>
+          <li>이름을 줄이지 않고 한 사람씩 이어 붙입니다.</li>
+          <li>“사람들이 아는 대로는 요셉의 아들이니”라는 표현으로 잉태의 신비를 지킵니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <p>그러면 왜 두 족보가 이렇게 다를까요. 성경은 그 이유를 설명하지 않습니다. 그래서 이 서고는 설명을 단정하지 않고, 오래 전해 내려온 세 가지 길을 소개합니다.</p>
+      <p><b>첫째, 누가가 마리아의 계보를 적었다는 설명입니다.</b> 헬리를 마리아의 아버지로 보고, 요셉을 사위로 이해하는 방식입니다. 이 설명에 따르면 예수님은 혈통으로는 마리아를 통해 다윗의 후손이 되시고, 법적으로는 요셉을 통해 왕위를 이어받으십니다. <span class="pill">견해</span> 다만 누가복음의 문장은 “요셉의 위는 헬리요”라고 적어 요셉의 아버지를 말하는 형식이므로, 이 설명은 본문 밖의 이해를 더한 것입니다.</p>
+      <p><b>둘째, 마태는 법적 계보를, 누가는 혈통 계보를 적었다는 설명입니다.</b> 유대의 계보에서는 한 사람이 두 아버지를 가질 수 있었습니다. 형이 후사 없이 죽으면 동생이 그 이름을 이어 아들을 낳고, 그 아이는 죽은 형의 아들이 되었습니다(신 25:5-6의 제도). 이 방식으로 스알디엘에게 두 아버지가 있을 수 있다는 설명입니다.</p>
+      <p><b>셋째, 두 족보가 각각 다른 자료에서 왔다는 설명입니다.</b> 마태는 왕실의 공적 기록을, 누가는 가문의 사적 기록을 따랐다는 이해입니다. 어느 설명이든 두 족보가 <b>같은 다윗에게서 갈라져 같은 그리스도에게 이른다</b>는 사실은 흔들리지 않습니다.</p>
+      <div class="qbox">
+        <span class="qb-k">차이는 모순이 아니라 증언입니다</span>
+        <p>두 족보의 차이는 성경의 신뢰를 깎는 문제가 아닙니다. 오히려 두 사람이 서로 다른 자리에서 같은 사실을 증언하고 있다는 표시입니다. 마태는 왕좌 쪽에서, 누가는 인류 쪽에서 같은 분을 보았습니다.</p>
+        <p>그리고 두 족보가 동시에 말하는 것이 하나 있습니다. 예수님은 <b>요셉의 혈육이 아니시고</b>, <b>다윗의 계보 안에서</b> 오셨다는 것입니다. 두 문장이 함께 서야 성육신의 신비가 온전해집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 11. 그리스도 안의 영적 족보 ══════════ -->
+  <section class="sect" id="spirit">
+    <div class="sechead"><h2>그리스도 안의 영적 족보</h2><span class="tag">마 3:9 · 요 1:12-13 · 갈 3:16 · 3:29 · 계 5:5</span>
+      <p class="lead">육의 족보는 여기서 끝나지 않습니다. 같은 계보가 믿음으로 열립니다. 이제 아브라함의 자손이 되는 길은 혈통이 아니라 그리스도입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>세례 요한은 이 계보의 자부심을 처음으로 흔듭니다. 그에게 온 사람들이 “아브라함이 우리 조상”이라고 말했을 때, 그는 이렇게 답합니다. “내가 너희에게 이르노니 하나님이 능히 이 돌들로도 아브라함의 자손이 되게 하시리라” 혈통이 자동으로 자격이 되지 않는다는 선언입니다. 예수님도 같은 말씀을 더 날카롭게 하십니다. “너희가 아브라함의 자손이면 아브라함이 행한 일들을 할 것이거늘”</p>
+      <p>그러면 누가 아브라함의 자손입니까. 요한복음이 그 문을 엽니다. “영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 자녀가 되는 권세를 주셨으니” 그리고 그 자녀가 어떻게 나는지를 이어서 밝힙니다. “이는 혈통으로나 육정으로나 사람의 뜻으로 나지 아니하고 오직 하나님께로부터 난 자들이니라” 이 한 문장이 족보의 방향을 바꿉니다. 이제 족보는 사람이 이어 가는 것이 아니라 <b>하나님이 낳으시는 것</b>입니다.</p>
+      <p>바울은 이 비밀을 아브라함에게 주신 약속으로 거슬러 올라가 풉니다. “이 약속들은 아브라함과 그 자손에게 말씀하신 것인데 여럿을 가리켜 그 자손들이라 하지 아니하시고 오직 한 사람을 가리켜 네 자손이라 하셨으니 곧 그리스도라” 약속의 ‘자손’이 여럿이 아니라 <b>한 사람</b>이라는 것입니다. 그래서 그 한 사람에게 속한 사람이 그 약속을 함께 받습니다. “너희가 그리스도의 것이면 곧 아브라함의 자손이요 약속대로 유업을 이을 자니라”</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>두 족보 — 육의 족보와 영의 족보</caption>
+        <thead><tr><th>자리</th><th>육의 족보</th><th>영의 족보</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">출생</td><td>혈통과 육정과 사람의 뜻으로</td><td>오직 하나님께로부터 (요 1:13)</td></tr>
+          <tr><td class="nm">자격</td><td>아브라함의 혈통</td><td>그 이름을 믿는 믿음 (요 1:12)</td></tr>
+          <tr><td class="nm">이어지는 방식</td><td>‘낳고’로 이어지는 사슬</td><td>그리스도 안에서 한 몸으로 (갈 3:28의 요지)</td></tr>
+          <tr><td class="nm">중심 인물</td><td>다윗과 그 왕가</td><td>한 사람 곧 그리스도 (갈 3:16)</td></tr>
+          <tr><td class="nm">범위</td><td>한 민족, 한 집안</td><td>각 나라와 족속과 백성과 방언 (계 5:9)</td></tr>
+          <tr><td class="nm">상속</td><td>땅과 왕위</td><td>약속대로 유업 (갈 3:29)</td></tr>
+          <tr><td class="nm">기록</td><td>창세기 5장에서 마태복음 1장까지</td><td>생명책 (계 3:5의 요지)</td></tr>
+          <tr><td class="nm">끝</td><td>그리스도에게서 멈춤</td><td>그리스도 안에서 시작됨</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p>그러므로 이 서고의 마지막 결론은 이렇습니다. 족보를 읽는 일은 <b>내가 어디서 왔는가</b>를 아는 일이 아니라, <b>내가 어디에 접붙여졌는가</b>를 아는 일입니다. 바울은 이방인인 우리를 ‘접붙임’이라는 말로 설명합니다(롬 11:17-24의 요지). 원가지에 접붙여진 가지는 자기 뿌리가 없어도 원가지의 진액을 받습니다. 그래서 이방인인 우리가 아브라함의 자손이라 불립니다.</p>
+      <p>그리고 요한계시록은 이 계보의 마지막 자리를 보여 줍니다. 장로가 사도 요한에게 이렇게 말합니다. “유대 지파의 사자 다윗의 뿌리가 이겼으니 그 두루마리와 그 일곱 인을 떼시리라” 유다 지파의 사자 — 창세기 49장 9절의 ‘유다의 사자 새끼’가 여기서 다시 나옵니다. 그리고 그리스도는 자신을 이렇게 부르십니다. “나는 다윗의 뿌리요 자손이니 곧 광명한 새벽 별이라” 그분은 다윗의 <b>자손</b>이시면서 동시에 다윗의 <b>뿌리</b>이십니다. 계보의 끝에 서 있는 분이 계보의 시작에도 서 계셨습니다.</p>
+      <div class="qbox">
+        <span class="qb-k">족보의 마지막 페이지에 적힌 이름</span>
+        <p>마태도 누가도 족보의 끝을 예수 그리스도에게 두었습니다. 그리고 요한계시록은 그 이름을 다시 마지막 책에 놓습니다. 성경이 계보로 시작해서 계보의 주인공으로 끝나는 것입니다.</p>
+        <p>그러므로 이 서고의 열네 자리는 우리를 어딘가로 데려가려는 초대입니다. “거룩하게 하시는 이와 거룩하게 함을 입은 자들이 다 한 근원에서 난지라 그러므로 형제라 부르시기를 부끄러워하지 아니하시고” 이제 우리는 그 계보 안으로 들어온 사람들입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="partband">
+    <p class="pk">한자리에 놓고</p>
+    <h2>연표와 원어 — 족보를 한 장에 세우고, 여섯 단어로 붙들다</h2>
+    <p>족보의 자리를 시대 순서로 한 번 더 세우고, 이 계보를 붙들고 있는 원어 여섯 마디를 정리했습니다.</p>
+  </div>
+
+  <!-- ══════════ 12. 연대기적 족보 요약표 ══════════ -->
+  <section class="sect" id="timeline">
+    <div class="sechead"><h2>연대기적 족보 요약표</h2><span class="tag">에덴에서 그리스도까지 — 열네 자리의 시대</span>
+      <p class="lead">족보의 자리를 시대 순서로 세웠습니다. 연대는 본문이 준 숫자를 따른 곳과, 그렇지 않은 곳을 구분해 표시했습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>이 표에는 BC·AD 연도를 적지 않았습니다. 족보는 연대가 아니라 <b>이어짐</b>을 말하는 문서이고, 연대를 확정하려면 본문 밖의 자료가 필요하기 때문입니다. 그래서 표의 ‘시대’는 성경의 사건을 기준으로 한 자리이고, ‘연대’ 칸은 본문이 숫자를 준 곳에서만 표시했습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>족보의 자리를 시대 순서로</caption>
+        <thead><tr><th>시대</th><th>족보의 자리</th><th>본문</th><th>그 자리의 약속 · 표지</th></tr></thead>
+        <tbody>
+          <tr><td class="zone">에덴</td><td class="nm">아담 · 하와</td><td class="ref">창 3:15</td><td>여자의 후손이 뱀의 머리를 상하게 하리라</td></tr>
+          <tr><td class="zone">홍수 이전<br><span class="pill mid">계산</span> 열 사람</td><td class="nm">아담 → 노아</td><td class="ref">창 5:1-32</td><td>‘죽었더라’의 반복, 그 속의 에녹과 노아</td></tr>
+          <tr><td class="zone">홍수</td><td class="nm">노아 · 셈</td><td class="ref">창 6-9</td><td>심판과 방주, 은혜를 입은 집</td></tr>
+          <tr><td class="zone">홍수 이후<br><span class="pill mid">계산</span> 열 사람</td><td class="nm">셈 → 아브람</td><td class="ref">창 11:10-26</td><td>흩어짐 뒤에 남은 한 줄기</td></tr>
+          <tr><td class="zone">부르심</td><td class="nm">아브라함</td><td class="ref">창 12:1-3 · 15:6</td><td>땅의 모든 족속이 복을 얻으리라</td></tr>
+          <tr><td class="zone">족장</td><td class="nm">이삭 · 야곱</td><td class="ref">창 21:12 · 28:14</td><td>이삭에게서 나는 자, 열두 지파</td></tr>
+          <tr><td class="zone">족장</td><td class="nm">유다 · 베레스</td><td class="ref">창 38 · 49:10</td><td>규가 유다를 떠나지 않으리라</td></tr>
+          <tr><td class="zone">애굽 · 광야</td><td class="nm">나손 (유다 지파장)</td><td class="ref">민 1:7</td><td>광야 세대를 통과한 줄기</td></tr>
+          <tr><td class="zone">가나안 · 사사</td><td class="nm">살몬 · 라합 · 보아스 · 룻</td><td class="ref">수 2 · 룻 1-4</td><td>이방이 계보 안으로 들어옴</td></tr>
+          <tr><td class="zone">왕국</td><td class="nm">다윗</td><td class="ref">삼하 7:12-16</td><td>네 왕위가 영원히 견고하리라</td></tr>
+          <tr><td class="zone">분열 왕국</td><td class="nm">솔로몬 → 요시야</td><td class="ref">왕상 11:36 · 왕하 8:19</td><td>다윗을 위한 등불</td></tr>
+          <tr><td class="zone">포로</td><td class="nm">여호야긴</td><td class="ref">왕하 25:27-30</td><td>옥에서 나와 왕의 식탁에 앉음</td></tr>
+          <tr><td class="zone">귀환</td><td class="nm">스룹바벨</td><td class="ref">학 2:23 · 스 3:2</td><td>성전을 다시 세운 인장</td></tr>
+          <tr><td class="zone">중간사</td><td class="nm">(15번 서고로)</td><td class="ref">말 4 → 마 1</td><td>사백 년의 예비하심</td></tr>
+          <tr><td class="zone">그리스도</td><td class="nm">예수 그리스도</td><td class="ref">마 1:1 · 눅 3:23</td><td>약속의 성취 — 아브라함과 다윗의 자손</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">‘홍수 이전 열 사람’과 ‘홍수 이후 열 사람’은 창세기 5장·11장이 적은 이름을 그대로 센 것입니다. 시대 구분은 이 서고가 읽기 쉽도록 나눈 것이며, 성경이 그렇게 구획했다고 말하지는 않습니다.</p>
+
+    <div class="panel">
+      <p>표 전체를 세로로 읽으면 한 가지가 보입니다. 족보의 자리는 늘 <b>심판의 자리 다음</b>에 옵니다. 홍수 다음에 셈의 계보가, 바벨탑 다음에 데라의 계보가, 포로 다음에 여호야긴의 계보가, 사백 년의 침묵 다음에 그리스도의 계보가 옵니다. 하나님은 심판으로 끝내지 않으시고, 언제나 그 다음에 한 줄기를 남기십니다.</p>
+      <p>그래서 이 표는 연표가 아니라 <b>은혜의 시간표</b>입니다. 심판이 지나간 자리마다 계보가 다시 시작되었고, 그 계보가 마지막에 그리스도에게 이르렀습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 13. 원어 여섯 마디 ══════════ -->
+  <section class="sect" id="words">
+    <div class="sechead"><h2>원어 여섯 마디</h2><span class="tag">톨레돗 · 제라 · 벤 · 게네시스 · 휘오스 · 스페르마</span>
+      <p class="lead">이 서고의 주제를 붙들고 있는 여섯 단어입니다. 단어의 뜻과 그 단어가 쓰인 본문을 함께 두었습니다. 어원의 해석은 확정된 뜻만 적었습니다.</p>
+    </div>
+
+    <div class="wgrid">
+      <div class="wcard" style="--c:#6f2b2b">
+        <div class="wh"><span class="heb" style="direction:rtl">תּוֹלְדוֹת</span><span class="tr">톨레돗 (tôlĕdôt)</span><span class="mean">계보 · 세대 · 낳은 것들</span></div>
+        <p>창세기가 여러 번 되풀이하는 표제어입니다. ‘낳다’라는 동사에서 온 말로, 한 사람에게서 나온 것들의 기록을 뜻합니다. 창세기는 이 말로 장을 나눕니다 — 아담의 계보, 노아의 계보, 셈의 계보, 데라의 계보. 그러므로 창세기의 구조 자체가 계보로 짜여 있습니다.</p>
+        <p class="wref">이것은 아담의 계보를 적은 책이니라 하나님이 사람을 창조하실 때에 하나님의 모양대로 지으시되</p>
+        <span class="cav">계보가 곧 책의 목차입니다</span>
+      </div>
+      <div class="wcard" style="--c:#8a3a30">
+        <div class="wh"><span class="heb" style="direction:rtl">זֶרַע</span><span class="tr">제라 (zeraʿ)</span><span class="mean">씨 · 후손 · 자손</span></div>
+        <p>‘심다’라는 동사에서 온 말로, 씨앗과 그 씨앗에서 나는 후손을 함께 뜻합니다. 창세기 3장 15절의 ‘후손’이 이 단어이고, 아브라함에게 주신 약속의 ‘자손’도 이 단어입니다. 한 단어가 씨앗과 사람을 함께 가리키기 때문에, 이 약속은 <b>한 사람</b>에게서 성취될 수 있었습니다.</p>
+        <p class="wref">이 약속들은 아브라함과 그 자손에게 말씀하신 것인데 여럿을 가리켜 그 자손들이라 하지 아니하시고 오직 한 사람을 가리켜 네 자손이라 하셨으니 곧 그리스도라</p>
+        <span class="cav">씨앗 하나가 사람 하나로</span>
+      </div>
+      <div class="wcard" style="--c:#5c6b45">
+        <div class="wh"><span class="heb" style="direction:rtl">בֵּן</span><span class="tr">벤 (bēn)</span><span class="mean">아들 · 계승자</span></div>
+        <p>‘아들’이라는 뜻이지만, 계보의 문맥에서는 직계 아들만이 아니라 그 이름을 잇는 후손과 계승자를 가리키는 데에도 쓰입니다. 그래서 족보의 ‘아들’이 반드시 한 세대 차이를 뜻하지는 않습니다. 마태복음 1장 1절의 ‘자손’도 같은 넓이를 가진 말입니다.</p>
+        <p class="wref">아브라함과 다윗의 자손 예수 그리스도의 계보라</p>
+        <span class="cav">아들이라는 말이 후손까지 품습니다</span>
+      </div>
+      <div class="wcard" style="--c:#a87e2c">
+        <div class="wh"><span class="heb" style="direction:ltr">γένεσις</span><span class="tr">게네시스 (genesis)</span><span class="mean">계보 · 나심 · 시작</span></div>
+        <p>‘되다 · 나다’라는 동사에서 온 말로, 발생과 기원과 계보를 뜻합니다. 마태복음은 이 단어로 복음서를 엽니다. 창세기의 히브리어 표제어 ‘톨레돗’을 헬라어로 옮긴 자리에 같은 뜻의 말이 놓인 것입니다. 마태복음 1장 18절의 ‘나심’도 같은 단어입니다.</p>
+        <p class="wref">예수 그리스도의 나심은 이러하니라 그의 어머니 마리아가 요셉과 약혼하고 동거하기 전에 성령으로 잉태된 것이 나타났더니</p>
+        <span class="cav">새 창세기가 계보로 열립니다</span>
+      </div>
+      <div class="wcard" style="--c:#5f4a2a">
+        <div class="wh"><span class="heb" style="direction:ltr">υἱός</span><span class="tr">휘오스 (huios)</span><span class="mean">아들</span></div>
+        <p>헬라어로 ‘아들’입니다. 마태복음 1장 1절은 예수님을 다윗의 ‘아들’, 아브라함의 ‘아들’로 소개합니다(개역개정은 그 자리를 ‘자손’으로 옮겼습니다). 누가복음 3장은 이 말로 계보를 마감합니다 — “그 위는 아담이요 그 위는 하나님이시니라”(눅 3:38). 사람의 계보가 하나님에게서 시작된다는 고백이 이 한 단어에 담깁니다.</p>
+        <p class="wref">그 위는 에노스요 그 위는 셋이요 그 위는 아담이요 그 위는 하나님이시니라</p>
+        <span class="cav">계보의 끝이 하나님입니다</span>
+      </div>
+      <div class="wcard" style="--c:#3e6b54">
+        <div class="wh"><span class="heb" style="direction:ltr">σπέρμα</span><span class="tr">스페르마 (sperma)</span><span class="mean">씨 · 자손</span></div>
+        <p>히브리어 ‘제라’를 헬라어로 옮긴 말입니다. 바울은 이 단어의 단수와 복수를 가지고 논리를 세웁니다. 약속이 ‘자손들’이 아니라 ‘자손’에게 주어졌고, 그 한 사람이 그리스도라는 것입니다. 그러므로 이 단어 하나가 구약의 약속과 신약의 성취를 잇는 다리입니다.</p>
+        <p class="wref">너희가 그리스도의 것이면 곧 아브라함의 자손이요 약속대로 유업을 이을 자니라</p>
+        <span class="cav">약속의 단수가 그리스도에게 맞습니다</span>
+      </div>
+    </div>
+
+    <p class="note">원어의 음역과 뜻은 표준 사전의 뜻을 따랐습니다. 히브리어 ‘톨레돗’과 헬라어 ‘게네시스’가 같은 자리에 놓인다는 설명은 두 본문의 표제어를 비교한 것이며, 두 책이 서로를 의도적으로 모방했다는 주장은 아닙니다. 어원을 어느 뿌리로 보는가에는 견해 차이가 있으므로, 여기서는 논쟁이 없는 뜻만 적었습니다.</p>
+  </section>
+
+  <div class="partband">
+    <p class="pk">안내</p>
+    <h2>이 서고를 쓰는 법</h2>
+    <p>무엇을 담았는지, 세 가지 표시를 어떻게 읽는지, 화면 도구를 어떻게 쓰는지 정리했습니다.</p>
+  </div>
+
+  <!-- ══════════ 14. 사용안내 ══════════ -->
+  <section class="sect" id="guide">
+    <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+    <div class="panel guide">
+      <h3>무엇을 담았는가</h3>
+      <ul>
+        <li><b>여는 관문</b> — 족보를 읽는 두 자리의 1:1 대조, 계보가 언약의 문서인 여섯 가지 이유, 약속의 씨가 좁혀진 다섯 자리</li>
+        <li><b>제1부 한 줄기로 흐르는 약속</b> — 한눈에 보는 도해(열네 자리 SVG) · 창세기 5장의 열 사람과 세대 중첩 · 창세기 11장의 열 사람 · 아브라함에서 유다까지 · 다윗의 집과 스무 왕 · 족보의 네 여인 · 포로를 건너간 계보</li>
+        <li><b>제2부 두 개의 족보, 한 분 그리스도</b> — 마태복음 1장(3 × 14) · 누가복음 3장(예수 → 하나님) · 두 족보 1:1 정밀 대조(열네 자리) · 그리스도 안의 영적 족보</li>
+        <li><b>한자리에 놓고</b> — 연대기적 족보 요약표 · 원어 여섯 마디</li>
+      </ul>
+
+      <h3>세 가지 표시</h3>
+      <ul>
+        <li><span class="pill good">성경</span> — 성경 본문이 직접 그렇게 적은 것입니다. 성경구절 표기를 누르면 개역개정 본문이 창에 뜹니다.</li>
+        <li><span class="pill mid">계산</span> — 본문이 준 수치를 더하거나 세어서 얻은 것입니다. 그 계산이 무엇을 뜻하는지는 본문이 말하지 않으므로, 계산과 가르침을 구분해 읽으시기 바랍니다.</li>
+        <li><span class="pill">견해</span> — 해석이 갈리는 자리입니다. 성경의 진술과 같은 무게로 읽지 마시고, 본문으로 다시 확인하시기 바랍니다.</li>
+      </ul>
+
+      <h3>이 서고가 하지 않은 일</h3>
+      <ul>
+        <li><b>족보의 모든 이름을 주석하지 않았습니다.</b> 도해와 표는 언약의 줄기를 보이는 자리만 골라 세웠습니다.</li>
+        <li><b>연대를 확정하지 않았습니다.</b> 창세기 5장·11장의 수치는 본문의 것이지만, 그것으로 세계의 연대를 계산하지는 않았습니다.</li>
+        <li><b>마태와 누가의 차이를 하나의 정답으로 정리하지 않았습니다.</b> 세 가지 설명을 소개하고, 성경이 확정하지 않은 것은 확정하지 않았습니다.</li>
+        <li><b>이름의 뜻을 언어학적으로 확정하지 않았습니다.</b> 본문이 직접 밝힌 뜻(노아 · 벨렉 등)만 본문의 뜻으로 적었습니다.</li>
+        <li><b>족보에 나오는 모든 인물의 신앙을 평가하지 않았습니다.</b> 이 서고는 족보의 구조와 약속을 다룹니다.</li>
+      </ul>
+
+      <h3>찾는 법</h3>
+      <ul>
+        <li>왼쪽 목차(휴대폰은 <b>☰ 목차</b>)에서 자리를 고르면 그 자리로 갑니다. 지금 읽는 자리는 목차에서 표시됩니다.</li>
+        <li><b>성경구절 표기</b>(예: 마 1:17)를 누르면 그 구절이 개역개정으로 창에 뜹니다.</li>
+        <li>넓은 표와 도해는 그 안에서만 가로로 넘어갑니다. 화면 전체가 흔들리지 않습니다.</li>
+      </ul>
+
+      <h3>화면 도구</h3>
+      <ul>
+        <li>위쪽 <b>A− · A+</b>로 글자를 키우고 줄일 수 있습니다(고른 값은 이 기기에 남습니다).</li>
+        <li><b>◐ 다크</b>로 밝은 화면과 어두운 화면을 바꿉니다.</li>
+        <li>오른쪽 아래 <b>↑ · ↓</b> 캡슐로 본문의 맨 위와 맨 아래로, 왼쪽 아래 캡슐로 목차의 위아래로 움직입니다.</li>
+        <li><b>◀ 전 · 후 ▶</b>는 브라우저의 이전 화면·다음 화면입니다. <b>UP</b>은 이 서고의 첫 화면으로 돌아갑니다.</li>
+        <li>휴대폰 홈 화면에 바로가기를 만들려면 위쪽 <b>📱 홈 화면 바로가기 안내</b>를 누르세요.</li>
+      </ul>
+
+      <h3>읽을 때 유의할 것</h3>
+      <ul>
+        <li>성경 인용은 <b>개역개정</b>을 따랐습니다. 인용문은 개역개정 본문에서 그대로 가져와 조판했습니다.</li>
+        <li>‘계산’으로 표시한 수치는 본문의 숫자를 더한 결과입니다. 예를 들어 아담과 라멕이 56년을 함께 살았다는 것은 본문이 적은 것이 아니라 계산한 것입니다.</li>
+        <li>계보의 겹침은 각 사람이 아들을 낳은 나이가 본문에 그대로 적혀 있다는 전제 위에 서 있습니다.</li>
+        <li><b>‘실로’(창 49:10)의 뜻</b>은 견해가 갈립니다. 메시아의 이름으로 읽는 전통적 이해와, ‘그에게 속한 자’ 또는 지명으로 읽는 이해가 있습니다. 이 서고는 전통적 이해를 따르되 그것이 유일한 해석은 아님을 밝힙니다.</li>
+        <li>이 서고의 관점은 <b>개혁주의 구속사</b>입니다. 족보를 혈통의 자랑이 아니라 <b>약속의 신실하심</b>으로 읽습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 15. 만든 이야기 ══════════ -->
+  <section class="sect" id="story">
+    <div class="sechead"><h2>만든 이야기</h2><span class="tag">이 서고가 나오게 된 까닭</span></div>
+    <div class="panel">
+      <p>구약역사서고의 열여섯 번째이자 마지막 자리입니다. 앞의 열다섯 자리는 성경의 사건을 따라갔습니다. 족장의 언약, 광야의 길, 가나안의 전쟁, 열두 지파, 사사들, 통일왕국, 갈라진 두 나라, 왕조의 실록, 포로와 귀환, 선지자들의 책과 사람, 섭리와 열방실록, 그리고 말라기에서 세례 요한까지의 중간사. 그 열다섯 자리를 지나면 신약이 시작됩니다.</p>
+      <p>그런데 신약의 첫 책은 이야기가 아니라 <b>이름의 목록</b>으로 시작합니다. 처음 성경을 읽는 사람에게는 이 목록이 가장 지루한 자리이고, 성경을 오래 읽은 사람에게도 자주 건너뛰는 자리입니다. 이 서고는 그 자리를 붙들고 앉아 보려고 만들었습니다. 이름이 왜 거기 있는지, 숫자가 왜 그렇게 적혔는지, 두 족보가 왜 다른지를 한 자리씩 확인했습니다.</p>
+      <p>작업하면서 지킨 규칙이 있습니다. 성경 인용은 개역개정 본문에서 그대로 가져와 조판했습니다. 숫자는 본문이 준 것만 더했고, 그 계산을 본문의 가르침으로 바꾸어 말하지 않았습니다. 해석이 갈리는 자리 — 게마트리아 14, 마태가 생략한 왕들의 이유, 마리아의 계보설, 여호야긴의 저주와 스룹바벨의 인장, 스알디엘의 두 아버지, ‘실로’의 뜻 — 는 모두 견해로 표시하고, 어느 하나를 정답으로 세우지 않았습니다. 그리고 다말의 혈통처럼 본문이 밝히지 않은 것은 밝히지 않았다고 적었습니다.</p>
+      <p>이 서고의 이름을 <b>족보도해(族譜圖解)</b>라 한 이유가 있습니다. 족보는 외우는 목록이 아니라 <b>보는 그림</b>이기 때문입니다. 아담에서 그리스도까지 이어진 한 줄기를 한눈에 보고 나면, 그다음에 읽는 모든 이름이 같은 강물의 물방울로 보입니다. 그 강물의 끝에서 우리는 이름 하나를 만납니다 — 아브라함과 다윗의 자손, 예수 그리스도.</p>
+      <div class="storyhead">
+        <div class="makerbox">
+          <p><b>만든이</b> 정성헌 목사</p>
+          <p><b>교회</b> 대구선교교회</p>
+          <p><b>교단</b> 대한예수교 장로회 재건총회</p>
+          <p style="margin-top:6px;font-size:.86em;color:var(--muted)">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</p>
+        </div>
+        <div class="makerbox">
+          <p><b>서고</b> 구약역사서고 16번 · 마지막 자리</p>
+          <p><b>범위</b> 창세기 5장 ~ 마태복음 1장 · 누가복음 3장</p>
+          <p><b>구성</b> 여는 관문 · 2부 11마당 · 안내</p>
+          <p style="margin-top:6px"><a href="./구약역사서고.html">← 구약역사서고(書庫) 대문으로</a></p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">이 서고는 구약역사서고의 다른 자리들과 같은 규격을 따릅니다 — 반응형 화면, 다크 모드, 성경구절 팝업, 목차와 위아래 이동, 방문 기록. 인용 본문의 개역개정 대조와 구절 팝업 사전은 서고 전체가 함께 씁니다.</p>
+    </div>
+  </section>
+
+  <footer class="jh-foot" aria-label="만든이 안내">
+    <div class="wrap" style="padding:0">
+      <div class="fbrand">신구약 족보도해(新舊約 族譜圖解)<span>GENEALOGY · ADAM TO CHRIST</span></div>
+      <div class="fmeta">
+        <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+        <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net<br>
+        <a href="./구약역사서고.html" style="color:#f0ddb4;font-weight:800;text-decoration:underline">← 구약역사서고(書庫) 대문으로</a>
+      </div>
+      <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. 본문의 수치로 계산한 연대와 이름 수는 <b>계산</b>으로, 해석이 갈리는 자리는 <b>견해</b>로 표시했습니다. 성경이 침묵한 자리에서는 단정하지 않았습니다.</p>
+    </div>
+  </footer>
+</div>
+</main>
+</div><!-- /layout -->
+
+<nav class="gopair left" id="goSide" aria-label="목차 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="목차 맨 위로" title="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="목차 맨 아래로" title="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<nav class="gopair" id="goMain" aria-label="본문 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="본문 맨 위로" title="본문 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="본문 맨 아래로" title="본문 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<!-- 홈 화면 바로가기 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+/* 신구약 족보도해 — 화면 도구 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* ── 글자 크기 · 밝게/어둡게 ───────────────────────────── */
+  var FS_KEY = 'gd_fs', TH_KEY = 'gd_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* ── 목차 서랍 ─────────────────────────────────────────── */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* ── 이동 ─────────────────────────────────────────────── */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ── ↑·↓ 캡슐 ─────────────────────────────────────────── */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* ── 상단 UP · ◀ 전 / 후 ▶ ─────────────────────────────── */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* ── 지금 읽는 자리 표시 ───────────────────────────────── */
+  var targets = $$('main section[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 홈 화면 바로가기 안내 ─────────────────────────────── */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc = hpModal.querySelector('.hpguide-scroll');
+    if (sc) sc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+    hpModal.addEventListener('click', function (e) {
+      if (window.innerWidth > 1024) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('button,a,input,select,textarea,label')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+
+/* ── 글 긁어 복사·우클릭 막기 (입력 칸은 그대로) ─────────────── */
+(function () {
+  'use strict';
+  function isField(t) {
+    if (!t || !t.closest) return false;
+    return !!t.closest('input, textarea, select, [contenteditable="true"]');
+  }
+  ['copy', 'cut', 'dragstart'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      if (isField(e.target) || isField(document.activeElement)) return;
+      e.preventDefault();
+    }, true);
+  });
+  document.addEventListener('contextmenu', function (e) {
+    if (isField(e.target)) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('selectstart', function (e) {
+    if (isField(e.target)) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    var k = (e.key || '').toLowerCase();
+    if (k !== 'c' && k !== 'x' && k !== 'a') return;
+    if (isField(document.activeElement)) return;
+    e.preventDefault();
+  });
+})();
+</script>
+
+<script src="./js/krv-pop.js?v=20261206g" defer></script>
+<script src="./js/mokhoe-board.js?v=20261206g" defer></script>
+</body>
+</html>
