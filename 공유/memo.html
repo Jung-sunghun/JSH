@@ -435,6 +435,18 @@ function setSaveState(text){
   $('#saveState').textContent = text;
 }
 
+/* ---------- 저장하지 않은 변경 표시 ---------- */
+var isDirty = false;
+function markDirty(){ isDirty = true; }
+function markClean(){ isDirty = false; }
+window.addEventListener('beforeunload', function(e){
+  if(!isDirty) return;
+  saveNow();
+  e.preventDefault();
+  e.returnValue = '';
+  return '';
+});
+
 /* ---------- 토스트 ---------- */
 var toastTimer = null;
 function toast(msg, actLabel, actFn, ms){
@@ -494,6 +506,7 @@ function undo(){
   if(hist.i <= 0){ toast('되돌릴 내용이 없습니다'); return; }
   hist.i--;
   setEditorText(hist.stack[hist.i]);
+  markDirty();
   hist.lastAt = 0;
   editor.focus();
 }
@@ -501,6 +514,7 @@ function redo(){
   if(hist.i >= hist.stack.length - 1){ toast('다시 실행할 내용이 없습니다'); return; }
   hist.i++;
   setEditorText(hist.stack[hist.i]);
+  markDirty();
   hist.lastAt = 0;
   editor.focus();
 }
@@ -530,6 +544,7 @@ function afterEdit(group){
   updateCounts();
   snap(editor.value, group !== false);
   scheduleSave();
+  markDirty();
 }
 
 /* ---------- 최근 메모 ---------- */
@@ -588,6 +603,7 @@ function switchDoc(id){
   resetHist(item.body || '');
   closeRecent();
   saveNow();
+  markClean();
   renderRecent();
   toast('「' + (item.title || '새 메모') + '」을(를) 열었습니다');
 }
@@ -602,6 +618,7 @@ function newDoc(name){
   setEditorText('', 0);
   resetHist('');
   saveNow();
+  markClean();
   renderRecent();
   toast('새 문서를 시작했습니다');
   if(matchMedia('(pointer:fine)').matches) editor.focus();
@@ -677,6 +694,7 @@ function doDelete(){
   snap(editor.value, false);
   setEditorText('', 0);
   afterEdit(false);
+  markClean();
   toast('본문을 지웠습니다', '되돌리기', function(){ undo(); }, 6500);
   if(matchMedia('(pointer:fine)').matches) editor.focus();
 }
@@ -1137,6 +1155,7 @@ async function doSave(){
     }
     state.body = body; state.title = titleInput.value;
     saveNow();
+    markClean();
     toast('최근 상태 저장 완료');
   }catch(e){
     toast('저장하지 못했습니다: ' + (e && e.message ? e.message : '알 수 없는 오류'), null, null, 4200);
@@ -1188,6 +1207,7 @@ async function doSaveAs(){
     state.handle = null; state.handleName = null;
     titleInput.value = name; setExt();
     saveNow();
+    markClean();
     closeDlg('#dlgSaveAs');
     toast('.' + ext + ' 파일로 저장했습니다');
   }catch(e){
@@ -1471,6 +1491,7 @@ async function loadFile(file, handle){
   setEditorText(text, 0);
   resetHist(text);
   saveNow();
+  markClean();
   closeRecent();
   toast('「' + file.name + '」을(를) 열었습니다');
   if(matchMedia('(pointer:fine)').matches) editor.focus();
@@ -1590,6 +1611,7 @@ function bind(){
   titleInput.addEventListener('input', function(){
     state.title = titleInput.value;
     scheduleSave();
+    markDirty();
   });
   titleInput.addEventListener('keydown', function(e){
     if(e.key === 'Enter'){ e.preventDefault(); editor.focus(); }
