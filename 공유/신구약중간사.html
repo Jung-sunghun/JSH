@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>신·구약 중간사(新舊約 中間史) · Between the Testaments</title>
+<meta name="description" content="말라기에서 세례 요한까지 사백 년 — 바사·헬라·마카비·하스모니안·로마의 교차, 안티오코스의 박해와 수전절, 회당과 칠십인역과 네 분파, 외경과 사해사본에 대한 개혁주의 입장, 그리고 때가 차매(갈 4:4) 복음을 위해 예비된 세 가지. 구약역사서고 15번. 정성헌 목사, 대구선교교회.">
+<style>
+
+
+
+:root{
+  --fs:17px;
+  --bg:#F8F5ED; --bg2:#EAE4D8; --card:#FFFDF9; --ink:#211D2B; --muted:#5D5669;
+  --line:#DBD4C6; --line2:#E7E0D4;
+  /* 주색 딥 슬레이트 퍼플 · 보조 미드나잇 플럼 · 강조 샴페인 골드 · 바탕 크림 */
+  --olive:#453A5C; --olive-d:#241D38; --olive-l:#EDE8F4; --olive-2:#7C6B99;
+  --crimson:#453A5C; --crimson-d:#241D38; --crimson-l:#EDE8F4;
+  --gold:#A2803C; --gold-d:#77602A; --gold-l:#F9F2E2;
+  --stone:#5D5669; --stone-l:#E7E0D4;
+  --brick:#7C4B58; --brick-d:#5F3540; --brick-l:#F5E9EC;
+  --shadow:0 8px 24px rgba(33,29,43,.10);
+  --shadow-big:0 18px 44px rgba(20,16,32,.22);
+}
+html[data-theme="dark"]{
+  --bg:#110E19; --bg2:#191524; --card:#1C1827; --ink:#EFEAF6; --muted:#B0A8BE;
+  --line:#332C46; --line2:#282140;
+  --olive:#B9A9D6; --olive-d:#D9CEEC; --olive-l:#241D38; --olive-2:#9A89B6;
+  --crimson:#D9A8B6; --crimson-d:#E8C4CE; --crimson-l:#2B1F27;
+  --gold:#DCC79A; --gold-d:#EBD9B6; --gold-l:#2A2434;
+  --stone:#C6BFCF; --stone-l:#282140;
+  --brick:#D9A8B6; --brick-d:#E8C4CE; --brick-l:#2B1F27;
+  --shadow:0 8px 24px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.58);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--olive-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.ic{font-style:normal}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--olive-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 286px;width:286px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 190px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#241D38 0%,#453A5C 55%,#7C6B99 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.68em;letter-spacing:.1em;color:#DBCCA8;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#DED6EC}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--olive);color:var(--olive)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--crimson-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--olive-l);color:var(--olive-d)}
+.tocgroup a.on{background:var(--olive-l);color:var(--olive-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.6em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--olive-d)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 136px 8px 12px;background:rgba(248,245,237,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(17,14,25,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--olive);color:var(--olive)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--olive-l);color:var(--olive-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#241E10!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#FFFBF2!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:44px 0 38px;
+  background:radial-gradient(125% 145% at 8% 0%,#7C6B99 0%,#2A2340 46%,#100D1A 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(214,196,150,.30),rgba(214,196,150,0) 68%)}
+.hero::before{content:"";position:absolute;left:-40px;bottom:-120px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,107,153,.26),rgba(87,69,111,0) 70%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .crumb{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-size:.78em;font-weight:800;
+  color:#DBCCA8;background:rgba(255,255,255,.1);border:1px solid rgba(219,204,168,.45);border-radius:999px;padding:3px 12px}
+.hero .crumb:hover{background:rgba(255,255,255,.2);color:#FFF8EC}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.2em;font-weight:800;color:#DBCCA8}
+.hero h1{margin-top:10px;font-size:2.12em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.58em;font-weight:700;letter-spacing:0;color:#EEE2C8;margin-left:4px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#E6E1D4}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#F4F1E8}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.18em;line-height:1.2;font-weight:800;color:#EADCB6;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#ECE7F3;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--olive)}
+.axis:nth-child(2){border-top-color:var(--crimson)}
+.axis:nth-child(3){border-top-color:var(--gold)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--crimson-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--olive);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--crimson-d);background:var(--crimson-l);
+  border:1px solid #CFC7DE;border-radius:999px;padding:3px 11px}
+html[data-theme="dark"] .sechead .tag{border-color:#2E2648}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel p+p{margin-top:10px}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+
+/* ── 여는 관문 ──────────────────────────────────────────── */
+.lampbox{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#F4F1EA;background:linear-gradient(152deg,#0E0B16 0%,#2A2340 46%,#57456F 100%);
+  border:1px solid #A2803C;box-shadow:var(--shadow-big)}
+.lampbox::before{content:"";position:absolute;right:-80px;top:-90px;width:270px;height:270px;border-radius:50%;
+  background:radial-gradient(circle,rgba(214,196,150,.32),rgba(214,196,150,0) 68%)}
+.lampbox::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#A2803C,#EFE1C4,#A2803C)}
+.lampbox>*{position:relative;z-index:2}
+.lampbox .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#EADCB6;
+  border:1px solid rgba(226,210,172,.5);border-radius:999px;padding:2px 12px}
+.lampbox h2{margin-top:12px;font-size:1.4em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FBF3E4}
+.lampbox p{margin-top:11px;font-size:.92em;line-height:1.92;color:#EDEAE2}
+.lampbox p b{color:#F3E3C2}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(226,210,172,.26);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(226,210,172,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#F3E3C2}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#E7E4DC}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(14,11,22,.40);border:1px solid rgba(226,210,172,.22);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#FFFDF9}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#EADCB6}
+.lampbox .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(226,210,172,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#F3E3C2}
+.lampbox .krv-l{color:#EADCB6;border-bottom-color:rgba(234,220,182,.55);white-space:nowrap}
+.lampbox .krv-l:hover{color:#F7EBD2;background:rgba(226,210,172,.16)}
+
+/* 등불의 사슬 */
+.lampchain{margin-top:18px;padding:18px 16px 16px;border:1px solid rgba(226,210,172,.26);border-radius:16px;
+  background:rgba(14,11,22,.36)}
+.lampgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px}
+.lpnode{position:relative;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(226,210,172,.18)}
+.lpnode .cy{display:inline-block;font-size:.68em;font-weight:800;letter-spacing:.03em;color:#241E10;
+  background:linear-gradient(160deg,#E9DAB8,#C9AF7C);border-radius:999px;padding:1px 8px}
+.lpnode .ct{margin-top:6px;font-size:.84em;font-weight:800;color:#F7ECD6;line-height:1.45}
+.lpnode .cd{margin-top:4px;font-size:.74em;line-height:1.6;color:#DFDBE6}
+.lpnode:last-child{background:rgba(124,107,153,.20);border-color:rgba(185,169,214,.46)}
+.lpnode:last-child .cy{background:linear-gradient(160deg,#E9DAB8,#BFA26A);color:#241E10}
+
+/* ── 사건 카드 ───────────────────────────────────────────── */
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.evcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#453A5C);
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px}
+.evhead{display:flex;align-items:flex-start;gap:9px}
+.evno{flex:none;font-size:.72em;font-weight:900;letter-spacing:.03em;color:#fff;background:var(--c,#453A5C);
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.evhead h3{font-size:1.02em;font-weight:800;letter-spacing:-.02em;color:var(--c,#453A5C);line-height:1.4}
+.evhead .refs{margin-left:auto;flex:none;font-size:.74em;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.evbody{margin-top:9px;font-size:.88em;line-height:1.8}
+.evbody p+p{margin-top:8px}
+.evrow{display:grid;grid-template-columns:5.2em 1fr;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.evrow dt{font-size:.78em;font-weight:800;color:var(--c,#453A5C);letter-spacing:.02em;padding-top:.18em}
+.evrow dd{font-size:.86em;line-height:1.78}
+.qbox{margin-top:9px;padding:10px 13px;border-left:3px solid var(--c,#453A5C);
+  background:var(--bg);border-radius:0 9px 9px 0;font-size:.85em;line-height:1.82}
+.panel>.qbox,.evbody>.qbox{margin-top:11px}
+.qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--c,#453A5C)}
+.qbox .qb-k{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--c,#453A5C);margin-bottom:5px}
+.kindbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.kindbar span{font-size:.79em;font-weight:800;border-radius:999px;padding:4px 12px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted)}
+.kindbar span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+/* ── 도표 ───────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;
+  background:var(--card);margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:640px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  position:sticky;top:0;z-index:1}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--c,#453A5C);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--olive)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td.zone{white-space:nowrap;font-size:.9em;font-weight:800}
+table.gt td.good{color:var(--olive-2);font-weight:800}
+table.gt td.bad{color:var(--brick);font-weight:800}
+.stage-sep td{background:var(--bg2)!important;font-weight:800;font-size:.92em;color:var(--ink)}
+.dark-table{min-width:760px}
+
+/* 흐름 */
+.flow{position:relative;margin-top:10px;padding-left:22px}
+.flow::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.flow .step{position:relative;padding:0 0 18px}
+.flow .step::before{content:"";position:absolute;left:-21px;top:7px;width:13px;height:13px;border-radius:50%;
+  background:var(--card);border:3px solid var(--gold)}
+.flow .step.good::before{border-color:var(--olive-2)}
+.flow .step.bad::before{border-color:var(--brick)}
+.flow .step h4{font-size:.95em;font-weight:800;color:var(--olive-d);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.flow .step .when{font-size:.76em;font-weight:800;color:var(--crimson-d);background:var(--crimson-l);
+  border-radius:6px;padding:1px 7px}
+.flow .step p{margin-top:4px;font-size:.87em;line-height:1.78}
+.flow .step .refs{margin-top:3px;font-size:.79em;color:var(--muted)}
+
+/* 구속사 카드 */
+.rdgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.rd{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+  border-top:4px solid var(--c,#A2803C)}
+.rd h4{font-size:.94em;font-weight:800;color:var(--c,#A2803C);display:flex;gap:7px;align-items:center}
+.rd .pair{display:flex;gap:8px;align-items:center;margin-top:7px;font-size:.8em;font-weight:800;color:var(--muted);flex-wrap:wrap}
+.rd .pair span{background:var(--bg);border:1px solid var(--line2);border-radius:7px;padding:2px 8px}
+.rd .pair span.old{background:var(--brick-l);border-color:#E2D8E0}
+.rd .pair span.new{background:var(--olive-l);border-color:#D3CCDD}
+.rd .pair i{font-style:normal;color:var(--gold-d);font-weight:900}
+.rd p{margin-top:7px;font-size:.85em;line-height:1.78}
+
+/* 개혁 물결 카드 */
+.cov4{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:16px}
+.cvcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--olive));
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px}
+.cvcard .ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cvcard .cn{font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--olive));border-radius:7px;padding:2px 8px}
+.cvcard h3{font-size:1.02em;font-weight:800;color:var(--c,var(--olive));letter-spacing:-.02em}
+.cvcard .cr{margin-left:auto;font-size:.76em;font-weight:800;color:var(--muted)}
+.cvcard p{margin-top:8px;font-size:.87em;line-height:1.8}
+.cvcard .sign{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:.8em;line-height:1.7;color:var(--muted)}
+.cvcard .sign b{color:var(--c,var(--olive))}
+
+/* 숫자 띠 */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.numcell{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--bg)}
+.numcell b{display:block;font-size:1.16em;font-weight:900;color:var(--crimson-d);letter-spacing:-.02em;line-height:1.25}
+.numcell span{display:block;margin-top:3px;font-size:.76em;font-weight:700;color:var(--muted);line-height:1.55}
+
+/* 곡선 */
+.curvewrap{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 12px 6px;overflow-x:auto}
+.curvewrap svg{display:block;width:100%;height:auto;min-width:660px}
+.curvesvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.curvesvg .grid{stroke:var(--line);stroke-width:1}
+.curvesvg .ax{stroke:var(--stone);stroke-width:1.2}
+.curvesvg .yt{font-size:11px;fill:var(--muted);font-weight:700}
+.curvesvg .xt{font-size:11px;fill:var(--muted);font-weight:700}
+.curvesvg .band{fill:var(--gold-l);opacity:.55}
+.curvesvg .pline{fill:none;stroke:var(--crimson);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.curvesvg .mk{stroke:var(--card);stroke-width:2}
+.curvesvg .mk.good{fill:var(--gold)}
+.curvesvg .mk.bad{fill:var(--brick)}
+.curvesvg .mk.mid{fill:var(--slate)}
+.curvesvg .kn{font-size:12px;font-weight:800;fill:var(--ink)}
+.curvesvg .kn.good{fill:var(--gold-d)}
+.curvesvg .kn.bad{fill:var(--brick)}
+.curvesvg .evt{font-size:10.5px;font-weight:800;fill:var(--crimson-d)}
+.curvesvg .evline{stroke:var(--crimson-d);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+.curvesvg .lg{font-size:11px;font-weight:800}
+
+/* 원어 카드 */
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:16px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;box-shadow:var(--shadow)}
+.wcard .wh{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.wcard .heb{font-size:1.55em;font-weight:700;color:var(--crimson-d);line-height:1.3;direction:rtl;unicode-bidi:embed}
+.wcard .tr{font-size:.84em;font-weight:800;color:var(--olive)}
+.wcard .mean{font-size:.8em;font-weight:800;color:var(--muted)}
+.wcard p{margin-top:8px;font-size:.86em;line-height:1.8}
+.wcard .wref{margin-top:8px;font-size:.78em;font-weight:800;color:var(--crimson-d)}
+.wcard .cav{display:inline-block;margin-top:7px;font-size:.72em;font-weight:800;color:var(--gold-d);
+  background:var(--gold-l);border:1px solid #DACEAF;border-radius:999px;padding:1px 8px}
+
+/* 두 갈래 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.duo .dc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.duo .dc h4{font-size:.86em;font-weight:800;color:var(--crimson-d)}
+.duo .dc p{margin-top:5px;font-size:.84em;line-height:1.78}
+
+/* 성취의 사슬 */
+.chain5{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:0;align-items:stretch;margin-top:12px}
+.chain5 .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chain5 .box h4{font-size:.82em;font-weight:800;color:var(--crimson-d);margin-bottom:4px}
+.chain5 .box p{font-size:.82em;line-height:1.72}
+.chain5 .ar{display:flex;align-items:center;justify-content:center;color:var(--gold-d);font-weight:900}
+
+/* 만든 이야기 · 사용안내 */
+.storyhead{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.storyhead>div:first-child{flex:1 1 320px;min-width:0}
+.storyhead .k{font-size:.72em;letter-spacing:.14em;font-weight:800;color:var(--crimson-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:250px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:3em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-l);
+  border-radius:0 10px 10px 0;font-size:.92em;line-height:1.82}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #DACEAF;border-radius:14px;padding:16px 18px}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.8}
+.guide h3{font-size:1em;font-weight:800;margin-top:20px;color:var(--olive-d)}
+.guide h3:first-of-type{margin-top:4px}
+.guide p,.guide li{font-size:.9em;line-height:1.82}
+.guide ul{margin-top:6px}
+.guide li{position:relative;padding-left:15px;margin-top:4px}
+.guide li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* 꼬리 */
+.jh-foot{margin-top:48px;background:#241D38;color:#E9E4D8;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#0C0912}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.7em;letter-spacing:.1em;color:#DBCCA8;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#D2CADF}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#B6AEC3;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #D6C8A6;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(124,100,45,.26);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #D6C8A6}
+.gopair .gobtn:hover{background:#EFE4C8}
+html[data-theme="dark"] .gopair{background:#241E10;border-color:#3A3226}
+html[data-theme="dark"] .gopair .gobtn{color:#E9DAB8}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(8,6,16,.64)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--olive);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--crimson-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--olive-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--olive);background:var(--olive);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:120px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(8,6,16,.30);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(8,6,16,.52);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .evgrid,.rdgrid,.cov4,.wgrid,.duo{grid-template-columns:1fr}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+  .chain5{grid-template-columns:1fr;gap:8px}
+  .chain5 .ar{transform:rotate(90deg)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hero{padding:32px 0 28px}
+  .hero h1{font-size:1.6em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:7px}
+  .stat b{font-size:1.05em}
+  .panel{padding:16px 14px}
+  .evcard{padding:14px 14px 15px}
+  .evhead{flex-wrap:wrap}
+  .evhead .refs{margin-left:0;width:100%;padding-top:0}
+  .evrow{grid-template-columns:1fr;gap:3px}
+  .evrow dt{padding-top:0}
+  .topbar{padding:7px 104px 7px 8px;gap:4px}
+  .topbar button{font-size:.76em;padding:.4em .58em}
+  .jh-nav{height:29px}
+  .jh-nav>button{font-size:.74em;padding:0 7px}
+  .makerbox{width:100%}
+  .lampbox{padding:20px 16px 18px;border-radius:16px}
+  .lampbox h2{font-size:1.2em}
+  .lampbox .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}
+  .numgrid{grid-template-columns:1fr 1fr}
+  .curvewrap svg{min-width:560px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  aside.side,.gopair,.drawer-veil,.curvesvg .dim{transition:none}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar{display:none!important}
+  main{padding:0}
+  .curvewrap{overflow:visible}
+}
+
+/* ══════════ 10 북이스라엘 왕조실록 — 이 서고에만 쓰는 부품 ══════════ */
+:root{--good:#2F5E6B;--bad:#7C4B58;--mid:#A2803C;--plum:#453A5C;--plum-d:#241D38}
+html[data-theme="dark"]{--good:#8CC4CE;--bad:#D9A8B6;--mid:#DCC79A;--plum:#B9A9D6;--plum-d:#D9CEEC}
+
+/* 필터 */
+.filterbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.frow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.frow+.frow{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.frow .fl-k{font-size:.76em;font-weight:800;color:var(--muted);flex:0 0 auto;min-width:5.2em}
+.fbtn{font-size:.82em;font-weight:800;padding:.42em .82em;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.fbtn:hover{border-color:var(--plum);color:var(--plum)}
+.fbtn.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.fbtn .n{font-size:.88em;opacity:.78;margin-left:4px;font-weight:700}
+.fstat{margin-top:10px;font-size:.82em;font-weight:800;color:var(--plum)}
+.fstat b{font-size:1.05em}
+.freset{margin-left:auto;font-size:.78em;font-weight:800;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
+.freset:hover{color:var(--bad)}
+section.eragone{display:none}
+
+/* 일람표 */
+table.kt{min-width:900px}
+table.kt td.nm b{display:block;font-size:1em}
+table.kt td.nm span{display:block;font-size:.86em;font-weight:700;color:var(--muted)}
+table.kt td.age,table.kt td.yr{white-space:nowrap;text-align:center}
+table.kt td.bc{white-space:nowrap;font-size:.92em;color:var(--muted);text-align:center}
+table.kt tr.hide{display:none}
+.pill{display:inline-block;font-size:.86em;font-weight:800;border-radius:999px;padding:1px 9px;border:1px solid}
+.pill.good{color:var(--good);border-color:var(--good);background:rgba(31,107,99,.09)}
+.pill.bad{color:var(--bad);border-color:var(--bad);background:rgba(140,47,57,.09)}
+.pill.mid{color:var(--mid);border-color:var(--mid);background:rgba(162,128,60,.14)}
+
+/* 시대 띠 (격자 안 머리줄) */
+.erarow{grid-column:1/-1;display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px;
+  padding-bottom:7px;border-bottom:2px solid var(--line);scroll-margin-top:64px}
+.rgrid>.erarow:first-child{margin-top:4px}
+.erarow h3{font-size:1.04em;font-weight:800;letter-spacing:-.02em;color:var(--plum);display:flex;align-items:center;gap:8px}
+.erarow h3::before{content:"";width:5px;height:19px;border-radius:3px;background:var(--gold)}
+.erarow .era-tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #DACBA8;border-radius:999px;padding:2px 10px}
+html[data-theme="dark"] .erarow .era-tag{border-color:#3A3226}
+.erarow p{flex:1 1 100%;font-size:.85em;line-height:1.7;color:var(--muted)}
+
+/* 왕 카드 */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.rcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--plum));
+  border-radius:15px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px;
+  display:flex;flex-direction:column}
+.rcard.hide{display:none}
+.rhead{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.rno{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--plum));
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.rhead h3{font-size:1.06em;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--c,var(--plum))}
+.rhead .ren{margin-left:auto;font-size:.72em;font-weight:800;color:var(--muted);letter-spacing:.02em;padding-top:4px}
+.rtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.rtag{font-size:.71em;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid var(--line);
+  background:var(--bg);color:var(--muted)}
+.rtag.good{color:#fff;background:var(--good);border-color:var(--good)}
+.rtag.bad{color:#fff;background:var(--bad);border-color:var(--bad)}
+.rtag.mid{color:#33280C;background:var(--mid);border-color:var(--mid)}
+html[data-theme="dark"] .rtag.mid{color:#241E10}
+.rtag.era{color:var(--plum);border-color:var(--plum);background:var(--olive-l)}
+dl.rdl{margin-top:10px}
+dl.rdl>div{display:grid;grid-template-columns:5em 1fr;gap:9px;padding:6px 0;border-top:1px dashed var(--line)}
+dl.rdl>div:first-child{border-top:0;padding-top:2px}
+dl.rdl dt{font-size:.77em;font-weight:800;color:var(--c,var(--plum));padding-top:.18em;letter-spacing:-.01em}
+dl.rdl dd{font-size:.855em;line-height:1.78}
+html[data-theme="dark"] .rcard .rhead h3,
+html[data-theme="dark"] dl.rdl dt,
+html[data-theme="dark"] .lesson b{color:var(--ink);color:color-mix(in srgb, var(--c,var(--plum)) 42%, #ffffff)}
+.rcard .qbox{margin-top:9px;padding:9px 12px;font-size:.84em}
+.lesson{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--olive-l);font-size:.84em;line-height:1.76}
+.lesson b{color:var(--olive-d);display:block;font-size:.9em;letter-spacing:.04em;margin-bottom:2px}
+
+/* 계보 띠 */
+.chainbox{margin-top:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);
+  padding:14px 16px;box-shadow:var(--shadow)}
+.chainstrip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.84em;line-height:1.5}
+.chainstrip .node{padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);
+  font-weight:800;white-space:nowrap}
+.chainstrip .node.good{border-color:var(--good);color:var(--good)}
+.chainstrip .node.bad{border-color:var(--bad);color:var(--bad)}
+.chainstrip .node.mid{border-color:var(--mid);color:var(--gold-d);background:var(--gold-l)}
+.chainstrip .node.root{border-color:var(--plum);color:var(--plum);background:var(--olive-l)}
+.chainstrip .ar{color:var(--gold-d);font-weight:900}
+.chainstrip .brk{color:var(--bad);font-weight:900;font-size:.9em}
+.chainnote{margin-top:10px;font-size:.82em;line-height:1.75;color:var(--muted)}
+.chainnote b{color:var(--ink)}
+
+/* 비교표 */
+table.cmp{min-width:820px}
+table.cmp td.rk{white-space:nowrap;font-weight:800}
+table.cmp td .sub{display:block;font-size:.86em;font-weight:700;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:.8em;font-weight:800;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+@media (max-width:1024px){
+  .rgrid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  dl.rdl>div{grid-template-columns:1fr;gap:2px}
+  dl.rdl dt{padding-top:0}
+  .frow .fl-k{flex:1 1 100%;min-width:0}
+}
+
+/* 왕조 블록 — 아홉 왕조 계보 띠 */
+.dynblock{margin-top:14px;border:1px solid var(--line);border-left:6px solid var(--c,var(--plum));
+  border-radius:15px;background:var(--card);padding:14px 16px;box-shadow:var(--shadow)}
+.dynhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dynno{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--plum));border-radius:7px;padding:2px 8px}
+.dynhead h3{font-size:1.02em;font-weight:800;color:var(--c,var(--plum));letter-spacing:-.02em}
+.dynhead .dynspan{margin-left:auto;font-size:.76em;font-weight:800;color:var(--muted)}
+.dynblock p.dynsay{margin-top:7px;font-size:.87em;line-height:1.8}
+.dynblock .chainstrip{margin-top:9px}
+.dynblock .chainnote{margin-top:9px}
+html[data-theme="dark"] .dynhead h3{color:var(--ink);color:color-mix(in srgb, var(--c,var(--plum)) 45%, #ffffff)}
+
+
+/* ══════════ 11 포로·귀환 재건실록 — 이 서고에만 쓰는 부품 ══════════ */
+:root{--good:#3F6B5A;--bad:#7C4B58;--mid:#A2803C;--plum:#453A5C;--plum-d:#241D38}
+html[data-theme="dark"]{--good:#9CC7C4;--bad:#D9A8B6;--mid:#DCC79A;--plum:#B9A9D6;--plum-d:#D9CEEC}
+.evcard dl.evrow:first-of-type{margin-top:9px}
+.evrow dt{color:var(--c,#453A5C)}
+table.gt td.zone{white-space:nowrap;font-size:.9em}
+.pill{display:inline-block;font-size:.82em;font-weight:800;border-radius:999px;padding:1px 9px;border:1px solid}
+.pill.good{color:var(--good);border-color:var(--good);background:rgba(46,122,94,.10)}
+.pill.mid{color:var(--mid);border-color:var(--mid);background:rgba(162,128,60,.14)}
+.filterbox{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.frow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fbtn{font-size:.82em;font-weight:800;padding:.42em .82em;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.fbtn:hover{border-color:var(--plum);color:var(--plum)}
+.fbtn.on{background:var(--plum);border-color:var(--plum);color:#fff}
+html[data-theme="dark"] .fbtn.on{color:#110E19}
+.fbtn .n{font-size:.88em;opacity:.78;margin-left:4px;font-weight:700}
+.fstat{margin-top:10px;font-size:.82em;font-weight:800;color:var(--plum)}
+.fstat b{font-size:1.05em}
+.freset{margin-left:auto;font-size:.78em;font-weight:800;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline}
+.freset:hover{color:var(--bad)}
+.rcard.hide{display:none}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.rcard{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c,var(--plum));
+  border-radius:15px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px;display:flex;flex-direction:column}
+.rhead{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.rno{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--plum));border-radius:7px;padding:3px 7px;margin-top:2px}
+.rhead h3{font-size:1.06em;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--c,var(--plum))}
+.rhead .ren{margin-left:auto;font-size:.72em;font-weight:800;color:var(--muted);letter-spacing:.02em;padding-top:4px}
+.rtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.rtag{font-size:.71em;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+.rtag.era{color:var(--plum);border-color:var(--plum);background:var(--olive-l)}
+dl.rdl{margin-top:10px}
+dl.rdl>div{display:grid;grid-template-columns:4.4em 1fr;gap:9px;padding:6px 0;border-top:1px dashed var(--line)}
+dl.rdl>div:first-child{border-top:0;padding-top:2px}
+dl.rdl dt{font-size:.77em;font-weight:800;color:var(--c,var(--plum));padding-top:.18em;letter-spacing:-.01em}
+dl.rdl dd{font-size:.855em;line-height:1.78}
+html[data-theme="dark"] .rcard .rhead h3,html[data-theme="dark"] dl.rdl dt{color:color-mix(in srgb, var(--c,var(--plum)) 45%, #ffffff)}
+.lesson{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--olive-l);font-size:.84em;line-height:1.76}
+.lesson b{color:var(--olive-d);display:block;font-size:.9em;letter-spacing:.04em;margin-bottom:2px}
+.chainbox{margin-top:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);padding:14px 16px;box-shadow:var(--shadow)}
+.chainstrip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.84em;line-height:1.5}
+.chainstrip .node{padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;white-space:nowrap}
+.chainstrip .node.good{border-color:var(--good);color:var(--good)}
+.chainstrip .node.bad{border-color:var(--bad);color:var(--bad)}
+.chainstrip .node.mid{border-color:var(--mid);color:var(--gold-d);background:var(--gold-l)}
+.chainstrip .node.root{border-color:var(--plum);color:var(--plum);background:var(--olive-l)}
+.chainstrip .ar{color:var(--gold-d);font-weight:900}
+.chainnote{margin-top:10px;font-size:.82em;line-height:1.75;color:var(--muted)}
+.chainnote b{color:var(--ink)}
+@media (max-width:1024px){
+  .evgrid,.rgrid,.cov4,.wgrid,.duo{grid-template-columns:1fr}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+}
+
+
+/* ══════════ 14 섭리와 열방실록 — 이 서고에만 쓰는 부품 ══════════ */
+.partband{margin:34px 0 4px;padding:20px 24px;border-radius:16px;
+  background:radial-gradient(120% 150% at 10% 0%,#57456F 0%,#2A2340 46%,#100D1A 100%);
+  color:#F9F2E2;border-bottom:4px solid var(--gold);box-shadow:var(--shadow-big)}
+.partband .pk{font-size:.72em;letter-spacing:.18em;font-weight:900;color:#EADCB6}
+.partband h2{margin-top:5px;font-size:1.32em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.partband p{margin-top:7px;font-size:.88em;line-height:1.78;color:#EFEAF6}
+.gridcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.gridcmp .cmp{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--olive);
+  border-radius:12px;padding:13px 15px;box-shadow:var(--shadow)}
+.gridcmp .cmp .cmphead{font-size:.86em;font-weight:900;color:var(--olive-d);letter-spacing:.02em}
+.gridcmp .cmp ul{margin-top:6px}
+.gridcmp .cmp li{position:relative;padding-left:13px;font-size:.845em;line-height:1.8}
+.gridcmp .cmp li+li{margin-top:4px}
+.gridcmp .cmp li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--gold)}
+html[data-theme="dark"] .gridcmp .cmp{border-left-color:var(--olive)}
+html[data-theme="dark"] .gridcmp .cmp .cmphead{color:#D9CEEC}
+table.timeline td{vertical-align:top;font-size:.86em;line-height:1.7}
+table.timeline td.zone{font-weight:800;white-space:nowrap;color:var(--olive-d)}
+table.timeline thead th{font-size:.82em}
+@media (max-width:1024px){
+  .gridcmp{grid-template-columns:1fr}
+}
+
+
+/* ══════════ 15 신·구약 중간사 — 이 서고에만 쓰는 부품 ══════════ */
+.partband{margin:34px 0 4px;padding:20px 24px;border-radius:16px;
+  background:radial-gradient(120% 150% at 10% 0%,#57456F 0%,#2A2340 46%,#100D1A 100%);
+  color:#F9F2E2;border-bottom:4px solid var(--gold);box-shadow:var(--shadow-big)}
+.partband .pk{font-size:.72em;letter-spacing:.18em;font-weight:900;color:#EADCB6}
+.partband h2{margin-top:5px;font-size:1.32em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.partband p{margin-top:7px;font-size:.88em;line-height:1.78;color:#EFEAF6}
+.gridcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.gridcmp .cmp{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--olive);
+  border-radius:12px;padding:13px 15px;box-shadow:var(--shadow)}
+.gridcmp .cmp .cmphead{font-size:.86em;font-weight:900;color:var(--olive-d);letter-spacing:.02em}
+.gridcmp .cmp ul{margin-top:6px}
+.gridcmp .cmp li{position:relative;padding-left:13px;font-size:.845em;line-height:1.8}
+.gridcmp .cmp li+li{margin-top:4px}
+.gridcmp .cmp li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--gold)}
+html[data-theme="dark"] .gridcmp .cmp .cmphead{color:#D9CEEC}
+table.timeline td{vertical-align:top;font-size:.86em;line-height:1.7}
+table.timeline td.zone{font-weight:800;white-space:nowrap;color:var(--olive-d)}
+table.timeline thead th{font-size:.82em}
+/* 네 제국의 계단 — 시대 띠 */
+.eraband{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-top:16px}
+.eraband .eb{border:1px solid var(--line);border-top:5px solid var(--olive);border-radius:12px;
+  background:var(--card);padding:12px 13px;box-shadow:var(--shadow)}
+.eraband .eb .ey{font-size:.72em;font-weight:900;letter-spacing:.04em;color:var(--muted)}
+.eraband .eb b{display:block;margin-top:3px;font-size:.98em;font-weight:900;color:var(--olive-d);line-height:1.4}
+.eraband .eb p{margin-top:5px;font-size:.8em;line-height:1.7;color:var(--ink)}
+.eraband .eb.cy{border-top-color:var(--gold)}
+.eraband .eb.al{border-top-color:var(--brick)}
+.eraband .eb.mk{border-top-color:var(--stone)}
+.eraband .eb.rm{border-top-color:var(--olive-2)}
+@media (max-width:1024px){
+  .gridcmp{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .statrow{grid-template-columns:repeat(2,1fr)!important;gap:7px}
+  .stat b{font-size:1.04em}
+  .stat span{font-size:.68em;line-height:1.5}
+}
+
+
+</style>
+</head>
+<body>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>신·구약 중간사</b>
+    <span>BETWEEN THE TESTAMENTS</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">신·구약 중간사(新舊約 中間史)</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a class="tj" href="#gate"><span class="no">🚪</span><span>여는 관문 — 침묵이 아니라 예비하심</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>제1부 · 제국의 교차</h3>
+      <a href="#persia"><span class="no">1</span><span>바사의 저녁 — 말라기의 마지막 말씀</span></a>
+      <a href="#alexander"><span class="no">2</span><span>알렉산더와 헬라 — 다니엘의 숫염소</span></a>
+      <a href="#diadochi"><span class="no">3</span><span>네 왕조의 다툼 — 남방 왕과 북방 왕</span></a>
+      <a href="#rome"><span class="no">4</span><span>로마가 그 자리에 서다 — 철의 발</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>제2부 · 성전을 둘러싼 사백 년</h3>
+      <a href="#epiphanes"><span class="no">5</span><span>안티오코스 4세 — 성전이 더럽혀진 날</span></a>
+      <a href="#maccabees"><span class="no">6</span><span>마타디아스와 다섯 아들 — 마카비의 항전</span></a>
+      <a href="#hanukkah"><span class="no">7</span><span>성전 재봉헌 — 수전절의 자리</span></a>
+      <a href="#hasmonean"><span class="no">8</span><span>하스모니안 — 그 열심의 빛과 그늘</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>제3부 · 신약의 무대가 태어난 사백 년</h3>
+      <a href="#synagogue"><span class="no">9</span><span>회당 — 성전 없는 곳에 세운 작은 성전</span></a>
+      <a href="#lxx"><span class="no">10</span><span>칠십인역 — 히브리어 성경이 헬라어로</span></a>
+      <a href="#parties"><span class="no">11</span><span>네 갈래 분파 — 바리새·사두개·에세네·열심당</span></a>
+      <a href="#herod"><span class="no">12</span><span>헤롯 가문과 그 시대의 사람들</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>한자리에 놓고</h3>
+      <a href="#canon"><span class="no">13</span><span>외경·위경·사해사본 — 정경과 무엇이 다른가</span></a>
+      <a href="#fullness"><span class="no">14</span><span>때가 차매 — 복음을 위해 예비된 세 가지</span></a>
+      <a href="#bridge"><span class="no">15</span><span>말라기에서 마태까지 — 연결 대조표</span></a>
+      <a href="#timeline"><span class="no">16</span><span>중간사 연표 (BC 538 ~ AD 70)</span></a>
+      <a href="#words"><span class="no">17</span><span>원어 여섯 마디</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">18</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">19</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+
+  <div class="sidefoot">신·구약 중간사(新舊約 中間史)<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="crumb" href="./구약역사서고.html">← 구약역사서고(書庫) 대문으로</a>
+    <span class="kick">BETWEEN THE TESTAMENTS · MALACHI TO MATTHEW</span>
+    <h1>신·구약 중간사<span class="hanja">(新舊約 中間史)</span></h1>
+    <p class="sub">말씀이 멈춘 듯 보였던 사백 년, 하나님은 온 세상의 무대를 예비하셨습니다</p>
+    <p class="lede">구약의 마지막 책은 이렇게 끝납니다. “보라 여호와의 크고 두려운 날이 이르기 전에 내가 선지자 엘리야를 너희에게 보내리니”(말 4:5). 그리고 신약의 첫 책은 계보로 시작합니다. “아브라함과 다윗의 자손 예수 그리스도의 계보라”(마 1:1). 그 두 문장 사이에 사백 년이 있습니다. 그동안 성경에는 새 예언이 없었습니다. 그러나 그 사백 년은 빈 종이가 아니었습니다. <b>헬라어라는 언어, 로마의 길과 법, 회당과 칠십인역과 흩어진 유대인들</b> — 하나님은 복음이 온 세상에 퍼질 무대를 그 세월에 다 깔아 두셨습니다. 때가 차매 아들을 보내신 분은 그 무대의 주인이셨습니다(갈 4:4).</p>
+    <div class="statrow">
+      <div class="stat"><b>말 4 → 마 2</b><span>이 서고의 범위</span></div>
+      <div class="stat"><b>약 400년</b><span>침묵기 · 준비기</span></div>
+      <div class="stat"><b>4부 17마당</b><span>제국 · 성전 · 무대 · 대조</span></div>
+      <div class="stat"><b>3</b><span>복음을 위해 예비된 것</span></div>
+      <div class="stat"><b>때가 차매</b><span>갈라디아서 4장 4절</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ══════════ 여는 관문 ══════════ -->
+  <section class="sect" id="gate">
+    <div class="sechead"><h2>여는 관문 — 침묵이 아니라 예비하심</h2><span class="tag">말 4장 → 마 1장 · 사백 년의 자리</span>
+      <p class="lead">구약의 마지막 말씀과 신약의 첫 말씀 사이에는 새 예언이 없는 사백 년이 있습니다. 이 서고는 그 세월을 ‘빈 공백’이 아니라 ‘예비하심’으로 읽습니다.</p>
+    </div>
+
+    <div class="lampbox">
+      <span class="kb-kick">여는 관문 · 말씀이 멈춘 듯 보였던 사백 년</span>
+      <h2>하나님은 말씀을 거두신 것이 아니라,<br>그 말씀이 걸어갈 온 세상의 무대를 까셨습니다</h2>
+      <p>구약의 마지막 책은 약속과 경고로 끝납니다. “보라 여호와의 크고 두려운 날이 이르기 전에 내가 선지자 엘리야를 너희에게 보내리니”(말 4:5). 그리고 신약의 첫 책은 계보로 시작합니다. “아브라함과 다윗의 자손 예수 그리스도의 계보라”(마 1:1). 그 두 문장 사이가 이 서고의 자리입니다. 그동안 이스라엘에는 새 선지자가 일어나지 않았습니다. 하나님의 말씀이 없었던 것은 아니지만, 새로 주어지는 말씀이 없었습니다.</p>
+      <p>그 세월을 성경 밖의 기록도 알고 있습니다. 마카비서는 그 시대를 이렇게 적습니다. “이스라엘에 선지자가 나타나지 아니하였으므로” — 언약의 백성이 스스로 그렇게 말한 기록입니다(1 마카비 9:27 · 14:41, <b>일반</b>). 그래서 사람들은 이 시대를 ‘침묵기’라 불렀습니다. 그러나 성경은 그 침묵을 한 번도 ‘하나님의 실패’로 적지 않습니다. 오히려 그 세월이 끝나는 자리에서 이렇게 선언합니다. “때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은”(갈 4:4).</p>
+
+      <div class="kbverses">
+        <div class="kbv"><p>내 이름을 경외하는 너희에게는 공의로운 해가 떠올라서 치료하는 광선을 비추리니 너희가 나가서 외양간에서 나온 송아지 같이 뛰리라<cite>말 4:2 — 구약의 마지막 약속</cite></p></div>
+        <div class="kbv"><p>백성들이 바라고 기다리므로 모든 사람들이 요한을 혹 그리스도신가 심중에 생각하니<cite>눅 3:15 — 사백 년이 끝나던 날의 마음</cite></p></div>
+        <div class="kbv"><p>때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은<cite>갈 4:4 — 이 서고의 중심 문장</cite></p></div>
+      </div>
+
+      <p>여기에 이 서고가 먼저 밝혀 둘 것이 있습니다. <b>‘사백 년’은 성경이 적은 숫자가 아닙니다.</b> 말라기의 연대를 BC 430년경으로 보고 세례 요한의 등장을 누가복음 3장 1~2절의 ‘디베료 황제 통치 열다섯 해’(개략 AD 28~29년)로 계산하면, 그 사이는 약 사백오십 년입니다. 교회가 오랫동안 ‘사백 년의 침묵기’라 불러 온 이름은 <b>개략적 표현</b>이고, 이 서고는 그 이름을 쓰되 정확한 연수를 주장하지 않습니다. 중요한 것은 연수가 아니라 그 세월에 <b>무엇이 준비되었는가</b>입니다.</p>
+      <p>그래서 이 시대를 읽는 자리가 둘로 갈립니다. 한 자리는 그 세월을 ‘말씀이 없던 암흑’으로 읽고, 다른 자리는 ‘말씀이 몸을 입을 무대를 까는 시간’으로 읽습니다. 두 번째 자리에 서면 사백 년의 사건들이 모두 한 방향을 가리킵니다 — <b>한 분이 오실 길</b>입니다.</p>
+
+      <div style="margin-top:22px">
+        <p style="font-size:.92em;font-weight:800;color:#F3E3C2;margin-bottom:8px">사백 년을 읽는 두 자리 — 같은 세월을 어디에 놓고 읽는가</p>
+        <div class="tblwrap" style="background:rgba(14,11,22,.36);border-color:rgba(226,210,172,.26);margin-top:0">
+          <table class="gt" style="min-width:760px;color:#F3F0E9">
+            <thead><tr><th style="background:rgba(255,255,255,.08);color:#F3E3C2">읽는 자리</th><th style="background:rgba(255,255,255,.08);color:#F3E3C2">빈 공백으로 읽으면</th><th style="background:rgba(255,255,255,.08);color:#F3E3C2">예비하심으로 읽으면 (이 서고)</th></tr></thead>
+            <tbody>
+              <tr><td class="nm" style="color:#F3E3C2">계시</td><td style="color:#EDEAE2">하나님이 입을 다무신 시간</td><td style="color:#EDEAE2">이미 다 주신 말씀이 완성되어 가는 시간</td></tr>
+              <tr><td class="nm" style="color:#F3E3C2">언어</td><td style="color:#EDEAE2">정복자의 언어가 남은 흔적</td><td style="color:#EDEAE2">신약이 기록될 그릇이 준비된 시간</td></tr>
+              <tr><td class="nm" style="color:#F3E3C2">교통</td><td style="color:#EDEAE2">제국의 군사 도로</td><td style="color:#EDEAE2">복음의 사자가 걸을 길이 난 시간</td></tr>
+              <tr><td class="nm" style="color:#F3E3C2">예배</td><td style="color:#EDEAE2">성전 하나가 남은 종교의 쇠퇴</td><td style="color:#EDEAE2">말씀을 읽는 회당이 온 땅에 퍼진 시간</td></tr>
+              <tr><td class="nm" style="color:#F3E3C2">민족</td><td style="color:#EDEAE2">흩어져 사라진 유대인</td><td style="color:#EDEAE2">열방 가운데 심긴 증인의 씨앗</td></tr>
+              <tr><td class="nm" style="color:#F3E3C2">대망</td><td style="color:#EDEAE2">메시아를 기다리다 지친 마음</td><td style="color:#EDEAE2">“백성들이 바라고 기다리므로” 무르익은 때(눅 3:15)</td></tr>
+              <tr><td class="nm" style="color:#F3E3C2">박해</td><td style="color:#EDEAE2">성전이 더럽혀진 수치</td><td style="color:#EDEAE2">연단으로 정결하게 하신 손(단 11:35)</td></tr>
+              <tr><td class="nm" style="color:#F3E3C2">끝</td><td style="color:#EDEAE2">어느 날 갑자기 시작된 신약</td><td style="color:#EDEAE2">“때가 차매” 보내신 아들 (갈 4:4)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="kbsteps">
+        <div class="kbstep"><span class="n">1</span><b>침묵은 계시의 중단이 아닙니다</b><p>이미 주신 구약 서른아홉 권이 그 세월에 완성되어 있었습니다. 그리고 예수님은 그 성경이 자기를 가리켜 기록된 것이라 하셨습니다. 마 5:17 · 눅 24:44</p></div>
+        <div class="kbstep"><span class="n">2</span><b>제국의 순서는 미리 적혀 있었습니다</b><p>다니엘이 본 신상과 네 짐승은 바사·헬라·로마의 차례를 금은동철로 적어 두었습니다. 단 2:39-40 · 단 7:6 · 단 8:21</p></div>
+        <div class="kbstep"><span class="n">3</span><b>언어가 하나가 되었습니다</b><p>알렉산더의 정복 뒤 헬라어(코이네)가 지중해 세계의 통용어가 되었고, 신약 스물일곱 권이 그 언어로 기록되었습니다.</p></div>
+        <div class="kbstep"><span class="n">4</span><b>길과 법이 이어졌습니다</b><p>로마의 도로와 ‘팍스 로마나’(로마의 평화)와 시민권이 세계를 하나로 묶었습니다. 바울은 그 길로 걸었고 그 시민권으로 상소했습니다. 행 22:25-28 · 행 25:11</p></div>
+        <div class="kbstep"><span class="n">5</span><b>회당과 70인역이 말씀을 옮겼습니다</b><p>성전이 없는 곳에 회당이 서고, 히브리어 성경이 헬라어로 번역되어 흩어진 유대인과 이방인이 함께 읽을 수 있게 되었습니다. 행 15:21</p></div>
+        <div class="kbstep"><span class="n">6</span><b>기다림이 무르익었습니다</b><p>여러 갈래로 갈라진 유대교가 서로 다른 방식으로 메시아를 기다리고 있었습니다. 그 기다림의 한가운데로 세례 요한이 왔습니다. 눅 3:15 · 요 4:25</p></div>
+      </div>
+
+      <div class="lampchain">
+        <div class="lampgrid" aria-label="사백 년에 놓인 다섯 표지">
+          <div class="lpnode"><span class="cy">말 4:2</span><p class="ct">공의로운 해</p><p class="cd">구약이 남긴 마지막 약속 — 치료하는 광선</p></div>
+          <div class="lpnode"><span class="cy">단 8:21</span><p class="ct">헬라 왕</p><p class="cd">이름을 적지 않고도 제국을 미리 적으심</p></div>
+          <div class="lpnode"><span class="cy">단 11:31</span><p class="ct">가증한 것</p><p class="cd">성전이 더럽혀질 날까지 미리 적으심</p></div>
+          <div class="lpnode"><span class="cy">요 10:22</span><p class="ct">수전절</p><p class="cd">그 세월이 남긴 절기 앞에 서신 그리스도</p></div>
+          <div class="lpnode"><span class="cy">갈 4:4</span><p class="ct">때가 차매</p><p class="cd">사백 년이 끝나는 자리의 한 문장</p></div>
+        </div>
+      </div>
+
+      <p class="kbsig">이 서고의 이름은 <b>중간사(中間史)</b>입니다. 구약과 신약 ‘사이’라는 뜻입니다. 그러나 그 사이는 성경이 빠뜨린 틈이 아니라, 하나님이 두 언약을 이어 놓으신 <b>다리</b>입니다. 이 다리를 건너면 마지막 책의 약속과 첫 책의 계보가 같은 손에서 나온 것임을 보게 됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>이 서고를 읽는 방법을 먼저 말씀드립니다. 이 시대의 사건은 대부분 <b>성경 밖의 기록</b> — 마카비서, 요세푸스의 『유대고대사』와 『유대전쟁사』, 그리스·로마의 사가들 — 으로 알려져 있습니다. 그래서 이 서고는 모든 문장에 표시를 붙였습니다. <span class="pill good">성경</span>은 성경 본문이 직접 기록한 것, <span class="pill mid">일반</span>은 성경 밖 기록에 따른 역사와 연대, <span class="pill">해석</span>은 본문과 역사를 함께 읽으며 이 서고가 정리한 것입니다. 성경이 침묵한 자리에서 우리가 아는 것은 대부분 <b>일반</b>이며, 그 연대는 개략치입니다.</p>
+      <p>또 하나. 이 시대의 유대 문헌에는 경건한 전승과 역사적 기억이 섞여 있습니다. 마카비서의 순교 이야기나 탈무드의 수전절 기름 이야기는 <b>그 문헌이 전하는 기록</b>으로 소개하고, 성경의 진술과 같은 자리에 두지 않았습니다. 그 구분을 지키는 것이 이 서고의 첫 번째 규칙입니다.</p>
+    </div>
+  </section>
+
+  <div class="partband">
+    <p class="pk">제1부 · 제국의 교차</p>
+    <h2>금과 은과 놋과 철 — 다니엘이 본 네 제국이 그 땅을 지나가다</h2>
+    <p>바사의 저녁에서 로마의 아침까지. 말라기가 닫은 구약의 마지막 책장 위로, 세상의 제국들이 차례로 흙을 밟고 지나갑니다. 성경은 그 이름들을 미리 적어 두었습니다.</p>
+  </div>
+
+  <!-- ══════════ 1. 바사의 저녁 ══════════ -->
+  <section class="sect" id="persia">
+    <div class="sechead"><h2>바사의 저녁 — 말라기의 마지막 말씀</h2><span class="tag">BC 5세기 후반 · 학개 · 스가랴 · 에스라 · 느헤미야 · 말라기</span>
+      <p class="lead">성전은 다시 세워졌지만 그 영광은 초라했고, 예배는 형식이 되었습니다. 구약의 마지막 선지자는 그 자리에서 언약의 소송을 걸고, 엘리야를 보내시겠다는 약속을 남깁니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>포로에서 돌아온 백성에게 첫 세대의 감격은 오래가지 않았습니다. 성전의 기초가 놓였을 때 늙은 사람들은 소리 높여 울었습니다. 이 성전이 첫 성전보다 보잘것없어 보였기 때문입니다. 하나님은 그 마음을 아시고 이렇게 물으십니다. “이것이 너희 눈에 보잘것없지 아니하냐”(학 2:3). 그리고 그 눈물 뒤에 오랜 침체가 왔습니다. 백성은 자기 집은 널판으로 꾸미면서 하나님의 전은 황폐한 채로 두었습니다(학 1:4).</p>
+      <p>학개와 스가랴가 그 자리에서 일어나 백성의 손을 붙들었고, 성전은 다시 세워졌습니다. “다리오 왕 제육년 아달월 삼일에 성전 일을 끝내니라”(스 6:15). 그리고 그 뒤에 에스라가 말씀을 가르치고(스 7장), 느헤미야가 쉰두 날 만에 성벽을 세웠습니다(느 6:15). 말씀과 성벽과 성전이 다시 서자, 백성은 수문 앞 광장에서 새벽부터 정오까지 말씀을 들었습니다. “하나님의 율법책을 낭독하고 그 뜻을 해석하여 백성에게 그 낭독하는 것을 다 깨닫게 하니”(느 8:8). 부흥의 모양은 갖추어졌습니다.</p>
+      <p>그러나 그 부흥은 오래가지 않았습니다. 마지막 선지자가 그 자리에 섭니다. 말라기는 성전이 이미 재건되었고(말 3:10), 총독이 다스리는 때였음을(말 1:8) 본문 안에 남겼지만, 정확한 연대는 적지 않았습니다. 그래서 학자들은 그 시대를 대개 <b>BC 5세기 후반, 말라기서는 BC 430년경</b>으로 봅니다(<b>일반</b>).</p>
+      <p>말라기가 전하는 것은 새 제도가 아니라 <b>언약의 소송</b>입니다. 하나님은 백성을 향해 여섯 번 말씀을 걸고, 백성은 여섯 번 반문합니다. 그 문답의 형식이 이 책의 뼈대입니다(이 여섯 논쟁의 구분은 통상적인 본문 구조 이해입니다 · <b>해석</b>).</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>말라기의 여섯 논쟁 — 하나님이 걸으신 소송과 백성의 반문</caption>
+        <thead><tr><th>본문</th><th>사람의 말</th><th>하나님의 답</th><th>그 자리의 오늘</th></tr></thead>
+        <tbody>
+          <tr><td class="ref">말 1:2-5</td><td class="nm">“주께서 우리를 사랑하셨다 하지만”</td><td>야곱과 에서 — 선택하여 사랑하신 사실</td><td>사랑을 의심하는 마음에서 소송은 시작됩니다</td></tr>
+          <tr><td class="ref">말 1:6-2:9</td><td class="nm">“우리가 주를 멸시하였나이까”</td><td>부정한 제물·눈 먼 짐승으로 드리는 예배</td><td>예배의 형식은 남고 경외는 사라진 자리</td></tr>
+          <tr><td class="ref">말 2:10-16</td><td class="nm">“어찌하여 하였나이까”</td><td>이방 여인과의 혼인과 이혼 — 언약의 아내를 배신</td><td>가정의 언약이 예배의 언약과 함께 무너집니다</td></tr>
+          <tr><td class="ref">말 2:17-3:5</td><td class="nm">“공의의 하나님이 어디 계시냐”</td><td>내가 보낼 사자가 길을 예비하고, 내가 임하리라</td><td>불의를 보며 지치던 마음에 오실 분의 약속</td></tr>
+          <tr><td class="ref">말 3:6-12</td><td class="nm">“우리가 어떻게 도둑질하였나이까”</td><td>온전한 십일조 — 창고에 쌓이면 복을 지키는 자리</td><td>주권을 인정하지 않으면 드림도 남지 않습니다</td></tr>
+          <tr><td class="ref">말 3:13-4:3</td><td class="nm">“우리가 주를 섬기는 것이 헛되다”</td><td>경외하는 자의 이름을 기념책에 적으셨다</td><td>보이지 않는 충성이 보이지 않는 책에 적힙니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p>이 소송의 마지막 자리에 두 문장이 놓입니다. 하나는 오실 분을 두고 “보라 내가 내 사자를 보내리니 그가 내 앞에서 길을 준비할 것이요 또 너희가 구하는 바 주가 갑자기 그의 성전에 임하시리니 곧 너희가 사모하는 바 언약의 사자가 임하실 것이라”(말 3:1) 하는 약속이고, 다른 하나는 “내 이름을 경외하는 너희에게는 공의로운 해가 떠올라서 치료하는 광선을 비추리니”(말 4:2) 하는 약속입니다. 그리고 마지막 두 절이 이렇게 옵니다. “보라 여호와의 크고 두려운 날이 이르기 전에 내가 선지자 엘리야를 너희에게 보내리니”“그가 아버지의 마음을 자녀에게로 돌이키게 하고 자녀들의 마음을 그들의 아버지에게로 돌이키게 하리라 돌이키지 아니하면 두렵건대 내가 와서 저주로 그 땅을 칠까 하노라 하시니라”(말 4:5-6).</p>
+      <p>구약의 마지막 문장이 <b>저주</b>로 끝납니다. 그것도 조건부로 끝납니다. “돌이키지 아니하면.” 이 문장을 닫은 채로 구약은 끝나고, 430여 년 동안 새 예언이 없습니다. 그러니 독자는 그 문장을 닫힌 결말로 읽을 수 없습니다. 약속이 걸려 있는 채로, 미완성으로 남은 결말입니다.</p>
+      <p>그리고 신약의 첫 장면에서 그 문장이 풀립니다. 세례 요한을 두고 천사가 이렇게 말합니다. “그가 또 엘리야의 심령과 능력으로 주 앞에 먼저 와서 아버지의 마음을 자식에게, 거스르는 자를 의인의 슬기에 돌아오게 하고 주를 위하여 세운 백성을 준비하리라”(눅 1:17). 말라기의 마지막 약속이 사백 년을 건너 첫 장면에 그대로 걸립니다. 예수님도 그 사실을 확인하십니다. “만일 너희가 즐겨 받을진대 오리라 한 엘리야가 곧 이 사람이니라”(마 11:14).</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>바사 시대의 큰 그림 — 성경이 적은 자리와 성경 밖의 연대</caption>
+        <thead><tr><th>인물 · 사건</th><th>성경의 자리</th><th>연대 <span class="pill mid">일반</span></th><th>그 시대에 하신 일</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">고레스의 조서</td><td class="ref">스 1:1-4 · 사 44:28</td><td>BC 538년경</td><td>성전을 다시 짓게 하신 이방 왕의 명령</td></tr>
+          <tr><td class="nm">귀환과 성전 기초</td><td class="ref">스 2 ~ 3장</td><td>BC 536년경</td><td>감격과 눈물이 한 자리에서 섞인 시작</td></tr>
+          <tr><td class="nm">성전 준공</td><td class="ref">스 6:15</td><td>BC 516년경</td><td>학개와 스가랴의 설교가 손을 붙들었습니다</td></tr>
+          <tr><td class="nm">에스라의 귀환</td><td class="ref">스 7장</td><td>BC 458년경 (428년설도 있음)</td><td>말씀을 가르치는 서기관의 자리</td></tr>
+          <tr><td class="nm">느헤미야의 성벽</td><td class="ref">느 1 ~ 6장</td><td>BC 445~444년경</td><td>쉰두 날 만에 선 성벽, 그리고 말씀 낭독</td></tr>
+          <tr><td class="nm">말라기</td><td class="ref">말 1 ~ 4장</td><td>BC 430년경 (개략)</td><td>구약의 마지막 소송과 마지막 약속</td></tr>
+          <tr><td class="nm">바사의 마지막 왕</td><td class="ref">—</td><td>다리오 3세 BC 336~330</td><td>알렉산더에게 무너진 제국</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">표의 연대는 성경 밖 자료에 따른 <b>일반</b> 개략치입니다. 특히 에스라의 귀환 연대(아닥사스다 7년)를 BC 458년으로 보는 견해와 428년으로 보는 견해가 오래 맞서 왔고, 이 서고는 어느 한쪽을 단정하지 않습니다. 다만 어느 견해를 택하든 <b>말라기가 구약의 마지막 선지자</b>이고 그 뒤에 새 예언이 없었다는 사실은 달라지지 않습니다.</p>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">바사 시대의 유대 — 성전도 성벽도 없던 때의 자리</span>
+        <p>바사는 정복한 민족의 신전을 존중하는 정책으로 알려졌습니다(고레스 실린더, <b>일반</b>). 유대는 ‘여후드’라 불린 작은 속주가 되어 총독이 다스렸고(느 5:14), 그 중심에는 총독보다 <b>대제사장</b>이 서게 되었습니다. 이 구조가 중간사 전체를 움직이는 열쇠입니다 — 훗날 하스모니안 시대에 대제사장직이 왕권과 뒤섞이고, 신약 시대의 산헤드린이 대제사장을 정점으로 서는 흐름이 여기서 시작됩니다.</p>
+        <p>그리고 이 시대에 <b>회당</b>이 자리를 잡기 시작한 것으로 봅니다. 성전에서 멀리 떨어진 곳에서 말씀을 읽고 기도하는 모임입니다. 성전이 하나뿐인 땅에서, 말씀은 성전 없이도 사람들 곁으로 갈 수 있는 길을 얻었습니다(3부 9장에서 자세히 다룹니다).</p>
+      </div>
+      <p style="margin-top:14px">이 자리에서 제1부의 주제가 분명해집니다. 하나님은 이스라엘을 통해 <b>말씀</b>을 맡기셨고(롬 3:2), 그 말씀을 들고 살 백성을 제국의 한복판에 두셨습니다. 그리고 이제 그 무대의 판을 바꾸실 차례입니다. 바사의 저녁이 깊어지고, 서쪽에서 한 청년이 나타납니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 알렉산더와 헬라 ══════════ -->
+  <section class="sect" id="alexander">
+    <div class="sechead"><h2>알렉산더와 헬라 — 다니엘의 숫염소</h2><span class="tag">BC 336~323 · 다니엘 7·8장 · 헬레니즘의 시작</span>
+      <p class="lead">성경은 알렉산더의 이름을 적지 않습니다. 대신 그가 오기 사백 년 전에 ‘헬라 왕’과 ‘큰 뿔’로 그를 적어 두었습니다. 그 뿔이 꺾이는 날까지 적어 두었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>바사가 서쪽에서 밀려온 작은 나라 하나를 얕보고 있었습니다. 마케도니아입니다. 그 나라의 왕 필리포스 2세가 그리스 여러 도시를 하나로 묶고 아시아 원정을 준비하던 중 암살되자(BC 336년, <b>일반</b>), 스무 살의 아들이 왕위를 이어받았습니다. 이름은 알렉산더. 역사는 그를 ‘대왕’이라 부릅니다.</p>
+      <p>그의 행군은 빠르고 정확했습니다. BC 334년 그라니코스 강에서 바사 군대를 꺾고, 333년 이수스에서 다리오 3세를 무너뜨리고, 332년 두로를 함락하고, 같은 해 애굽에 들어가 알렉산드리아를 세웠습니다. 331년 가우가멜라에서 다시 바사를 이겼고, 330년 페르세폴리스를 불태웠습니다. 그리고 323년, 서른두 살에 바벨론에서 죽었습니다(<b>일반</b>). 열세 해의 원정이었습니다.</p>
+      <p>성경은 이 사람의 이름을 한 번도 적지 않습니다. 대신 다니엘에게 이렇게 보여 주셨습니다. “내가 생각할 때에 한 숫염소가 서쪽에서부터 와서 온 지면에 두루 다니되 땅에 닿지 아니하며 그 염소의 두 눈 사이에는 현저한 뿔이 있더라”(단 8:5). 그리고 그 뜻을 천사가 풀어 줍니다. “털이 많은 숫염소는 곧 헬라 왕이요 그의 두 눈 사이에 있는 큰 뿔은 곧 그 첫째 왕이요”(단 8:21).</p>
+      <p>그리고 그 다음 절이 이렇게 이어집니다. “숫염소가 스스로 심히 강대하여 가더니 강성할 때에 그 큰 뿔이 꺾이고 그 대신에 현저한 뿔 넷이 하늘 사방을 향하여 났더라”(단 8:8). 서른두 살의 죽음, 그리고 네 갈래로 갈라진 제국. 예언의 문장이 역사의 문장보다 먼저 쓰여 있었습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>다니엘이 본 헬라 — 예언과 역사의 1:1 대조</caption>
+        <thead><tr><th>다니엘의 환상</th><th>본문</th><th>예언된 내용</th><th>역사에서 <span class="pill mid">일반</span></th></tr></thead>
+        <tbody>
+          <tr><td class="nm">표범과 네 날개와 네 머리</td><td class="ref">단 7:6</td><td>빠르게 지나가는 제국, 네 갈래로 나뉜 권세</td><td class="zone">헬라의 빠른 정복과 네 왕조의 분열</td></tr>
+          <tr><td class="nm">서쪽에서 온 숫염소</td><td class="ref">단 8:5</td><td>동쪽 제국을 치러 오는 서쪽 나라</td><td class="zone">마케도니아에서 바사로 향한 원정</td></tr>
+          <tr><td class="nm">두 눈 사이의 큰 뿔</td><td class="ref">단 8:21</td><td>‘그 첫째 왕’ — 한 사람의 권세</td><td class="zone">알렉산더 한 사람의 정복</td></tr>
+          <tr><td class="nm">강성할 때 꺾인 뿔</td><td class="ref">단 8:8</td><td>정점에서 끊어지는 권세</td><td class="zone">BC 323년 바벨론에서의 죽음</td></tr>
+          <tr><td class="nm">그 대신 난 네 뿔</td><td class="ref">단 8:22</td><td>한 나라에서 일어나는 네 나라, 그 권세는 못 미침</td><td class="zone">네 장군의 왕조 — 애굽·시리아·트라키아·마케도니아</td></tr>
+          <tr><td class="nm">작은 뿔과 성소</td><td class="ref">단 8:23-25</td><td>한 왕이 일어나 성소를 더럽히고 백성을 해함</td><td class="zone">안티오코스 4세 (제2부 5장)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">위 표의 오른쪽 칸은 성경 밖 역사 기록에 따른 대응입니다. 다니엘 8장의 ‘작은 뿔’을 안티오코스 4세로 보는 해석은 개혁주의 주석에서 널리 받아들여지지만, 그 뿔이 마지막 때의 적그리스도를 예표한다고 함께 읽는 견해도 있습니다. 이 서고는 둘을 함께 적되, 하나를 확정으로 두지 않습니다.</p>
+
+    <div class="panel">
+      <p>알렉산더가 남긴 것은 영토가 아니라 <b>문화</b>였습니다. 그가 세운 도시들, 그가 퍼뜨린 헬라어, 그가 이식한 폴리스(도시 국가)의 생활 — 극장과 운동장과 회관 — 이 지중해 세계의 공통 옷이 되었습니다. 이 문화를 오늘 <b>헬레니즘</b>이라 부릅니다. 헬라어의 공통어(코이네)는 이집트에서 소아시아까지, 시리아에서 로마까지 통했습니다.</p>
+      <p>유대인에게 이 문화는 양면이었습니다. 한쪽에서는 회당에서 성경을 헬라어로 읽게 하는 통로가 되었고(10장 70인역), 다른 쪽에서는 청년들에게 할례의 수치를 감추게 하고 운동장에서 헐벗고 겨루게 하는 압력이 되었습니다. 훗날 마카비 시대의 갈등은 이 두 얼굴에서 터집니다.</p>
+      <p>유대 전승에는 알렉산더가 예루살렘을 방문하여 대제사장을 만났다는 이야기가 있습니다(요세푸스 『유대고대사』 11권, <b>일반 · 전승</b>). 이 이야기는 그가 유대인의 예배를 존중했다는 방향으로 전해지지만, 사료의 신뢰성에는 논의가 있습니다. 이 서고는 그 이야기를 역사로 단정하지 않고, 유대인이 그 시대를 어떻게 기억했는지의 증거로만 소개합니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">이 자리에서 붙들어야 할 것 — 제국의 언어를 쓰신 하나님</span>
+        <p>하나님은 이방 제국의 야망을 그냥 두지 않으셨습니다. 알렉산더의 정복은 수많은 사람에게 재앙이었고, 그 자신도 서른둘에 죽었습니다. 그러나 그가 퍼뜨린 언어는 훗날 <b>신약 성경이 기록될 언어</b>가 되었습니다. 복음은 히브리어로도 헬라어로도 기록될 수 있었지만, 하나님은 온 세계가 읽을 수 있는 언어로 기록되게 하셨습니다.</p>
+        <p>이것이 구속사의 문법입니다. 제국은 자기가 주인이라고 말하지만, 그 제국의 도구는 결국 <b>말씀이 걸어갈 길</b>로 쓰입니다. 다니엘이 본 신상의 놋 배가 헬라라면, 그 놋으로 만든 그릇에 생명의 말씀이 담깁니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 네 왕조의 다툼 ══════════ -->
+  <section class="sect" id="diadochi">
+    <div class="sechead"><h2>네 왕조의 다툼 — 남방 왕과 북방 왕</h2><span class="tag">BC 323~198 · 다니엘 8:22 · 11장 · 프톨레마이오스와 셀레우코스</span>
+      <p class="lead">한 사람의 제국이 네 갈래로 갈라지고, 그중 둘이 작은 땅 하나를 놓고 백 년 넘게 다툽니다. 그 좁은 땅이 바로 언약의 땅이었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>알렉산더에게는 후계자가 없었습니다. 그의 장군들이 제국을 나누어 가졌고, 그 분할은 마흔 해 가까운 전쟁 끝에 자리를 잡았습니다(<b>일반</b>). 애굽은 프톨레마이오스가, 시리아와 바벨론은 셀레우코스가, 트라키아는 리시마코스가, 마케도니아는 카산더가 가졌습니다. 다니엘이 본 “네 뿔”이 이렇게 섰습니다.</p>
+      <p>그리고 유대 땅은 이 네 나라 사이에 끼어 있었습니다. 애굽과 시리아 사이, 지중해와 사막 사이의 좁은 통로입니다. 어느 세력이 이 땅을 잡느냐가 곧 동서 교통로를 잡느냐는 뜻이었습니다. 그래서 유대는 프톨레마이오스 왕조(애굽) 아래 약 백 년을 지내다가(BC 301~198년경, <b>일반</b>), 파니온 전투에서 안티오코스 3세가 이기면서 셀레우코스 왕조(시리아)의 손으로 넘어갑니다.</p>
+      <p>다니엘 11장은 이 백 년의 다툼을 놀랍도록 자세히 적어 둡니다. ‘남방 왕’과 ‘북방 왕’이 서로를 치고, 딸을 시집보내 동맹을 맺고, 그 동맹이 깨지고, 다시 군대가 오갑니다. 그 긴 예언의 마지막 부분에 이 땅을 더럽히는 한 왕이 나옵니다. “군대는 그의 편에 서서 성소 곧 견고한 곳을 더럽히며 매일 드리는 제사를 폐하며 멸망하게 하는 가증한 것을 세울 것이며”(단 11:31). 이 문장이 가리키는 인물이 제2부의 안티오코스 4세입니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>두 왕조의 1:1 대조 — 유대 땅을 사이에 둔 백 년</caption>
+        <thead><tr><th>자리</th><th>프톨레마이오스 왕조 <span class="pill mid">일반</span></th><th>셀레우코스 왕조 <span class="pill mid">일반</span></th></tr></thead>
+        <tbody>
+          <tr><td class="nm">수도</td><td>알렉산드리아 (애굽)</td><td>안디옥 (시리아)</td></tr>
+          <tr><td class="nm">성경의 호칭</td><td class="ref">단 11장의 ‘남방 왕’</td><td class="ref">단 11장의 ‘북방 왕’</td></tr>
+          <tr><td class="nm">유대 통치</td><td>BC 301~198년경 (개략)</td><td>BC 198년 파니온 전투 이후</td></tr>
+          <tr><td class="nm">유대인 정책</td><td>대체로 관용 — 자치와 예배를 허락한 것으로 전해집니다</td><td>처음에는 특권을 확인했으나, 뒤에 압박으로 바뀝니다</td></tr>
+          <tr><td class="nm">남긴 흔적</td><td>70인역이 태어난 땅, 디아스포라의 중심</td><td>헬레니즘 압력, 성전 모독, 마카비 항전의 무대</td></tr>
+          <tr><td class="nm">신약과의 연결</td><td>헬라어 성경과 흩어진 유대인</td><td>수전절과 유대 분파의 형성</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">두 왕조의 경계 연대와 유대 통치 시기는 학자에 따라 조금씩 다릅니다. 이 표는 통용되는 개략치이며, 성경 본문이 직접 적은 연대가 아닙니다(<b>일반</b>). 다니엘 11장의 ‘남방 왕·북방 왕’을 이 두 왕조로 읽는 것은 개혁주의 주석의 오랜 이해이지만, 후반부를 마지막 때의 사건으로 보는 견해도 함께 있습니다(<b>해석</b>).</p>
+
+    <div class="panel">
+      <p>이 시대의 유대 땅에서 조용하지만 결정적인 변화가 일어납니다. 첫째, <b>대제사장직이 정치의 자리</b>가 되었습니다. 페르시아 시대에 총독 아래에서 백성의 중심이 되었던 대제사장이, 이제는 헬라 왕조 앞에서 세금을 걷고 자치를 보증받는 실권자가 됩니다. 둘째, <b>헬레니즘을 받아들이는 무리</b>가 생겼습니다. 귀족과 제사장 가문 가운데는 헬라식 교육과 생활을 받아들여 왕조의 신임을 얻으려는 사람들이 있었습니다. 셋째, 그 반대로 <b>율법을 지키는 무리</b>가 형성됩니다. 이 두 무리의 갈등이 훗날 사두개파와 바리새파의 뿌리가 됩니다(11장).</p>
+      <p>그리고 이 시대에 히브리어 성경이 헬라어로 번역되기 시작합니다. 애굽의 알렉산드리아에서 오경이 먼저 번역되었고(BC 3세기경, <b>일반</b>), 나머지 책들이 뒤따랐습니다. 회당에서 헬라어로 성경을 읽는 일이 자연스러워졌습니다. 이 번역이 없었다면 바울의 선교는 매번 통역이 필요했을 것입니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">좁은 땅, 큰 다툼 — 왜 유대였는가</span>
+        <p>유대는 부유한 땅도, 넓은 땅도 아니었습니다. 그러나 애굽과 메소포타미아를 잇는 길목이었고, 지중해 무역로가 지나는 자리였습니다. 그래서 제국들은 이 땅을 ‘지나가는 길’로도, ‘막아야 할 요새’로도 여겼습니다.</p>
+        <p>구속사의 눈으로 보면 그 좁은 땅은 <b>세계의 배꼽</b>이었습니다. 복음이 예루살렘에서 시작하여 사마리아와 온 땅 끝으로 가야 했기 때문입니다(행 1:8). 하나님이 이스라엘을 제국의 교차로에 두신 것은, 복음이 그 교차로에서 출발하게 하시려는 뜻이었습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 로마가 그 자리에 서다 ══════════ -->
+  <section class="sect" id="rome">
+    <div class="sechead"><h2>로마가 그 자리에 서다 — 철의 발</h2><span class="tag">BC 63 ~ AD 70 · 다니엘 2:40 · 폼페이우스 · 헤롯 · 총독</span>
+      <p class="lead">헬라의 네 왕조가 서로를 먹고, 마침내 서쪽에서 로마가 옵니다. 철의 발이 유대의 목에 얹히는 날부터 성전이 불타는 날까지, 그 백여 년이 신약의 시간입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>로마는 처음부터 제국이 아니었습니다. 공화정이었고, 원로원과 집정관이 다스렸습니다. 그러나 BC 2세기 무렵 지중해 세계의 실권자가 되었습니다. 카르타고를 무너뜨리고(BC 146년), 헬라 세계를 손아귀에 넣고, 아시아의 왕국들을 차례로 속주로 만들었습니다(<b>일반</b>). 다니엘의 신상에서 철로 된 다리와 발이 이 시대입니다. “넷째 나라는 강하기가 쇠 같으리니”(단 2:40).</p>
+      <p>유대에 로마의 손이 닿은 것은 내분 때문이었습니다. 하스모니안 왕조의 두 형제가 왕위를 다투자, 그중 하나가 로마의 장군 폼페이우스에게 도움을 청했습니다. 폼페이우스는 예루살렘을 석 달 포위 끝에 함락시키고(BC 63년, <b>일반</b>), 성소 안까지 들어갔습니다. 유대는 조공을 바치는 나라가 되었고, 실권은 이두매 출신의 안티파테르에게 넘어갔습니다. 그 아들이 헤롯입니다.</p>
+      <p>헤롯은 BC 40년 로마 원로원에서 ‘유대인의 왕’으로 인정받고, BC 37년 예루살렘을 차지합니다(<b>일반</b>). 그가 죽은 것은 BC 4년입니다. 신약은 그를 이렇게 소개합니다. “헤롯 왕 때에 예수께서 유대 베들레헴에서 나시매”(마 2:1). 그러므로 예수님의 탄생은 <b>BC 4년 이전</b>입니다. 우리가 쓰는 서력 기원의 ‘0년’ 계산이 후대에 조금 어긋난 결과이고, 이 서고는 그 사실을 숨기지 않습니다.</p>
+    </div>
+
+    <div class="eraband">
+      <div class="eb cy"><span class="ey">BC 538 ~ 330</span><b>바사</b><p>조서로 성전을 세운 제국. 유대는 작은 속주가 되어 총독과 대제사장 아래 자리를 잡습니다.</p></div>
+      <div class="eb al"><span class="ey">BC 330 ~ 63</span><b>헬라</b><p>알렉산더의 언어와 도시. 네 왕조로 갈라져 유대를 놓고 다투고, 헬레니즘이 땅에 스밉니다.</p></div>
+      <div class="eb mk"><span class="ey">BC 167 ~ 63</span><b>마카비 · 하스모니안</b><p>성전을 되찾은 열심이 독립 왕국을 세웁니다. 그 열심이 분파와 내분을 낳습니다.</p></div>
+      <div class="eb rm"><span class="ey">BC 63 ~ AD 70</span><b>로마</b><p>철의 발. 속주와 총독, 십자가와 시민권, 그리고 AD 70년 성전의 불.</p></div>
+    </div>
+
+    <div class="panel">
+      <p>로마의 통치는 잔인했고, 동시에 질서였습니다. 유대는 AD 6년 아르켈라오스가 폐위된 뒤 <b>직할 속주</b>가 되어 총독의 통치를 받습니다. 총독은 가이사랴에서 다스렸고, 명절에는 예루살렘으로 올라와 군대를 주둔시켰습니다. 본디오 빌라도가 총독이었던 것은 AD 26~36년입니다(<b>일반</b>). 예수님이 십자가에 못 박히신 것은 로마의 형벌이었고, 유대의 공회는 “우리에게는 사람을 죽이는 권한이 없나이다”(요 18:31)라고 스스로 말합니다.</p>
+      <p>그리고 그 질서 위에서 복음이 걸어갑니다. 로마가 닦은 길은 군대의 길이었지만 사도의 길이 되었고, 로마의 시민권은 바울을 지켜 주었습니다. “내가 로마 사람이라 하는데 사람을 채찍질하여도 되느냐”(행 22:25의 요지) 하고 물을 수 있었던 것도, “내가 가이사께 상소하노라”(행 25:11) 하고 로마로 갈 수 있었던 것도 그 시민권 덕분입니다.</p>
+      <p>그리고 이 시대는 성전의 불로 끝납니다. 유대 전쟁(AD 66~70년) 끝에 예루살렘과 성전이 무너집니다(AD 70년, <b>일반</b>). 예수님이 “돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라”(마 24:2) 하신 말씀이 그때 이루어졌습니다. 중간사는 로마의 손에서 시작되었고, 그 시대도 로마의 손에서 끝납니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>네 제국의 교차 — 성경이 적은 자리와 역사의 연대</caption>
+        <thead><tr><th>제국</th><th>성경의 표지</th><th>유대를 다룬 방식 <span class="pill mid">일반</span></th><th>복음을 위해 남긴 것</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">바사</td><td class="ref">사 44:28 · 스 1:1-4</td><td>조서와 관용, 성전 재건의 허락</td><td>귀환한 백성과 재건된 성전, 회당의 뿌리</td></tr>
+          <tr><td class="nm">헬라</td><td class="ref">단 8:21 · 단 11:3-4</td><td>헬레니즘의 압력과 분열된 왕조의 다툼</td><td>헬라어, 70인역, 도시와 교통의 그물</td></tr>
+          <tr><td class="nm">하스모니안</td><td class="ref">단 11:32-35</td><td>독립과 내분, 제사장 왕국의 실험</td><td>성전을 지키려는 열심, 메시아 대망의 무르익음</td></tr>
+          <tr><td class="nm">로마</td><td class="ref">단 2:40 · 요 18:31</td><td>속주와 총독, 십자가와 세금</td><td>도로와 법과 평화, 시민권, 그리고 온 세계로 뻗은 길</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">표의 연대와 정책 서술은 성경 밖 기록에 따른 <b>일반</b> 개략치입니다. 다니엘 2장의 넷째 나라를 로마로 보는 이해는 개혁주의 주석에서 널리 받아들여지지만, 그것을 마지막 때의 나라로 함께 읽는 견해도 있습니다. 이 서고는 그 차이를 밝혀 두고, 어느 쪽도 확정으로 적지 않았습니다.</p>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">제1부를 닫으며 — 무대는 깔렸지만, 성전은 아직 더럽혀지지 않았다</span>
+        <p>여기까지 오면 사백 년의 절반이 지났습니다. 언어가 준비되고 길이 놓였습니다. 그러나 아직 복음의 가장 큰 장애물이 남아 있습니다. 성전과 율법과 선민의식이 <b>복음의 적</b>으로 굳어지는 일입니다. 그 일은 헬라의 압박과 함께 옵니다. 성전이 더럽혀지고, 사람들이 칼을 들고 일어나고, 그 열심이 새로운 왕국을 세우는 동안 — 메시아를 기다리는 마음은 더 강해지고 더 좁아집니다.</p>
+        <p>제2부는 그 겨울의 기록입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="partband">
+    <p class="pk">제2부 · 성전을 둘러싼 사백 년</p>
+    <h2>성전이 더럽혀진 겨울, 그리고 수전절의 등불</h2>
+    <p>헬라의 압력이 성전의 문턱까지 밀려옵니다. 제단 위에 다른 신의 상이 서고 율법서가 불타는 날, 한 제사장 가문이 칼을 듭니다. 그 겨울이 지나 성전에 다시 불이 켜집니다.</p>
+  </div>
+
+  <!-- ══════════ 5. 안티오코스 4세 ══════════ -->
+  <section class="sect" id="epiphanes">
+    <div class="sechead"><h2>안티오코스 4세 — 성전이 더럽혀진 날</h2><span class="tag">BC 175~164 · 다니엘 8:23-25 · 11:31 · 2부의 중심</span>
+      <p class="lead">구약의 마지막 선지자가 침묵한 뒤 백 년도 지나지 않아, 성전의 매일 제사가 끊기고 제단 위에 다른 제물이 놓입니다. 성경은 이 날을 미리 적어 두었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>셀레우코스 왕조의 넷째 왕이 죽자(BC 175년, <b>일반</b>) 왕위 다툼이 일어났고, 그 틈에 그의 동생이 왕이 됩니다. 이름은 안티오코스. 스스로 <b>에피파네스</b>(‘현현하는 자’)라 불렀고, 사람들은 그를 <b>에피마네스</b>(‘미친 자’)라 불렀습니다. 이 별명의 전승은 이 시대의 성격을 잘 보여 줍니다(<b>일반</b>).</p>
+      <p>유대 안에도 이미 균열이 있었습니다. 헬레니즘을 받아들인 귀족들은 대제사장직을 돈으로 사고, 예루살렘에 운동장을 세우고 청년들을 헬라식으로 단련시켰습니다. 성경 밖 기록은 이렇게 전합니다. “그들이 그리스 사람들과 언약을 맺고 이방인의 풍속을 따르기로 하였더라”(마카비 1서 1:11의 요지, <b>일반</b>). 대제사장이 바뀔 때마다 그 자리는 정치 보상이 되었고, 그 경쟁은 성전의 보물까지 끌어들였습니다.</p>
+      <p>안티오코스는 애굽을 두 번 침공했습니다(BC 169년과 168년, <b>일반</b>). 두 번째 원정에서 그는 로마의 사절을 만나 굴욕을 당합니다. 로마 사절이 지팡이로 그의 주위에 원을 그리고, “이 원을 나가기 전에는 답하지 않겠다”고 요구했다는 이야기가 전해집니다(<b>일반</b>). 그리고 애굽에서 물러난 그는 예루살렘으로 방향을 돌립니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>성전이 더럽혀진 날들 — 성경의 예고와 역사의 기록</caption>
+        <thead><tr><th>자리</th><th>성경의 예고 <span class="pill good">성경</span></th><th>역사의 기록 <span class="pill mid">일반</span></th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">성소를 더럽힘</td><td class="ref">단 11:31 — “성소 곧 견고한 곳을 더럽히며”</td><td>성전에 이방 신의 상을 세우고 성전 기구를 약탈함</td><td>하나님이 계신 곳으로 여긴 자리를 우상의 자리로 바꿈</td></tr>
+          <tr><td class="nm">매일 드리는 제사 폐지</td><td class="ref">단 11:31 — “매일 드리는 제사를 폐하며”</td><td>매일의 번제가 끊기고 세 해 동안 이어짐</td><td>예배의 시간 자체가 사라짐</td></tr>
+          <tr><td class="nm">가증한 것</td><td class="ref">단 11:31 — “멸망하게 하는 가증한 것”</td><td>제단 위에 다른 신의 제물이 놓임 (1 마카비 1:54)</td><td>제단이 언약의 자리에서 배교의 자리로</td></tr>
+          <tr><td class="nm">율법서 소각</td><td class="ref">—</td><td>율법책을 찢어 불태우고 그것을 가진 자를 죽임</td><td>말씀을 지우려는 첫 시도</td></tr>
+          <tr><td class="nm">안식일·할례 금지</td><td class="ref">—</td><td>할례를 행하면 죽이고 안식일을 지키면 벌함</td><td>언약의 세 표지를 지우려 함</td></tr>
+          <tr><td class="nm">연단과 깨끗함</td><td class="ref">단 11:35 — “연단을 받아 정결하게 되며 희게 되어”</td><td>이 때 많은 사람이 죽임을 당하고 쫓겨남</td><td>겉으로는 패배, 속으로는 정결</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">오른쪽 칸은 마카비서와 요세푸스의 기록에 따른 <b>일반</b> 서술입니다. 다니엘 8장 23~25절과 11장 31~35절이 이 시대를 가리킨다는 것은 오래된 주석의 이해이고(<b>해석</b>), 동시에 이 예언이 마지막 때의 적그리스도를 예표한다고 읽는 견해도 있습니다. 마카비서는 정경이 아니므로, 이 서고는 그것을 <b>역사 자료</b>로만 씁니다.</p>
+
+    <div class="panel">
+      <p>이 박해의 기록에서 가장 무거운 것은 숫자가 아니라 <b>선택</b>입니다. 마카비서는 노년의 서기관 엘아자르가 돼지 고기를 먹으라는 강요를 거절하고 죽임을 당한 이야기, 그리고 일곱 형제와 그 어머니가 차례로 죽어 가면서도 신앙을 저버리지 않은 이야기를 전합니다(2 마카비 6~7장, <b>일반</b>). 그 이야기들은 성경 본문이 아니지만, 그 시대의 사람들이 무엇을 붙들고 살았는지를 보여 주는 증거입니다.</p>
+      <p>그리고 다니엘의 예언이 이 자리에서 빛납니다. 하나님은 이 박해가 <b>영원히 끝나지 않을 것처럼 보이는 시간</b>을 미리 정해 두셨고, 그 시간을 이렇게 해석해 주셨습니다. “연단을 받아 정결하게 되며 희게 되어 마지막 때까지 이르게 하리니 이는 아직 정한 기한이 남았음이라”(단 11:35). 박해는 백성을 부수는 시간이 아니라 <b>씻기는 시간</b>이었습니다.</p>
+      <p>안티오코스는 그 세 해를 채우지 못했습니다. BC 164년, 동방 원정 중에 그는 병으로 죽었습니다(<b>일반</b>). 그때 유대에서는 이미 한 제사장 가문의 칼이 일어나 있었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">이 시대를 읽는 열쇠 — 하나님은 왜 이 일을 허락하셨는가</span>
+        <p>성경은 이 박해의 이유를 <b>배교한 자들의 심판</b>과 <b>충성한 자들의 연단</b>으로 함께 말합니다. 다니엘 11장 32절은 이렇게 적습니다. “그가 또 언약을 배반하고 악행하는 자를 속임수로 타락시킬 것이나 오직 자기의 하나님을 아는 백성은 강하여 용맹을 떨치리라.” 같은 박해 아래에서 한쪽은 타락하고 한쪽은 강해집니다.</p>
+        <p>그리고 하나님은 이 박해를 통해 <b>예배의 중심</b>을 다시 세우셨습니다. 성전 건물은 사람이 지키지 못합니다. 그러나 성전의 주인은 하나님이십니다. 이 사실은 사백 년 뒤 예수님이 “너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라”(요 2:19) 하실 때 온전히 드러납니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. 마카비의 항전 ══════════ -->
+  <section class="sect" id="maccabees">
+    <div class="sechead"><h2>마타디아스와 다섯 아들 — 마카비의 항전</h2><span class="tag">BC 167~142 · 1 마카비 2~13장 · 모데인의 제사장</span>
+      <p class="lead">성전이 더럽혀진 뒤, 한 노 제사장이 광야로 나가고 그의 아들들이 칼을 듭니다. 기적 같은 승리가 아니라, 끝까지 물러서지 않는 항전의 기록입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>모데인이라는 작은 마을에 사는 제사장 마타디아스가 있었습니다. 성경 밖 기록은 그를 “요아립의 반열에 속한 제사장”이라 전합니다(1 마카비 2:1, <b>일반</b>). 왕의 사자가 와서 그에게 나가서 이방 신께 제사하라고 하자, 그는 이렇게 답합니다. “우리가 우리 조상의 언약을 버리지 아니하겠습니다”(1 마카비 2:19-20의 요지, <b>일반</b>).</p>
+      <p>그 자리에 한 유대인이 배교하려고 나아오자, 마타디아스는 그를 치고 함께 광야로 피했습니다. 이 이야기가 항전의 시작입니다. 그는 다섯 아들을 두었습니다. 요한, 시몬, 유다, 엘아자르, 요나단(1 마카비 2:2-5). 그리고 얼마 뒤 그는 죽으면서 이렇게 유언합니다. “너희는 조상의 율법을 위하여 열심을 내고 목숨을 바쳐 언약을 지키라”(1 마카비 2:50의 요지, <b>일반</b>).</p>
+      <p>셋째 아들 <b>유다</b>에게는 <b>마카베오</b>라는 이름이 붙었습니다. 그 이름의 뜻에 대해서는 여러 견해가 있습니다. ‘망치’라는 뜻의 아람어에서 왔다는 이해가 오래 전해지지만 확정된 것은 아닙니다(<b>해석</b>). 그래서 이 시대와 그 가문을 가리켜 <b>마카비</b>라 부르는 이름이 여기서 생겼습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>마타디아스의 다섯 아들 — 한 가문의 항전</caption>
+        <thead><tr><th>이름</th><th>기록의 자리 <span class="pill mid">일반</span></th><th>그가 세운 자리</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">요한 (요하난)</td><td class="ref">1 마카비 2:2</td><td>형제들의 지도자 가운데 한 사람으로 기록됩니다</td></tr>
+          <tr><td class="nm">시몬 (타시)</td><td class="ref">1 마카비 2:3</td><td>마지막까지 남아 독립을 이룩하고 왕조를 엽니다</td></tr>
+          <tr><td class="nm">유다 (마카베오)</td><td class="ref">1 마카비 2:4</td><td>항전의 중심, 성전을 되찾습니다</td></tr>
+          <tr><td class="nm">엘아자르 (아바란)</td><td class="ref">1 마카비 2:5</td><td>코끼리 아래에서 죽은 순교로 기록됩니다</td></tr>
+          <tr><td class="nm">요나단 (아프푸스)</td><td class="ref">1 마카비 2:5</td><td>유다의 뒤를 이어 대제사장이 됩니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p>유다의 전쟁은 정면 대결이 아니었습니다. 산지와 마을을 오가며 치고 빠지고, 성읍의 회당을 지키고, 제단을 세우고, 할례를 다시 행하는 일이 전쟁보다 많았습니다. 그 전투 가운데 유명한 몇 자리가 엠마오와 벳술입니다(1 마카비 3~6장, <b>일반</b>). 그는 수적으로 열세였지만 지형과 속도로 이겼고, 그 승리는 이방 제국의 힘이 끝이 아님을 보여 주었습니다.</p>
+      <p>그리고 이 시대에 결정 하나가 기록됩니다. 안식일에 적이 공격해 오자 아무 저항 없이 죽임을 당하는 일이 생겼습니다. 그 뒤에 유대인들은 이렇게 결정합니다. “안식일이라도 우리를 치러 오거든 싸우자”(1 마카비 2:41의 요지, <b>일반</b>). 이 결정은 이후 유대교의 안식일 이해에 깊은 흔적을 남겼고, 신약 시대에 안식일 논쟁이 격렬해진 배경 중 하나가 됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>유다는 BC 160년 전투에서 죽습니다(1 마카비 9장, <b>일반</b>). 그 뒤를 이은 요나단은 전쟁보다 <b>외교</b>로 자리를 넓혔습니다. 그리고 BC 152년, 그는 대제사장직을 받습니다. 여기서 중요한 전환이 일어납니다 — <b>항전의 지도자가 제사장직의 주인이 된 것</b>입니다. 이 가문은 레위 지파이지만, 대제사장직은 아론의 정통 계보와 다른 방식으로 정치적 거래로 바뀌었습니다.</p>
+      <p>마지막 아들 시몬 때에 독립이 이루어집니다. 기록은 그 해를 이렇게 적습니다. “이방인의 멍에를 벗은 해” (1 마카비 13:41의 요지, <b>일반</b>). 그리고 그 뒤에 이 가문이 세운 나라를 가리켜 <b>하스모니안 왕국</b>이라 부릅니다. 성전을 지키려 일어난 가문이 이제 왕이 됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">열심은 어디서 왔고, 어디로 갔는가</span>
+        <p>마카비의 열심은 성경에 뿌리를 두고 있습니다. 그것은 “우리 조상의 언약”과 “율법”에 대한 열심입니다. 이 열심이 없었다면 성전은 사라졌을 것입니다. 그리고 그 열심이 성전을 되찾았습니다.</p>
+        <p>그러나 열심은 그것으로 나라를 세우는 순간 성격이 바뀝니다. 지키는 싸움에서 <b>얻는 싸움</b>으로 바뀌고, 율법을 지키는 자리에서 <b>율법을 해석하는 권력</b>의 자리로 바뀝니다. 이 변화가 제2부의 마지막 자리입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 성전 재봉헌과 수전절 ══════════ -->
+  <section class="sect" id="hanukkah">
+    <div class="sechead"><h2>성전 재봉헌 — 수전절의 자리</h2><span class="tag">BC 164 · 1 마카비 4장 · 요한복음 10:22</span>
+      <p class="lead">더럽혀진 지 꼭 세 해 만에 성전이 다시 봉헌됩니다. 그날이 해마다 지키는 절기가 되고, 그 절기 앞에 예수님이 서십니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>유다와 그의 무리가 성전으로 올라갔을 때 그들이 본 것은 성전이 아니라 폐허였습니다. 문은 불탔고, 제단은 더럽혀졌고, 뜰에는 풀이 자라고 있었습니다. 그들은 먼저 성전을 깨끗하게 하고, 더럽혀진 돌을 들어내고, 성경의 규례대로 새 제단을 쌓았습니다. 그리고 이렇게 기록합니다.</p>
+      <p>“그들이 백사십팔년 기슬레우월 이십오일에 일찍 일어나 규례대로 새 제단 위에 번제를 드렸더라” (마카비 1서 4:52-53의 요지, <b>일반</b>). 그날은 성전이 더럽혀진 날과 <b>같은 달 같은 날</b>이었습니다. 그들은 여드레 동안 봉헌을 지키고 해마다 그날을 기억하기로 합니다. 이것이 <b>수전절</b>입니다.</p>
+      <p>여기에 훗날의 이야기가 하나 붙습니다. 성전에 켜 둘 기름이 하루 분밖에 없었는데 여드레 동안 기름이 준하여 불이 꺼지지 않았다는 이야기입니다. 이 이야기는 마카비서에 없고, 탈무드에 실린 <b>전승</b>입니다(<b>일반 · 전승</b>). 이 서고는 그 이야기를 ‘기록된 전승’으로 소개하고, 성경의 진술처럼 다루지 않습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>수전절의 세 겹 — 역사와 절기와 성취</caption>
+        <thead><tr><th>겹</th><th>무엇인가</th><th>근거</th><th>신약과의 연결</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">역사</td><td>BC 164년 성전의 재봉헌 — 더럽혀진 제단을 헐고 새로 쌓은 날</td><td class="ref">1 마카비 4:52-59 <span class="pill mid">일반</span></td><td>—</td></tr>
+          <tr><td class="nm">절기</td><td>해마다 여드레 동안 등불을 켜고 지키는 절기</td><td class="ref">1 마카비 4:59 <span class="pill mid">일반</span></td><td class="ref">요 10:22</td></tr>
+          <tr><td class="nm">성취</td><td>사람이 다시 봉헌한 성전 앞에, 참 성전이신 분이 서심</td><td class="ref">요 2:19-21 · 요 10:23-30</td><td>성전의 주인이 오셨습니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">수전절은 성경의 다른 절기들처럼 여호와께서 명하신 절기가 아닙니다. 그래서 신구약 성경의 절기 목록에 들어가지 않습니다. 다만 요한복음은 예수님이 그 절기에 성전에 계셨다고 적습니다. 이 서고는 그 사실만 말하고, 그 절기를 지켜야 한다거나 지키지 말아야 한다고 말하지 않습니다.</p>
+
+    <div class="panel">
+      <p>“예루살렘에 수전절이 이르니 때는 겨울이라 예수께서 성전 안 솔로몬 행각에서 거니시니”(요 10:22-23). 이 장면은 온통 겨울입니다. 절기는 불을 켜는 절기인데, 그 자리에서 예수님은 이렇게 말씀하십니다. “내 양은 내 음성을 들으며 나는 그들을 알며 그들은 나를 따르느니라 내가 그들에게 영생을 주노니 영원히 멸망하지 아니할 것이요 또 그들을 내 손에서 빼앗을 자가 없느니라”(요 10:27-28).</p>
+      <p>그리고 그 자리에서 유대인들이 돌을 들었습니다. 그들이 이해한 것은 맞았습니다. 예수님은 자신을 하나님과 같은 자리에 두셨습니다. 문제는 그들이 이해하지 못한 것입니다. <b>성전을 다시 봉헌한 사람들의 후손이, 성전의 주인을 알아보지 못했습니다.</b></p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">등불이 아니라 빛 — 수전절이 가리킨 것</span>
+        <p>수전절의 등불은 사람이 켠 불입니다. 그래서 해마다 꺼질 수 있고, 다시 켜야 합니다. 그 절기가 가리키는 것은 그 불이 아니라 <b>빛 자체</b>입니다. 말라기가 약속한 “공의로운 해가 떠올라서 치료하는 광선을 비추리니”(말 4:2) 그 빛입니다.</p>
+        <p>그러므로 이 절기의 자리는 이렇게 정리됩니다. 사람의 손으로 거룩을 되찾으려는 모든 시도는 세 해를 넘기지 못하고 다시 더럽혀집니다. 그러나 하나님이 친히 세우시는 성전은 “사흘 동안에” 일어납니다(요 2:19-21). 그 성전이 몸이신 분이 그 절기 자리에 서 계셨습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. 하스모니안의 빛과 그늘 ══════════ -->
+  <section class="sect" id="hasmonean">
+    <div class="sechead"><h2>하스모니안 — 그 열심의 빛과 그늘</h2><span class="tag">BC 142~63 · 왕조의 백 년 · 그리고 로마</span>
+      <p class="lead">성전을 되찾은 가문이 왕이 되고, 그 왕국은 백 년을 가지 못합니다. 그 백 년 동안 유대교의 네 갈래가 자리를 잡고, 메시아를 기다리는 마음이 정치 해방으로 좁아집니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>시몬이 세운 자리는 안정되어 보였습니다. 그 아들 요한 히르카누스는 영토를 넓히고, 사마리아의 그리심 산에 있던 성전을 무너뜨렸으며(BC 128년경, <b>일반</b>), 이두매 사람들을 할례 받아 유대인이 되게 했습니다(<b>일반</b>). 그 강제 개종은 훗날 헤롯 가문이 유대의 왕이 되는 통로가 됩니다.</p>
+      <p>그러나 그 다음 세대에서 균열이 시작됩니다. 아리스토불로스는 스스로 <b>왕</b>이라 칭한 첫 인물이 되었고(BC 104년경, <b>일반</b>), 그 동생 알렉산더 얀네우스의 시대에는 내전이 일어납니다. 바리새 무리가 왕에게 반대하자, 요세푸스는 수천 명이 죽임을 당했다고 전합니다(<b>일반</b> — 그 숫자는 요세푸스의 기록입니다). 왕이면서 대제사장이었던 그가 제단에서 쫓겨나고, 백성이 그에게 레몬을 던졌다는 이야기도 전해집니다(<b>일반</b>).</p>
+      <p>그가 죽은 뒤 그의 아내 살로메 알렉산드라는 바리새 쪽에 손을 내밀어 십 년 남짓 나라를 지켰습니다. 그러나 그가 죽자 두 아들 — 히르카누스 2세와 아리스토불로스 2세 — 이 왕위를 다투고, 그 다툼은 나라 안에서 풀리지 않아 <b>로마의 중재</b>로 넘어갑니다. 그 중재가 BC 63년 폼페이우스의 예루살렘 함락이었습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>하스모니안의 백 년 — 통치자와 그 자리 <span class="pill mid">일반</span></caption>
+        <thead><tr><th>통치자</th><th>기간 (개략)</th><th>그 시대의 일</th><th>남은 자리</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">시몬</td><td>BC 142~134</td><td>이방의 멍에를 벗고 독립을 이룩함</td><td>하스모니안 왕조의 시작</td></tr>
+          <tr><td class="nm">요한 히르카누스 1세</td><td>BC 134~104</td><td>영토 확장, 그리심 성전 파괴, 이두매 개종</td><td>왕국이 커지고, 사마리아인과의 골이 깊어짐</td></tr>
+          <tr><td class="nm">아리스토불로스 1세</td><td>BC 104~103</td><td>스스로 왕이라 칭함</td><td>제사장 가문이 왕권을 겸함</td></tr>
+          <tr><td class="nm">알렉산더 얀네우스</td><td>BC 103~76</td><td>내전, 바리새와의 충돌</td><td>분파 갈등이 나라의 구조가 됨</td></tr>
+          <tr><td class="nm">살로메 알렉산드라</td><td>BC 76~67</td><td>바리새 쪽에 손을 내밀어 나라를 지킴</td><td>분파의 힘이 왕보다 커짐</td></tr>
+          <tr><td class="nm">히르카누스 2세 · 아리스토불로스 2세</td><td>BC 67~63</td><td>형제의 왕위 다툼</td><td>로마의 중재를 부름</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p>이 백 년의 빛은 분명합니다. 성전 예배가 회복되고, 율법이 다시 백성의 삶의 중심이 되고, 흩어진 유대인들이 예루살렘을 향해 절기를 지키러 올라왔습니다. 그러나 그늘도 분명합니다. 첫째, <b>제사장직이 정치 보상</b>이 되었습니다. 둘째, <b>왕권이 다윗의 언약과 무관</b>하게 세워졌습니다. 셋째, <b>이방인을 강제로 개종</b>시키는 일이 생겼습니다. 넷째, 나라가 <b>분파의 다툼</b>으로 갈라졌습니다.</p>
+      <p>이 그늘이 신약의 배경을 만듭니다. 사두개파는 제사장 귀족과 성전 경제의 자리에서 자라고, 바리새파는 율법을 지키는 평민의 자리에서 자랍니다. 에세네파는 이 모든 것에 등을 돌리고 광야로 나갑니다. 열심당은 로마에 대한 칼을 갈면서 자랍니다. 그리고 그 모든 무리의 공통된 기다림이 <b>메시아</b>였습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">기다림이 좁아진 자리 — 정치 해방으로 굳은 메시아 대망</span>
+        <p>마카비의 승리는 사람들에게 한 가지 확신을 심었습니다. <b>칼을 들면 이방을 몰아낼 수 있다</b>는 확신입니다. 그 확신이 백 년 동안 굳어지면서, 메시아에 대한 기다림도 그 방향으로 좁아졌습니다. 메시아가 오시면 로마를 쳐부수고 다윗의 나라를 다시 세우실 것이라는 기대입니다.</p>
+        <p>그래서 예수님이 오셨을 때, 사람들은 그분을 그 자리에 앉히려 했습니다. “그러므로 예수께서 그들이 와서 자기를 억지로 붙들어 임금으로 삼으려는 줄 아시고 다시 혼자 산으로 떠나 가시니라”(요 6:15). 그 기대는 틀린 것이 아니었지만, <b>너무 좁았습니다</b>. 그분의 나라는 로마를 이기는 나라가 아니라 <b>죄와 사망을 이기는 나라</b>였습니다.</p>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>마카비에서 로마까지 — 한 가문의 백 년을 네 줄로</caption>
+        <thead><tr><th>줄</th><th>빛</th><th>그늘</th><th>신약에서 만나는 자리</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">예배</td><td>성전을 되찾고 매일 제사를 회복함</td><td>제사장직이 정치 거래가 됨</td><td>대제사장과 산헤드린 (마 26:59 · 요 18:13)</td></tr>
+          <tr><td class="nm">율법</td><td>율법을 지키려는 열심이 백성을 묶음</td><td>율법이 사람을 가르는 자가 됨</td><td>바리새파의 장로의 전통 (막 7:3)</td></tr>
+          <tr><td class="nm">민족</td><td>독립을 이루고 나라를 세움</td><td>이방을 강제로 개종시키고 원한을 삼</td><td>이두매 출신 헤롯의 왕위 (마 2:1)</td></tr>
+          <tr><td class="nm">기다림</td><td>메시아를 향한 대망이 무르익음</td><td>정치 해방으로 좁아짐</td><td>“억지로 붙들어 임금으로 삼으려” (요 6:15)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">위 표의 오른쪽 두 칸은 역사 기록과 신약 본문을 함께 읽은 이 서고의 정리입니다(<b>해석</b>). 분파의 기원을 마카비 시대의 갈등 하나로 단정하는 것은 지나친 단순화입니다. 다만 그 갈등이 분파의 형성을 <b>재촉했다</b>고 말하는 것은 여러 자료가 함께 지지하는 이해입니다.</p>
+  </section>
+
+  <div class="partband">
+    <p class="pk">제3부 · 신약의 무대가 태어난 사백 년</p>
+    <h2>회당과 헬라어와 네 갈래 — 복음이 걸어 들어갈 그릇</h2>
+    <p>성전이 하나뿐인 땅에서 말씀이 온 땅으로 퍼집니다. 회당이 서고, 성경이 헬라어로 번역되고, 유대교가 네 갈래로 갈라집니다. 신약의 첫 장면은 그 그릇 위에서 시작됩니다.</p>
+  </div>
+
+  <!-- ══════════ 9. 회당 ══════════ -->
+  <section class="sect" id="synagogue">
+    <div class="sechead"><h2>회당 — 성전 없는 곳에 세운 작은 성전</h2><span class="tag">쉬나고게 · 눅 4:16 · 행 15:21 · 17:1</span>
+      <p class="lead">성전은 하나뿐이고 예루살렘에만 있었습니다. 그런데 사백 년 동안, 말씀을 읽고 기도하는 집이 온 지중해에 세워집니다. 복음이 처음으로 문을 두드린 곳이 그 집입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>회당을 가리키는 헬라어는 <b>쉬나고게</b>(συναγωγή)입니다. ‘함께 모임’이라는 뜻입니다. 히브리어로는 ‘회중의 집’이라 부릅니다. 이름부터가 건물이 아니라 <b>모임</b>입니다. 이 모임이 언제 시작되었는지는 확정되어 있지 않습니다. 바벨론 포로 때 성전 없이 모인 자리에서 시작되었다는 이해가 오래 전해지고(<b>해석</b>), 헬라 시대에 형성되었다고 보는 견해도 있습니다. 다만 <b>신약 시대에는 이미 세계 곳곳에 회당이 있었다</b>는 사실은 의심할 여지가 없습니다.</p>
+      <p>증거는 여러 곳에 있습니다. 애굽에서 발견된 비문과 파피루스에는 BC 3세기경의 회당 언급이 있습니다(<b>일반</b>). 예루살렘에서 발견된 ‘테오도토스 비문’은 1세기 무렵 회당을 세운 사람의 이름을 전합니다(<b>일반</b>). 그리고 신약은 회당을 아주 자연스럽게 전제합니다. “예수께서 그 자라나신 곳 나사렛에 이르사 안식일에 늘 하시던 대로 회당에 들어가사 성경을 읽으려고 서시매”(눅 4:16).</p>
+      <p>회당의 예배는 성전의 제사와 달랐습니다. 제사가 아니라 <b>읽기</b>였습니다. 율법서와 선지서를 낭독하고, 그 뜻을 풀어 주고, 기도하고, 축복했습니다. 예수님이 나사렛 회당에서 이사야서를 읽으신 장면이 그 순서를 그대로 보여 줍니다(눅 4:16-21). 그리고 그 자리에서 예수님은 이렇게 말씀하십니다. “이 글이 오늘 너희 귀에 응하였느니라”(눅 4:21).</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>성전과 회당 — 같은 말씀, 다른 자리</caption>
+        <thead><tr><th>자리</th><th>성전</th><th>회당</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">수</td><td>예루살렘에 하나</td><td>성읍마다 여럿</td></tr>
+          <tr><td class="nm">중심</td><td>제단과 제사장과 제사</td><td>말씀 낭독과 기도와 가르침</td></tr>
+          <tr><td class="nm">직분</td><td>대제사장·제사장·레위인</td><td>회당장, 서기관, 낭독자</td></tr>
+          <tr><td class="nm">시간</td><td>매일의 제사와 절기</td><td>안식일과 정한 날의 모임</td></tr>
+          <tr><td class="nm">누구를 위해</td><td>온 민족이 올라오는 자리</td><td>그 동네에 사는 이들이 모이는 자리</td></tr>
+          <tr><td class="nm">신약의 장면</td><td class="ref">눅 2:41-50 · 요 2:14-17 · 요 10:22-23</td><td class="ref">눅 4:16 · 행 13:14-15 · 행 17:1-3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p>회당이 복음에 얼마나 중요한 그릇이었는지는 사도행전이 보여 줍니다. 바울은 어느 도시에 이르든 먼저 회당으로 갔습니다. “그들이 암비볼리와 아볼로니아로 다녀가 데살로니가에 이르니 거기 유대인의 회당이 있는지라”(행 17:1). 그리고 그 회당에서 “성경을 강론하여 이 예수가 곧 그리스도인 것을 증명”했습니다(행 17:3의 요지). 회당에는 이미 <b>성경이 있고, 읽는 사람이 있고, 메시아를 기다리는 사람이 있었습니다</b>. 복음은 빈 땅에 씨를 뿌린 것이 아니라, 이미 갈아 놓은 밭에 씨를 뿌린 것입니다.</p>
+      <p>그리고 회당에는 이방인도 있었습니다. 유대교에 호의를 가진 사람들(‘경건한 자들’)이 회당 문턱까지 와 있었습니다. 이들이 사도행전에서 복음을 가장 먼저 받아들인 무리입니다. 회당이 없었다면 이 문은 열리지 않았을 것입니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">말씀은 성전 없이도 사람들 곁으로 갔습니다</span>
+        <p>성전은 사람들이 와야 하는 곳이었습니다. 회당은 말씀이 가는 곳이었습니다. 하나님이 이 시대에 회당을 허락하신 것은, 복음이 <b>예루살렘에서 온 땅 끝까지</b> 가야 하는 길을 미리 놓으신 것입니다(행 1:8).</p>
+        <p>그러나 회당에는 한계도 있었습니다. 회당은 <b>말씀을 읽는 자리</b>이지, <b>말씀이 성취되는 자리</b>는 아니었습니다. 그래서 회당의 역사는 이렇게 마감됩니다. “이는 예로부터 각 성에서 모세를 전하는 자가 있어 안식일마다 회당에서 그 글을 읽음이라”(행 15:21). 읽는 자리가 준비되어 있었고, 그 글이 성취되어 오셨습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. 칠십인역 ══════════ -->
+  <section class="sect" id="lxx">
+    <div class="sechead"><h2>칠십인역 — 히브리어 성경이 헬라어로</h2><span class="tag">LXX · BC 3~2세기 · 말씀의 번역</span>
+      <p class="lead">히브리어 성경이 헬라어로 번역됩니다. 그 번역이 흩어진 유대인의 성경이 되고, 이방인의 성경이 되고, 신약이 인용하는 성경이 됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>알렉산더의 정복 이후 유대인은 지중해 곳곳에 흩어져 살았습니다. 애굽의 알렉산드리아에는 큰 유대인 공동체가 있었습니다. 그들은 히브리어를 잊어 가고 있었고, 자녀들에게 성경을 읽히려면 헬라어가 필요했습니다. 그래서 히브리어 성경이 헬라어로 번역되기 시작합니다. 이 번역을 <b>칠십인역</b>이라 부르고, 흔히 <b>70인역</b> 또는 <b>LXX</b>라 적습니다.</p>
+      <p>그 이름에는 하나의 이야기가 붙어 있습니다. 애굽 왕의 부탁으로 일흔둘(혹은 일흔) 명의 장로가 각자 번역했는데 모두 같았다는 이야기입니다. 이 이야기는 <b>아리스테아스의 편지</b>라는 문헌에 담긴 <b>전승</b>이며, 역사적 사실로 확정되지 않았습니다(<b>일반 · 전승</b>). 그러나 번역이 알렉산드리아에서 시작되었다는 사실은 널리 받아들여집니다. 오경이 먼저 번역되었고(BC 3세기경), 나머지 책들이 뒤따랐습니다(<b>일반</b>).</p>
+      <p>이 번역은 세 겹의 의미를 가집니다. 첫째, <b>말씀이 이해되는 언어로 옮겨졌습니다</b>. 둘째, <b>그 언어가 신약의 언어</b>가 되었습니다. 신약 성경은 헬라어로 기록되었고, 그 안에서 구약을 인용할 때 70인역의 문장을 따라간 곳이 적지 않습니다. 셋째, <b>말씀이 이방의 문턱을 넘었습니다</b>. 이방인이 유대교 회당에 왔을 때, 그들은 낯선 히브리어가 아니라 읽을 수 있는 헬라어로 하나님의 말씀을 들었습니다.</p>
+    </div>
+
+    <div class="numgrid">
+      <div class="numcell"><b>BC 3세기</b><span>오경의 번역이 시작된 시기로 봅니다 (개략)</span></div>
+      <div class="numcell"><b>BC 2세기</b><span>선지서·시가서가 번역되어 뒤따랐습니다</span></div>
+      <div class="numcell"><b>72</b><span>아리스테아스 서신이 전하는 번역자 수 (전승)</span></div>
+      <div class="numcell"><b>66권</b><span>정경의 범위 — 번역본이 정하지 않습니다</span></div>
+    </div>
+
+    <div class="panel">
+      <p>여기에 이 서고가 반드시 밝혀야 할 것이 하나 있습니다. 칠십인역의 사본 가예다 <b>외경</b>을 함께 담은 것들이 있습니다. 그러나 그것은 <b>번역본에 실린 범위</b>일 뿐, 정경의 범위가 아닙니다. 이 문제를 13장에서 자세히 다룹니다.</p>
+      <p>그리고 사해사본의 발견은 이 시대의 언어 상황을 더 분명하게 해 주었습니다. 쿰란 동굴에서 헬라어로 된 성경 조각들이 발견되었습니다(4Q119-122 등, <b>일반</b>). 유대인들이 광야의 공동체에서도 헬라어 성경을 읽었다는 증거입니다.</p>
+      <p>예수님이 나사렛 회당에서 읽으신 이사야서도 이 번역의 세계와 관련이 있습니다. “주의 성령이 내게 임하셨으니 이는 가난한 자에게 복음을 전하게 하시려고 내게 기름을 부으시고 나를 보내사 포로 된 자에게 자유를, 눈 먼 자에게 다시 보게 함을 전파하며 눌린 자를 자유롭게 하고”(눅 4:18). 이 문장은 70인역의 이사야 61장 문장을 따라 옮겨진 것으로 읽힙니다(<b>해석</b>). 말씀이 번역되어 읽히던 자리, 그 자리에 말씀의 성취가 서셨습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">번역이 왜 구속사인가</span>
+        <p>하나님은 히브리어를 거룩한 언어로 택하셨지만, 그것만을 고집하지 않으셨습니다. 성경 자체가 아람어로 된 부분을 남겼고(단 2~7장, 스 4~7장), 신약은 헬라어로 기록되었습니다. 그렇다면 번역은 배교가 아니라 <b>순종</b>입니다. 하나님의 말씀이 사람의 언어로 옮겨지는 일은, 그 말씀이 사람과 함께 살기 위해 비켜서는 일입니다.</p>
+        <p>그래서 성경 번역은 선교의 첫 걸음입니다. 이 시대의 70인역이 그 첫 걸음이었고, 오늘의 번역이 같은 걸음입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 11. 네 갈래 분파 ══════════ -->
+  <section class="sect" id="parties">
+    <div class="sechead"><h2>네 갈래 분파 — 바리새·사두개·에세네·열심당</h2><span class="tag">신약의 등장인물들 · 마 23장 · 행 23:8 · 요세푸스</span>
+      <p class="lead">같은 성경과 같은 성전을 가진 사람들이 네 갈래로 갈라져 서로를 견제합니다. 신약의 모든 논쟁은 그 갈래 위에서 일어납니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>사백 년 동안 유대교는 하나가 되지 않았습니다. 성경은 그 갈래들의 이름을 곳곳에 남깁니다. “예루살렘에 사는 바리새인”과 “사두개인”과 “바리새파와 사두개파가 한 날 예수께로 와서 물어 이르되” — 신약의 기록은 그들을 이미 익숙한 존재로 다룹니다. 그 형성에는 마카비 시대의 갈등이 크게 작용했습니다(<b>해석</b>).</p>
+      <p>이 서고는 네 갈래를 <b>1:1로 나란히</b> 놓습니다. 어느 파가 ‘옳은 파’인지 가리는 것보다, 예수님이 어디서 그들을 만나셨고 무엇을 책망하셨는지가 더 중요합니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>네 갈래의 1:1 비교 — 기원 · 신학 · 성경의 자리</caption>
+        <thead><tr><th>자리</th><th>바리새파</th><th>사두개파</th><th>에세네파</th><th>열심당</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">이름의 뜻</td><td>‘분리된 자’로 보는 이해가 널리 통용됨(확정 아님)</td><td>다윗 시대의 제사장 사독의 이름에서 왔다고 봄</td><td>거룩한 자들(또는 다른 어원설) — 확정되지 않음</td><td>‘열심’ — 율법과 민족을 위한 열심</td></tr>
+          <tr><td class="nm">중심 무리</td><td>평민 출신의 율법 지도자, 회당과 가까움</td><td>제사장 귀족과 성전 경제의 자리</td><td>광야 공동체(쿰란 등)의 수도적 무리</td><td>무장 줄기와 저항 세력</td></tr>
+          <tr><td class="nm">성경 이해</td><td>모세의 율법 + 장로들의 전통</td><td>모세의 율법 중심, 전통에 소극적</td><td>율법과 제사 내용 규정에 엄격, 자체 달력과 규례</td><td>율법을 지키고 이방의 지배를 거부함</td></tr>
+          <tr><td class="nm">부활·천사</td><td>부활·천사·영이 있다고 함</td><td>부활·천사·영이 없다고 함 — 행 23:8</td><td>영의 세계를 강조, 두 영의 가르침 (1QS)</td><td>구체적 진술은 남은 자료가 적음</td></tr>
+          <tr><td class="nm">로마와의 관계</td><td>세금과 정치에 신중, 협력도 저항도 아닌 자리</td><td>질서 유지에 협력하는 편</td><td>세상 권력에서 물러남</td><td>무장 항거 — 행 5:37의 갈릴리 유다</td></tr>
+          <tr><td class="nm">신약의 자리</td><td>마 23장의 책망, 막 7:3의 전통, 행 23:6</td><td>마 22:23의 부활 논쟁, 요 18:3의 공회</td><td>직접 등장하지 않음</td><td>눅 6:15의 ‘셀롯’ 시몬, 행 21:38의 자객</td></tr>
+          <tr><td class="nm">남은 흔적</td><td>율법 중심의 회당 유대교로 이어짐</td><td>성전이 무너진 AD 70년 함께 사라짐</td><td>쿰란 문헌으로 남음</td><td>AD 73년 마사다의 마지막 저항</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">위 표의 기원과 특징은 요세푸스(『유대고대사』 13·18권, 『유대전쟁사』 2권)와 쿰란 문헌, 신약 본문을 함께 정리한 것입니다(<b>일반</b> · <b>해석</b>). 에세네파의 이름의 어원과 기원 연대는 학계에서도 확정되지 않았습니다. 이 서고는 확정된 것과 통용되는 이해를 구분해 적었습니다. 열심당은 ‘한 당파’라기보다 여러 갈래의 저항 세력을 통칭한 이름에 가깝습니다.</p>
+
+    <div class="gridcmp">
+      <div class="cmp">
+        <div class="cmphead">네 파가 함께 가지고 있던 것</div>
+        <ul>
+          <li>같은 성경 — 모세의 율법과 선지자</li>
+          <li>같은 성전 — 예루살렘의 예배</li>
+          <li>같은 표지 — 할례와 안식일과 정결</li>
+          <li>같은 기다림 — 메시아에 대한 대망</li>
+          <li>같은 조상 — 아브라함과 다윗의 이름</li>
+        </ul>
+      </div>
+      <div class="cmp">
+        <div class="cmphead">네 파가 서로 다투던 것</div>
+        <ul>
+          <li>율법을 어디까지 지켜야 하는가 — 전통과 문자</li>
+          <li>부활과 천사가 있는가 — 행 23:8의 갈림</li>
+          <li>로마에 어떻게 대응해야 하는가 — 협력과 항거</li>
+          <li>다시 오실 왕이 어떤 왕인가 — 정치와 영적</li>
+          <li>누가 성전을 지킬 자격이 있는가 — 제사장 권한</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>예수님이 각 파와 만나신 자리 — 무엇을 물으시고 무엇을 답하셨나</caption>
+        <thead><tr><th>만남</th><th>본문</th><th>그들이 물은 것</th><th>예수님의 답</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">바리새인과 서기관</td><td class="ref">마 22:34-40</td><td>가장 큰 계명이 무엇입니까</td><td>하나님 사랑과 이웃 사랑 — 두 계명이 온 율법의 강령</td></tr>
+          <tr><td class="nm">사두개인</td><td class="ref">마 22:23-33</td><td>부활이 없다 하면서 부활의 난점을 물음</td><td>“너희가 성경도, 하나님의 능력도 알지 못하는 고로 오해하였도다” (마 22:29)</td></tr>
+          <tr><td class="nm">바리새인 · 서기관</td><td class="ref">마 15:1-9</td><td>장로의 전통을 어찌하여 범하느냐</td><td>“사람의 계명으로 교훈을 삼아 가르치니” (마 15:9)</td></tr>
+          <tr><td class="nm">헤롯당과 바리새인이 함께</td><td class="ref">마 22:16-22</td><td>가이사에게 세금을 내도 됩니까</td><td>“가이사의 것은 가이사에게” (마 22:21)</td></tr>
+          <tr><td class="nm">바리새인 한 사람 니고데모</td><td class="ref">요 3:1-21</td><td>밤에 찾아와 어떻게 거듭날 수 있는지 물음</td><td>“하나님이 세상을 이처럼 사랑하사” (요 3:16)</td></tr>
+          <tr><td class="nm">세리와 바리새인</td><td class="ref">눅 18:9-14</td><td>— (비유)</td><td>자기를 낮추는 세리가 의롭다 하심을 받고 돌아가</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p>이 표를 읽으면 한 가지가 드러납니다. 그들이 예수님께 물은 질문은 모두 <b>경건의 기술</b>에 관한 질문이었습니다. 어떤 계명이 큰가, 세금을 내도 되는가, 부활 때 누구의 아내가 되는가. 그리고 예수님의 답은 늘 그 질문의 밖으로 나갑니다. 그들은 <b>성경을 아는 사람들</b>이었고, <b>성경을 알지 못하는 사람들</b>이었습니다.</p>
+      <p>바리새인은 부활을 믿었습니다. 그럼에도 예수님은 그들에게 “성경도, 하나님의 능력도 알지 못하는 고로 오해하였도다”라고 하십니다(마 22:29). 지식이 없어서가 아니라 <b>그 지식이 가리키는 분</b>을 알아보지 못했기 때문입니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">네 파가 함께 놓친 것 — 그리스도</span>
+        <p>바리새파는 적극적으로 오십니다. 사두개파는 논리로 오십니다. 에세네파는 광야에서 기다립니다. 열심당은 칼을 듭니다. 네 갈래 모두 메시아를 기다리고 있었지만, 그분이 오셨을 때 <b>네 갈래 모두 그분을 알아보지 못했습니다</b>.</p>
+        <p>이 사실은 이 서고의 결론이기도 합니다. 중간사는 사람이 메시아를 맞을 준비를 잘한 역사가 아닙니다. 오히려 메시아를 맞을 준비가 <b>사람의 손으로 완성될 수 없다</b>는 증거입니다. 그래서 “때가 차매 하나님이 그 아들을 보내사”(갈 4:4)라는 문장이 필요합니다. 때를 차게 하신 분도 하나님이셨습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 12. 헤롯과 그 시대 사람들 ══════════ -->
+  <section class="sect" id="herod">
+    <div class="sechead"><h2>헤롯 가문과 그 시대의 사람들</h2><span class="tag">마 2:1-22 · 눅 3:1 · 요 4:9 · 마 26:59</span>
+      <p class="lead">신약의 첫 장면은 헤롯의 시대에 시작합니다. 그 시대 사람들의 이름에는 오랜 역사가 접혀 있습니다 — 사마리아인, 세리, 서기관, 산헤드린.</p>
+    </div>
+
+    <div class="panel">
+      <p>헤롯은 유대인이었습니다. 정확히는 이두매 사람이었습니다. 그의 아버지 안티파테르는 하스모니안 왕조 때 이두매에서 권력을 잡은 집안의 사람이었고, 로마 편에 서서 살아남았습니다. 헤롯은 BC 37년부터 BC 4년까지 유대를 다스렸습니다(<b>일반</b>). 성경은 그를 “헤롯 왕”이라만 적고, 그의 혈통이나 정책을 설명하지 않습니다.</p>
+      <p>그가 남긴 가장 큰 사업은 <b>성전 재건</b>이었습니다. 그는 성전을 웅장하게 다시 짓기 시작했습니다(BC 20~19년경, <b>일반</b>). 그것은 그 시대 사람들의 자부심이었습니다. 예수님이 성전에서 말씀하셨을 때 사람들은 이렇게 답합니다. “유대인들이 이르되 이 성전은 사십육 년 동안에 지었거늘 네가 삼 일 동안에 일으키겠느냐 하더라”(요 2:20). 그 자부심의 출처가 헤롯의 건축이었습니다.</p>
+      <p>그러나 성경은 그가 남긴 다른 기록도 전합니다. “이에 헤롯이 박사들에게 속은 줄 알고 심히 노하여 사람을 보내어 베들레헴과 그 모든 지경 안에 있는 사내아이를 박사들에게 자세히 알아본 그 때를 기준하여 두 살부터 그 아래로 다 죽이니”(마 2:16). 이 사건은 성경 본문이 직접 전하는 <b>성경</b>의 기록입니다. 성경 밖 사료에서 이 사건의 독립된 기록은 발견되지 않았지만, 이 두 살 살해는 헤롯의 성격과 잘 맞습니다. 요세푸스는 그가 죽기 직전에 많은 사람을 죽였고, 자기 죽음에 대한 애도를 보장하려 했다고 전합니다(<b>일반</b>).</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>헤롯의 집안 — 신약에 등장하는 이름들</caption>
+        <thead><tr><th>이름</th><th>관계</th><th>통치 (개략) <span class="pill mid">일반</span></th><th>신약의 자리</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">헤롯 대왕</td><td>—</td><td>BC 37~4</td><td class="ref">마 2:1-19 — 유아 살해와 죽음</td></tr>
+          <tr><td class="nm">아르켈라오스</td><td>아들 (유대·사마리아)</td><td>BC 4~AD 6</td><td class="ref">마 2:22 — 그가 왕이 됨을 듣고 갈릴리로</td></tr>
+          <tr><td class="nm">헤롯 안티파스</td><td>아들 (갈릴리·베뢰아)</td><td>BC 4~AD 39</td><td class="ref">눅 3:1 · 눅 23:7-12 — 세례 요한을 죽인 왕</td></tr>
+          <tr><td class="nm">빌립</td><td>아들 (이두래·드라고닛)</td><td>BC 4~AD 34</td><td class="ref">눅 3:1 — 분봉 왕으로 기록됨</td></tr>
+          <tr><td class="nm">헤롯 아그립바 1세</td><td>손자</td><td>AD 37~44</td><td class="ref">행 12:1-23 — 야고보를 죽이고 베드로를 가둠</td></tr>
+          <tr><td class="nm">헤롯 아그립바 2세</td><td>증손</td><td>AD 50년대</td><td class="ref">행 25~26장 — 바울의 변호를 들음</td></tr>
+          <tr><td class="nm">헤로디아 · 살로메</td><td>아그립바 1세의 누이 · 그 딸</td><td>—</td><td class="ref">막 6:17-28 — 세례 요한의 죽음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">헤롯 집안의 관계는 복잡하고, 이름이 겹칩니다. 표의 통치 기간은 성경 밖 기록에 따른 <b>일반</b> 개략치입니다. 마태복음 2장 22절의 “아켈라오”는 헤롯 대왕의 아들로, 아버지가 죽은 뒤 유대를 물려받았으나 AD 6년에 폐위되었습니다. 그 뒤 유대는 로마의 직할 속주가 되었습니다.</p>
+
+    <div class="panel">
+      <p>이제 그 시대 사람들입니다. 신약은 몇 가지 이름을 아무 설명 없이 씁니다. 그러나 그 이름들에는 사백 년의 역사가 접혀 있습니다.</p>
+      <p><b>사마리아인.</b> 앗수르가 북이스라엘을 무너뜨린 뒤 그 땅에는 이방 사람들이 들어와 살았습니다(왕하 17장, <b>성경</b>). 그 뒤 이들은 모세의 율법을 받아들였지만 유대인과는 다른 길을 걸었습니다. 그들은 그리심 산에 성전을 세웠고, 그 성전은 히르카누스에게 무너졌습니다(BC 128년경, <b>일반</b>). 그래서 사마리아 여인이 예수님께 하는 말이 이렇게 기록됩니다. “우리 조상들은 이 산에서 예배하였는데 당신들의 말은 예배할 곳이 예루살렘에 있다 하더이다”(요 4:20). 유대인과 사마리아인의 골은 깊었습니다. 요한복음은 그것을 한 줄로 적습니다. “이는 유대인이 사마리아인과 상종하지 아니함이러라”(요 4:9).</p>
+      <p><b>세리.</b> 세리는 로마를 위해 세금을 거두는 사람이었습니다. 그는 이방 권력의 손이 되어 동족에게서 세금을 걷었고, 그래서 배신자로 여겨졌습니다. 예수님이 마태를 부르셨을 때, 그는 “세관에 앉아 있는” 사람이었습니다(마 9:9). 그리고 바리새인의 기도에는 이렇게 적힙니다. “이 세리와도 같지 아니함을 감사하나이다”(눅 18:11). 세리는 유대 사회에서 가장 낮은 자리였습니다. 그 자리에서 예수님은 한 사람을 제자로 부르시고, 한 집을 구원하셨습니다(눅 19:9).</p>
+      <p><b>서기관.</b> 서기관은 성경을 베끼고 해석하는 사람이었습니다. 그들은 율법의 정확한 글자를 지켰고, 회당에서 가르쳤습니다. 예수님은 그들의 자리를 이렇게 말씀하십니다. “서기관들과 바리새인들이 모세의 자리에 앉았으니”(마 23:2). 그 자리는 존경의 자리였지만, 그 자리에 앉은 이들이 그 자리의 주인을 알아보지 못했습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p><b>산헤드린.</b> 산헤드린은 예루살렘의 최고 의결 기구였습니다. 대제사장과 장로와 서기관으로 이루어졌고, 일흔한 자리로 전해집니다(<b>일반</b>). 신약은 그 자리를 여러 번 보여 줍니다. “대제사장들과 온 공회가 예수를 죽이려고 그를 칠 거짓 증거를 찾으매”(마 26:59). “새벽에 대제사장들과 장로들과 서기관들과 온 공회가 모여 예수를 결박하여 끌고 가서 대제사장에게 넘기니”(막 15:1의 요지).</p>
+      <p>그러나 산헤드린에는 한계가 있었습니다. 사형을 집행하는 권한이 로마 총독에게 있었습니다. 그래서 유대인들이 빌라도에게 예수를 넘기면서 하는 말이 이렇게 기록됩니다. “우리에게는 사람을 죽이는 권한이 없나이다”(요 18:31). 종교의 최고 회의가 정치 권력의 허락을 받아야 했습니다. 이 시대 유대의 자리는 그런 자리였습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>신약에 등장하는 시대의 사람들 — 그 이름에 접힌 사백 년</caption>
+        <thead><tr><th>이름</th><th>그 자리</th><th>접힌 역사</th><th>신약의 본문</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">사마리아인</td><td>유대와 갈라진 이웃</td><td>앗수르의 이주 정책, 그리심 성전의 파괴</td><td class="ref">요 4:9 · 요 4:20 · 눅 9:53</td></tr>
+          <tr><td class="nm">세리</td><td>로마를 위해 세금을 걷는 자</td><td>속주화와 세금 제도</td><td class="ref">마 9:9 · 눅 18:11 · 눅 19:2</td></tr>
+          <tr><td class="nm">서기관</td><td>율법을 베끼고 해석하는 자</td><td>포로기 이후 말씀 중심의 재편</td><td class="ref">마 23:2 · 막 1:22</td></tr>
+          <tr><td class="nm">바리새인</td><td>율법과 전통의 지도자</td><td>마카비 시대의 율법 열심</td><td class="ref">막 7:3 · 행 23:6-8</td></tr>
+          <tr><td class="nm">사두개인</td><td>제사장 귀족</td><td>하스모니안의 제사장 정치</td><td class="ref">마 22:23 · 행 23:8</td></tr>
+          <tr><td class="nm">헤롯당</td><td>헤롯 가문을 지지하는 무리</td><td>로마가 세운 왕권</td><td class="ref">마 22:16 · 막 3:6</td></tr>
+          <tr><td class="nm">열심당 · 자객</td><td>무장 저항 세력</td><td>마카비의 열심과 로마의 압제</td><td class="ref">눅 6:15 · 행 5:37 · 행 21:38</td></tr>
+          <tr><td class="nm">디아스포라 유대인</td><td>온 세계에 흩어진 유대인</td><td>앗수르·바벨론의 이주, 헬라 시대의 이주</td><td class="ref">행 2:5-11 · 요 7:35</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">산헤드린의 기원과 구성(일흔한 자리)은 성경 밖 기록과 후대 전승에 따른 것입니다(<b>일반</b>). 신약은 산헤드린의 회의 장면을 여러 번 전하지만, 그 조직의 법적 세부까지 설명하지는 않습니다.</p>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">이 시대의 끝 — 그리고 성전의 불</span>
+        <p>이 사람들의 시대는 AD 70년에 끝납니다. 로마의 군대가 예루살렘을 무너뜨리고 성전에 불을 놓습니다(<b>일반</b>). 그날 이후 사두개파는 사라지고, 제사는 끊기고, 유대교는 회당과 율법 중심으로 다시 섭니다. 이 서고의 연표는 그날에서 멈춥니다.</p>
+        <p>그러나 그 전에 이미 한 사건이 일어났습니다. 성전이 서 있던 바로 그 세대에, 성전의 주인이 오셨습니다. 이 시대의 모든 준비는 그 한 사건을 향해 있었습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="partband">
+    <p class="pk">한자리에 놓고</p>
+    <h2>정경과 문헌, 약속과 성취, 그리고 한 장의 연표</h2>
+    <p>이 시대에 쏟아진 문헌을 성경과 구분하고, 그 세월이 무엇을 위해 예비되었는지 정리하고, 마지막 약속에서 첫 성취까지 한 줄로 잇습니다.</p>
+  </div>
+
+  <!-- ══════════ 13. 외경·위경·사해사본 ══════════ -->
+  <section class="sect" id="canon">
+    <div class="sechead"><h2>외경·위경·사해사본 — 정경과 무엇이 다른가</h2><span class="tag">개혁주의 입장 · 웨스트민스터 신앙고백 1장 · 딤후 3:16</span>
+      <p class="lead">이 시대에는 많은 책이 쏟아졌습니다. 그 책들은 역사를 알려 주지만, 성경의 권위를 나눠 가지지 않습니다. 그 경계를 분명히 긋는 것이 이 서고의 규칙입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>사백 년 동안 사람들은 많이 썼습니다. 마카비의 전쟁을 기록한 책, 지혜를 노래한 책, 묵시의 환상을 적은 책, 광야 공동체의 규율을 적은 책. 이 책들을 한 덩어리로 ‘외경’이라 부르기도 하지만, 정확히는 네 부류로 나눕니다.</p>
+      <p><b>정경(正經)</b>은 하나님의 영감으로 된 책으로, 구약 서른아홉 권과 신약 스물일곱 권, 모두 예순여섯 권입니다. <b>외경(外經)</b>은 70인역 사본에 함께 실린 책들로, 개신교에서 흔히 열다섯 권 안팎으로 셉니다. <b>위경(僞經)</b>은 정경과 외경 어디에도 들지 않는, 저자와 권위가 확정되지 않은 책들입니다. 그리고 <b>쿰란 문헌</b>은 사해 근처 동굴에서 발견된 사본과 공동체 문서입니다.</p>
+      <p>이 서고가 이 네 부류를 다루는 방식은 분명합니다. 정경은 <b>하나님의 말씀</b>으로 인용하고(개역개정), 외경과 위경과 쿰란 문헌은 <b>역사 자료</b>로만 씁니다. 그래서 마카비서의 문장을 인용할 때도 본문에 <b>일반</b>이라 표시했습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>네 부류의 1:1 비교 — 권위와 쓰임</caption>
+        <thead><tr><th>자리</th><th>정경</th><th>외경</th><th>위경</th><th>쿰란 문헌</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">범위</td><td>구약 39권 · 신약 27권</td><td>토빗·유딧·지혜서·집회서·바룩·마카비 1·2서 등</td><td>에녹 1서·희년서·12족장의 유언·4에스라 등</td><td>이사야 대두루마리·공동체 규율·하박국 페셔 등</td></tr>
+          <tr><td class="nm">권위</td><td>하나님의 말씀 — 신앙과 순종의 유일한 규칙</td><td>정경이 아님 — 교리와 신앙의 규칙이 되지 못함</td><td>정경이 아님 — 저자와 전승이 확정되지 않음</td><td>정경이 아님 — 한 공동체의 사본과 문서</td></tr>
+          <tr><td class="nm">이 서고의 쓰임</td><td>본문 인용, 구절 팝업(개역개정)</td><td>시대의 역사·순교·전쟁의 기록</td><td>그 시대의 사상과 대망을 보여 주는 자료</td><td>구약 본문의 사본 증거, 유대교의 다양성</td></tr>
+          <tr><td class="nm">표시</td><td><span class="pill good">성경</span></td><td><span class="pill mid">일반</span></td><td><span class="pill mid">일반 · 전승</span></td><td><span class="pill mid">일반</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p>왜 외경을 정경으로 받지 않는가. 그 이유는 다섯 줄기입니다.</p>
+      <p><b>첫째, 히브리 정경에 없습니다.</b> 바울은 이스라엘의 특권을 이렇게 적습니다. “범사에 많으니 우선은 그들이 하나님의 말씀을 맡았음이니라”(롬 3:2). 그 맡은 말씀의 목록에 외경은 없습니다.</p>
+      <p><b>둘째, 예수님과 사도들이 그 책을 정경으로 인용하지 않습니다.</b> 그들은 “모세의 율법과 선지자의 글과 시편”(눅 24:44)을 가리켜 성경이라 하셨습니다. 그 셋의 범위가 히브리 정경입니다.</p>
+      <p><b>셋째, 외경 스스로 선지자의 시대가 닫혔음을 말합니다.</b> 마카비서는 “이스라엘에 선지자가 나타나지 아니하였으므로”라 적고(1 마카비 9:27), “신실한 선지자가 일어나기까지”라 적습니다(1 마카비 14:41, <b>일반</b>). 그 책들 자신이 자기 시대를 예언이 없는 시대로 고백합니다.</p>
+      <p><b>넷째, 정경의 교훈과 어긋나는 자리가 있습니다.</b> 마카비 2서에는 죽은 자를 위한 기도와 속죄의 봉헌이 나옵니다(2 마카비 12:43-45, <b>일반</b>). 이 교훈은 정경의 구원론과 맞지 않습니다.</p>
+      <p><b>다섯째, 교회가 오래 구분해 왔습니다.</b> 초대교회는 이 책들을 ‘읽을 수 있는 책’으로 두되 정경과 구분했습니다. 로마 가톨릭이 이 책들을 정경으로 규정한 것은 1546년 트렌트 공의회입니다(<b>일반</b>).</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">개혁주의의 고백 — 웨스트민스터 신앙고백 1장</span>
+        <p>웨스트민스터 신앙고백 1장 2항은 정경의 목록을 열거하고, 3항은 외경에 대하여 이렇게 고백합니다(뜻을 요약하면) — <b>외경이라 불리는 책들은 하나님의 영감으로 된 것이 아니므로 교회 안에서 권위가 없고, 다른 사람의 글과 다르지 않게 여긴다</b>는 것입니다. 그리고 벨직 신앙고백 3~7조도 정경의 목록과 권위를 밝히고, 외경을 정경에서 제외하는 이유를 진술합니다.</p>
+        <p>이 고백이 말하는 것은 ‘외경을 읽지 말라’가 아닙니다. <b>권위를 주지 말라</b>입니다. 성경은 스스로 이렇게 말합니다. “모든 성경은 하나님의 감동으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니”(딤후 3:16). 그리고 “먼저 알 것은 성경의 모든 예언은 사사로이 풀 것이 아니니”(벧후 1:20). 이 두 문장이 성경의 경계를 정합니다. 사람이 그 경계를 넓힐 수 없고, 좁힐 수도 없습니다.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <p>그러나 외경과 쿰란 문헌의 <b>가치</b>는 큽니다. 이 서고가 이 시대를 말할 수 있는 것은 대부분 그 문헌 덕분입니다. 마카비서가 없었다면 성전 모독과 재봉헌의 이야기를 우리는 이렇게 자세히 알지 못했을 것입니다. 요세푸스의 기록이 없었다면 헤롯과 총독과 분파의 이야기를 알지 못했을 것입니다. 사해사본이 없었다면 구약 본문이 천 년 동안 어떻게 보존되었는지를 확인하지 못했을 것입니다.</p>
+      <p>사해사본은 1947년 쿰란 근처 동굴에서 처음 발견되었습니다. 이후 열한 동굴에서 구백여 개의 사본이 나왔고, 그 연대는 대략 BC 3세기에서 AD 1세기로 봅니다(<b>일반</b>). 그 가운데 이사야서의 큰 두루마리는 마소라 본문과 놀랍도록 가깝습니다. 이것은 구약 본문이 오랜 세월 동안 충실히 전해졌다는 것을 보여 주는 증거입니다. 다만 사해사본 가운데에는 정경 밖의 문서도 많고, 공동체의 독특한 규례와 달력과 사상이 담긴 문서도 있습니다. 그래서 사해사본을 통째로 ‘성경’이라 부를 수 없습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>사해사본이 밝혀 준 것 — 본문과 시대</caption>
+        <thead><tr><th>자리</th><th>밝혀 준 것</th><th>증거 <span class="pill mid">일반</span></th><th>이 서고의 판단</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">구약 본문</td><td>마소라 본문이 오래전 형태와 크게 다르지 않음</td><td>이사야 대두루마리(1QIsa<sup>a</sup>)의 이사야 53장</td><td>본문 보존의 신뢰성을 확인하는 증거</td></tr>
+          <tr><td class="nm">유대교의 다양성</td><td>한 시대에 여러 갈래의 신앙과 규례가 있었음</td><td>공동체 규율(1QS), 성전 두루마리(11QT)</td><td>분파 형성의 배경을 보여 주는 자료</td></tr>
+          <tr><td class="nm">메시아 대망</td><td>메시아와 마지막 때에 대한 기대가 무르익었음</td><td>여러 문헌의 메시아 언급</td><td>눅 3:15의 ‘기다림’을 이해하는 배경</td></tr>
+          <tr><td class="nm">신약과의 관계</td><td>신약 문서는 발견되지 않음</td><td>쿰란 문헌의 연대가 AD 1세기에서 멈춤</td><td>신약은 사해사본으로 확증되지 않음 — 별개의 사본 전승</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">사해사본의 발견 경위와 연대는 <b>일반</b> 고고학·사본학의 결론입니다. 1QIsa<sup>a</sup> 같은 표기는 학계의 사본 번호입니다. 이 서고는 그 번호를 인용하되, 그것이 신학적 권위를 뜻하지 않음을 밝혀 둡니다.</p>
+
+    <div class="panel">
+      <p>한 가지 자주 나오는 질문이 있습니다. 유다서가 에녹의 예언을 인용하기 때문입니다. “아담의 칠대 손 에녹이 이 사람들에 대하여도 예언하여 이르되 보라 주께서 그 수만의 거룩한 자와 함께 임하셨나니”(유 1:14의 요지). 이 인용이 에녹 1서를 정경으로 만들지는 않습니다. 바울이 이방 시인의 문장을 인용했다고 해서(행 17:28) 그 시집이 성경이 되지 않는 것과 같습니다(<b>해석</b>). 인용은 그 문장이 사실을 전한다는 진술이지, 그 책 전체에 권위를 주는 일이 아닙니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 14. 때가 차매 ══════════ -->
+  <section class="sect" id="fullness">
+    <div class="sechead"><h2>때가 차매 — 복음을 위해 예비된 세 가지</h2><span class="tag">갈 4:4-5 · 헬라어 · 로마의 길 · 회당과 디아스포라</span>
+      <p class="lead">사백 년 동안 하나님이 깔아 두신 무대는 세 가지로 요약됩니다. 언어와 길과 모임입니다. 그 위에 복음이 걸어 들어갑니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>“때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은 율법 아래에 있는 자들을 속량하시고 우리로 아들의 명분을 얻게 하려 하심이라”(갈 4:4-5). 이 문장에서 ‘때가 차매’는 헬라어로 <b>플레로마</b>(충만)입니다. 때가 흘러 지나간 것이 아니라, <b>때가 가득 찬</b> 것입니다. 무엇이 가득 찼습니까. 하나님이 정하신 때가 가득 찼습니다. 그리고 그 ‘때’에는 하나님이 준비해 두신 그릇들이 있었습니다.</p>
+      <p>이 서고는 그 그릇을 셋으로 정리합니다. 이것은 성경이 ‘세 가지’라 목록으로 준 것이 아니라, 사백 년의 역사와 신약의 기록을 함께 읽으며 정리한 것입니다(<b>해석</b>).</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>복음을 위해 예비된 세 가지 — 언어 · 길 · 모임</caption>
+        <thead><tr><th>예비된 것</th><th>사백 년 동안</th><th>신약에서</th><th>증거</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">언어 — 헬라어(코이네)</td><td>알렉산더의 정복 이후 지중해의 통용어가 됨</td><td>신약 27권이 이 언어로 기록됨. 이방인이 읽을 수 있는 성경(70인역)</td><td class="ref">눅 4:18 · 행 2:5-11</td></tr>
+          <tr><td class="nm">길과 법 — 로마</td><td>도로망과 질서, 시민권과 법률 체계</td><td>사도의 여행, 상소와 재판, 그리고 로마 시민권의 보호</td><td class="ref">행 22:25-28 · 행 25:11</td></tr>
+          <tr><td class="nm">모임 — 회당과 디아스포라</td><td>성읍마다 회당이 서고, 유대인이 온 세계에 흩어짐</td><td>바울이 먼저 회당으로 갔고, 회당의 문턱에 이방인이 있었다</td><td class="ref">행 15:21 · 행 17:1</td></tr>
+          <tr><td class="nm">대망 — 메시아 기다림</td><td>여러 갈래의 유대교가 서로 다른 방식으로 기다림</td><td>“백성들이 바라고 기다리므로” — 그 기다림의 때에 요한이 옴</td><td class="ref">눅 3:15 · 요 4:25</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p><b>첫째, 언어입니다.</b> 복음은 번역되어야 합니다. 그리고 그 시대에는 이미 번역의 언어가 준비되어 있었습니다. 신약 성경이 헬라어로 기록되었다는 사실 자체가 이 준비의 열매입니다. 만약 신약이 히브리어로만 기록되었다면, 이방인 교회는 매 세대 번역을 기다려야 했을 것입니다.</p>
+      <p><b>둘째, 길입니다.</b> 로마는 군대를 움직이기 위해 길을 닦았습니다. 그 길이 사도의 길이 되었습니다. 로마는 질서를 유지하기 위해 법을 만들었습니다. 그 법이 바울의 재판과 상소의 통로가 되었습니다. 그리고 로마는 시민권을 주었습니다. 바울이 채찍질을 면하고 가이사에게 상소할 수 있었던 것은 그 시민권 때문이었습니다. “내가 가이사께 상소하노라”(행 25:11).</p>
+      <p><b>셋째, 모임입니다.</b> 회당은 성경이 있고 사람이 모이는 자리였습니다. 디아스포라는 그 회당을 온 세계에 퍼뜨렸습니다. 사도행전 2장의 오순절 명단은 그 지도를 보여 줍니다. “그 때에 경건한 유대인들이 천하 각국으로부터 와서 예루살렘에 머물러 있더니”(행 2:5). 그 명단에 바대·메대·엘람·메소포타미아·애굽·리비아·로마·아라비아가 나옵니다. 복음이 처음 퍼진 곳이 바로 그 흩어진 회당들이었습니다.</p>
+      <p><b>그리고 기다림입니다.</b> 눅 3:15는 그때의 마음을 이렇게 적습니다. “백성들이 바라고 기다리므로 모든 사람들이 요한을 혹 그리스도신가 심중에 생각하니.” 이 기다림이 없었다면 사람들은 복음의 소식을 그저 새 종교의 소문으로 들었을 것입니다. 그러나 그들은 <b>기다리고 있었습니다</b>.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">무대는 하나님이 까셨고, 배역은 하나님이 정하셨습니다</span>
+        <p>이 세 가지를 읽으면 한 가지가 분명해집니다. 복음의 확산은 우연이 아니었습니다. 로마가 길을 닦은 것도, 헬라어가 퍼진 것도, 유대인이 흩어진 것도, 그 자체로는 제국의 필요와 사람의 욕망이었습니다. 그러나 그 모든 것이 <b>한 방향</b>을 향하고 있었습니다.</p>
+        <p>이것이 ‘섭리’입니다. 하나님은 사람의 의도를 존중하시면서, 그 의도를 넘어 자기 뜻을 이루십니다. 그래서 이 서고는 사백 년을 ‘하나님이 준비하신 시간’이라 부릅니다. 그리고 그 준비의 목적은 <b>복음이 온 세상에 퍼지는 것</b>이었습니다.</p>
+      </div>
+    </div>
+
+    <p class="note">‘팍스 로마나’(로마의 평화)는 완전한 평화가 아니었습니다. 그 시대에도 전쟁과 반란과 노예 제도와 폭력이 있었습니다. 이 서고가 말하는 것은 로마가 평화를 주었다는 것이 아니라, <b>로마의 질서가 여행과 소통을 가능하게 했다</b>는 사실입니다.</p>
+  </section>
+
+  <!-- ══════════ 15. 말라기에서 마태까지 ══════════ -->
+  <section class="sect" id="bridge">
+    <div class="sechead"><h2>말라기에서 마태까지 — 연결 대조표</h2><span class="tag">말 4장 → 중간사 → 마 1~2장 · 눅 1~3장</span>
+      <p class="lead">구약의 마지막 약속이 사백 년을 건너 신약의 첫 장면에서 풀립니다. 그 연결을 한 표에 놓습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>구약의 마지막 문장은 저주로 끝납니다. 그리고 신약의 첫 문장은 계보로 시작합니다. 그 사이의 사백 년이 이 서고가 다룬 시간입니다. 이제 그 두 끝을 나란히 놓습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt">
+        <caption>말라기 → 중간사 → 복음서 — 약속과 성취의 연결</caption>
+        <thead><tr><th>구약의 마지막 말씀</th><th>그 사이 사백 년의 자리</th><th>신약의 성취</th><th>본문</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">“보라 내가 내 사자를 보내리니 그가 내 앞에서 길을 준비할 것이요”</td><td>선지자의 침묵, 그리고 광야의 소리</td><td>세례 요한이 광야에서 외침</td><td class="ref">말 3:1 → 막 1:2-3</td></tr>
+          <tr><td class="nm">“내가 선지자 엘리야를 너희에게 보내리니”</td><td>엘리야를 기다리던 마음</td><td>“엘리야의 심령과 능력으로”</td><td class="ref">말 4:5 → 눅 1:17 · 마 11:14</td></tr>
+          <tr><td class="nm">“공의로운 해가 떠올라서 치료하는 광선을 비추리니”</td><td>수전절의 등불, 기다림의 겨울</td><td>“이방을 비추는 빛” (눅 2:32의 요지)</td><td class="ref">말 4:2 → 눅 2:30-32</td></tr>
+          <tr><td class="nm">“아버지의 마음을 자녀에게로 돌이키게 하고”</td><td>가정과 언약의 회복이 과제로 남음</td><td>회개의 세례, 아버지와 자녀의 화해</td><td class="ref">말 4:6 → 눅 1:17</td></tr>
+          <tr><td class="nm">다윗의 자손에 대한 약속</td><td>하스모니안의 왕권, 그리고 로마의 왕</td><td>“아브라함과 다윗의 자손 예수 그리스도의 계보”</td><td class="ref">마 1:1 → 마 1:12 · 눅 1:32-33</td></tr>
+          <tr><td class="nm">성전에 대한 약속</td><td>성전 모독과 재봉헌, 헤롯의 재건</td><td>“너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라”</td><td class="ref">요 2:19-21</td></tr>
+          <tr><td class="nm">열방 가운데 큰 이름</td><td>헬라어와 로마의 길과 디아스포라</td><td>“모든 민족을 제자로 삼아”</td><td class="ref">말 1:11 → 마 28:19</td></tr>
+          <tr><td class="nm">“내가 와서 저주로 그 땅을 칠까”</td><td>심판의 경고가 유예된 시간</td><td>십자가에서 저주를 받으신 그리스도</td><td class="ref">말 4:6 → 갈 3:13</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">위 표의 오른쪽 두 칸은 본문을 서로 연결해 읽은 이 서고의 정리입니다(<b>해석</b>). 말라기의 문장이 신약에서 ‘예언의 성취’로 직접 인용된 곳(막 1:2-3, 눅 1:17, 마 11:14)과, 주제가 이어지는 곳(수전절·성전·열방)을 구분해 읽으시기 바랍니다.</p>
+
+    <div class="panel">
+      <p>이제 사백 년이 끝나는 날짜를 보십시오. 누가복음은 그 날을 아주 정확하게 적어 둡니다. “디베료 황제가 통치한 지 열다섯 해 곧 본디오 빌라도가 유대의 총독으로, 헤롯이 갈릴리의 분봉 왕으로, 그 동생 빌립이 이두래와 드라고닛 지방의 분봉 왕으로, 루사니아가 아빌레네의 분봉 왕으로”(눅 3:1). 로마의 연대와 유대의 왕과 총독의 이름이 한 문장에 놓입니다. 사백 년의 침묵이 끝나는 순간, 성경은 <b>세상의 달력</b>으로 그 날을 표시합니다.</p>
+      <p>그리고 그 뒤에 오는 문장이 이 서고의 마지막 위로입니다. “백성들이 바라고 기다리므로 모든 사람들이 요한을 혹 그리스도신가 심중에 생각하니”(눅 3:15). 사백 년의 기다림은 헛되지 않았습니다. 그 기다림의 한가운데로 하나님이 보내신 자가 왔습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="qbox">
+        <span class="qb-k">한 가지 유의할 것 — 호적의 연대</span>
+        <p>누가복음 2장 1~2절은 예수님의 탄생 때 호적이 있었고 그 호적이 “구레뇨가 수리아 총독이 되었을 때에 처음 한 것”이라고 적습니다. 그런데 성경 밖 기록에 따르면 구레뇨의 총독 부임은 AD 6년 무렵으로 보입니다. 이 차이에 대해서는 여러 설명이 제시되어 왔고, 아직 확정된 결론이 없습니다(<b>일반</b> · <b>해석</b>).</p>
+        <p>이 서고는 그 문제를 감추지도, 해결된 것처럼 적지도 않습니다. 다만 누가복음이 예수님의 탄생을 <b>역사 안의 사건</b>으로 적으려 했다는 점, 그리고 헤롯 대왕이 BC 4년에 죽었으므로 탄생이 그 이전이라는 점을 함께 적어 둡니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 16. 중간사 연표 ══════════ -->
+  <section class="sect" id="timeline">
+    <div class="sechead"><h2>중간사 연표 (BC 538 ~ AD 70)</h2><span class="tag">성경과 일반을 구분하여 · 연대는 개략치</span>
+      <p class="lead">한 시간축 위에 성경의 사건과 성경 밖의 사건을 나란히 놓았습니다. 표시는 그 사건이 어디에 근거하는지를 보여 줍니다.</p>
+    </div>
+
+    <div class="legend">
+      <span class="pill good">성경</span> 성경 본문이 기록한 사건
+      <span class="pill mid">일반</span> 성경 밖 기록에 따른 사건·연대 (개략)
+      <span class="pill">해석</span> 역사를 구속사의 눈으로 읽은 이 서고의 정리
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt timeline">
+        <caption>사백 년의 시간축 — 바사에서 로마까지</caption>
+        <thead><tr><th>연대</th><th>사건</th><th>근거</th><th>구속사의 자리 <span class="pill">해석</span></th></tr></thead>
+        <tbody>
+          <tr><td class="zone">BC 538</td><td>고레스의 조서 — 예루살렘 성전 재건 허락</td><td><span class="pill good">성경</span> 스 1:1-4</td><td>이방 왕의 입에서 나온 귀환의 명령</td></tr>
+          <tr><td class="zone">BC 516</td><td>성전 준공 (다리오 6년)</td><td><span class="pill good">성경</span> 스 6:15</td><td>초라한 성전, 그러나 약속의 자리</td></tr>
+          <tr><td class="zone">BC 458경</td><td>에스라의 귀환과 말씀 교육 (428년설 있음)</td><td><span class="pill good">성경</span> 스 7장</td><td>말씀 중심으로 다시 서는 백성</td></tr>
+          <tr><td class="zone">BC 445</td><td>느헤미야의 성벽 재건 (52일)</td><td><span class="pill good">성경</span> 느 6:15</td><td>예배를 지키는 경계</td></tr>
+          <tr><td class="zone">BC 430경</td><td>말라기의 마지막 예언</td><td><span class="pill good">성경</span> 말 1~4장</td><td>구약의 마지막 소송과 마지막 약속</td></tr>
+          <tr><td class="zone">BC 336</td><td>알렉산더의 즉위</td><td><span class="pill mid">일반</span></td><td>헬라 시대의 문이 열림</td></tr>
+          <tr><td class="zone">BC 333</td><td>이수스 전투 — 바사 군대를 꺾음</td><td><span class="pill mid">일반</span></td><td>다니엘의 숫염소가 서쪽에서 옴 (단 8:5)</td></tr>
+          <tr><td class="zone">BC 332</td><td>애굽 입성, 알렉산드리아 건설</td><td><span class="pill mid">일반</span></td><td>70인역이 태어날 땅의 준비</td></tr>
+          <tr><td class="zone">BC 323</td><td>알렉산더의 죽음 (바벨론)</td><td><span class="pill mid">일반</span></td><td>“그 큰 뿔이 꺾이고” (단 8:8)</td></tr>
+          <tr><td class="zone">BC 301</td><td>이프소스 전투 이후 네 왕조의 분할</td><td><span class="pill mid">일반</span></td><td>“네 뿔”이 하늘 사방을 향함 (단 8:22)</td></tr>
+          <tr><td class="zone">BC 301~198</td><td>유대가 프톨레마이오스(애굽) 아래에 있음</td><td><span class="pill mid">일반</span></td><td>대체로 관용의 세월</td></tr>
+          <tr><td class="zone">BC 3세기</td><td>70인역 — 오경의 번역이 시작됨</td><td><span class="pill mid">일반</span></td><td>말씀이 헬라어로 옮겨짐</td></tr>
+          <tr><td class="zone">BC 198</td><td>파니온 전투 — 유대가 셀레우코스 아래로</td><td><span class="pill mid">일반</span></td><td>박해의 시대가 다가옴</td></tr>
+          <tr><td class="zone">BC 175</td><td>안티오코스 4세 에피파네스 즉위</td><td><span class="pill mid">일반</span></td><td>성전을 노리는 왕</td></tr>
+          <tr><td class="zone">BC 169·168</td><td>애굽 원정, 그리고 로마 사절 앞의 굴욕</td><td><span class="pill mid">일반</span></td><td>제국의 자존심이 꺾인 자리에서 성전을 침</td></tr>
+          <tr><td class="zone">BC 167</td><td>성전 모독 — 매일 제사 폐지, 이방 제단</td><td><span class="pill mid">일반</span> (단 11:31 예고)</td><td>“가증한 것”이 선 자리</td></tr>
+          <tr><td class="zone">BC 167</td><td>마타디아스와 다섯 아들의 항전 시작</td><td><span class="pill mid">일반</span></td><td>한 제사장 가문의 열심</td></tr>
+          <tr><td class="zone">BC 166</td><td>유다 마카베오의 승전 (엠마오 등)</td><td><span class="pill mid">일반</span></td><td>적은 무리로 이룬 승리</td></tr>
+          <tr><td class="zone">BC 164</td><td>성전 재봉헌 (기슬레우 25일)</td><td><span class="pill mid">일반</span></td><td>수전절의 시작</td></tr>
+          <tr><td class="zone">BC 164</td><td>안티오코스 4세의 죽음</td><td><span class="pill mid">일반</span></td><td>박해자가 사라지고 성전이 남음</td></tr>
+          <tr><td class="zone">BC 160</td><td>유다 마카베오의 죽음</td><td><span class="pill mid">일반</span></td><td>항전의 지도자를 잃음</td></tr>
+          <tr><td class="zone">BC 152</td><td>요나단이 대제사장이 됨</td><td><span class="pill mid">일반</span></td><td>제사장직이 정치의 자리로</td></tr>
+          <tr><td class="zone">BC 142</td><td>시몬의 독립 — “이방인의 멍에를 벗은 해”</td><td><span class="pill mid">일반</span></td><td>하스모니안 왕국의 시작</td></tr>
+          <tr><td class="zone">BC 128경</td><td>그리심 산의 사마리아 성전 파괴</td><td><span class="pill mid">일반</span></td><td>유대와 사마리아의 골이 깊어짐 (요 4:20)</td></tr>
+          <tr><td class="zone">BC 104</td><td>아리스토불로스 1세 — 처음으로 왕을 칭함</td><td><span class="pill mid">일반</span></td><td>제사장 가문이 왕좌에 앉음</td></tr>
+          <tr><td class="zone">BC 63</td><td>폼페이우스의 예루살렘 함락</td><td><span class="pill mid">일반</span></td><td>철의 발이 목에 얹힘 (단 2:40)</td></tr>
+          <tr><td class="zone">BC 40</td><td>헤롯이 로마 원로원에서 왕으로 인정됨</td><td><span class="pill mid">일반</span></td><td>로마가 세운 유대의 왕</td></tr>
+          <tr><td class="zone">BC 37</td><td>헤롯의 예루살렘 장악</td><td><span class="pill mid">일반</span></td><td>“헤롯 왕 때에” (마 2:1)</td></tr>
+          <tr><td class="zone">BC 20경</td><td>헤롯의 성전 재건 시작</td><td><span class="pill mid">일반</span></td><td>“사십육 년 동안에 지었거늘” (요 2:20)</td></tr>
+          <tr><td class="zone">BC 6~4경</td><td>예수님의 탄생</td><td><span class="pill good">성경</span> 마 2:1 · 눅 1:5</td><td>때가 차매 아들을 보내심 (갈 4:4)</td></tr>
+          <tr><td class="zone">BC 4</td><td>헤롯 대왕의 죽음</td><td><span class="pill mid">일반</span></td><td>아르켈라오가 그 뒤를 이음 (마 2:22)</td></tr>
+          <tr><td class="zone">AD 6</td><td>아르켈라오스 폐위, 유대가 로마 직할 속주로</td><td><span class="pill mid">일반</span></td><td>총독의 시대, 갈릴리 유다의 항거 (행 5:37)</td></tr>
+          <tr><td class="zone">AD 26~36</td><td>본디오 빌라도의 총독 재임</td><td><span class="pill mid">일반</span></td><td>십자가의 재판 (요 18:31)</td></tr>
+          <tr><td class="zone">AD 28·29경</td><td>세례 요한의 등장 (디베료 15년)</td><td><span class="pill good">성경</span> 눅 3:1-3</td><td>사백 년의 침묵이 끝남</td></tr>
+          <tr><td class="zone">AD 30경</td><td>예수님의 십자가와 부활 (개략)</td><td><span class="pill good">성경</span> 복음서</td><td>성전의 휘장이 찢어짐</td></tr>
+          <tr><td class="zone">AD 66~70</td><td>유대 전쟁</td><td><span class="pill mid">일반</span></td><td>“돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라” (마 24:2)</td></tr>
+          <tr><td class="zone">AD 70</td><td>예루살렘과 성전의 파괴</td><td><span class="pill mid">일반</span></td><td>이 시대의 끝, 회당 중심 유대교의 시작</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">연표의 모든 ‘BC·AD’ 연대는 성경 밖 기록에 따른 <b>일반</b> 개략치이며, 학자에 따라 몇 해씩 차이가 납니다. 성경 본문이 직접 연대를 적은 곳은 <b>성경</b>으로 표시했습니다. 예수님의 탄생과 십자가의 연대는 복음서의 증언과 성경 밖 자료를 함께 놓고 계산한 개략치이고, 이 서고는 그것을 확정된 숫자로 제시하지 않습니다.</p>
+  </section>
+
+  <!-- ══════════ 17. 원어 여섯 마디 ══════════ -->
+  <section class="sect" id="words">
+    <div class="sechead"><h2>원어 여섯 마디</h2><span class="tag">쉬나고게 · 디아스포라 · 헬레니스테스 · 마시아흐 · 하이레시스 · 플레로마</span>
+      <p class="lead">이 서고의 주제를 붙들고 있는 여섯 단어입니다. 단어의 뜻과 그 단어가 쓰인 본문을 함께 두었습니다. 어원의 해석은 확정된 것만 적고, 견해가 갈리는 것은 밝혀 둡니다.</p>
+    </div>
+
+    <div class="wgrid">
+      <div class="wcard" style="--c:#453A5C">
+        <div class="wh"><span class="heb" style="direction:ltr">συναγωγή</span><span class="tr">쉬나고게 (synagōgē)</span><span class="mean">회당 · 함께 모임</span></div>
+        <p>‘함께 모으다’라는 동사에서 온 말로, ‘모임’ 또는 ‘모이는 곳’을 뜻합니다. 이 한 단어가 사백 년의 가장 큰 그릇이 되었습니다. 성전이 하나뿐인 땅에서, 말씀을 읽고 기도하는 모임이 성읍마다 서게 되었습니다. 복음은 그 모임의 문을 두드리며 들어갔습니다.</p>
+        <p class="wref">이는 예로부터 각 성에서 모세를 전하는 자가 있어 안식일마다 회당에서 그 글을 읽음이라 하더라</p>
+        <span class="cav">말씀이 사람들 곁으로 걸어간 자리</span>
+      </div>
+      <div class="wcard" style="--c:#7C6B99">
+        <div class="wh"><span class="heb" style="direction:ltr">διασπορά</span><span class="tr">디아스포라 (diaspora)</span><span class="mean">흩어짐 · 흩어진 자들</span></div>
+        <p>‘흩뿌리다’라는 동사에서 온 말입니다. 유대인들이 자기 땅 밖에 흩어져 사는 상태와 그 사람들을 함께 가리킵니다. 성경은 이 흩어짐을 심판으로도, 동시에 열방을 향한 증인의 자리로도 읽습니다. 오순절에 모인 사람들의 명단이 바로 이 흩어짐의 지도였습니다.</p>
+        <p class="wref">예수 그리스도의 사도 베드로는 본도, 갈라디아, 갑바도기아, 아시아와 비두니아에 흩어진 나그네</p>
+        <span class="cav">흩어짐이 증인의 자리로 바뀝니다</span>
+      </div>
+      <div class="wcard" style="--c:#A2803C">
+        <div class="wh"><span class="heb" style="direction:ltr">Ἑλληνιστής</span><span class="tr">헬레니스테스 (Hellēnistēs)</span><span class="mean">헬라파 · 헬라어를 쓰는 유대인</span></div>
+        <p>사도행전에만 나오는 말입니다. 히브리어와 아람어를 쓰는 유대인(히브리파)과 구별하여, 헬라어를 쓰고 헬라 문화 속에서 자란 유대인을 가리킵니다. 초대교회의 첫 갈등이 이 두 무리 사이에서 일어났습니다. 그 갈등을 풀기 위해 일곱 일꾼이 세워졌고, 그 명단의 마지막에 스데반이 있었습니다.</p>
+        <p class="wref">그 때에 제자가 더 많아졌는데 헬라파 유대인들이 자기의 과부들이 매일의 구제에 빠지므로 히브리파 사람을 원망하니</p>
+        <span class="cav">언어의 경계가 교회 안의 첫 과제였습니다</span>
+      </div>
+      <div class="wcard" style="--c:#7C4B58">
+        <div class="wh"><span class="heb" style="direction:rtl">מָשִׁיחַ</span><span class="tr">마시아흐 (māšîaḥ) · 크리스토스 (Christos)</span><span class="mean">기름 부음 받은 자 · 메시아</span></div>
+        <p>히브리어 ‘마시아흐’는 ‘기름을 부어 세운 자’라는 뜻이고, 그 말의 헬라어 번역이 ‘크리스토스’입니다. 그러므로 ‘그리스도’는 이름이 아니라 <b>직함</b>입니다. 시편은 땅의 왕들이 “여호와와 그의 기름 부음 받은 자를 대적하며”라고 노래합니다(시 2:2). 이 직함이 사백 년 동안 기다림의 중심에 놓였습니다.</p>
+        <p class="wref">여자가 이르되 메시야 곧 그리스도라 하는 이가 오실 줄을 내가 아노니 그가 오시면 모든 것을 우리에게 알려 주시리이다</p>
+        <span class="cav">기다리던 직함이 한 사람에게서 성취되었습니다</span>
+      </div>
+      <div class="wcard" style="--c:#2F5E6B">
+        <div class="wh"><span class="heb" style="direction:ltr">αἵρεσις</span><span class="tr">하이레시스 (hairesis)</span><span class="mean">분파 · 파 · 이단</span></div>
+        <p>원래는 ‘선택’ 또는 ‘택한 무리’를 뜻하는 말입니다. 사도행전은 사두개파와 바리새파를 이 단어로 부릅니다. 그런데 같은 단어가 그리스도를 따르는 무리를 가리키는 데도 쓰입니다 — “나사렛 이단”이라는 비방의 이름으로(행 24:5의 요지). 처음에는 중립적인 ‘파’였던 말이, 나중에는 ‘이단’이라는 무거운 뜻을 얻습니다.</p>
+        <p class="wref">우리가 보니 이 사람은 전염병 같은 자라 천하에 흩어진 유대인을 다 소요하게 하는 자요 나사렛 이단의 우두머리라</p>
+        <span class="cav">파가 사람을 가르고, 복음이 그 갈림을 넘습니다</span>
+      </div>
+      <div class="wcard" style="--c:#77602A">
+        <div class="wh"><span class="heb" style="direction:ltr">πλήρωμα</span><span class="tr">플레로마 (plērōma)</span><span class="mean">충만 · 가득 참</span></div>
+        <p>‘가득 채우다’라는 동사에서 온 말입니다. 갈라디아서 4장 4절의 “때가 차매”에 이 단어가 쓰였습니다. 때가 지나간 것이 아니라 때가 <b>가득 찬</b> 것입니다. 무엇이 가득 찼습니까. 하나님이 정하신 때입니다. 이 한 단어가 사백 년 전체를 설명합니다 — 그 세월은 비어 있던 시간이 아니라 채워지던 시간이었습니다.</p>
+        <p class="wref">때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은</p>
+        <span class="cav">비어 있던 시간이 아니라 채워지던 시간</span>
+      </div>
+    </div>
+
+    <p class="note">원어의 음역과 뜻은 표준 사전의 뜻을 따른 것이며, 단어의 어원을 어느 뿌리로 보는가에는 견해 차이가 있습니다. 여기서는 논쟁이 없는 뜻만 적었습니다. ‘헬레니스테스’처럼 성경에 한두 번만 나오는 단어는 그 용례 자체가 해석의 근거이므로, 뜻을 넓게 잡지 않았습니다.</p>
+  </section>
+
+  <div class="partband">
+    <p class="pk">안내</p>
+    <h2>이 서고를 쓰는 법</h2>
+    <p>무엇을 담았는지, 세 가지 표시를 어떻게 읽는지, 화면 도구를 어떻게 쓰는지 정리했습니다.</p>
+  </div>
+
+  <!-- ══════════ 18. 사용안내 ══════════ -->
+  <section class="sect" id="guide">
+    <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+    <div class="panel guide">
+      <h3>무엇을 담았는가</h3>
+      <ul>
+        <li><b>여는 관문</b> — 사백 년을 읽는 두 자리의 1:1 대조, 침묵이 예비하심이 된 여섯 원리, 그 세월에 놓인 다섯 표지</li>
+        <li><b>제1부 제국의 교차</b> (BC 5세기 ~ BC 63년) — 바사 말기의 유대 · 알렉산더와 헬라 · 네 왕조의 다툼 · 로마의 등장</li>
+        <li><b>제2부 성전을 둘러싼 사백 년</b> (BC 175 ~ 63년) — 안티오코스 4세의 박해 · 마카비의 항전 · 성전 재봉헌과 수전절 · 하스모니안의 빛과 그늘</li>
+        <li><b>제3부 신약의 무대가 태어난 사백 년</b> — 회당 · 70인역 · 네 갈래 분파의 1:1 비교 · 헤롯 가문과 그 시대 사람들</li>
+        <li><b>한자리에 놓고</b> — 외경·위경·사해사본과 개혁주의 입장 · 때가 차매 예비된 세 가지 · 말라기에서 마태까지 연결 대조표 · 중간사 연표 · 원어 여섯 마디</li>
+      </ul>
+
+      <h3>세 가지 표시</h3>
+      <ul>
+        <li><span class="pill good">성경</span> — 성경 본문이 직접 기록한 사건입니다. 성경구절 표기를 누르면 개역개정 본문이 창에 뜹니다.</li>
+        <li><span class="pill mid">일반</span> — 성경 밖의 기록(마카비서·요세푸스·그리스와 로마의 사가·비문과 사본)에 따른 내용입니다. 연대는 대개 <b>개략치</b>입니다.</li>
+        <li><span class="pill">해석</span> — 본문과 역사를 함께 읽으며 이 서고가 정리한 것입니다. 성경의 진술과 같은 무게로 읽지 마시고, 성경으로 다시 확인하시기 바랍니다.</li>
+      </ul>
+
+      <h3>이 서고가 하지 않은 일</h3>
+      <ul>
+        <li><b>외경과 위경의 본문 해설</b>는 하지 않았습니다. 그 책들은 <b>역사 자료</b>로만 인용하고 <b>일반</b>이라 표시했습니다.</li>
+        <li><b>구약 선지서의 본문 강해</b>는 하지 않았습니다. 예언서의 책별 구조와 해설은 <b>12번 선지서서고</b>의 몫입니다.</li>
+        <li><b>신약 본문의 강해</b>는 하지 않았습니다. 복음서와 사도행전의 본문 해설은 <b>성경주석서고</b>의 몫입니다.</li>
+        <li><b>헬라와 로마의 전쟁사 전체</b>는 담지 않았습니다. 이 서고는 복음의 무대가 된 사건만 다룹니다.</li>
+      </ul>
+
+      <h3>찾는 법</h3>
+      <ul>
+        <li>왼쪽 목차(휴대폰은 <b>☰ 목차</b>)에서 자리를 고르면 그 자리로 갑니다. 지금 읽는 자리는 목차에서 표시됩니다.</li>
+        <li><b>성경구절 표기</b>(예: 단 11:31)를 누르면 그 구절이 개역개정으로 창에 뜹니다.</li>
+        <li>넓은 표는 표 안에서만 가로로 넘어갑니다. 화면 전체가 흔들리지 않습니다.</li>
+      </ul>
+
+      <h3>화면 도구</h3>
+      <ul>
+        <li>위쪽 <b>A− · A+</b>로 글자를 키우고 줄일 수 있습니다(고른 값은 이 기기에 남습니다).</li>
+        <li><b>◐ 다크</b>로 밝은 화면과 어두운 화면을 바꿉니다.</li>
+        <li>오른쪽 아래 <b>↑ · ↓</b> 캡슐로 본문의 맨 위와 맨 아래로, 왼쪽 아래 캡슐로 목차의 위아래로 움직입니다.</li>
+        <li><b>◀ 전 · 후 ▶</b>는 브라우저의 이전 화면·다음 화면입니다. <b>UP</b>은 이 서고의 첫 화면으로 돌아갑니다.</li>
+        <li>휴대폰 홈 화면에 바로가기를 만들려면 위쪽 <b>📱 홈 화면 바로가기 안내</b>를 누르세요.</li>
+      </ul>
+
+      <h3>읽을 때 유의할 것</h3>
+      <ul>
+        <li>성경 인용은 <b>개역개정</b>을 따랐습니다. 인용문은 원문에서 그대로 가져와 조판했으므로 손으로 옮겨 적은 곳이 없습니다.</li>
+        <li>“약 BC”로 적은 모든 연대는 성경 밖 기록에 따른 <b>개략치</b>입니다. 성경이 적은 날짜와는 구분해 표시했습니다.</li>
+        <li><b>‘사백 년’은 성경이 적은 숫자가 아닙니다.</b> 말라기(BC 430년경)에서 세례 요한(AD 28·29년경)까지는 약 사백오십 년이며, ‘사백 년’은 교회가 오랫동안 써 온 개략적 이름입니다.</li>
+        <li>다니엘 8장과 11장의 ‘작은 뿔’과 ‘남방 왕·북방 왕’, 넷째 나라의 정체, 예수님의 탄생과 십자가의 연대처럼 <b>견해가 갈리는 자리</b>는 그 사실을 본문에 밝혔습니다. 확정된 것처럼 읽지 않으시길 바랍니다.</li>
+        <li>이 서고의 관점은 <b>개혁주의 구속사</b>입니다. 그래서 제국의 역사를 무시하지도, 그 역사를 주인으로 세우지도 않습니다. 제국은 무대이고, 그 무대의 주인은 하나님이십니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 19. 만든 이야기 ══════════ -->
+  <section class="sect" id="story">
+    <div class="sechead"><h2>만든 이야기</h2><span class="tag">이 서고가 나오게 된 까닭</span></div>
+    <div class="panel">
+      <p>구약역사서고의 열다섯 번째 자리입니다. 앞의 열네 자리는 성경 안을 따라갔습니다. 족장의 언약, 광야의 길, 가나안의 전쟁, 열두 지파, 사사들, 통일왕국, 갈라진 두 나라, 왕조의 실록, 포로와 귀환, 선지자들의 책과 사람, 그리고 말라기에서 선을 그은 섭리와 열방실록. 그 열네 자리를 지나면 성경은 끝나는데, 신약은 시작됩니다. 그 사이가 비어 있습니다.</p>
+      <p>신약을 읽다 보면 설명 없이 나오는 이름들이 있습니다. 바리새인, 사두개인, 헤롯, 회당, 수전절, 산헤드린, 세리, 사마리아인. 이 이름들은 신약에서 갑자기 생긴 것이 아닙니다. 그 이름들에 사백 년이 접혀 있습니다. 이 서고는 그 접힌 세월을 펴 보려고 만들었습니다.</p>
+      <p>기록을 만들면서 지킨 규칙이 몇 가지 있습니다. 성경 인용은 개역개정 본문에서 그대로 가져와 조판했습니다. 성경 밖의 왕명과 연대와 사건은 반드시 <b>일반</b>이라 표시하고 “약”을 붙였습니다. 마카비서와 요세푸스 같은 문헌은 <b>역사 자료</b>로만 쓰고, 성경의 진술과 같은 자리에 두지 않았습니다. 견해가 갈리는 자리는 견해라고 적었고, 재위 연대나 전투 연도를 단정하지 않았습니다. 그리고 <b>‘사백 년’이 성경이 적은 숫자가 아니라는 사실</b>을 여는 관문과 사용안내에 함께 적었습니다.</p>
+      <p>이 서고의 이름을 <b>신·구약 중간사(新舊約 中間史)</b>라 한 것에는 한 가지 뜻이 있습니다. ‘중간’은 성경이 빠뜨린 빈틈이 아니라 <b>하나님이 두 언약을 이어 놓으신 다리</b>라는 뜻입니다. 구약의 마지막 문장이 걸어 둔 약속이 이 다리를 건너 신약의 첫 장면에서 풀립니다. 그 다리를 건너는 동안, 우리는 제국의 이름과 사람의 열심이 아니라 그 다리를 놓으신 손을 보게 됩니다.</p>
+      <div class="storyhead">
+        <div class="makerbox">
+          <p><b>만든이</b> 정성헌 목사</p>
+          <p><b>교회</b> 대구선교교회</p>
+          <p><b>교단</b> 대한예수교 장로회 재건총회</p>
+          <p style="margin-top:6px;font-size:.86em;color:var(--muted)">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</p>
+        </div>
+        <div class="makerbox">
+          <p><b>서고</b> 구약역사서고 15번</p>
+          <p><b>범위</b> 말라기(BC 430년경) ~ 세례 요한(AD 28·29년경)</p>
+          <p><b>구성</b> 여는 관문 · 4부 17마당 · 안내</p>
+          <p style="margin-top:6px"><a href="./구약역사서고.html">← 구약역사서고(書庫) 대문으로</a></p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">이 서고는 구약역사서고의 다른 자리들과 같은 규격을 따릅니다 — 반응형 화면, 다크 모드, 성경구절 팝업, 목차와 위아래 이동, 방문 기록. 인용 본문의 개역개정 대조와 구절 팝업 사전은 서고 전체가 함께 씁니다.</p>
+    </div>
+  </section>
+
+  <footer class="jh-foot" aria-label="만든이 안내">
+    <div class="wrap" style="padding:0">
+      <div class="fbrand">신·구약 중간사(新舊約 中間史)<span>BETWEEN THE TESTAMENTS</span></div>
+      <div class="fmeta">
+        <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+        <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net<br>
+        <a href="./구약역사서고.html" style="color:#F1DCB0;font-weight:800;text-decoration:underline">← 구약역사서고(書庫) 대문으로</a>
+      </div>
+      <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. 성경 밖의 왕 이름과 BC 연대는 <b>일반</b>으로 표시한 개략치이며, 마카비서·요세푸스 같은 성경 밖 기록도 <b>일반</b>으로 구분했습니다. 견해가 갈리는 자리는 본문에 그 사실을 밝혔습니다.</p>
+    </div>
+  </footer>
+</div>
+</main>
+</div><!-- /layout -->
+
+<nav class="gopair left" id="goSide" aria-label="목차 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="목차 맨 위로" title="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="목차 맨 아래로" title="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<nav class="gopair" id="goMain" aria-label="본문 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="본문 맨 위로" title="본문 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="본문 맨 아래로" title="본문 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<!-- 홈 화면 바로가기 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+/* 신·구약 중간사 — 화면 도구 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* ── 글자 크기 · 밝게/어둡게 ───────────────────────────── */
+  var FS_KEY = 'it_fs', TH_KEY = 'it_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* ── 목차 서랍 ─────────────────────────────────────────── */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* ── 이동 ─────────────────────────────────────────────── */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ── ↑·↓ 캡슐 ─────────────────────────────────────────── */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* ── 상단 UP · ◀ 전 / 후 ▶ ─────────────────────────────── */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* ── 지금 읽는 자리 표시 ───────────────────────────────── */
+  var targets = $$('main section[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 홈 화면 바로가기 안내 ─────────────────────────────── */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc = hpModal.querySelector('.hpguide-scroll');
+    if (sc) sc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+    hpModal.addEventListener('click', function (e) {
+      if (window.innerWidth > 1024) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('button,a,input,select,textarea,label')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+
+/* ── 글 긁어 복사·우클릭 막기 (입력 칸은 그대로) ─────────────── */
+(function () {
+  'use strict';
+  function isField(t) {
+    if (!t || !t.closest) return false;
+    return !!t.closest('input, textarea, select, [contenteditable="true"]');
+  }
+  ['copy', 'cut', 'dragstart'].forEach(function (t) {
+    document.addEventListener(t, function (e) {
+      if (isField(e.target) || isField(document.activeElement)) return;
+      e.preventDefault();
+    }, true);
+  });
+  document.addEventListener('contextmenu', function (e) {
+    if (isField(e.target)) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('selectstart', function (e) {
+    if (isField(e.target)) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    var k = (e.key || '').toLowerCase();
+    if (k !== 'c' && k !== 'x' && k !== 'a') return;
+    if (isField(document.activeElement)) return;
+    e.preventDefault();
+  });
+})();
+</script>
+
+<script src="./js/krv-pop.js?v=20261206f" defer></script>
+<script src="./js/mokhoe-board.js?v=20261206f" defer></script>
+</body>
+</html>
