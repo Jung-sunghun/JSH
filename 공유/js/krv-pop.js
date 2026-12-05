@@ -4497,6 +4497,11 @@
     "행24:5":"우리가 보니 이 사람은 전염병 같은 자라 천하에 흩어진 유대인을 다 소요하게 하는 자요 나사렛 이단의 우두머리라"
   });
 
+  /* ── 15 신·구약 중간사(2026-12-06) ─────────────────────────────── */
+  Object.assign(KRV, {
+    "요11:47":"이에 대제사장들과 바리새인들이 공회를 모으고 이르되 이 사람이 많은 표적을 행하니 우리가 어떻게 하겠느냐"
+  });
+
   window.KRVPop = {
     ready: true, open: open, close: close, linkify: linkify,
     count: function () { return Object.keys(KRV).length; }
