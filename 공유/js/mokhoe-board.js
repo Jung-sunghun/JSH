@@ -97,6 +97,7 @@
     '공유/남유다역사.html': ['south-judah', '구약역사 · 남유다 역사'],
     '공유/북이스라엘역사.html': ['north-israel', '구약역사 · 북이스라엘 역사'],
     '공유/남유다왕조실록.html': ['south-judah-dynasty', '구약역사 · 남유다 왕조실록'],
+    '공유/북이스라엘왕조실록.html': ['north-israel-dynasty', '구약역사 · 북이스라엘 왕조실록'],
     'JAEGUN/index.html': ['jae', '재건총회 자료실'],
     'JAEGUN/재건총회헌법1.html': ['jae-law1', '재건총회 헌법 1 (웨민 제외)'],
     'JAEGUN/재건총회헌법2.html': ['jae-law2', '재건총회 헌법 2 (웨민 포함)']
