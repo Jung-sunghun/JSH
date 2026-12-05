@@ -8654,44 +8654,54 @@ function epubStep(delta){
     }
     /* 그 글자가 실제로 놓인 자리를 짚습니다 — 문단(요소) 앞머리가 아니라
        글자 하나하나의 자리(Range)를 재어, 문단이 앞 쪽에서 시작해 이 쪽으로
-       이어졌을 때도 몇 쪽 앞으로 밀리지 않게 합니다. */
+       이어졌을 때도 몇 쪽 앞으로 밀리지 않게 합니다.
+       PDF에서 뽑은 글은 줄이 바뀌는 자리에 띄어쓰기가 들고나므로,
+       띄어쓰기를 모두 걷어낸 글자열에서 찾습니다 (문단을 넘어 이어진 글도 찾습니다). */
     function findTextRange(root, want){
-      var needle = normText(want);
-      if(!root || !needle) return null;
-      var tries = [needle];
-      if(needle.length > 24) tries.push(needle.slice(0, 24));
-      if(needle.length > 16) tries.push(needle.slice(0, 16));
-      if(needle.length > 10) tries.push(needle.slice(0, 10));
-      var t, s, parts, pat, re, node, walker, raw, m, range, rects;
-      for(t = 0; t < tries.length; t++){
-        s = tries[t];
-        if(s.length < 6) continue;
-        parts = s.split(' ');
-        pat = [];
-        for(var q = 0; q < parts.length; q++){
-          if(!parts[q]) continue;
-          pat.push(parts[q].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      var needle = String(want == null ? '' : want).replace(/[\s\u00a0\u200b]+/g, '');
+      if(!root || needle.length < 4) return null;
+      var spans = [], sq = '', node, walker, raw, t2;
+      try{
+        walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        while((node = walker.nextNode())){
+          raw = String(node.nodeValue || '');
+          t2 = raw.replace(/[\s\u00a0\u200b]+/g, '');
+          if(!t2) continue;
+          spans.push({ node: node, raw: raw, at: sq.length, len: t2.length });
+          sq += t2;
         }
-        if(!pat.length) continue;
-        try{ re = new RegExp(pat.join('[\\s\\u00a0]+')); }catch(e){ continue; }
+      }catch(e){ return null; }
+      if(!sq) return null;
+      var tries = [needle];
+      if(needle.length > 28) tries.push(needle.slice(0, 28));
+      if(needle.length > 18) tries.push(needle.slice(0, 18));
+      if(needle.length > 10) tries.push(needle.slice(0, 10));
+      for(var ti = 0; ti < tries.length; ti++){
+        var s = tries[ti];
+        if(s.length < 4) continue;
+        var at = sq.indexOf(s);
+        if(at < 0) continue;
+        /* 그 자리가 속한 글자 노드와, 그 노드 안에서의 자리로 되돌립니다 */
+        var sp = null, bi = 0;
+        for(var k2 = 0; k2 < spans.length; k2++){
+          if(at >= spans[k2].at && at < spans[k2].at + spans[k2].len){ sp = spans[k2]; break; }
+        }
+        if(!sp) continue;
+        var need = at - sp.at, off = 0, seen = 0;
+        while(off < sp.raw.length && seen < need){
+          if(!/[\s\u00a0\u200b]/.test(sp.raw.charAt(off))) seen++;
+          off++;
+        }
+        var range = null, rects = null;
         try{
-          walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-          while((node = walker.nextNode())){
-            raw = String(node.nodeValue || '');
-            if(raw.length < s.length) continue;
-            m = re.exec(raw);
-            if(!m) continue;
-            try{
-              range = doc.createRange();
-              range.setStart(node, m.index);
-              range.setEnd(node, m.index + m[0].length);
-            }catch(e){ continue; }
-            try{ rects = range.getClientRects(); }catch(e){ rects = null; }
-            if(!rects || !rects.length) continue;
-            if(!(rects[0].width > 0 || rects[0].height > 0)) continue;
-            return { range: range, rect: rects[0], text: m[0] };
-          }
-        }catch(e){}
+          range = doc.createRange();
+          range.setStart(sp.node, off);
+          range.setEnd(sp.node, Math.min(sp.raw.length, off + Math.max(1, s.length)));
+        }catch(e){ range = null; }
+        if(!range) continue;
+        try{ rects = range.getClientRects(); }catch(e){ rects = null; }
+        if(!rects || !rects.length || !(rects[0].width > 0 || rects[0].height > 0)) continue;
+        return { range: range, rect: rects[0], text: s };
       }
       return null;
     }
@@ -9110,14 +9120,16 @@ function epubStep(delta){
           return pg.getTextContent().then(function(tc){
             var items = (tc && tc.items) || [];
             var s = '';
-            for(var i = 0; i < items.length && s.length < 34; i++){
+            /* 쪽 첫머리에서 넉넉히(두어 줄) 뽑습니다 — 차례에도 같은 말이 있으니
+               짧은 글만으로 찾으면 차례 쪽으로 잘못 설 수 있습니다 */
+            for(var i = 0; i < items.length && s.length < 52; i++){
               var t = String(items[i].str || '').replace(/\s+/g, ' ').trim();
               if(!t) continue;
               if(t.replace(/[\s·•\-–—0-9ivxlcdmIVXLCDM]/g, '').length < 2) continue;  /* 쪽 번호·꼬리표 */
               s = s ? (s + ' ' + t) : t;
             }
             s = s.replace(/\s+/g, ' ').trim();
-            if(s.length >= 8) placeAtText(s.slice(0, 26));
+            if(s.length >= 8) placeAtText(s.slice(0, 44));
           }).catch(function(){});
         }).catch(function(){});
       }catch(e){}
