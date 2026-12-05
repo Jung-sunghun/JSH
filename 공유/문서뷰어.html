@@ -8312,6 +8312,11 @@ function epubStep(delta){
           if(st.outline[i].anchor === p.startAnchor){ startEl = anchorOf(i); break; }
         }
       }
+      if(!startEl && p.startLabel){
+        for(var k2 = 0; k2 < st.outline.length; k2++){
+          if(st.outline[k2].label === p.startLabel){ startEl = anchorOf(k2); break; }
+        }
+      }
       var settle = function(){
         if(!st.pager) return;
         st.pager.measure(st.pager.page);
@@ -8776,6 +8781,7 @@ function epubStep(delta){
     }
     base.mode = 'pages';
     base.html = holder.innerHTML;
+    if(outlineLast >= 0 && outlineItems[outlineLast]) base.startLabel = outlineItems[outlineLast].label;
     return base;
   }
 
