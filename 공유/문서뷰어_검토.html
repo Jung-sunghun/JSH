@@ -9003,7 +9003,7 @@ function epubStep(delta){
 
     /* ---------- 한 쪽씩 나누는 장치 (본 창의 다단 컬럼 방식 그대로) ---------- */
     function makePager(vp, flow, wrap){
-      var pg = { page: 0, pages: 1, W: 0, H: 0, dead: false };
+      var pg = { page: 0, pages: 1, W: 0, H: 0, stride: 0, dead: false, busy: false };
       var sentinel = doc.createElement('span');
       sentinel.className = 'pg-sentinel';
       sentinel.setAttribute('aria-hidden', 'true');
@@ -9015,12 +9015,51 @@ function epubStep(delta){
         catch(e){ try{ node.style[prop] = val; }catch(e2){} }
       }
 
+      /* 칸(컬럼)과 칸 사이의 실제 간격 — 첫 칸과 둘째 칸의 왼쪽 자리 차이로 잽니다.
+         브라우저가 칸 폭을 1px도 다르게 잡으면 쪽을 넘길수록 어긋나므로,
+         짐작한 폭(W)이 아니라 지금 배치에서 잰 이 값을 자리 잡기에 씁니다. */
+      function pitchOf(){
+        var a = null, b = null, pitch = 0;
+        try{
+          var first = flow.firstChild;
+          a = doc.createElement('span');
+          a.setAttribute('aria-hidden', 'true');
+          a.style.cssText = 'display:block;width:0;height:0;margin:0;padding:0;border:0;overflow:hidden';
+          b = doc.createElement('span');
+          b.setAttribute('aria-hidden', 'true');
+          b.style.cssText = 'display:block;width:0;height:0;margin:0;padding:0;border:0;overflow:hidden;' +
+            'break-before:column;column-break-before:always;-webkit-column-break-before:always';
+          flow.insertBefore(b, first);
+          flow.insertBefore(a, b);
+          pitch = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+        }catch(e){ pitch = 0; }
+        try{ if(a && a.parentNode) a.parentNode.removeChild(a); }catch(e){}
+        try{ if(b && b.parentNode) b.parentNode.removeChild(b); }catch(e){}
+        /* 화면 배율(브라우저 확대 등)이 걸려 있으면 잰 값이 그만큼 커지므로 되돌립니다 */
+        var k = scaleOf();
+        if(k !== 1) pitch = pitch / k;
+        return (pitch > 40 && pitch < 20000) ? Math.round(pitch * 100) / 100 : 0;
+      }
+
+      /* 정해 둔 흐름 폭(style)과 실제로 그려진 폭(rect)의 비 — 보통 1, 확대 중이면 1이 아님 */
+      function scaleOf(){
+        try{
+          var cssW = parseFloat(flow.style.width) || 0;
+          var rw = flow.getBoundingClientRect().width || 0;
+          var k = (cssW > 20 && rw > 20) ? rw / cssW : 1;
+          return (k > 0.2 && k < 6) ? k : 1;
+        }catch(e){ return 1; }
+      }
+
       pg.measure = function(keep){
-        if(pg.dead) return;
+        if(pg.dead || pg.busy) return;
+        var W0 = Math.max(160, Math.floor(vp.clientWidth || 0));
+        var H0 = Math.max(120, Math.floor(vp.clientHeight || 0));
+        if(W0 < 80 || H0 < 80) return;
+        pg.busy = true;
+        try{
         anchorCache = null;
-        var W = Math.max(160, Math.floor(vp.clientWidth || 0));
-        var H = Math.max(120, Math.floor(vp.clientHeight || 0));
-        if(W < 80 || H < 80) return;
+        var W = W0, H = H0;
         pg.W = W; pg.H = H;
         var padX = W < 460 ? 18 : (W < 760 ? 28 : 44);
         if(wrap){
@@ -9043,21 +9082,40 @@ function epubStep(delta){
         for(var i = 0; i < 26; i++){
           setPx(flow, 'width', (n * W) + 'px');
           var fr = flow.getBoundingClientRect(), sr = sentinel.getBoundingClientRect();
-          col = Math.round((sr.left - fr.left) / W);
+          col = Math.round((sr.left - fr.left) / (W * scaleOf()));
           off = sr.top - fr.top;
           if(col >= n){ n = col + 1; continue; }
           if(off > H + 1){ n += Math.max(1, Math.ceil((off - H) / H)); continue; }
           break;
         }
+        pg.stride = pitchOf() || W;
         var pages = Math.max(1, Math.min(n, col + (off > 2 ? 1 : (col === 0 ? 1 : 0))));
         pg.pages = pages;
         pg.page = clamp(keep == null ? pg.page : keep, 0, pages - 1);
         pg.place();
         pg.report();
+        } finally { pg.busy = false; }
       };
-      pg.place = function(){ try{ flow.style.transform = 'translateX(' + (-pg.page * pg.W) + 'px)'; }catch(e){} };
+      /* 한 쪽 = 꼭 한 칸 — 칸 간격(실제로 잰 값)만큼만 옆으로 밀고,
+         본문 창이 옆으로 밀려 있지 않게 늘 제자리로 돌려 놓습니다 */
+      pg.place = function(){
+        var step2 = pg.stride || pg.W || 1;
+        try{ flow.style.transform = 'translateX(' + (0 - pg.page * step2) + 'px)'; }catch(e){}
+        try{ if(host.scrollLeft) host.scrollLeft = 0; }catch(e){}
+        try{ if(host.scrollTop) host.scrollTop = 0; }catch(e){}
+      };
       pg.report = function(){ onPage(pg.page + 1, pg.pages); };
+      /* 창 크기가 바뀐 뒤 다시 재지 못한 채 남아 있으면(늦게 커진 창·숨은 탭) 바로잡습니다 */
+      pg.resync = function(){
+        if(pg.dead || pg.busy) return false;
+        var w = Math.max(160, Math.floor(vp.clientWidth || 0));
+        var h = Math.max(120, Math.floor(vp.clientHeight || 0));
+        if(!w || !h) return false;
+        if(Math.abs(w - pg.W) > 0.5 || Math.abs(h - pg.H) > 0.5){ pg.measure(pg.page); return true; }
+        return false;
+      };
       pg.goTo = function(p, silent){
+        if(!pg.busy) pg.resync();
         var n2 = clamp(p, 0, pg.pages - 1);
         var moved = n2 !== pg.page;
         pg.page = n2;
@@ -9067,13 +9125,15 @@ function epubStep(delta){
         return moved;
       };
       pg.step = function(d){
+        if(!pg.busy) pg.resync();
         if(pg.page + d < 0 || pg.page + d > pg.pages - 1) return false;
         return pg.goTo(pg.page + d);
       };
       pg.pageOf = function(node){
-        if(!node || !pg.W) return 0;
+        var step2 = (pg.stride || pg.W) * scaleOf();
+        if(!node || !step2) return 0;
         var fr = flow.getBoundingClientRect(), r = node.getBoundingClientRect();
-        return clamp(Math.round((r.left - fr.left) / pg.W), 0, pg.pages - 1);
+        return clamp(Math.round((r.left - fr.left) / step2), 0, pg.pages - 1);
       };
       return pg;
     }
@@ -9088,6 +9148,17 @@ function epubStep(delta){
     function watchResize(el){
       try{ if(st.ro) st.ro.disconnect(); }catch(e){}
       st.ro = null;
+      /* 창 크기·탭이 보이게 된 순간 — 다시 재어 한 칸 폭을 창에 꼭 맞춥니다 */
+      if(st.onWinResize){ try{ window.removeEventListener('resize', st.onWinResize); }catch(e){} }
+      if(st.onVis){ try{ doc.removeEventListener('visibilitychange', st.onVis); }catch(e){} }
+      st.onWinResize = function(){
+        if(st.mode === 'pages' && st.pager) st.pager.measure(st.pager.page);
+        else if(st.mode === 'pdf' && st.pdf) pdfShow(st.page, true);
+        else if(st.mode === 'slides' && st.slides.length) slideShow(st.page, true);
+      };
+      st.onVis = function(){ if(!doc.hidden) st.onWinResize(); };
+      try{ window.addEventListener('resize', st.onWinResize); }catch(e){}
+      try{ doc.addEventListener('visibilitychange', st.onVis); }catch(e){}
       if(!window.ResizeObserver) return;
       var busy = 0;
       st.ro = new ResizeObserver(function(){
@@ -9200,39 +9271,19 @@ function epubStep(delta){
         if(!startEl && p.startPage && p.startPage > 1) st.pager.goTo(clamp(p.startPage - 1, 0, st.pager.pages - 1), true);
       }
       var placeEl = hintEl || startEl;
-      var aligned = false;
-      /* 찾은 문단이 쪽 가운데서 시작하면, 그 문단이 쪽 머리에 오도록 칸을 한 번 끊어 줍니다.
-         (칸 넓이가 본 창과 달라 같은 글이 새 쪽 첫 줄에서 열리게) */
-      function alignHintToTop(){
-        if(aligned) return;
-        aligned = true;
-        if(!placeEl) return;
-        try{
-          var blk = placeEl;
-          while(blk && blk !== inner && blk.parentElement && blk.parentElement !== inner &&
-                !/^(P|H1|H2|H3|H4|H5|H6|LI|BLOCKQUOTE|PRE|TD|TH|DD|DT|DIV|SECTION|FIGCAPTION|ARTICLE)$/.test(blk.tagName)){
-            blk = blk.parentElement;
-          }
-          var fr0 = flow.getBoundingClientRect();
-          var r0 = blk.getBoundingClientRect();
-          var top0 = r0.top - fr0.top;
-          if(!(r0.height > 0) || top0 <= 12) return;
-          if(!/^(P|H1|H2|H3|H4|H5|H6|LI|BLOCKQUOTE|PRE|TD|TH|DD|DT|DIV|SECTION|FIGCAPTION|ARTICLE)$/.test(blk.tagName)) return;
-          blk.style.setProperty('break-before', 'column', 'important');
-          st.pager.measure(0);
-        }catch(e){}
-      }
+      /* 본 창에서 보던 그 문단이 든 칸으로 곧장 갑니다.
+         (칸을 break-before:column 으로 억지로 끊으면 칸 폭과 쪽 번호가 어긋나므로 쓰지 않습니다) */
       function jumpToPlace(){
-        if(!st.pager || !placeEl || !st.holdHint) return;
-        alignHintToTop();
+        if(!st.pager || !placeEl || !canLand()) return;
         var pg2 = clamp(st.pager.pageOf(placeEl), 0, st.pager.pages - 1);
         if(pg2 !== st.pager.page) st.pager.goTo(pg2, true);
         st.page = st.pager.page + 1; st.pages = st.pager.pages;
         setCounter();
         syncActive();
       }
-      /* 다시 나뉘면서 쪽 수가 달라져도 처음 1.5초 동안은 같은 글자 자리를 다시 잡습니다 */
-      var holdTimer = setTimeout(function(){ st.holdHint = false; }, 1500);
+      /* 처음 몇 초는 창 크기가 늦게 잡히는 일을 살펴 다시 재고, 그 문단 자리를 다시 잡습니다 */
+      var landUntil = Date.now() + 6000;
+      function canLand(){ return !!st.holdHint && Date.now() < landUntil; }
       function settle(){
         if(!st.pager) return;
         st.pager.measure(st.pager.page);
@@ -9241,11 +9292,20 @@ function epubStep(delta){
         syncActive();
         jumpToPlace();
       }
+      var tries = 0;
+      (function tick(){
+        tries++;
+        if(!st.pager) return;
+        var redone = false;
+        try{ redone = st.pager.resync(); }catch(e){}
+        if(redone && canLand()) jumpToPlace();
+        if(tries < 34) setTimeout(tick, 80);
+      })();
       if(placeEl) setTimeout(jumpToPlace, 40);
       setTimeout(settle, 120);
       setTimeout(settle, 420);
       if(placeEl) setTimeout(jumpToPlace, 900);
-      setTimeout(function(){ clearTimeout(holdTimer); st.holdHint = false; }, 1600);
+      setTimeout(function(){ if(Date.now() > landUntil) st.holdHint = false; }, 6200);
       watchResize(vp);
       watchImages(flow, function(){ setTimeout(settle, 60); });
     }
@@ -9801,11 +9861,14 @@ function epubStep(delta){
     };
     const hint = base.startHint;
     if(entry.kind === 'pdf'){
+      /* 본 창이 PDF 쪽 그림(원본 쪽)을 보여 주고 있으면 — 한 쪽씩이든 이어 보기든 —
+         새 창도 그 원본 쪽을 같은 쪽 번호로 엽니다. (글자로 보기였을 때만 글자 흐름으로) */
+      const livePdf = (activePdf && !activePdf.dead && activePdf.current && activePdf.entry === entry) ? activePdf : null;
       let built = null;
-      try{ built = await pdfMakeReflow(entry); }catch(e){ built = null; }
-      /* 본 창이 「원본 쪽」으로 보고 있으면 새 창도 같은 원본 쪽으로 — 그 쪽 번호가 확실합니다 */
-      const origView = !!(activePdf && activePdf.mode === 'page' && hint.pdfPage);
-      if(built && built.enough && !origView){
+      if(!livePdf){
+        try{ built = await pdfMakeReflow(entry); }catch(e){ built = null; }
+      }
+      if(built && built.enough){
         base.mode = 'pages';
         base.html = '<div class="pdfref">' + built.html + '</div>';
         base.outline = (built.outline || []).map(function(it){
@@ -9820,7 +9883,7 @@ function epubStep(delta){
       const wkEl = document.getElementById('pdfjsWorkerSource');
       base.pdfjsSource = libEl ? libEl.textContent : '';
       base.workerSrc = wkEl ? wkEl.textContent : '';
-      base.startPage = hint.pdfPage || (activePdf && activePdf.current) || 1;
+      base.startPage = (livePdf && livePdf.current) || hint.pdfPage || 1;
       return base;
     }
     if(entry.kind === 'epub') return await wideEpubPayload(entry, base);
