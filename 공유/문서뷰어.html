@@ -3972,6 +3972,7 @@ const PaperSound = (function(){
     state.readMode[slot] = next;
     store.set('jsh_dv_readmode', state.readMode);
     updateModeBtn();
+    if(entry.kind === 'pdf' && next === 'page') entry.pdfOrig = false;
     if(entry.kind === 'pdf' && activePdf && next !== 'page'){
       /* PDF를 원본 그대로 이어 볼 때는 다시 열지 않고 그 자리에서 바꿉니다 */
       setPdfMode(activePdf, 'scroll');
@@ -4945,8 +4946,7 @@ const PaperSound = (function(){
     if(zout) zout.addEventListener('click', function(){ zoomCurrent(-1); update(); });
     const orig = document.querySelector('#docFoot [data-pdf="orig"]');
     if(orig) orig.addEventListener('click', function(){
-      state.readMode.pdf = 'orig';
-      store.set('jsh_dv_readmode', state.readMode);
+      entry.pdfOrig = true;
       updateModeBtn();
       selectFile(entry, true);
       toast('원본 PDF 쪽 그대로 보여 드립니다. 「📖 한 쪽씩」을 누르면 글자로 다시 흘려 봅니다.', 3400);
@@ -4991,7 +4991,8 @@ const PaperSound = (function(){
     const blob = (file.type === 'application/pdf') ? file : new Blob([file], { type: 'application/pdf' });
     const url = URL.createObjectURL(blob);
     state.blobUrls.push(url);
-    const want = (state.readMode.pdf === 'scroll') ? 'scroll' : (state.readMode.pdf === 'orig' ? 'orig' : 'page');
+    if(state.readMode.pdf === 'orig') state.readMode.pdf = 'page';   /* 예전 설정은 글자 보기로 되돌립니다 */
+    const want = (state.readMode.pdf === 'scroll') ? 'scroll' : (entry.pdfOrig ? 'orig' : 'page');
     if(want === 'page'){
       let built = null;
       try{
@@ -5015,8 +5016,7 @@ const PaperSound = (function(){
         };
       }
       if(built && !built.enough){
-        state.readMode.pdf = 'orig';
-        store.set('jsh_dv_readmode', state.readMode);
+        entry.pdfOrig = true;          /* 이 문서만 원본 그림으로 (다른 PDF 기본값은 글자 보기 그대로) */
         toast('이 PDF는 글자가 거의 없는 그림 문서라, 원본 쪽 그대로 보여 드립니다.', 4600);
       }
     }
@@ -5054,7 +5054,7 @@ const PaperSound = (function(){
     };
     activePdf = v;
     const rmPdf = state.readMode.pdf;
-    v.mode = (rmPdf === 'scroll') ? 'scroll' : 'page';
+    v.mode = (rmPdf === 'scroll') ? 'scroll' : 'page';   /* scroll=위아래, page=이 문서는 원본 쪽 */
     v.fitH = v.mode === 'page';
     try{ v.stage.classList.toggle('pdf-paged', v.fitH); }catch(e){}
     if(v.pagesEl) v.pagesEl.classList.add('one');
@@ -5070,6 +5070,7 @@ const PaperSound = (function(){
     if(bFitH) bFitH.addEventListener('click', () => setPdfMode(v, v.fitH ? 'scroll' : 'page'));
     const bReflow = pdfCtl('reflow');
     if(bReflow) bReflow.addEventListener('click', () => {
+      entry.pdfOrig = false;
       state.readMode.pdf = 'page';
       store.set('jsh_dv_readmode', state.readMode);
       updateModeBtn();
@@ -5199,7 +5200,8 @@ const PaperSound = (function(){
     if(!v || v.dead) return;
     v.mode = (mode === 'page') ? 'page' : 'scroll';
     v.fitH = v.mode === 'page';
-    state.readMode.pdf = v.fitH ? 'orig' : 'scroll';
+    if(v.entry){ v.entry.pdfOrig = v.fitH; }
+    state.readMode.pdf = v.fitH ? 'page' : 'scroll';
     store.set('jsh_dv_readmode', state.readMode);
     try{ v.stage.classList.toggle('pdf-paged', v.fitH); }catch(e){}
     if(v.pagesEl) v.pagesEl.classList.toggle('one', v.fitH);
