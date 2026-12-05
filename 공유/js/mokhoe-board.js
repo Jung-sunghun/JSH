@@ -94,6 +94,7 @@
     '공유/사사행전.html': ['judges', '구약역사 · 사사 행전'],
     '공유/족장언약실록.html': ['patriarchs', '구약역사 · 족장 언약실록'],
     '공유/통일왕국실록.html': ['united-kingdom', '구약역사 · 통일왕국 실록'],
+    '공유/남유다역사.html': ['south-judah', '구약역사 · 남유다 역사'],
     'JAEGUN/index.html': ['jae', '재건총회 자료실'],
     'JAEGUN/재건총회헌법1.html': ['jae-law1', '재건총회 헌법 1 (웨민 제외)'],
     'JAEGUN/재건총회헌법2.html': ['jae-law2', '재건총회 헌법 2 (웨민 포함)']

@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>남유다 역사(南猶大 歷史) · The Southern Kingdom</title>
+<meta name="description" content="르호보암의 분열에서 시드기야의 바벨론 멸망까지 — 꺼지지 않는 다윗의 등불과 무너진 성전, 앗수르와 애굽과 바벨론 사이에서 흔들린 남유다 삼백사십여 년의 영적 흐름을 개역개정 본문과 도표로 풀어낸 서고. 정성헌 목사, 대구선교교회.">
+<style>
+:root{
+  --fs:17px;
+  --bg:#FBF6EA; --bg2:#F1E7D3; --card:#FFFDF8; --ink:#14202F; --muted:#5A6478;
+  --line:#E0D3B9; --line2:#EFE5D2;
+  /* 주색 딥 네이비 · 보조 로열 사파이어 · 강조 앤틱 브라스 · 바탕 크림 아이보리 */
+  --olive:#152B4E; --olive-d:#0A1830; --olive-l:#E7ECF5; --olive-2:#2A5A86;
+  --crimson:#1C4A87; --crimson-d:#12325C; --crimson-l:#E2EAF6;
+  --gold:#A9853C; --gold-d:#7A5C20; --gold-l:#F8EFD9;
+  --stone:#5A6478; --stone-l:#EFE8D8;
+  --brick:#8A3324; --brick-d:#6A2418; --brick-l:#F7E4DD;
+  --shadow:0 8px 24px rgba(38,50,66,.10);
+  --shadow-big:0 18px 44px rgba(24,36,54,.22);
+}
+html[data-theme="dark"]{
+  --bg:#101720; --bg2:#18212C; --card:#1A2430; --ink:#EDF1F7; --muted:#AFBBCB;
+  --line:#2C3948; --line2:#243040;
+  --olive:#9FBDE4; --olive-d:#C9DCF4; --olive-l:#182A40; --olive-2:#8FB4E0;
+  --crimson:#88B4E8; --crimson-d:#B3D0F2; --crimson-l:#16263A;
+  --gold:#E0BE7C; --gold-d:#F0D8A6; --gold-l:#2A2113;
+  --stone:#C2CBD8; --stone-l:#212B38;
+  --brick:#E39A88; --brick-d:#F0B7A8; --brick-l:#2E1B17;
+  --shadow:0 8px 24px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.58);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--olive-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.ic{font-style:normal}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--olive-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 286px;width:286px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 190px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#0A1830 0%,#152B4E 55%,#26497A 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.68em;letter-spacing:.1em;color:#E7C98B;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#D6E0EE}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--olive);color:var(--olive)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--crimson-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--olive-l);color:var(--olive-d)}
+.tocgroup a.on{background:var(--olive-l);color:var(--olive-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.6em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--olive-d)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 136px 8px 12px;background:rgba(250,246,234,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(15,22,31,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--olive);color:var(--olive)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--olive-l);color:var(--olive-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#2A1E05!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#FFF9EC!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:44px 0 38px;
+  background:radial-gradient(125% 145% at 8% 0%,#2A5488 0%,#16335A 46%,#081426 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(190,157,92,.30),rgba(190,157,92,0) 68%)}
+.hero::before{content:"";position:absolute;left:-40px;bottom:-120px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(46,100,172,.26),rgba(46,100,172,0) 70%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .crumb{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-size:.78em;font-weight:800;
+  color:#E7C98B;background:rgba(255,255,255,.1);border:1px solid rgba(231,201,139,.45);border-radius:999px;padding:3px 12px}
+.hero .crumb:hover{background:rgba(255,255,255,.2);color:#FFF6E6}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.2em;font-weight:800;color:#E7C98B}
+.hero h1{margin-top:10px;font-size:2.12em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.58em;font-weight:700;letter-spacing:0;color:#EFDFBE;margin-left:4px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#E6E2CF}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#F4F0E2}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.18em;line-height:1.2;font-weight:800;color:#F0D9A4;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#E4E9F1;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--olive)}
+.axis:nth-child(2){border-top-color:var(--crimson)}
+.axis:nth-child(3){border-top-color:var(--gold)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--crimson-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--olive);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--crimson-d);background:var(--crimson-l);
+  border:1px solid #C7D6EC;border-radius:999px;padding:3px 11px}
+html[data-theme="dark"] .sechead .tag{border-color:#2A3E58}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel p+p{margin-top:10px}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+
+/* ── 여는 관문 ──────────────────────────────────────────── */
+.lampbox{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#F6F2E6;background:linear-gradient(152deg,#07101F 0%,#12294A 46%,#29507F 100%);
+  border:1px solid #B08C42;box-shadow:var(--shadow-big)}
+.lampbox::before{content:"";position:absolute;right:-80px;top:-90px;width:270px;height:270px;border-radius:50%;
+  background:radial-gradient(circle,rgba(190,157,92,.34),rgba(190,157,92,0) 68%)}
+.lampbox::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#A9853C,#F0DCA8,#A9853C)}
+.lampbox>*{position:relative;z-index:2}
+.lampbox .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F0D9A4;
+  border:1px solid rgba(232,205,150,.5);border-radius:999px;padding:2px 12px}
+.lampbox h2{margin-top:12px;font-size:1.4em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF8EA}
+.lampbox p{margin-top:11px;font-size:.92em;line-height:1.92;color:#EDEBE0}
+.lampbox p b{color:#FFE9C0}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(232,205,150,.26);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(232,205,150,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#FFE9C0}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#E7E5D9}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(6,14,26,.38);border:1px solid rgba(232,205,150,.22);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#FFFCF4}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F0D9A4}
+.lampbox .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(232,205,150,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#FFE9C0}
+.lampbox .krv-l{color:#F0D9A4;border-bottom-color:rgba(240,217,164,.55);white-space:nowrap}
+.lampbox .krv-l:hover{color:#FFF3D2;background:rgba(232,205,150,.16)}
+
+/* 등불의 사슬 */
+.lampchain{margin-top:18px;padding:18px 16px 16px;border:1px solid rgba(232,205,150,.26);border-radius:16px;
+  background:rgba(8,18,32,.34)}
+.lampgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:10px}
+.lpnode{position:relative;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(232,205,150,.18)}
+.lpnode .cy{display:inline-block;font-size:.68em;font-weight:800;letter-spacing:.03em;color:#241708;
+  background:linear-gradient(160deg,#F2D79A,#DDB268);border-radius:999px;padding:1px 8px}
+.lpnode .ct{margin-top:6px;font-size:.84em;font-weight:800;color:#FFF3D6;line-height:1.45}
+.lpnode .cd{margin-top:4px;font-size:.74em;line-height:1.6;color:#DDE3EA}
+.lpnode:last-child{background:rgba(74,158,151,.16);border-color:rgba(150,220,212,.42)}
+.lpnode:last-child .cy{background:linear-gradient(160deg,#A8DED8,#4E9E97);color:#08201E}
+
+/* ── 사건 카드 ───────────────────────────────────────────── */
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.evcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#1C4A87);
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px}
+.evhead{display:flex;align-items:flex-start;gap:9px}
+.evno{flex:none;font-size:.72em;font-weight:900;letter-spacing:.03em;color:#fff;background:var(--c,#1C4A87);
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.evhead h3{font-size:1.02em;font-weight:800;letter-spacing:-.02em;color:var(--c,#1C4A87);line-height:1.4}
+.evhead .refs{margin-left:auto;flex:none;font-size:.74em;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.evbody{margin-top:9px;font-size:.88em;line-height:1.8}
+.evbody p+p{margin-top:8px}
+.evrow{display:grid;grid-template-columns:5.2em 1fr;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.evrow dt{font-size:.78em;font-weight:800;color:var(--c,#1C4A87);letter-spacing:.02em;padding-top:.18em}
+.evrow dd{font-size:.86em;line-height:1.78}
+.qbox{margin-top:9px;padding:10px 13px;border-left:3px solid var(--c,#1C4A87);
+  background:var(--bg);border-radius:0 9px 9px 0;font-size:.85em;line-height:1.82}
+.panel>.qbox,.evbody>.qbox{margin-top:11px}
+.qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--c,#1C4A87)}
+.qbox .qb-k{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--c,#1C4A87);margin-bottom:5px}
+.kindbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.kindbar span{font-size:.79em;font-weight:800;border-radius:999px;padding:4px 12px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted)}
+.kindbar span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+/* ── 도표 ───────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;
+  background:var(--card);margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:640px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  position:sticky;top:0;z-index:1}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--c,#1C4A87);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--olive)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td.zone{white-space:nowrap;font-size:.9em;font-weight:800}
+table.gt td.good{color:var(--olive-2);font-weight:800}
+table.gt td.bad{color:var(--brick);font-weight:800}
+.stage-sep td{background:var(--bg2)!important;font-weight:800;font-size:.92em;color:var(--ink)}
+.dark-table{min-width:760px}
+
+/* 흐름 */
+.flow{position:relative;margin-top:10px;padding-left:22px}
+.flow::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.flow .step{position:relative;padding:0 0 18px}
+.flow .step::before{content:"";position:absolute;left:-21px;top:7px;width:13px;height:13px;border-radius:50%;
+  background:var(--card);border:3px solid var(--gold)}
+.flow .step.good::before{border-color:var(--olive-2)}
+.flow .step.bad::before{border-color:var(--brick)}
+.flow .step h4{font-size:.95em;font-weight:800;color:var(--olive-d);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.flow .step .when{font-size:.76em;font-weight:800;color:var(--crimson-d);background:var(--crimson-l);
+  border-radius:6px;padding:1px 7px}
+.flow .step p{margin-top:4px;font-size:.87em;line-height:1.78}
+.flow .step .refs{margin-top:3px;font-size:.79em;color:var(--muted)}
+
+/* 구속사 카드 */
+.rdgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.rd{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+  border-top:4px solid var(--c,#A9853C)}
+.rd h4{font-size:.94em;font-weight:800;color:var(--c,#A9853C);display:flex;gap:7px;align-items:center}
+.rd .pair{display:flex;gap:8px;align-items:center;margin-top:7px;font-size:.8em;font-weight:800;color:var(--muted);flex-wrap:wrap}
+.rd .pair span{background:var(--bg);border:1px solid var(--line2);border-radius:7px;padding:2px 8px}
+.rd .pair span.old{background:var(--brick-l);border-color:#E6C8BE}
+.rd .pair span.new{background:var(--olive-l);border-color:#C4D2E6}
+.rd .pair i{font-style:normal;color:var(--gold-d);font-weight:900}
+.rd p{margin-top:7px;font-size:.85em;line-height:1.78}
+
+/* 개혁 물결 카드 */
+.cov4{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:16px}
+.cvcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--olive));
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px}
+.cvcard .ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cvcard .cn{font-size:.72em;font-weight:900;color:#fff;background:var(--c,var(--olive));border-radius:7px;padding:2px 8px}
+.cvcard h3{font-size:1.02em;font-weight:800;color:var(--c,var(--olive));letter-spacing:-.02em}
+.cvcard .cr{margin-left:auto;font-size:.76em;font-weight:800;color:var(--muted)}
+.cvcard p{margin-top:8px;font-size:.87em;line-height:1.8}
+.cvcard .sign{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:.8em;line-height:1.7;color:var(--muted)}
+.cvcard .sign b{color:var(--c,var(--olive))}
+
+/* 숫자 띠 */
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.numcell{border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--bg)}
+.numcell b{display:block;font-size:1.16em;font-weight:900;color:var(--crimson-d);letter-spacing:-.02em;line-height:1.25}
+.numcell span{display:block;margin-top:3px;font-size:.76em;font-weight:700;color:var(--muted);line-height:1.55}
+
+/* 곡선 */
+.curvewrap{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 12px 6px;overflow-x:auto}
+.curvewrap svg{display:block;width:100%;height:auto;min-width:660px}
+.curvesvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.curvesvg .grid{stroke:var(--line);stroke-width:1}
+.curvesvg .ax{stroke:var(--stone);stroke-width:1.2}
+.curvesvg .yt{font-size:11px;fill:var(--muted);font-weight:700}
+.curvesvg .xt{font-size:11px;fill:var(--muted);font-weight:700}
+.curvesvg .band{fill:var(--gold-l);opacity:.55}
+.curvesvg .pline{fill:none;stroke:var(--crimson);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.curvesvg .mk{stroke:var(--card);stroke-width:2}
+.curvesvg .mk.good{fill:var(--gold)}
+.curvesvg .mk.bad{fill:var(--brick)}
+.curvesvg .mk.mid{fill:var(--slate)}
+.curvesvg .kn{font-size:12px;font-weight:800;fill:var(--ink)}
+.curvesvg .kn.good{fill:var(--gold-d)}
+.curvesvg .kn.bad{fill:var(--brick)}
+.curvesvg .evt{font-size:10.5px;font-weight:800;fill:var(--crimson-d)}
+.curvesvg .evline{stroke:var(--crimson-d);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+.curvesvg .lg{font-size:11px;font-weight:800}
+
+/* 원어 카드 */
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:16px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px;box-shadow:var(--shadow)}
+.wcard .wh{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.wcard .heb{font-size:1.55em;font-weight:700;color:var(--crimson-d);line-height:1.3;direction:rtl;unicode-bidi:embed}
+.wcard .tr{font-size:.84em;font-weight:800;color:var(--olive)}
+.wcard .mean{font-size:.8em;font-weight:800;color:var(--muted)}
+.wcard p{margin-top:8px;font-size:.86em;line-height:1.8}
+.wcard .wref{margin-top:8px;font-size:.78em;font-weight:800;color:var(--crimson-d)}
+.wcard .cav{display:inline-block;margin-top:7px;font-size:.72em;font-weight:800;color:var(--gold-d);
+  background:var(--gold-l);border:1px solid #E3CF9E;border-radius:999px;padding:1px 8px}
+
+/* 두 갈래 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.duo .dc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.duo .dc h4{font-size:.86em;font-weight:800;color:var(--crimson-d)}
+.duo .dc p{margin-top:5px;font-size:.84em;line-height:1.78}
+
+/* 성취의 사슬 */
+.chain5{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:0;align-items:stretch;margin-top:12px}
+.chain5 .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chain5 .box h4{font-size:.82em;font-weight:800;color:var(--crimson-d);margin-bottom:4px}
+.chain5 .box p{font-size:.82em;line-height:1.72}
+.chain5 .ar{display:flex;align-items:center;justify-content:center;color:var(--gold-d);font-weight:900}
+
+/* 만든 이야기 · 사용안내 */
+.storyhead{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.storyhead>div:first-child{flex:1 1 320px;min-width:0}
+.storyhead .k{font-size:.72em;letter-spacing:.14em;font-weight:800;color:var(--crimson-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:250px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:3em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);background:var(--gold-l);
+  border-radius:0 10px 10px 0;font-size:.92em;line-height:1.82}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #E3CF9E;border-radius:14px;padding:16px 18px}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.8}
+.guide h3{font-size:1em;font-weight:800;margin-top:20px;color:var(--olive-d)}
+.guide h3:first-of-type{margin-top:4px}
+.guide p,.guide li{font-size:.9em;line-height:1.82}
+.guide ul{margin-top:6px}
+.guide li{position:relative;padding-left:15px;margin-top:4px}
+.guide li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* 꼬리 */
+.jh-foot{margin-top:48px;background:#0A1830;color:#E9E4D6;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#070D16}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.7em;letter-spacing:.1em;color:#E7C98B;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#C9D2DE}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#AEB9C6;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #DFC894;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(124,97,39,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #DFC894}
+.gopair .gobtn:hover{background:#F1E3C2}
+html[data-theme="dark"] .gopair{background:#231B0E;border-color:#4A3F22}
+html[data-theme="dark"] .gopair .gobtn{color:#F2D79A}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(8,14,24,.62)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--olive);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--crimson-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--olive-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--olive);background:var(--olive);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:120px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(8,14,24,.28);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(8,14,24,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .evgrid,.rdgrid,.cov4,.wgrid,.duo{grid-template-columns:1fr}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+  .chain5{grid-template-columns:1fr;gap:8px}
+  .chain5 .ar{transform:rotate(90deg)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hero{padding:32px 0 28px}
+  .hero h1{font-size:1.6em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:7px}
+  .stat b{font-size:1.05em}
+  .panel{padding:16px 14px}
+  .evcard{padding:14px 14px 15px}
+  .evhead{flex-wrap:wrap}
+  .evhead .refs{margin-left:0;width:100%;padding-top:0}
+  .evrow{grid-template-columns:1fr;gap:3px}
+  .evrow dt{padding-top:0}
+  .topbar{padding:7px 104px 7px 8px;gap:4px}
+  .topbar button{font-size:.76em;padding:.4em .58em}
+  .jh-nav{height:29px}
+  .jh-nav>button{font-size:.74em;padding:0 7px}
+  .makerbox{width:100%}
+  .lampbox{padding:20px 16px 18px;border-radius:16px}
+  .lampbox h2{font-size:1.2em}
+  .lampbox .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}
+  .numgrid{grid-template-columns:1fr 1fr}
+  .curvewrap svg{min-width:560px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  aside.side,.gopair,.drawer-veil,.curvesvg .dim{transition:none}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar{display:none!important}
+  main{padding:0}
+  .curvewrap{overflow:visible}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#gate">본문으로</a>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>남유다 역사</b>
+    <span>THE SOUTHERN KINGDOM</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">남유다 역사(南猶大 歷史)</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a class="tj" href="#gate"><span class="no">🚪</span><span>여는 관문 — 꺼지지 않는 등불</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>아홉 마당</h3>
+      <a href="#split"><span class="no">1</span><span>한 나라가 둘로 — 르호보암</span></a>
+      <a href="#lamp"><span class="no">2</span><span>등불을 지킨 개혁 — 아사·여호사밧</span></a>
+      <a href="#athaliah"><span class="no">3</span><span>아합의 그늘 — 아달랴의 여섯 해</span></a>
+      <a href="#joash"><span class="no">4</span><span>수리와 강성 — 요아스·아마샤·웃시야</span></a>
+      <a href="#ahaz"><span class="no">5</span><span>앗수르의 그늘 — 요담·아하스</span></a>
+      <a href="#hezekiah"><span class="no">6</span><span>기도가 성벽이 되다 — 히스기야</span></a>
+      <a href="#manasseh"><span class="no">7</span><span>가장 긴 밤 — 므낫세</span></a>
+      <a href="#josiah"><span class="no">8</span><span>율법책 앞에 선 왕 — 요시야</span></a>
+      <a href="#fall"><span class="no">9</span><span>마지막 날들 — 바벨론</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>한자리에 놓고</h3>
+      <a href="#curve"><span class="no">10</span><span>스무 왕의 영적 곡선</span></a>
+      <a href="#nations"><span class="no">11</span><span>세 제국 사이에서</span></a>
+      <a href="#prophets"><span class="no">12</span><span>선지자들의 목소리</span></a>
+      <a href="#curse"><span class="no">13</span><span>언약의 저주와 칠십 년</span></a>
+      <a href="#line"><span class="no">14</span><span>등불이 이어진 자리</span></a>
+      <a href="#words"><span class="no">15</span><span>원어 노트</span></a>
+      <a href="#timeline"><span class="no">16</span><span>남유다 연표</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">17</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">18</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+  <div class="sidefoot">남유다 역사(南猶大 歷史)<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="crumb" href="./구약역사서고.html">← 구약역사서고(書庫) 대문으로</a>
+    <span class="kick">THE SOUTHERN KINGDOM · 1 KINGS 12 – 2 KINGS 25 · 2 CHRONICLES 10–36</span>
+    <h1>남유다 역사<span class="hanja">(南猶大 歷史)</span></h1>
+    <p class="sub">르호보암의 분열에서 시드기야의 멸망까지 — 꺼지지 않은 등불, 무너진 성전, 이어진 약속</p>
+    <p class="lede">한 나라가 둘로 갈라진 날부터 예루살렘이 불탄 날까지, 남유다는 <b>약 삼백사십오 년</b>을 이어 갔습니다. 그 사이 왕좌에는 스무 사람이 앉았고, 그 가운데 성경이 온전하다고 말하는 왕은 없습니다. 그런데도 이 나라는 망하기까지 <b>한 번도 완전히 버려지지 않았습니다</b>. 하나님께서 다윗을 위하여 예루살렘에 <b>등불</b>을 두셨기 때문입니다(왕상 11:36, 왕하 8:19). 이 서고는 그 등불이 어떻게 지켜졌고, 어떻게 짓밟혔고, 마침내 어디로 이어졌는지를 따라갑니다. 성전은 무너졌으나 약속은 무너지지 않았습니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>20</b><span>르호보암 ~ 시드기야</span></div>
+      <div class="stat"><b>약 345년</b><span>BC 930 ~ 586</span></div>
+      <div class="stat"><b>4</b><span>개혁의 물결</span></div>
+      <div class="stat"><b>3차</b><span>바벨론의 포로</span></div>
+      <div class="stat"><b>70년</b><span>땅이 누린 안식 (렘 29:10)</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ══════════ 여는 관문 ══════════ -->
+  <section class="sect" id="gate">
+    <div class="lampbox">
+      <span class="kb-kick">여는 관문 · 등불은 누구를 위하여 켜졌는가</span>
+      <h2>성전은 무너졌으나,<br>등불은 꺼지지 않았습니다</h2>
+      <p>남유다는 작은 나라였습니다. 북쪽 열 지파가 떠나간 뒤 남은 것은 유다와 베냐민 두 지파, 그리고 예루살렘과 그 주변뿐이었습니다. 사람도 땅도 군대도 북쪽에 미치지 못했습니다. 그러나 약속은 이 작은 쪽에 남아 있었습니다. 다윗에게 주신 언약이 <b>유다 한 지파 안에</b> 놓여 있었기 때문입니다.</p>
+      <p>하나님은 나라를 찢으실 때에도 그 언약을 잊지 않으셨습니다. 여로보암에게 열 지파를 주시면서 이렇게 말씀하십니다. “그의 아들에게는 내가 한 지파를 주어서 … 내 종 다윗이 항상 내 앞에 등불을 가지고 있게 하리라”(왕상 11:36). 이 한 구절이 남유다 역사 전체의 열쇠입니다. 나라의 크기가 아니라 <b>등불 하나</b>가 이 나라를 살렸습니다.</p>
+      <p>등불은 여러 번 꺼질 뻔했습니다. 아달랴가 왕의 자손을 모두 죽이려 했을 때(왕하 11:1), 아하스가 성전 문을 닫았을 때(대하 28:24), 므낫세가 오십오 년 동안 예루살렘을 우상으로 채웠을 때(왕하 21장) — 그때마다 성경은 같은 문장을 놓습니다. “여호와께서 그의 종 다윗을 위하여 유다 멸하기를 즐겨하지 아니하셨으니”(왕하 8:19). 멸망당하지 않은 이유가 남유다의 성실함에 있지 않습니다. <b>하나님의 신실하심</b>에 있습니다.</p>
+      <p>그러나 등불은 성전을 지켜 주는 보증이 아니었습니다. 백성이 “이것이 여호와의 성전이라” 외며 성전이 있는 한 안전하다고 믿었을 때, 하나님은 그 거짓말을 깨뜨리셨습니다(렘 7:4). 하나님은 실로에 행하신 것같이 예루살렘에도 행하시겠다고 하셨습니다(렘 7:14). 건물은 약속의 담보가 아닙니다. 등불은 <b>한 사람</b>을 가리키고 있었습니다 — 이새의 줄기에서 날 싹, 다윗의 뿌리이신 그리스도입니다(사 11:1, 계 22:16).</p>
+      <p>그래서 남유다의 역사는 두 줄로 읽힙니다. 한 줄은 <b>언약의 저주가 성취되는 줄</b>이고(레 26장, 신 28장), 다른 한 줄은 <b>등불이 메시아에게로 이어지는 줄</b>입니다(렘 23:5, 눅 1:32-33). 이 두 줄이 한자리에서 만나는 곳이 바벨론 앞에 선 예루살렘입니다.</p>
+
+      <div class="kbsteps">
+        <div class="kbstep"><span class="n">1</span><b>한 나라가 둘로</b><p>솔로몬의 배교와 무거운 멍에, 어리석은 대답, 그리고 하나님의 섭리가 겹쳐 왕국이 갈라집니다. 왕상 12:15</p></div>
+        <div class="kbstep"><span class="n">2</span><b>여로보암의 금송아지</b><p>북쪽은 예배의 자리를 사람이 만든 것으로 바꿉니다. 레위인들이 예루살렘으로 내려옵니다. 왕상 12:28 · 대하 11:16</p></div>
+        <div class="kbstep"><span class="n">3</span><b>시삭의 침공</b><p>분열 다섯 해 만에 애굽이 올라와 성전 보물을 가져갑니다. 겸비한 왕에게 주신 것은 ‘조금 구원’이었습니다. 왕상 14:25 · 대하 12:7</p></div>
+        <div class="kbstep"><span class="n">4</span><b>아사와 여호사밧</b><p>언약 갱신과 율법 교육으로 개혁이 시작됩니다. 그러나 산당은 남습니다. 대하 15:12 · 17:9 · 왕상 22:43</p></div>
+        <div class="kbstep"><span class="n">5</span><b>아달랴의 여섯 해</b><p>다윗의 자손이 한 아이만 남습니다. 등불이 꺼질 뻔한 밤을 하나님이 지키십니다. 왕하 11:1-3</p></div>
+        <div class="kbstep"><span class="n">6</span><b>히스기야와 701년</b><p>성전을 다시 열고 유월절을 회복한 왕이 앗수르 앞에서 기도로 섭니다. 하룻밤에 진이 무너집니다. 왕하 19:35</p></div>
+        <div class="kbstep"><span class="n">7</span><b>므낫세와 요시야</b><p>가장 깊은 배교 뒤에 가장 밝은 개혁이 옵니다. 그러나 심판의 말씀은 돌이켜지지 않습니다. 왕하 21:13 · 23:25-27</p></div>
+        <div class="kbstep"><span class="n">8</span><b>바벨론과 칠십 년</b><p>성전이 불타고 성벽이 헐립니다. 그 폐허 위에 칠십 년 회복의 약속이 서 있습니다. 왕하 25:9 · 렘 29:10</p></div>
+        <div class="kbstep"><span class="n">9</span><b>다윗의 뿌리</b><p>끊어진 왕조의 그루터기에서 한 싹이 납니다. 등불은 건물이 아니라 그분에게로 이어졌습니다. 사 11:1 · 계 22:16</p></div>
+      </div>
+
+      <div class="lampchain">
+        <div class="lampgrid" aria-label="다윗의 등불에서 다윗의 뿌리까지 여덟 자리">
+          <div class="lpnode"><span class="cy">왕상 11:36</span><p class="ct">등불을 두시다</p><p class="cd">분열 한가운데 남은 한 지파</p></div>
+          <div class="lpnode"><span class="cy">왕상 12:15</span><p class="ct">나라가 갈라지다</p><p class="cd">이 일은 여호와께로 말미암음</p></div>
+          <div class="lpnode"><span class="cy">왕하 8:19</span><p class="ct">아달랴의 밤</p><p class="cd">다윗을 위하여 멸하지 않으심</p></div>
+          <div class="lpnode"><span class="cy">왕하 19:35</span><p class="ct">앗수르가 꺾이다</p><p class="cd">기도가 성벽이 된 밤</p></div>
+          <div class="lpnode"><span class="cy">왕하 23:25</span><p class="ct">율법으로 돌이키다</p><p class="cd">요시야의 개혁</p></div>
+          <div class="lpnode"><span class="cy">왕하 25:9</span><p class="ct">성전이 불타다</p><p class="cd">언약의 저주가 성취됨</p></div>
+          <div class="lpnode"><span class="cy">렘 29:10</span><p class="ct">칠십 년</p><p class="cd">돌보고 다시 이 땅으로</p></div>
+          <div class="lpnode"><span class="cy">계 22:16</span><p class="ct">다윗의 뿌리</p><p class="cd">광명한 새벽 별</p></div>
+        </div>
+      </div>
+
+      <div class="kbverses">
+        <div class="kbv"><p>그의 아들에게는 내가 한 지파를 주어서 내가 거기에 내 이름을 두고자 하여 택한 성읍 예루살렘에서 내 종 다윗이 항상 내 앞에 등불을 가지고 있게 하리라<cite>왕상 11:36</cite></p></div>
+        <div class="kbv"><p>여호와께서 그의 종 다윗을 위하여 유다 멸하기를 즐겨하지 아니하셨으니 이는 그와 그의 자손에게 항상 등불을 주겠다고 말씀하셨음이더라<cite>왕하 8:19</cite></p></div>
+        <div class="kbv"><p>너희는 이것이 여호와의 성전이라, 여호와의 성전이라, 여호와의 성전이라 하는 거짓말을 믿지 말라<cite>렘 7:4</cite></p></div>
+      </div>
+      <p class="kbsig">그러므로 남유다의 흥망은 왕의 능력이 아니라 <b>하나님이 무엇을 위하여 참으시는가</b>를 보여 줍니다. 하나님은 성전을 위하여 참으신 것이 아니라 다윗을 위하여, 그리고 그 다윗의 자손으로 오실 한 분을 위하여 참으셨습니다. 이 서고는 그 참으심의 자국을 따라갑니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 1. 한 나라가 둘로 ══════════ -->
+  <section class="sect" id="split">
+    <div class="sechead"><h2>한 나라가 둘로</h2><span class="tag">왕상 12장 · 대하 10–12장</span>
+      <p class="lead">분열은 어느 아침의 실수 하나로 생긴 일이 아닙니다. 오래 쌓인 죄와 한 번의 어리석은 대답, 그리고 그 모든 것을 지나서 일하시는 하나님의 섭리가 한자리에서 만났습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>솔로몬이 죽자 백성은 세겜에 모여 르호보암에게 나아왔습니다. 그들이 먼저 꺼낸 것은 왕위 계승 축하가 아니라 <b>멍에</b>였습니다. “왕의 아버지가 우리의 멍에를 무겁게 하였으나 왕은 이제 왕의 아버지가 우리에게 시킨 고역과 메운 무거운 멍에를 가볍게 하소서 그리하시면 우리가 왕을 섬기겠나이다”(왕상 12:4). 나라를 세운 것이 하나님의 언약이 아니라 사람의 노동이었다면, 백성은 반드시 그 값을 묻습니다.</p>
+      <p>르호보암에게는 두 자문이 있었습니다. 늙은 신하들은 백성의 말을 들어 주라 하였고, 함께 자란 젊은 자들은 더 무겁게 하라 하였습니다. 왕은 후자를 택했습니다(왕상 12:13-14). 그래서 백성의 대답이 이렇게 돌아옵니다. “우리가 다윗과 무슨 관계가 있느냐 이새의 아들에게서 받을 유산이 없도다”(왕상 12:16). 언약 백성이 언약을 정치 구호로 바꾸어 버린 순간입니다.</p>
+      <p>그러나 성경은 이 사건을 인간의 실패로만 남기지 않습니다. “왕이 이같이 백성의 말을 듣지 아니하였으니 이 일은 여호와께로 말미암아 난 것이라”(왕상 12:15). 하나님이 죄를 조장하신 것이 아니라, 오래전에 선지자 아히야를 통해 하신 말씀을 이루신 것입니다. 그리고 무력으로 되찾으려는 남유다의 군대를 멈추시며 이렇게 말씀하십니다. “이 일이 나로 말미암아 난 것이라”(왕상 12:24). 분열은 죄이면서 동시에 <b>하나님의 통치</b>였습니다.</p>
+
+      <div class="tblwrap">
+        <table class="gt">
+          <caption>분열의 네 겹 — 죄와 섭리가 겹쳐진 자리</caption>
+          <thead><tr><th>층</th><th>자리</th><th>내용</th><th>성경</th></tr></thead>
+          <tbody>
+            <tr style="--c:#8A3324"><td class="no" style="--c:#8A3324">①</td><td class="nm">솔로몬의 배교</td><td>하나님이 나라를 빼앗아 신하에게 주시겠다고 이미 선고하셨습니다.</td><td class="ref">왕상 11:11</td></tr>
+            <tr style="--c:#A9853C"><td class="no" style="--c:#A9853C">②</td><td class="nm">무거운 멍에</td><td>성전과 왕궁을 세우는 동안 백성의 삶은 노동이 되었습니다.</td><td class="ref">왕상 12:4</td></tr>
+            <tr style="--c:#1C4A87"><td class="no" style="--c:#1C4A87">③</td><td class="nm">어리석은 대답</td><td>늙은 신하의 자문을 버리고 젊은 자의 자문을 따랐습니다.</td><td class="ref">왕상 12:13-14</td></tr>
+            <tr style="--c:#152B4E"><td class="no" style="--c:#152B4E">④</td><td class="nm">하나님의 섭리</td><td>이 일이 여호와께로 말미암아 아히야의 예언이 이루어졌습니다.</td><td class="ref">왕상 12:15 · 12:24</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">여로보암의 제단 — 예배의 자리를 사람이 정할 때</h3>
+      <p>북쪽의 첫 왕 여로보암은 정치적 계산으로 예배를 다시 설계했습니다. 백성이 예루살렘에 올라가면 마음이 남쪽 왕에게로 돌아갈 것을 두려워하여, 단과 벧엘에 금송아지를 세우고 말합니다. “이스라엘아 이는 너희를 애굽 땅에서 인도하여 올린 너희의 신들이라”(왕상 12:28). 출애굽의 하나님을 부르는 이름은 그대로 두고 그분을 보이는 물건으로 바꾸어 놓은 것입니다.</p>
+      <p>그 결과가 남유다에는 뜻밖의 선물이 되었습니다. 제사장과 레위인, 그리고 마음을 굳게 하여 여호와를 찾는 이들이 북쪽을 떠나 예루살렘으로 내려왔습니다(대하 11:16). 남쪽은 작아졌으나 <b>예배의 중심</b>은 오히려 선명해졌습니다. 하나님이 한 곳에 두시겠다고 하신 그 자리(신 12:5)가 지켜지고 있었기 때문입니다.</p>
+      <div class="qbox" style="--c:#1C4A87">이스라엘 모든 지파 중에 마음을 굳게 하여 이스라엘의 하나님 여호와를 찾는 자들이 레위 사람들을 따라 예루살렘에 이르러 그들의 조상들의 하나님 여호와께 제사하고자 한지라<cite>대하 11:16</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">르호보암 — 견고해질 때 버린 왕</h3>
+      <p>르호보암은 출발이 나쁘지 않았습니다. 삼 년 동안은 다윗과 솔로몬의 길로 행하였고, 그동안 나라가 강성해졌습니다(대하 11:17). 그러나 성경은 그다음 문장을 이렇게 놓습니다. “르호보암의 나라가 견고하고 세력이 강해지매 그가 여호와의 율법을 버리니”(대하 12:1). 안전해졌을 때 배교가 시작되었다는 이 순서는 남유다 역사에서 되풀이됩니다.</p>
+      <p>그래서 하나님은 애굽의 시삭을 올라오게 하십니다(왕상 14:25). 흔히 애굽 제이십이왕조의 파라오 셰숑크 일세로 보는 이 침공에서 예루살렘은 함락되고 성전과 왕궁의 보물이 모두 빼앗깁니다. 솔로몬이 만든 금 방패는 사라지고 그 자리에 놋 방패가 놓입니다(왕상 14:27). 영광의 값이 이렇게 내려앉았습니다.</p>
+      <p>그러나 이 첫 심판에는 자비가 섞여 있습니다. 왕과 방백들이 스스로 겸비하자 하나님은 이렇게 말씀하십니다. “그들이 스스로 겸비하였으니 내가 멸하지 아니하고 저희를 조금 구원하여”(대하 12:7). 심판의 목적은 멸망이 아니라 <b>겸비하게 하시는 것</b>이었습니다. 남유다에게 남은 시간은 이 ‘조금 구원’이 거듭되는 시간이었습니다.</p>
+      <div class="qbox" style="--c:#152B4E">여호와께서 그들이 스스로 겸비함을 보신지라 여호와의 말씀이 스마야에게 임하여 이르시되 그들이 스스로 겸비하였으니 내가 멸하지 아니하고 저희를 조금 구원하여 나의 노를 시삭의 손을 통하여 예루살렘에 쏟지 아니하리라<cite>대하 12:7</cite></div>
+      <p class="note">연대는 학자에 따라 수십 년의 차이가 있어 <b>개략</b>으로만 적었습니다. 시삭의 애굽 이름(셰숑크)은 성경 밖 기록과의 대조에서 일반적으로 받아들이는 견해입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 아사와 여호사밧 ══════════ -->
+  <section class="sect" id="lamp">
+    <div class="sechead"><h2>등불을 지킨 개혁 — 아사와 여호사밧</h2><span class="tag">왕상 15·22장 · 대하 14–20장</span>
+      <p class="lead">분열 뒤 남유다에서 처음으로 말씀과 예배를 다시 세운 두 왕입니다. 개혁은 진짜였고 열심도 진짜였습니다. 그런데 두 사람 모두 마지막 자리에서 같은 것을 남겼습니다.</p>
+    </div>
+
+    <div class="evgrid">
+      <article class="evcard" style="--c:#1C4A87">
+        <div class="evhead"><span class="evno">아사</span><h3>언약을 다시 맺은 왕</h3><span class="refs">왕상 15:9-24 · 대하 14–16장</span></div>
+        <div class="evbody">
+          <p>아사는 조상 다윗의 길로 행하여 이방 제단과 산당을 없애고, 아세라 목상과 우상을 깨뜨렸습니다. 자기 어머니 마아가가 아세라 목상을 만들었으므로 태후의 자리에서 폐하였습니다. 왕의 개혁이 가족의 자리까지 미친 것입니다.</p>
+          <p>그는 백성을 모아 언약을 세웁니다. 종교 개혁의 원형이 여기에 있습니다 — 개혁은 예식을 고치는 일이 아니라 <b>마음을 다하여 여호와를 찾기로 다시 약속하는 일</b>입니다. 이 언약 앞에 하나님이 함께하셨습니다.</p>
+          <dl class="evrow"><dt>남긴 것</dt><dd>산당은 없애지 아니하였으나 마음이 일평생 여호와 앞에 온전하였습니다. 왕상 15:14</dd></dl>
+          <dl class="evrow"><dt>후반</dt><dd>바아사가 라마를 건축하자 성전의 은금을 아람 왕 벤하닷에게 주어 그를 사서 막았습니다. 선견자 하나니가 “여호와의 눈은 온 땅을 두루 감찰하사” 책망하였고, 아사는 그를 옥에 가두었습니다. 대하 16:9</dd></dl>
+        </div>
+      </article>
+
+      <article class="evcard" style="--c:#A9853C">
+        <div class="evhead"><span class="evno">여호사밧</span><h3>말씀을 백성에게 보낸 왕</h3><span class="refs">왕상 22:41-50 · 대하 17–20장</span></div>
+        <div class="evbody">
+          <p>여호사밧은 나라를 강하게 하는 데 그치지 않고 <b>율법책을 가지고 유다 성읍으로 두루 다니며 백성을 가르치는</b> 일을 하였습니다(대하 17:9). 개혁을 왕실의 결단에서 백성의 지식으로 옮긴 것입니다. 그리고 세운 성읍에 재판관을 두어 하나님의 심판을 대신하도록 하였습니다(대하 19:5-7).</p>
+          <p>모압과 암몬의 큰 연합군이 올라왔을 때 그는 군대가 아니라 기도로 섰습니다. 하나님은 “이 전쟁은 너희에게 속한 것이 아니요 하나님께 속한 것이니라” 하셨고(대하 20:15), 그는 찬송하는 자들을 군대 앞에 세웠습니다.</p>
+          <dl class="evrow"><dt>남긴 것</dt><dd>산당은 폐하지 아니하였으므로 백성이 아직도 산당에서 제사를 드렸습니다. 왕상 22:43</dd></dl>
+          <dl class="evrow"><dt>후반</dt><dd>북이스라엘 아합과 혼인으로 맺어지고 길르앗 라못에 함께 올라갔다가, 배를 아하시야와 함께 만든 뒤 여호와께서 지으신 것을 파하셨습니다. 대하 20:37</dd></dl>
+        </div>
+      </article>
+    </div>
+
+    <div class="panel">
+      <p>두 왕의 개혁은 서로를 이어 받았습니다. 아사가 언약으로 회복한 것을 여호사밧이 교육과 재판으로 넓혔습니다. 성경은 두 사람을 모두 “여호와 보시기에 정직히” 행한 왕으로 기록합니다. 그러나 두 사람 모두 <b>산당을 남겼습니다</b>. 백성이 높은 곳에서 분향하는 관행이 끝나지 않았습니다.</p>
+      <p>산당이 문제인 이유는 단순한 불법성 때문이 아닙니다. 예배가 백성의 편의를 따라 흩어지는 자리였기 때문입니다. 하나님이 이름을 두시겠다고 택하신 <b>한 곳</b>(신 12:5)을 두고, 사람은 자기 동네에서 자기가 편한 대로 제사하는 편을 택했습니다. 아사가 산당을 다 없애지 못했으라는 이 한 줄은, 이 개혁이 끝까지 가지 못했다는 표시입니다.</p>
+      <div class="qbox" style="--c:#1C4A87">또 마음을 다하고 목숨을 다하여 조상들의 하나님 여호와를 찾기로 언약하고<cite>대하 15:12</cite></div>
+      <div class="qbox" style="--c:#A9853C">그들이 여호와의 율법책을 가지고 유다에서 가르치되 그 모든 유다 성읍들로 두루 다니며 백성들을 가르쳤더라<cite>대하 17:9</cite></div>
+      <div class="qbox" style="--c:#8A3324">다만 산당은 없애지 아니하니라 그러나 아사의 마음이 일평생 여호와 앞에 온전하였으며<cite>왕상 15:14</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 아합의 그늘 ══════════ -->
+  <section class="sect" id="athaliah">
+    <div class="sechead"><h2>아합의 그늘 — 아달랴의 여섯 해</h2><span class="tag">왕하 8–11장 · 대하 21–23장</span>
+      <p class="lead">개혁의 세대가 남긴 혼인 하나가 다음 세대의 배교가 되었습니다. 다윗의 왕조는 한 여자의 손에서 한 아이만 남을 만큼 밀렸습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>여호사밧은 부귀와 영화를 누리던 때에 아합과 혼인 관계를 맺었습니다(대하 18:1). 성경은 그 배경을 길게 설명하지 않고 결과만 보여 줍니다. 여호사밧의 아들 여호람이 아합의 딸 아달랴를 아내로 맞이하고, 그때부터 유다 왕의 길이 이스라엘 왕의 길로 바뀝니다. “이는 아합의 딸이 그의 아내가 되었음이라”(왕하 8:18).</p>
+      <p>그러나 그 자리에서도 성경은 등불을 기억합니다. “여호와께서 다윗의 집을 멸하기를 즐겨하지 아니하셨음은 이전에 다윗과 더불어 언약을 세우시고 또 다윗과 그의 자손에게 항상 등불을 주겠다고 말씀하셨음이더라”(대하 21:7). 배교한 왕조를 지탱한 것이 왕의 성실함이 아니라 하나님의 맹세였습니다.</p>
+      <p>여호람 때에 에돔과 립나가 배반했습니다(왕하 8:20-22). 하나님은 엘리야를 통해 그에게 글을 보내어, 아합의 길을 걸은 죄와 자기 형제들을 죽인 죄를 지적하셨습니다(대하 21:12-15). 그 뒤 블레셋과 아라비아 사람들의 마음을 격동시키사 그를 치게 하셨고(대하 21:16), 창자에 능히 고치지 못할 병을 들게 하셨습니다(대하 21:18). 여호람은 그 병으로 죽었고, 백성은 그에게 분향하지 아니하였으며 열왕의 묘실에도 두지 아니하였습니다(대하 21:19-20). 다윗의 집을 멸하지 않으신 것은 그가 성실해서가 아니라 언약 때문이었습니다.</p>
+      <p>그 뒤 아하시야는 아합의 길을 그대로 걸었고, 예후의 칼에 맞아 죽었습니다(왕하 9:27). 그리고 어머니 아달랴가 일어납니다. “아하시야의 어머니 아달랴가 그의 아들이 죽은 것을 보고 일어나 왕의 자손을 모두 멸절하였으나”(왕하 11:1). 다윗의 씨를 말리려는 칼이 성전 뜰까지 들어온 것입니다.</p>
+      <div class="qbox" style="--c:#8A3324">아하시야의 어머니 아달랴가 그의 아들이 죽은 것을 보고 일어나 왕의 자손을 모두 멸절하였으나<cite>왕하 11:1</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">한 아이와 여섯 해</h3>
+      <p>아하시야의 누이 여호세바가 아하시야의 아들 요아스를 데려다가, 그를 유모와 함께 침실에 숨겼습니다(왕하 11:2). 대제사장 여호야다와 그 집의 사람들이 그 아이를 여섯 해 동안 지켰습니다. 그동안 아달랴가 나라를 다스렸습니다 — 성경에 기록된 유일한 유다의 여왕입니다.</p>
+      <div class="qbox" style="--c:#152B4E">요아스가 그와 함께 여호와의 성전에 육 년을 숨어 있는 동안에 아달랴가 나라를 다스렸더라<cite>왕하 11:3</cite></div>
+      <p>이 여섯 해는 남유다 역사에서 가장 조용한 위기였습니다. 전쟁도 아니고 침공도 아닙니다. 왕조의 마지막 씨가 방 하나에 숨어 있는 동안, 나라는 이미 하나님을 잊은 채 굴러가고 있었습니다. 등불이 무엇을 지키고 있었는지 인간의 눈으로는 보이지 않는 시간입니다.</p>
+      <p>일곱째 해에 여호야다는 백부장들을 모으고 성전에서 그 아이에게 왕관을 씌웠습니다. 그리고 왕과 백성에게 <b>여호와와 언약</b>을 맺게 하였습니다. 이 언약은 개혁의 선언이 아니라 왕권의 근거를 다시 세우는 일이었습니다 — 왕은 여호와의 백성 위에 있고, 백성은 여호와께 속해 있다는 회복입니다.</p>
+      <div class="qbox" style="--c:#1C4A87">여호야다가 왕과 백성에게 여호와와 언약을 맺어 여호와의 백성이 되게 하고 왕과 백성 사이에도 언약을 세우게 하매<cite>왕하 11:17</cite></div>
+      <p>아달랴는 그 자리에서 죽고, 백성은 바알의 신전을 헐고 그 제단을 부수었습니다. 다윗의 왕조는 살아났습니다. 그러나 이 밤이 남긴 것을 기억해야 합니다. 한 번 왕조를 멸절하려는 시도가 지나간 뒤에도, 그 혼인의 그늘은 요아스의 마지막까지 남아 있었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 요아스·아마샤·웃시야 ══════════ -->
+  <section class="sect" id="joash">
+    <div class="sechead"><h2>수리와 강성 — 요아스·아마샤·웃시야</h2><span class="tag">왕하 12–15장 · 대하 24–26장</span>
+      <p class="lead">이 세 왕은 남유다가 가장 안정되었던 시기를 만들었습니다. 성전을 수리하고 국경을 넓히고 군대를 세웠습니다. 그러나 세 사람의 몰락은 같은 자리에서 시작되었습니다 — 잘 되는 동안 하나님을 잊은 것입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">요아스 — 성전을 수리한 아이 왕</h3>
+      <p>일곱 살에 왕이 된 요아스는 제사장 여호야다가 가르치는 동안 정직히 행하였습니다(왕하 12:2). 그가 남긴 가장 큰 업적은 성전 수리입니다. 성전이 파손되었는데도 제사장들이 이십삼 년이 되도록 고치지 않자, 왕이 직접 궤를 만들어 백성의 헌금을 모으고 공사를 맡겼습니다. 성전이 다시 서는 동안 개혁은 말씀과 예배의 자리로 돌아왔습니다.</p>
+      <p>그러나 여호야다가 백삼십 세에 죽은 뒤(대하 24:15) 유다의 방백들이 왕에게 나아와 다른 길을 권하였고, 왕은 그 말을 들었습니다. 성전을 떠나 아세라와 우상에게 분향하였다는 이 한 줄이 요아스의 후반부를 요약합니다. 하나님은 선지자들을 보내어 돌이키게 하셨으나 듣지 않았습니다.</p>
+      <p>그때 여호야다의 아들 스가랴가 하나님의 영에 감동되어 백성 앞에 서서 외쳤습니다. 성전 뜰 안에서 그를 돌로 쳐죽인 사람들이 바로 요아스의 명령을 따른 무리였습니다. 성전을 수리한 손으로 성전의 제사장을 죽인 것입니다.</p>
+      <div class="qbox" style="--c:#1C4A87">요아스는 제사장 여호야다가 그를 교훈하는 모든 날 동안에는 여호와 보시기에 정직히 행하였으되<cite>왕하 12:2</cite></div>
+      <div class="qbox" style="--c:#8A3324">이에 하나님의 영이 제사장 여호야다의 아들 스가랴를 감동시키시매 그가 백성 앞에 높이 서서 그들에게 이르되 하나님이 이같이 말씀하시기를 너희가 어찌하여 여호와의 명령을 거역하여 스스로 형통하지 못하게 하느냐 하셨나니 너희가 여호와를 버렸으므로 여호와께서도 너희를 버리셨느니라 하나<cite>대하 24:20</cite></div>
+      <p>그 뒤 아람 왕 하사엘이 올라와 유다를 쳤고, 요아스는 성전과 왕궁의 성물을 다 보내어 물러가게 하였습니다(왕하 12:18). 성전을 수리한 왕이 성전의 그릇으로 나라를 사는 자리까지 내려간 것입니다. 그는 결국 신하들의 반역으로 침상에서 죽었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">아마샤 — 이긴 뒤에 진 왕</h3>
+      <p>아마샤는 첫 일을 잘 하였습니다. 아버지를 죽인 신하들을 처단할 때 율법대로 자식까지 죽이지 않았습니다(왕하 14:6). 에돔과의 전쟁에서도 하나님의 사람의 말을 들었습니다. 그러나 그 승리가 그의 몰락이 되었습니다. 돌아오는 길에 에돔 사람들의 신들을 가져다가 자기 신으로 세우고 그 앞에 경배하였습니다(대하 25:14). 이긴 신을 모시면 된다고 생각한 것입니다.</p>
+      <div class="qbox" style="--c:#8A3324">아마샤가 에돔 사람들을 죽이고 돌아올 때에 세일 자손의 신들을 가져와서 자기의 신으로 세우고 그것들 앞에 경배하며 분향한지라<cite>대하 25:14</cite></div>
+      <p>선지자가 “이 신들이 왕을 그들의 손에서 건지지 못하였는데 어찌하여 그것들 앞에 경배하느냐” 책망하였으나 그는 듣지 않고 오히려 그를 죽이려 하였습니다. 그리고 북이스라엘에 도전하였다가 벧세메스에서 크게 패하여, 예루살렘 성벽이 사백 규빗이나 헐리고 성전과 왕궁의 금은이 사마리아로 실려 갔습니다(왕하 14:13-14). 한 번의 승리가 한 왕의 전부가 되었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">웃시야 — 오십이 년의 번영과 나병</h3>
+      <p>웃시야(아사랴)는 십육 세에 왕이 되어 오십이 년을 다스렸습니다(왕하 15:2). 그는 하나님을 찾는 동안 형통하였고, 블레셋과 애굽 국경까지 땅을 넓혔으며, 군사와 기계와 농사를 정비하였습니다. 남유다가 주변 나라들 사이에서 가장 당당했던 시절입니다.</p>
+      <p>그러나 성경은 “강성하여지매 마음이 교만하여 악을 행하여”(대하 26:16)라고 기록합니다. 스스로 성전에 들어가 향단에 분향하려 한 것입니다. 이것은 왕의 권한이 아니라 아론의 자손 제사장에게 주어진 자리였습니다. 제사장 팔십 명이 그를 막았지만 그는 분노하였고, 그때 그의 이마에 나병이 돋았습니다.</p>
+      <div class="qbox" style="--c:#A9853C">그가 강성하여지매 그의 마음이 교만하여 악을 행하여 그의 하나님 여호와께 범죄하되 곧 여호와의 성전에 들어가서 향단에 분향하려 한지라<cite>대하 26:16</cite></div>
+      <div class="qbox" style="--c:#152B4E">여호와께서 왕을 치셨으므로 그가 죽는 날까지 나병환자가 되어 별궁에 거하고 왕자 요담이 왕궁을 다스리며 그 땅의 백성을 치리하였더라<cite>왕하 15:5</cite></div>
+      <p>그는 죽는 날까지 별궁에 격리되고 아들 요담이 왕궁을 다스렸습니다. 이사야는 그가 죽던 해에 성전에서 여호와의 영광을 보았다고 기록합니다 — 땅의 왕이 나병으로 물러난 자리에 <b>하늘의 왕</b>이 보좌에 앉아 계셨습니다(사 6:1).</p>
+      <div class="qbox" style="--c:#1C4A87">웃시야 왕이 죽던 해에 내가 본즉 주께서 높이 들린 보좌에 앉으셨는데 그의 옷자락은 성전에 가득하였고<cite>사 6:1</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">세 왕의 같은 무늬</h3>
+      <div class="tblwrap">
+        <table class="gt">
+          <caption>형통이 교만이 되고, 교만이 심판이 된 세 자리</caption>
+          <thead><tr><th>왕</th><th>형통</th><th>교만의 자리</th><th>심판</th></tr></thead>
+          <tbody>
+            <tr style="--c:#1C4A87"><td class="nm">요아스</td><td>성전 수리와 통치 안정</td><td>여호야다가 죽은 뒤 방백의 말을 듣고 <b>성전을 떠남</b></td><td>아람의 침공과 신하의 칼</td></tr>
+            <tr style="--c:#A9853C"><td class="nm">아마샤</td><td>에돔 정복</td><td>이긴 뒤 에돔의 신들을 <b>자기 신으로 세움</b></td><td>북이스라엘에 패배, 성벽과 성전 훼손</td></tr>
+            <tr style="--c:#8A3324"><td class="nm">웃시야</td><td>오십이 년의 부강</td><td>강성해지매 <b>제사장의 자리를 침범함</b></td><td>나병과 별궁 격리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">이 표의 뼈대는 <b>대하 24:17-22, 25:14-16, 26:16-21</b>의 서술 순서입니다. 세 사람 모두 “형통 → 마음의 변화 → 제사와 예배의 훼손 → 심판”의 같은 순서로 기록되어 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. 요담·아하스 ══════════ -->
+  <section class="sect" id="ahaz">
+    <div class="sechead"><h2>앗수르의 그늘 — 요담과 아하스</h2><span class="tag">왕하 15:32-38 · 16장 · 대하 27–28장 · 사 7장</span>
+      <p class="lead">앗수르가 지도에 나타난 순간, 남유다는 처음으로 세계 제국과 마주 앉았습니다. 아하스는 그 자리에서 믿음 대신 조공을 택했습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">요담 — 조용히 물러난 왕</h3>
+      <p>요담은 여호와 보시기에 정직히 행하고 성전의 윗문을 건축하였습니다(왕하 15:35). 그러나 산당은 여전히 남아 있었고, 백성은 그 높은 곳에서 제사를 드렸습니다. 이 시대에 미가와 이사야가 활동하기 시작합니다. 나라가 아직 평온할 때 이미 선지자들은 심판을 말하고 있었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">아하스 — 다윗의 아들이 앗수르의 아들이 되다</h3>
+      <p>아하스 때에 아람의 르신과 북이스라엘의 베가가 연합하여 예루살렘을 치러 올라왔습니다(왕하 16:5). 반앗수르 동맹에 유다를 끌어들이려는 압박이었습니다. 왕과 백성의 마음이 흔들렸습니다.</p>
+      <p>그때 하나님은 이사야를 보내어 말씀하십니다. 두 나라의 머리는 사마리아요 그 머리는 르말리야의 아들이니, 그들은 서지 못할 것이다. 그리고 왕에게 징조를 구하라고 하십니다. 아하스는 거절합니다. 하나님은 그 거절 위에 한 징조를 세우십니다. “보라 처녀가 잉태하여 아들을 낳을 것이요 그의 이름을 임마누엘이라 하리라”(사 7:14). 심판의 자리에서 오히려 <b>하나님이 함께하시는 아들</b>이 약속되었습니다.</p>
+      <p>그러나 아하스는 그 약속을 붙들지 않고 앗수르로 눈을 돌렸습니다. “나는 왕의 신복이요 왕의 아들이라”(왕하 16:7). 다윗의 아들로 불리던 왕이 이제 앗수르의 아들이라 부릅니다. 성전과 왕궁의 은금을 다 보내고, 다메섹에서 본 제단을 본떠 예루살렘에 쌓게 하였습니다. 하나님의 제단은 옆으로 밀려나고 사람이 본 제단이 그 자리에 섰습니다.</p>
+      <p>앗수르는 아하스의 부름에 응답했지만 구원자가 아니었습니다. “앗수르 왕 디글랏빌레셀이 그에게 이르렀으나 돕지 아니하고 도리어 그를 공격하였더라”(대하 28:20). 아하스는 성전의 기구들을 부수고 성전 문을 닫아 버렸습니다(대하 28:24). 남유다 역사에서 성전의 문이 닫힌 것은 이때입니다.</p>
+      <div class="qbox" style="--c:#1C4A87">에브라임의 머리는 사마리아요 사마리아의 머리는 르말리야의 아들이니라 만일 너희가 굳게 믿지 아니하면 너희는 굳게 서지 못하리라 하시니라<cite>사 7:9</cite></div>
+      <div class="qbox" style="--c:#8A3324">아하스가 앗수르 왕 디글랏 빌레셀에게 사자를 보내 이르되 나는 왕의 신복이요 왕의 아들이라 이제 아람 왕과 이스라엘 왕이 나를 치니 청하건대 올라와 그 손에서 나를 구원하소서 하고<cite>왕하 16:7</cite></div>
+      <div class="qbox" style="--c:#8A3324">아하스가 하나님의 전의 기구들을 모아 하나님의 전의 기구들을 부수고 또 여호와의 전 문들을 닫고 예루살렘 구석마다 제단을 쌓고<cite>대하 28:24</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">신뢰의 대상이 예배의 모양을 바꾼다</h3>
+      <div class="duo">
+        <div class="dc"><h4>만일 여호와를 신뢰하면</h4><p>왕은 징조를 구하고, 하나님은 함께하시는 아들을 약속하신다. 정치적 위협은 언약 안에서 감당할 문제가 된다. 사 7:11-14</p></div>
+        <div class="dc"><h4>만일 앗수르를 신뢰하면</h4><p>왕은 조공을 바치고, 하나님의 제단은 다메섹에서 본 것으로 바뀌며, 성전 문은 닫힌다. 왕하 16:7-18</p></div>
+      </div>
+      <p class="note">아하스가 선택한 것은 단순한 외교가 아니었습니다. <b>누구의 아들인가</b>를 바꾸는 일이었습니다. 그가 앗수르를 아버지라 부른 뒤에 성전이 어떻게 되었는지를 성경은 함께 기록합니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. 히스기야 ══════════ -->
+  <section class="sect" id="hezekiah">
+    <div class="sechead"><h2>기도가 성벽이 되다 — 히스기야</h2><span class="tag">왕하 18–20장 · 대하 29–32장 · 사 36–39장</span>
+      <p class="lead">아하스가 닫은 성전 문을 아들은 첫째 달 첫째 날에 다시 열었습니다. 남유다의 가장 밝은 개혁과 가장 큰 위기가 같은 왕의 시대에 겹쳐 있습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">첫째 달 첫째 날 — 성전을 다시 열다</h3>
+      <p>히스기야는 왕이 되자마자 아버지가 닫은 성전 문을 열고 수리하게 하였습니다(대하 29:3). 그리고 레위 사람들을 불러 말합니다. “이제 너희는 성결하게 하고 또 너희 조상들의 하나님 여호와의 전을 성결하게 하여 그 더러운 것을 성소에서 없애라”(대하 29:5). 개혁의 순서가 분명합니다 — 먼저 제사장과 레위인, 다음이 성전, 다음이 온 백성입니다.</p>
+      <p>이듬해 유월절은 정한 때에 지킬 수 없었습니다. 제사장이 충분히 성결해지지 못하고 백성도 모이지 못하였기 때문입니다(대하 30:3). 그래서 왕과 방백과 회중이 의논하여 <b>둘째 달</b>에 지키기로 합니다(대하 30:2). 율법이 허락한 예외를 따라 순서를 바꾸면서까지 유월절을 회복한 것입니다. 그는 북쪽 지파에도 편지를 보냈습니다. “이스라엘 자손들아 너희는 … 여호와께로 돌아오라”(대하 30:6).</p>
+      <div class="qbox" style="--c:#1C4A87">히스기야가 온 이스라엘과 유다에 사람을 보내고 또 에브라임과 므낫세에 편지를 보내어 예루살렘 여호와의 전에 와서 이스라엘 하나님 여호와를 위하여 유월절을 지키라 하니라<cite>대하 30:1</cite></div>
+      <div class="qbox" style="--c:#1C4A87">여호와께서 히스기야의 기도를 들으시고 백성을 고치셨더라<cite>대하 30:20</cite></div>
+      <p>그는 산당을 제거하고 아세라 목상을 찍고, 모세가 만든 놋뱀까지 부수었습니다. 이스라엘이 그때까지 그 놋뱀에게 분향하고 있었기 때문입니다(왕하 18:4). 좋은 것도 우상이 될 수 있다는 것을 아는 개혁이었습니다.</p>
+      <div class="qbox" style="--c:#A9853C">히스기야가 이스라엘 하나님 여호와를 의지하였는데 그의 전후 유다 여러 왕 중에 그러한 자가 없었으니<cite>왕하 18:5</cite></div>
+      <div class="qbox" style="--c:#A9853C">곧 그가 여호와께 연합하여 그에게서 떠나지 아니하고 여호와께서 모세에게 명령하신 계명을 지켰더라<cite>왕하 18:6</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">701년 — 앗수르가 예루살렘 앞에 서다</h3>
+      <p>북이스라엘이 무너진 뒤 앗수르는 유다까지 삼켰습니다. 산헤립은 히스기야 제십사년에 올라와 유다의 견고한 성읍들을 쳐서 점령하였습니다(왕하 18:13). 히스기야는 은과 금을 다 보내고 성전 문의 금까지 벗겨 바쳤습니다. 그러나 앗수르는 거기서 멈추지 않았습니다.</p>
+      <p>랍사게가 예루살렘 성벽 앞에 서서 유다 말로 외칩니다. 히스기야를 믿지 말라, 애굽을 의지하지 말라, 여호와께서도 이 성을 건지지 못하신다 — 민족들의 모든 신들 가운데 누가 앗수르의 손에서 자기 땅을 건졌느냐(왕하 18:28-35). 이것은 군사 협박이 아니라 <b>하나님에 대한 도전</b>이었습니다.</p>
+      <p>히스기야는 사자의 손에서 편지를 받아 성전에 올라가 여호와 앞에 펴 놓고 기도합니다(왕하 19:14). “주는 천하 만국에 홀로 하나님이시라”(왕하 19:15). 이 기도의 핵심은 자기의 안전이 아니라 <b>하나님의 이름</b>입니다. 이사야가 그에게 말씀을 전하고, 그 밤에 여호와의 사자가 나와 앗수르 진영에서 군사 십팔만 오천 명을 쳤습니다(왕하 19:35).</p>
+      <div class="qbox" style="--c:#152B4E">히스기야가 사자의 손에서 편지를 받아보고 여호와의 성전에 올라가서 히스기야가 그 편지를 여호와 앞에 펴 놓고<cite>왕하 19:14</cite></div>
+      <div class="qbox" style="--c:#A9853C">이 밤에 여호와의 사자가 나와서 앗수르 진영에서 군사 십팔만 오천 명을 친지라 아침에 일찍이 일어나 보니 다 송장이 되었더라<cite>왕하 19:35</cite></div>
+      <p>성경은 이 구원의 이유를 군사력에서 찾지 않습니다. “내가 나를 위하고 또 내 종 다윗을 위하므로 이 성을 보호하리라”(왕하 20:6). 701년의 구원도 결국 등불 때문이었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">그리고 그늘 — 보여 준 보물</h3>
+      <p>히스기야가 병들었을 때 하나님은 그의 수한에 십오 년을 더하셨습니다(왕하 20:6). 그 소문을 듣고 바벨론의 사자가 찾아왔고, 히스기야는 보물고의 금은과 향품과 모든 무기와 창고를 하나도 남기지 않고 보여 주었습니다(왕하 20:13).</p>
+      <p>이사야가 그에게 말합니다. “날이 이르리니 왕궁의 모든 것과 왕의 조상들이 오늘까지 쌓아 두었던 것이 바벨론으로 옮긴 바 되고 하나도 남지 아니할 것이요”(왕하 20:17). 한 세대 뒤에 일어날 일이 이 자리에서 예고되었습니다. 히스기야의 대답은 “만일 내가 사는 날에 태평과 진실이 있을진대 어찌 선하지 아니하리요”(왕하 20:19)였습니다.</p>
+      <p>이 장면 뒤에 이어지는 것이 므낫세의 오십오 년입니다. 가장 크게 구원받은 세대가 가장 깊은 배교의 세대를 낳았습니다. 이 책의 순서 자체가 하나의 설교입니다.</p>
+      <div class="qbox" style="--c:#8A3324">여호와의 말씀이 날이 이르리니 왕궁의 모든 것과 왕의 조상들이 오늘까지 쌓아 두었던 것이 바벨론으로 옮긴 바 되고 하나도 남지 아니할 것이요<cite>왕하 20:17</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 므낫세 ══════════ -->
+  <section class="sect" id="manasseh">
+    <div class="sechead"><h2>가장 긴 밤 — 므낫세</h2><span class="tag">왕하 21장 · 대하 33장</span>
+      <p class="lead">오십오 년. 남유다에서 가장 오래 다스린 왕이 가장 깊이 배교한 왕이었습니다. 이 기간에 예루살렘에 내려진 선고가 나라의 마지막까지 남습니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>므낫세는 아버지가 허문 산당을 다시 세우고, 바알의 제단을 쌓고, 하늘의 모든 군대를 숭배하고, 성전 뜰에 우상을 세웠습니다. 자녀를 불로 지나가게 하였고, 점쟁이와 요술하는 자와 신접한 자를 두었습니다(왕하 21:2-9). 성경은 그를 이렇게 평가합니다. “유다 왕 므낫세가 이 가증한 일과 악을 행함이 그 전에 있던 아모리 사람들의 행위보다 더욱 심하였고”(왕하 21:11).</p>
+      <p>그리고 이 한 사람의 죄 때문에 예루살렘에 심판의 말씀이 확정됩니다. 하나님은 사마리아를 잰 줄과 아합의 집을 다리던 추를 예루살렘에 베푸시겠다고 하십니다(왕하 21:13). 사마리아가 이미 사라진 그 잣대로 예루살렘을 재시겠다는 말씀입니다. 이 말씀은 요시야의 개혁 뒤에도, 그리고 예레미야의 시대에도 취소되지 않습니다(왕하 23:26).</p>
+      <div class="qbox" style="--c:#8A3324">그러므로 이스라엘의 하나님 여호와가 말하노니 내가 이제 예루살렘과 유다에 재앙을 내리리니 듣는 자마다 두 귀가 울리리라<cite>왕하 21:12</cite></div>
+      <div class="qbox" style="--c:#8A3324">내가 사마리아를 잰 줄과 아합의 집을 다림 보던 추를 예루살렘에 베풀고 또 사람이 그릇을 씻어 엎음 같이 예루살렘을 씻어 버릴지라<cite>왕하 21:13</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">역대기가 전하는 회개</h3>
+      <p>역대기는 열왕기가 기록하지 않은 한 장면을 남깁니다. 앗수르의 군대가 그를 사로잡아 바벨론으로 끌어간 것입니다(대하 33:11). 그 환난 중에 므낫세가 하나님께 간구하고 크게 겸손하여 기도하였고, 하나님이 그 기도를 들으셨습니다(대하 33:12-13).</p>
+      <div class="qbox" style="--c:#1C4A87">그가 환난을 당하여 그의 하나님 여호와께 간구하고 그의 조상들의 하나님 앞에 크게 겸손하여<cite>대하 33:12</cite></div>
+      <div class="qbox" style="--c:#1C4A87">기도하였으므로 하나님이 그의 기도를 받으시며 그의 간구를 들으시사 그가 예루살렘에 돌아와서 다시 왕위에 앉게 하시매 므낫세가 그제서야 여호와께서 하나님이신 줄을 알았더라<cite>대하 33:13</cite></div>
+      <p>그가 돌아와 성전을 다시 채우고 이방 신들과 우상을 제하여 성 밖에 던졌습니다(대하 33:15-16). 한 사람의 회개는 진실이었습니다. 그러나 회개는 <b>이미 흘린 피와 이미 자란 세대</b>를 되돌려 놓지 못했습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">왜 회개했는데도 멸망인가</h3>
+      <p>히스기야가 받은 구원과 므낫세가 받은 회개가 한 나라의 운명을 바꾸지 못했습니다. 성경은 그 이유를 숨기지 않습니다. 요시야의 개혁이 끝난 뒤에도 이렇게 기록됩니다. “이는 므낫세의 지은 모든 죄 때문이며”(왕하 24:3). 한 세대의 회개와 한 나라의 심판이 서로 다른 층위에서 진행되고 있는 것입니다.</p>
+      <p>이 사실은 두 방향으로 읽어야 합니다. 하나님이 개인의 회개를 받으신다는 것, 그리고 언약 백성의 공동 책임이 개인의 회개만으로 사라지지 않는다는 것입니다. 남유다의 마지막 왕들이 무너진 자리에 늘 므낫세의 이름이 놓여 있습니다.</p>
+      <div class="qbox" style="--c:#152B4E">이 일이 유다에 임함은 곧 여호와의 말씀대로 그들을 자기 앞에서 물리치고자 하심이니 이는 므낫세의 지은 모든 죄 때문이며<cite>왕하 24:3</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. 요시야 ══════════ -->
+  <section class="sect" id="josiah">
+    <div class="sechead"><h2>율법책 앞에 선 왕 — 요시야</h2><span class="tag">왕하 22–23장 · 대하 34–35장</span>
+      <p class="lead">남유다의 마지막 개혁은 발견된 책 한 권에서 시작되었습니다. 개혁의 힘은 왕의 결심이 아니라 <b>말씀</b>에 있었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">여덟 살에서 열여덟 해까지</h3>
+      <p>요시야는 여덟 살에 왕이 되었습니다. 그리고 성경은 그가 자라는 순서를 기록합니다. 왕위에 있은 지 여덟 해에 조상 다윗의 하나님을 찾기 시작하고, 열두 해에 유다와 예루살렘을 정결하게 하여 산당과 아세라 목상과 새긴 우상과 부어 만든 우상을 제하였습니다(대하 34:3). 어린 나이에 시작된 개혁이 스스로 자라난 것입니다.</p>
+      <p>왕위에 있은 지 열여덟째 해에 그는 성전 수리를 명합니다(왕하 22:3). 공사 중에 대제사장 힐기야가 여호와의 전에서 <b>율법책</b>을 발견합니다. “내가 여호와의 성전에서 율법책을 발견하였노라”(왕하 22:8). 서기관 사반이 그것을 읽고, 왕 앞에서 낭독합니다.</p>
+      <p>왕은 옷을 찢었습니다. 그리고 나라의 모든 장로와 백성을 모아 그 책을 읽고, 여호와 앞에서 언약을 세웁니다. “마음을 다하고 뜻을 다하여 여호와께 순종하고”(왕하 23:3). 참된 개혁의 순서가 여기 있습니다 — <b>말씀을 읽고, 두려워하고, 언약을 다시 세우고, 그 뒤에 우상을 치우는 것</b>입니다.</p>
+      <div class="qbox" style="--c:#1C4A87">대제사장 힐기야가 서기관 사반에게 이르되 내가 여호와의 성전에서 율법책을 발견하였노라 하고 힐기야가 그 책을 사반에게 주니 사반이 읽으니라<cite>왕하 22:8</cite></div>
+      <div class="qbox" style="--c:#A9853C">내가 이 곳과 그 주민에게 대하여 빈 터가 되고 저주가 되리라 한 말을 네가 듣고 마음이 부드러워져서 여호와 앞 곧 내 앞에서 겸비하여 옷을 찢고 통곡하였으므로 나도 네 말을 들었노라 여호와가 말하였느니라<cite>왕하 22:19</cite></div>
+      <div class="qbox" style="--c:#152B4E">왕이 단 위에 서서 여호와 앞에서 언약을 세우되 마음을 다하고 뜻을 다하여 여호와께 순종하고 그의 계명과 법도와 율례를 지켜 이 책에 기록된 이 언약의 말씀을 이루게 하리라 하매 백성이 다 그 언약을 따르기로 하니라<cite>왕하 23:3</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">성전에서 벧엘까지 — 개혁의 범위</h3>
+      <p>요시야의 개혁은 예루살렘에 머물지 않았습니다. 그는 성전에서 이방 신의 그릇을 내어다가 기드론 시내에서 불사르고, 산당의 제사장들을 폐하고, 힌놈 골짜기의 도벳을 더럽혀 자녀를 불로 지나가게 하는 일을 끊었습니다. 그리고 북쪽으로 올라가 벧엘의 여로보암의 제단까지 헐었습니다(왕하 23:15). 분열된 두 나라의 예배를 다시 한자리로 모으려 한 것입니다.</p>
+      <p>그리고 유월절을 지켰습니다. 성경은 이 유월절을 이렇게 기록합니다. “사사가 이스라엘을 다스리던 시대부터 … 이렇게 유월절을 지킨 일이 없었더니”(왕하 23:22). 다윗과 솔로몬도 하지 못한 회복이 마지막 세대에 왔습니다.</p>
+      <div class="qbox" style="--c:#A9853C">사사가 이스라엘을 다스리던 시대부터 이스라엘 여러 왕의 시대와 유다 여러 왕의 시대에 이렇게 유월절을 지킨 일이 없었더니<cite>왕하 23:22</cite></div>
+      <div class="qbox" style="--c:#152B4E">요시야와 같이 마음을 다하며 뜻을 다하며 힘을 다하여 모세의 모든 율법을 따라 여호와께로 돌이킨 왕은 요시야 전에도 없었고 후에도 그와 같은 자가 없었더라<cite>왕하 23:25</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">므깃도의 칼</h3>
+      <p>요시야 삼십일 년에 애굽의 바로 느고가 앗수르를 치러 유브라데로 올라갔습니다. 요시야는 그를 막으려 므깃도로 나갔고, 거기서 죽었습니다(왕하 23:29). 역대기는 이 장면에 결정적인 한 줄을 더합니다. 느고가 사자를 보내어 “하나님의 입에서 나온” 말씀이라 하였으나 요시야가 듣지 아니하였다는 것입니다(대하 35:21-22).</p>
+      <p>예레미야는 그를 위하여 애가를 지었고, 노래하는 남자들과 여자들이 요시야를 슬피 노래하는 것이 이스라엘의 규례가 되었습니다(대하 35:25). 가장 큰 개혁을 이룬 왕이 가장 갑작스럽게 죽었습니다.</p>
+      <p>그리고 성경은 요시야의 개혁 뒤에 곧바로 이렇게 적습니다. “그러나 여호와께서 유다를 향하여 내리신 그 크게 타오르는 진노를 돌이키지 아니하셨으니”(왕하 23:26). 말씀으로 돌이킨 왕이 있어도, 이미 정해진 심판은 그대로 남아 있었습니다.</p>
+      <div class="qbox" style="--c:#8A3324">그러나 여호와께서 유다를 향하여 내리신 그 크게 타오르는 진노를 돌이키지 아니하셨으니 이는 므낫세가 여호와를 격노하게 한 그 모든 격노 때문이라<cite>왕하 23:26</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. 마지막 날들 ══════════ -->
+  <section class="sect" id="fall">
+    <div class="sechead"><h2>마지막 날들 — 애굽과 바벨론 사이에서</h2><span class="tag">왕하 23:31–25장 · 대하 36장 · 렘 36–44장</span>
+      <p class="lead">요시야가 죽은 뒤 스물세 해 동안 네 왕이 지나갔습니다. 그 짧은 시간에 예루살렘은 두 제국의 손에 세 번 넘어갔습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">네 왕, 스물세 해</h3>
+      <div class="flow">
+        <div class="step"><h4>여호아하스 <span class="when">석 달</span></h4><p>백성이 요시야의 아들을 세웠으나 애굽의 느고가 그를 립나로 불러 잡아가고, 그의 형 엘리아김을 왕으로 세워 이름을 여호야김이라 하였습니다. 유다는 이제 애굽의 신하입니다. 왕하 23:31-34</p></div>
+        <div class="step bad"><h4>여호야김 <span class="when">11년</span></h4><p>느부갓네살이 올라오자 삼 년을 섬기다 배반하였습니다. 그가 성전의 두루마리를 칼로 베어 화로에 태웠을 때 왕과 신하들이 두려워하지도 옷을 찢지도 않았습니다. 렘 36:23-24</p></div>
+        <div class="step bad"><h4>여호야긴 <span class="when">석 달</span></h4><p>바벨론의 신복들이 예루살렘을 에워쌌고, 왕과 왕의 어머니와 신하들이 나와 항복하였습니다. 예루살렘의 모든 지도자와 용사와 장인들이 사로잡혀 갔습니다. 왕하 24:10-16</p></div>
+        <div class="step bad"><h4>시드기야 <span class="when">11년</span></h4><p>바벨론이 세운 왕이었으나 하나님을 가리켜 맹세하게 하신 것을 배반하고 목을 곧게 하였습니다. 예레미야의 말을 들으면 살 것이라 하셨으나 듣지 않았습니다. 왕하 24:17 · 대하 36:12-13</p></div>
+      </div>
+      <div class="qbox" style="--c:#8A3324">여후디가 서너 쪽을 낭독하면 왕이 면도칼로 그것을 연하여 베어 화로 불에 던져서 두루마리를 모두 태웠더라<cite>렘 36:23</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">세 차례의 포로</h3>
+      <div class="tblwrap">
+        <table class="gt">
+          <caption>바벨론의 손이 세 번 예루살렘에 이르렀습니다</caption>
+          <thead><tr><th>때</th><th>유다 왕</th><th>일어난 일</th><th>성경</th></tr></thead>
+          <tbody>
+            <tr style="--c:#A9853C"><td class="nm">약 BC 605</td><td>여호야김</td><td>갈그미스 전투 뒤 느부갓네살이 유다를 손에 넣고, 왕족과 귀인들이 끌려갑니다.</td><td class="ref">왕하 24:1</td></tr>
+            <tr style="--c:#1C4A87"><td class="nm">약 BC 597</td><td>여호야긴</td><td>예루살렘이 포위되고 항복합니다. 지도자·용사·장인 만 명이 끌려가고 성전의 귀한 그릇도 함께 갑니다.</td><td class="ref">왕하 24:10-16</td></tr>
+            <tr style="--c:#8A3324"><td class="nm">약 BC 586</td><td>시드기야</td><td>십구 개월의 포위 끝에 성이 함락되고 성전과 왕궁이 불탑니다. 성벽이 헐리고 남은 백성이 끌려갑니다.</td><td class="ref">왕하 25:1-11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">605년의 1차 포로에는 다니엘과 세 친구가 있었습니다(단 1:1-7). 597년의 2차 포로에는 에스겔이 있었습니다(겔 1:1-2). 포로의 자리가 선지자의 자리가 되었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">586년 — 성전이 불타다</h3>
+      <p>시드기야 제구년 열째 달에 느부갓네살이 모든 군대를 거느리고 와서 진을 치고 토성을 쌓았습니다(왕하 25:1). 성은 십일 년째까지 포위되었고, 성 안에 기근이 심하여 먹을 것이 떨어졌습니다. 넷째 달 아홉째 날에 성벽이 뚫렸습니다(렘 39:2).</p>
+      <p>왕은 밤에 성을 빠져나가 도망하였으나 요단 평야에서 잡혔습니다. 아들들이 그의 눈 앞에서 죽임을 당하고, 그 눈이 뽑히고, 사슬로 결박되어 바벨론으로 끌려갔습니다. 마지막으로 본 것이 자기 자식들의 죽음이었습니다.</p>
+      <p>다섯째 달에 시위대장 느부사라단이 예루살렘에 이르러 여호와의 성전과 왕궁을 불사르고, 성벽을 헐고, 남아 있는 백성을 사로잡아 갔습니다(왕하 25:8-11). 성전의 두 놋 기둥과 바다와 받침이 깨뜨려져 바벨론으로 실려 갔습니다(왕하 25:13-17). 솔로몬이 성전을 봉헌하며 기도하던 그 집이, 하나님이 이름을 두시겠다 하신 그 집이 불탔습니다.</p>
+      <div class="qbox" style="--c:#8A3324">여호와의 성전과 왕궁을 불사르고 예루살렘의 모든 집을 귀인의 집까지 불살랐으며<cite>왕하 25:9</cite></div>
+      <div class="qbox" style="--c:#8A3324">성 중에 남아 있는 백성과 바벨론 왕에게 항복한 자들과 무리 중 남은 자는 시위대장 느부사라단이 모두 사로잡아 가고<cite>왕하 25:11</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">불탄 성 위에 남은 것</h3>
+      <p>바벨론은 유다 땅에 남은 자를 위하여 그달리야를 총독으로 세웠습니다(왕하 25:22). 그러나 얼마 되지 않아 이스마엘이 그를 죽이고, 백성과 군대 장관들이 애굽으로 내려가 버렸습니다(왕하 25:26). 예레미야는 그들과 함께 애굽으로 끌려갔고, 거기서도 하나님은 말씀을 보내셨습니다.</p>
+      <p>그리고 예레미야는 이 폐허 위에서 노래합니다. “여호와의 인자와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다 … 이것들이 아침마다 새로우니 주의 성실하심이 크시도소이다”(애 3:22-23). 성전은 불탔고 왕은 눈이 뽑혔으나, 하나님의 성실하심은 아침마다 새로웠습니다.</p>
+      <div class="qbox" style="--c:#A9853C">여호와의 인자와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다<cite>애 3:22</cite></div>
+      <div class="qbox" style="--c:#A9853C">이것들이 아침마다 새로우니 주의 성실하심이 크시도소이다<cite>애 3:23</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. 영적 곡선 ══════════ -->
+  <section class="sect" id="curve">
+    <div class="sechead"><h2>스무 왕의 영적 곡선</h2><span class="tag">BC 930 – 586</span>
+      <p class="lead">남유다의 영적 상태를 한 줄의 곡선으로 그리면 개혁과 배교가 번갈아 오르내리는 모습이 됩니다. 곡선이 바닥에 닿을 때마다 하나님이 사람을 보내어 끌어올리셨습니다.</p>
+    </div>
+
+<div class="curvewrap"><svg class="curvesvg" viewBox="0 0 900 356" role="img" aria-label="남유다 스무 왕의 영적 상태를 나타낸 곡선. 아사·여호사밧·히스기야·요시야에서 높고, 아달랴·아하스·므낫세·시드기야에서 낮습니다.">
+<rect x="64" y="62" width="792" height="230" fill="none"/>
+<line class="grid" x1="64" y1="292.0" x2="856" y2="292.0"/>
+<line class="grid" x1="64" y1="234.5" x2="856" y2="234.5" stroke-dasharray="2 6"/>
+<line class="grid" x1="64" y1="177.0" x2="856" y2="177.0"/>
+<line class="grid" x1="64" y1="119.5" x2="856" y2="119.5" stroke-dasharray="2 6"/>
+<line class="grid" x1="64" y1="62.0" x2="856" y2="62.0"/>
+<text class="yt" x="56" y="72.0" text-anchor="end">개혁</text>
+<text class="yt" x="56" y="294.0" text-anchor="end">배교</text>
+<text class="yt" x="56" y="181.0" text-anchor="end">보통</text>
+<line class="evline" x1="542.9" y1="70" x2="542.9" y2="292"/>
+<text class="evt" x="536.9" y="60" text-anchor="middle">북이스라엘 멸망</text>
+<line class="evline" x1="591.2" y1="70" x2="591.2" y2="292"/>
+<text class="evt" x="585.2" y="60" text-anchor="middle">산헤립 701</text>
+<line class="evline" x1="856.0" y1="70" x2="856.0" y2="292"/>
+<text class="evt" x="846.0" y="60" text-anchor="middle">예루살렘 함락</text>
+<line class="ax" x1="64" y1="292" x2="856" y2="292"/>
+<polyline class="pline" points="64.0,209.2 107.7,98.8 202.1,108.0 252.8,223.0 268.9,269.0 282.7,154.0 372.5,190.8 439.3,140.2 519.9,273.6 556.7,85.0 623.5,273.6 731.7,73.5 803.0,213.8 856.0,285.1"/>
+<circle class="mk bad" cx="64.0" cy="209.2" r="5.2"/>
+<text class="kn bad" x="64.0" y="231.2" text-anchor="start">르호보암</text>
+<circle class="mk good" cx="107.7" cy="98.8" r="5.2"/>
+<text class="kn good" x="107.7" y="85.8" text-anchor="middle">아사</text>
+<circle class="mk good" cx="202.1" cy="108.0" r="5.2"/>
+<text class="kn good" x="202.1" y="95.0" text-anchor="middle">여호사밧</text>
+<circle class="mk bad" cx="252.8" cy="223.0" r="5.2"/>
+<circle class="mk bad" cx="268.9" cy="269.0" r="5.2"/>
+<text class="kn bad" x="268.9" y="291.0" text-anchor="middle">아달랴</text>
+<circle class="mk mid" cx="282.7" cy="154.0" r="5.2"/>
+<circle class="mk mid" cx="372.5" cy="190.8" r="5.2"/>
+<circle class="mk mid" cx="439.3" cy="140.2" r="5.2"/>
+<text class="kn mid" x="439.3" y="127.2" text-anchor="middle">웃시야</text>
+<circle class="mk bad" cx="519.9" cy="273.6" r="5.2"/>
+<text class="kn bad" x="519.9" y="295.6" text-anchor="middle">아하스</text>
+<circle class="mk good" cx="556.7" cy="85.0" r="5.2"/>
+<text class="kn good" x="556.7" y="72.0" text-anchor="middle">히스기야</text>
+<circle class="mk bad" cx="623.5" cy="273.6" r="5.2"/>
+<text class="kn bad" x="623.5" y="295.6" text-anchor="middle">므낫세</text>
+<circle class="mk good" cx="731.7" cy="73.5" r="5.2"/>
+<text class="kn good" x="731.7" y="60.5" text-anchor="middle">요시야</text>
+<circle class="mk bad" cx="803.0" cy="213.8" r="5.2"/>
+<circle class="mk bad" cx="856.0" cy="285.1" r="5.2"/>
+<text class="kn bad" x="856.0" y="307.1" text-anchor="end">시드기야</text>
+<line class="ax" x1="64.0" y1="292" x2="64.0" y2="298"/>
+<text class="xt" x="64.0" y="313" text-anchor="middle">BC 930</text>
+<line class="ax" x1="133.1" y1="292" x2="133.1" y2="298"/>
+<text class="xt" x="133.1" y="313" text-anchor="middle">BC 900</text>
+<line class="ax" x1="248.2" y1="292" x2="248.2" y2="298"/>
+<text class="xt" x="248.2" y="313" text-anchor="middle">BC 850</text>
+<line class="ax" x1="363.3" y1="292" x2="363.3" y2="298"/>
+<text class="xt" x="363.3" y="313" text-anchor="middle">BC 800</text>
+<line class="ax" x1="478.4" y1="292" x2="478.4" y2="298"/>
+<text class="xt" x="478.4" y="313" text-anchor="middle">BC 750</text>
+<line class="ax" x1="593.5" y1="292" x2="593.5" y2="298"/>
+<text class="xt" x="593.5" y="313" text-anchor="middle">BC 700</text>
+<line class="ax" x1="708.7" y1="292" x2="708.7" y2="298"/>
+<text class="xt" x="708.7" y="313" text-anchor="middle">BC 650</text>
+<line class="ax" x1="823.8" y1="292" x2="823.8" y2="298"/>
+<text class="xt" x="823.8" y="313" text-anchor="middle">BC 600</text>
+<line class="ax" x1="856.0" y1="292" x2="856.0" y2="298"/>
+<text class="xt" x="856.0" y="313" text-anchor="middle">586</text>
+<circle class="mk good" cx="80" cy="336" r="5.2"/><text class="lg" x="92" y="340" fill="#7A5C20">개혁</text>
+<circle class="mk bad" cx="150" cy="336" r="5.2"/><text class="lg" x="162" y="340" fill="#8A3324">배교</text>
+<circle class="mk mid" cx="220" cy="336" r="5.2"/><text class="lg" x="232" y="340" fill="#50647C">혼합</text>
+<text class="lg" x="856" y="340" text-anchor="end" fill="#5A6478">가로축: 연대 / 세로축: 성경이 평가한 영적 상태</text>
+</svg>
+<p class="note" style="padding:2px 8px 10px">곡선은 <b>왕상 15:11 · 대하 17:6 · 왕하 18:4-6 · 왕하 23:25</b>처럼 성경이 남긴 평가와, 산당·우상·성전에 대한 서술을 바탕으로 그린 <b>개략적인 도해</b>입니다. 숫자는 성경이 매긴 점수가 아니라 흐름을 보기 위한 자리입니다.</p>
+</div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">개혁의 네 물결</h3>
+      <p>남유다의 개혁은 네 번의 물결로 왔습니다. 네 번 모두 <b>성전</b>과 <b>말씀</b>과 <b>유월절</b>로 돌아가는 일이었습니다. 그리고 네 번 모두 다음 세대에서 되돌려졌습니다.</p>
+      <div class="cov4">
+        <div class="cvcard" style="--c:#1C4A87">
+          <div class="ch"><span class="cn">첫째</span><h3>아사</h3><span class="cr">왕상 15장 · 대하 14–16장</span></div>
+          <p>이방 제단과 산당, 아세라 목상과 우상을 제하고 태후 마아가를 폐하였습니다.</p>
+          <p class="sign"><b>남긴 것</b> — 산당은 없애지 못함. 후반에 아람과 손잡고 성전 은금을 주었습니다.</p>
+        </div>
+        <div class="cvcard" style="--c:#A9853C">
+          <div class="ch"><span class="cn">둘째</span><h3>여호사밧</h3><span class="cr">대하 17–20장</span></div>
+          <p>율법책을 가지고 성읍을 다니며 가르치고, 재판관을 세워 공의를 세웠습니다.</p>
+          <p class="sign"><b>남긴 것</b> — 산당이 남았고, 아합과의 혼인이 다음 세대의 배교가 되었습니다.</p>
+        </div>
+        <div class="cvcard" style="--c:#152B4E">
+          <div class="ch"><span class="cn">셋째</span><h3>히스기야</h3><span class="cr">왕하 18–20장 · 대하 29–32장</span></div>
+          <p>성전을 다시 열고 유월절을 회복하고, 산당과 아세라와 놋뱀까지 제하였습니다.</p>
+          <p class="sign"><b>남긴 것</b> — 바벨론 사자에게 보물을 다 보였고, 그 뒤에 므낫세가 왔습니다.</p>
+        </div>
+        <div class="cvcard" style="--c:#8A3324">
+          <div class="ch"><span class="cn">넷째</span><h3>요시야</h3><span class="cr">왕하 22–23장 · 대하 34–35장</span></div>
+          <p>발견된 율법책 앞에서 언약을 세우고, 벧엘까지 단을 헐고, 유월절을 회복하였습니다.</p>
+          <p class="sign"><b>남긴 것</b> — 개혁 뒤에도 심판의 말씀은 돌이켜지지 않았고, 그는 므깃도에서 죽었습니다.</p>
+        </div>
+      </div>
+      <p class="note">네 왕의 평가는 <b>왕상 15:11, 대하 17:6, 왕하 18:4-6, 왕하 23:25</b>에 각각 남아 있습니다. 성경의 잣대는 항상 같습니다 — 산당을 어떻게 하였는가, 성전과 말씀으로 돌아갔는가.</p>
+    </div>
+
+    <div class="panel">
+      <p>이 곡선이 남유다에게 가르쳐 주는 것은 개혁의 필요가 아니라 <b>개혁만으로는 충분하지 않다</b>는 사실입니다. 아사도 여호사밧도 히스기야도 요시야도 다음 세대를 남겼고, 그 다음 세대는 대부분 되돌아갔습니다. 사람의 손으로 세운 개혁은 사람의 손으로 무너집니다. 남유다에게 필요한 것은 더 나은 왕이 아니라 <b>다른 왕</b>이었습니다.</p>
+      <div class="qbox" style="--c:#152B4E">여호와의 말씀이니라 보라 날이 이르리니 내가 이스라엘 집과 유다 집에 새 언약을 맺으리라<cite>렘 31:31</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 11. 국제정세 ══════════ -->
+  <section class="sect" id="nations">
+    <div class="sechead"><h2>세 제국 사이에서</h2><span class="tag">아람 · 앗수르 · 애굽 · 바벨론</span>
+      <p class="lead">남유다의 운명은 예루살렘 안에서만 결정되지 않았습니다. 다메섹과 니느웨와 바벨론의 형세가 유다의 설교 시간표를 바꾸었습니다.</p>
+    </div>
+
+    <div class="tblwrap">
+      <table class="gt dark-table">
+        <caption>시대의 큰 손들과 유다의 자리</caption>
+        <thead><tr><th>시대</th><th>국제정세</th><th>유다의 자리</th><th>성경</th></tr></thead>
+        <tbody>
+          <tr style="--c:#1C4A87"><td class="nm">9세기</td><td>다메섹의 아람이 강하고 앗수르는 아직 멀었습니다. 벤하닷과 하사엘이 연이어 올라옵니다.</td><td>아사는 성전의 은금으로 아람을 사서 북이스라엘을 막고, 요아스도 성전 성물을 바칩니다.</td><td class="ref">왕상 15:18-20 · 왕하 12:18</td></tr>
+          <tr style="--c:#A9853C"><td class="nm">8세기 중반</td><td>앗수르의 디글랏빌레셀이 서쪽으로 진군하며 아람을 삼킵니다.</td><td>아하스는 조공을 바치고 다메섹의 제단을 본떠 성전에 세웁니다.</td><td class="ref">왕하 16:7-9</td></tr>
+          <tr style="--c:#8A3324"><td class="nm">약 722</td><td>앗수르가 사마리아를 함락하고 북이스라엘을 끌어갑니다.</td><td>히스기야는 북쪽 지파에 유월절 초청 편지를 보냅니다.</td><td class="ref">왕하 17:6 · 대하 30:6</td></tr>
+          <tr style="--c:#152B4E"><td class="nm">701</td><td>산헤립이 유다의 견고한 성읍들을 점령하고 예루살렘을 위협합니다.</td><td>히스기야는 애굽이 아니라 여호와 앞에 편지를 펴 놓습니다.</td><td class="ref">왕하 18:13 · 19:14</td></tr>
+          <tr style="--c:#A9853C"><td class="nm">7세기</td><td>앗수르가 쇠퇴하고 애굽이 다시 일어나며, 동쪽에서 바벨론이 자랍니다.</td><td>요시야는 므깃도에서 애굽의 느고를 막다가 죽습니다.</td><td class="ref">왕하 23:29</td></tr>
+          <tr style="--c:#8A3324"><td class="nm">605 – 586</td><td>바벨론의 느부갓네살이 갈그미스에서 애굽을 꺾고 서쪽 전역을 손에 넣습니다.</td><td>유다는 세 차례 포로를 거쳐 나라를 잃습니다.</td><td class="ref">왕하 24:1 · 25:1-11</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <p>열왕기와 역대기는 국제정세를 군사력의 크기로 평가하지 않습니다. 두 책이 묻는 것은 하나입니다 — <b>이 왕이 누구를 의지하였는가</b>. 애굽의 병거가 많아도 그것을 의지하면 심판이고(사 31:1), 앗수르가 강해도 하나님의 손에 들린 막대기일 뿐입니다(사 10:5).</p>
+      <p>그래서 같은 앗수르 앞에서 아하스는 조공을 택하고 히스기야는 기도를 택합니다. 같은 애굽 앞에서 요시야는 나가고 예레미야는 나가지 말라 합니다. 국제정세는 변명이 될 수 없습니다. 믿음의 자리는 언제나 그 앞에 있습니다.</p>
+      <div class="qbox" style="--c:#1C4A87">여호와께서 이와 같이 말씀하시니라 무릇 사람을 믿으며 육신으로 그의 힘을 삼고 마음이 여호와에게서 떠난 그 사람은 저주를 받을 것이라<cite>렘 17:5</cite></div>
+      <div class="qbox" style="--c:#1C4A87">그러나 무릇 여호와를 의지하며 여호와를 의뢰하는 그 사람은 복을 받을 것이라<cite>렘 17:7</cite></div>
+      <div class="qbox" style="--c:#A9853C">도움을 구하러 애굽으로 내려가는 자들은 화 있을진저 그들은 말을 의지하며 병거의 많음과 마병의 심히 강함을 의지하고 이스라엘의 거룩하신 이를 앙모하지 아니하며 여호와를 구하지 아니하나니<cite>사 31:1</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 12. 선지자들의 목소리 ══════════ -->
+  <section class="sect" id="prophets">
+    <div class="sechead"><h2>선지자들의 목소리</h2><span class="tag">이사야 · 미가 · 예레미야 · 스바냐 · 하박국</span>
+      <p class="lead">남유다의 마지막 이백 년은 선지자의 시대였습니다. 그들은 미래를 점치러 온 사람들이 아니라, 언약을 어긴 백성에게 소송을 걸러 온 사람들이었습니다.</p>
+    </div>
+
+    <div class="evgrid">
+      <article class="evcard" style="--c:#1C4A87">
+        <div class="evhead"><span class="evno">이사야</span><h3>보좌를 본 선지자</h3><span class="refs">사 1–66장</span></div>
+        <div class="evbody">
+          <p>웃시야 왕이 죽던 해에 성전에서 높이 들린 보좌를 보았습니다(사 6:1). 그가 본 것은 땅의 왕이 무너진 자리에 앉으신 하늘의 왕이었습니다.</p>
+          <p>아하스에게는 징조를 구하라 하시고 임마누엘을 약속하였고(사 7:14), 앗수르를 향하여는 그것이 하나님의 진노의 막대기일 뿐이라고 하셨습니다(사 10:5). 히스기야 때에는 성전에 펴 놓은 편지 앞에서 하나님의 응답을 전합니다.</p>
+          <p>그리고 이사야서 후반부는 심판이 지나간 뒤의 위로를 노래합니다. 포로의 자리에서 듣는 말씀입니다.</p>
+        </div>
+      </article>
+
+      <article class="evcard" style="--c:#A9853C">
+        <div class="evhead"><span class="evno">미가</span><h3>성전도 무너진다고 외친 선지자</h3><span class="refs">미 1–7장 · 요담·아하스·히스기야 시대</span></div>
+        <div class="evbody">
+          <p>미가는 예루살렘에서 멀지 않은 모레셋 출신으로, 요담과 아하스와 히스기야 시대에 활동하였습니다(미 1:1). 그가 외친 말씀은 믿기 어려운 것이었습니다.</p>
+          <p>“시온은 갈아엎은 밭이 되고 예루살렘은 무더기가 되고 성전의 산은 수풀의 높은 곳이 되리라”(미 3:12). 백 년 뒤 예레미야 시대에 사람들은 이 예언을 기억하고 있었습니다(렘 26:18). 정확히 그대로 이루어졌습니다.</p>
+        </div>
+      </article>
+
+      <article class="evcard" style="--c:#152B4E">
+        <div class="evhead"><span class="evno">예레미야</span><h3>성전 문 앞에 선 선지자</h3><span class="refs">렘 1–52장 · 요시야 13년부터</span></div>
+        <div class="evbody">
+          <p>예레미야는 요시야가 다스린 지 십삼 년에 부르심을 받았습니다(렘 1:2). 그리고 예루살렘이 불탈 때까지 사십 년 넘게 한 메시지를 전했습니다. 포기하지 말고 기도하지 말라는 말씀까지 들으면서도 전했습니다.</p>
+          <p>그의 첫 설교가 문 앞에서 외친 것입니다. “여호와의 성전이라” 하는 거짓말을 믿지 말라(렘 7:4). 하나님은 실로에 행한 것같이 이 집에도 행하시겠다고 하셨습니다(렘 7:14). 구덩이에 던져지고, 두루마리가 불탔으나, 그 말씀은 다시 기록되었습니다.</p>
+        </div>
+      </article>
+
+      <article class="evcard" style="--c:#8A3324">
+        <div class="evhead"><span class="evno">스바냐</span><h3>여호와의 큰 날을 외친 선지자</h3><span class="refs">습 1–3장 · 요시야 시대</span></div>
+        <div class="evbody">
+          <p>스바냐는 요시야 시대에 예언하였습니다(습 1:1). 요시야가 아직 개혁을 시작하기 전, 예루살렘 한가운데서 이방 예배가 판을 치던 때입니다.</p>
+          <p>그가 외친 것은 여호와의 날이었다. “여호와의 큰 날이 가깝도다 가깝고도 빠르도다”(습 1:14). 그러나 그 책의 끝에는 남은 자를 부르시는 노래가 있습니다.</p>
+        </div>
+      </article>
+
+      <article class="evcard" style="--c:#50647C">
+        <div class="evhead"><span class="evno">하박국</span><h3>하나님께 물은 선지자</h3><span class="refs">합 1–3장</span></div>
+        <div class="evbody">
+          <p>하박국은 남유다가 바벨론의 위협 아래 떨던 시기에 하나님께 두 번 물었습니다. 어찌하여 악이 방관되나이까, 어찌하여 큰 위협을 잠잠히 보시나이까.</p>
+          <p>하나님의 응답은 정세가 아니라 사람에 대한 말씀이었습니다. “의인은 그의 믿음으로 말미암아 살리라”(합 2:4). 이 한 줄은 신약에서 다시 인용되어 복음의 뼈대가 됩니다.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="panel">
+      <p>선지자들의 메시지는 세 가지로 모입니다. 첫째, <b>지금 돌이키라</b> — 심판은 아직 오지 않았고 말씀을 들을 시간이 있습니다(렘 18:7-8). 둘째, <b>예배를 회복하라</b> — 제사가 아니라 마음과 순종입니다. 셋째, <b>앞을 바라보라</b> — 심판 뒤에도 하나님은 남은 자와 새 언약을 준비하고 계십니다.</p>
+      <div class="qbox" style="--c:#1C4A87">이러므로 너희로 말미암아 시온은 갈아엎은 밭이 되고 예루살렘은 무더기가 되고 성전의 산은 수풀의 높은 곳이 되리라 하시더라<cite>미 3:12</cite></div>
+      <div class="qbox" style="--c:#A9853C">사람아 주께서 선한 것이 무엇임을 네게 보이셨나니 여호와께서 네게 구하시는 것은 오직 정의를 행하며 인자를 사랑하며 겸손하게 네 하나님과 함께 행하는 것이 아니냐<cite>미 6:8</cite></div>
+      <div class="qbox" style="--c:#152B4E">여호와의 큰 날이 가깝도다 가깝고도 빠르도다 여호와의 날의 소리로다 용사가 거기서 심히 슬피 우는도다<cite>습 1:14</cite></div>
+      <div class="qbox" style="--c:#50647C">보라 그의 마음은 교만하며 그 속에서 정직하지 못하나 의인은 그의 믿음으로 말미암아 살리라<cite>합 2:4</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 13. 언약의 저주와 칠십 년 ══════════ -->
+  <section class="sect" id="curse">
+    <div class="sechead"><h2>언약의 저주와 칠십 년</h2><span class="tag">레 26장 · 신 28장 · 렘 25·29장 · 대하 36:21</span>
+      <p class="lead">바벨론의 침공은 하나님이 늦게 진노하신 일이 아닙니다. 모세가 광야에서 미리 낭독한 언약의 저주가 정확한 순서로 이루어진 일입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>레위기 26장과 신명기 28장은 같은 구조를 가집니다. 순종하면 땅에 복이 있고, 불순종하면 땅에서 쫓겨나 열방 가운데로 흩어진다는 것입니다. 신명기는 그것을 왕에 대해서까지 미리 적어 둡니다. “여호와께서 너와 네가 세울 네 임금을 너와 네 조상들이 알지 못하던 나라로 끌어 가시리니”(신 28:36). 이 말씀은 다윗 왕조의 마지막에 그대로 이루어졌습니다.</p>
+      <p>그리고 레위기에는 이 포로가 단순한 벌이 아니라 <b>땅의 안식</b>이라는 말씀이 있습니다. 이스라엘이 안식년을 지키지 않았으므로, 땅이 황무한 동안 그 안식을 누리게 된다는 것입니다(레 26:34-35). 역대기는 바로 이 말씀으로 칠십 년을 해석합니다.</p>
+      <div class="qbox" style="--c:#1C4A87">여호와께서 너와 네가 세울 네 임금을 너와 네 조상들이 알지 못하던 나라로 끌어 가시리니 네가 거기서 목석으로 만든 다른 신들을 섬길 것이며<cite>신 28:36</cite></div>
+      <div class="qbox" style="--c:#1C4A87">너희가 원수의 땅에 살 동안에 너희의 본토가 황무할 것이므로 땅이 안식을 누릴 것이라 그 때에 땅이 안식을 누리리니<cite>레 26:34</cite></div>
+      <div class="qbox" style="--c:#1C4A87">너희가 그 땅에 거주하는 동안 너희가 안식할 때에 땅은 쉬지 못하였으나 그 땅이 황무할 동안에는 쉬게 되리라<cite>레 26:35</cite></div>
+      <div class="qbox" style="--c:#A9853C">이에 토지가 황폐하여 땅이 안식년을 누림 같이 안식하여 칠십 년을 지냈으니 여호와께서 예레미야의 입으로 하신 말씀이 이루어졌더라<cite>대하 36:21</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">칠십 년 — 벌의 기간이 약속의 기간이 되다</h3>
+      <p>예레미야는 포위되기 전에 이미 칠십 년을 말하였습니다(렘 25:11). 그리고 편지로 더 정확히 알려 줍니다. 바벨론에서 칠십 년이 차면 하나님이 돌보고 다시 이 땅으로 돌아오게 하신다는 것입니다(렘 29:10). 다니엘은 이 말씀을 읽고 기도하였습니다(단 9:2).</p>
+      <div class="qbox" style="--c:#A9853C">여호와께서 이와 같이 말씀하시니라 바벨론에서 칠십 년이 차면 내가 너희를 돌보고 나의 선한 말을 너희에게 성취하여 너희를 이 곳으로 돌아오게 하리라<cite>렘 29:10</cite></div>
+      <p>포로는 심판의 장소이면서 동시에 <b>약속이 자라는 장소</b>였습니다. 그곳에서 하나님은 새 언약을 말씀하시고(렘 31:31), 남은 자를 다시 모으시고, 회복의 계획을 보여 주셨습니다. 이 칠십 년의 구조가 남유다 역사의 마지막 설교입니다 — 하나님의 심판은 끝이 아니라 <b>다음 약속의 자리</b>입니다.</p>
+      <div class="numgrid">
+        <div class="numcell"><b>70년</b><span>바벨론 포로의 기간 (렘 25:11 · 29:10)</span></div>
+        <div class="numcell"><b>3차</b><span>605 · 597 · 586년의 포로</span></div>
+        <div class="numcell"><b>586년</b><span>예루살렘 성전이 불탄 해</span></div>
+        <div class="numcell"><b>안식년</b><span>땅이 황무하여 누린 안식 (대하 36:21)</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1em;font-weight:800;color:var(--olive-d)">그러나 언약은 폐하지 않으셨습니다</h3>
+      <p>레위기의 저주 단락은 마지막에 놀라운 문장을 남깁니다. 하나님이 그들을 미워하여 아주 멸하지 아니하시고 언약을 폐하지 아니하신다는 것입니다(레 26:44). 저주가 언약의 실패가 아니라 언약의 진실성을 보여 주는 자리였다는 뜻입니다. 하나님은 말씀하신 대로 벌하시고, 말씀하신 대로 남기십니다.</p>
+      <div class="qbox" style="--c:#152B4E">그런즉 그들이 그들의 원수들의 땅에 있을 때에 내가 그들을 내버리지 아니하며 미워하지 아니하며 아주 멸하지 아니하고 그들과 맺은 내 언약을 폐하지 아니하리니 나는 여호와 그들의 하나님이 됨이니라<cite>레 26:44</cite></div>
+      <p class="note">칠십 년은 예레미야 25장과 29장, 다니엘 9장, 역대하 36:21이 한 목소리로 증언합니다. 그 기간이 안식년의 회복이라는 해석도 역대하 36:21의 본문 자체에서 나옵니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 14. 등불이 이어진 자리 ══════════ -->
+  <section class="sect" id="line">
+    <div class="sechead"><h2>등불이 이어진 자리</h2><span class="tag">왕하 25장에서 마태복음 1장까지</span>
+      <p class="lead">남유다의 마지막 장면은 불타는 성전이 아닙니다. 옥에서 머리를 든 한 사람, 그리고 그의 이름이 들어 있는 한 족보입니다.</p>
+    </div>
+
+    <div class="panel">
+      <p>바벨론의 마지막 기록은 이상하게 조용합니다. “유다의 왕 여호야긴이 사로잡혀 간 지 삼십칠 년 곧 바벨론의 왕 에윌므로닥이 즉위한 원년 십이월 그 달 이십칠일에 유다의 왕 여호야긴을 옥에서 내놓아 그 머리를 들게 하고”(왕하 25:27). 왕조가 끊어진 자리에서 왕조의 이름이 다시 불립니다.</p>
+      <p>그리고 마태복음의 족보가 이렇게 이어집니다. “바벨론으로 사로잡혀 간 후에 여고냐는 스알디엘을 낳고”(마 1:12). 인류의 구원자로 오신 분의 계보가 바로 이 옥에서 머리를 든 사람을 지나갑니다. 끊어진 것처럼 보이는 자리에서 하나님은 이어 붙이시고 있었습니다.</p>
+      <div class="qbox" style="--c:#1C4A87">유다의 왕 여호야긴이 사로잡혀 간 지 삼십칠 년 곧 바벨론의 왕 에윌므로닥이 즉위한 원년 십이월 그 달 이십칠일에 유다의 왕 여호야긴을 옥에서 내놓아 그 머리를 들게 하고<cite>왕하 25:27</cite></div>
+      <div class="qbox" style="--c:#A9853C">아브라함과 다윗의 자손 예수 그리스도의 계보라<cite>마 1:1</cite></div>
+    </div>
+
+    <div class="rdgrid">
+      <div class="rd" style="--c:#1C4A87">
+        <h4>등불 · 그리고 참 빛</h4>
+        <div class="pair"><span class="old">왕상 11:36</span><i>→</i><span class="new">요 8:12</span></div>
+        <p>성전의 등불은 숫으로, 그리고 등잔으로 타오르는 등불이었습니다. 하나님은 그 등불을 오래 지키셨고, 마침내 세상의 빛이신 그분을 보내셨습니다.</p>
+      </div>
+      <div class="rd" style="--c:#8A3324">
+        <h4>무너진 성전 · 사흘 만에 일으키신 성전</h4>
+        <div class="pair"><span class="old">왕하 25:9</span><i>→</i><span class="new">요 2:21</span></div>
+        <p>예루살렘 성전은 불탔습니다. 그런데 예수께서는 이 성전을 사흘 만에 일으키겠다고 하셨고, 요한은 그것이 죽으시고 부활하실 그의 몸을 가리킨 것이라 설명합니다.</p>
+      </div>
+      <div class="rd" style="--c:#A9853C">
+        <h4>끊어진 왕위 · 영원한 왕위</h4>
+        <div class="pair"><span class="old">왕하 24:17</span><i>→</i><span class="new">눅 1:32-33</span></div>
+        <p>다윗의 왕위는 바벨론의 손에 끊어진 것처럼 보였습니다. 하나님은 그 왕위를 다윗의 자손 그리스도에게 주셔서 영원히 세우셨습니다.</p>
+      </div>
+      <div class="rd" style="--c:#152B4E">
+        <h4>그루터기 · 새 순</h4>
+        <div class="pair"><span class="old">왕하 25:21</span><i>→</i><span class="new">사 11:1</span></div>
+        <p>이새의 줄기에 남은 것은 그루터기였습니다. 그 그루터기에서 한 싹이 났습니다. 이사야는 그 가지의 영을 노래하고, 신약은 그 싹을 예수 그리스도로 읽습니다.</p>
+      </div>
+      <div class="rd" style="--c:#50647C">
+        <h4>언약의 저주 · 새 언약</h4>
+        <div class="pair"><span class="old">레 26:44</span><i>→</i><span class="new">렘 31:31</span></div>
+        <p>저주 뒤에도 언약을 폐하지 않으신 하나님은 새 언약을 약속하셨습니다. 마음에 율법을 써 주시는 언약은 그리스도 안에서 세워졌습니다.</p>
+      </div>
+      <div class="rd" style="--c:#A9853C">
+        <h4>포로 · 귀환</h4>
+        <div class="pair"><span class="old">렘 29:10</span><i>→</i><span class="new">마 1:12</span></div>
+        <p>칠십 년 뒤 돌아온 남은 자는 성전을 다시 쌓았습니다. 그리고 그 귀환의 족보 위에 세상의 구원자가 오셨습니다.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <p>성경은 이렇게 읽으라고 스스로 알려 줍니다. 부활하신 예수께서 모세와 모든 선지자의 글로 시작하여 모든 성경에 자기에 관한 것을 설명하셨습니다(눅 24:27). 남유다의 등불도 그 설명 가운데 있습니다. 이 서고가 왕조의 흥망을 오래 살피는 이유는, 그 긴 자국이 <b>한 사람</b>을 가리키기 때문입니다.</p>
+      <blockquote class="verse">이새의 줄기에서 한 싹이 나며 그 뿌리에서 한 가지가 나서 결실할 것이요<cite>사 11:1</cite></blockquote>
+      <blockquote class="verse">여호와의 말씀이니라 보라 때가 이르리니 내가 다윗에게 한 의로운 가지를 일으킬 것이라 그가 왕이 되어 지혜롭게 다스리며 세상에서 정의와 공의를 행할 것이며<cite>렘 23:5</cite></blockquote>
+      <blockquote class="verse">성 안에서 내가 성전을 보지 못하였으니 이는 주 하나님 곧 전능하신 이와 및 어린 양이 그 성전이심이라<cite>계 21:22</cite></blockquote>
+      <p>성전은 결국 불탔습니다. 모든 성전이 그렇게 끝나야 했습니다. 그리고 이 기록의 마지막에는 성전이 없는 성이 나옵니다 — 전능하신 이와 어린 양이 그 성전이시기 때문입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 15. 원어 노트 ══════════ -->
+  <section class="sect" id="words">
+    <div class="sechead"><h2>원어 노트</h2><span class="tag">히브리어 여섯 마디</span>
+      <p class="lead">남유다의 이야기를 떠받치는 말들은 히브리어에서 더 선명해집니다. 어원이 확정되지 않은 것은 확정되지 않았다고 밝혔습니다.</p>
+    </div>
+
+    <div class="wgrid">
+      <div class="wcard">
+        <div class="wh"><span class="heb">נֵר</span><span class="tr">네르</span><span class="mean">등불</span></div>
+        <p>성전의 등잔과 등불을 가리키는 말입니다. 이 말이 남유다에서는 왕조의 존속을 뜻하는 표지가 되었습니다. 하나님이 다윗에게 “항상 내 앞에 등불”을 두시겠다고 하실 때, 그것은 왕조가 꺼지지 않게 지키신다는 약속이었습니다.</p>
+        <p class="wref">왕상 11:36 · 왕하 8:19 · 시 132:17</p>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">דָּבֵק</span><span class="tr">다베크</span><span class="mean">붙다 · 연합하다</span></div>
+        <p>‘달라붙다, 떨어지지 않다’를 뜻하는 동사입니다. 창세기 2:24에서 남자가 아내와 “합하여” 한 몸이 된다고 할 때도 이 동사가 쓰입니다. 열왕기는 히스기야를 두고 “여호와께 연합하여 그에게서 떠나지 아니하고”라고 이 말로 기록합니다.</p>
+        <p class="wref">왕하 18:6 · 신 10:20 · 창 2:24</p>
+        <span class="cav">어근의 기본 뜻은 ‘접착’으로 보는 것이 일반적</span>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">בָּטַח</span><span class="tr">바타흐</span><span class="mean">의지하다 · 신뢰하다</span></div>
+        <p>‘기대어 안심하다’를 뜻합니다. 성경은 이 동사를 정치적 신뢰에 자주 씁니다. 애굽과 앗수르를 의지하는가, 여호와를 의지하는가 — 남유다의 외교가 바로 이 한 동사로 평가받습니다.</p>
+        <p class="wref">왕하 18:5 · 왕하 18:21 · 렘 17:5 · 렘 17:7</p>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">תּוֹכֵחָה</span><span class="tr">토케하</span><span class="mean">책망 · 징벌</span></div>
+        <p>‘증명하다, 판결하다’라는 동사에서 나온 명사로, 잘못을 밝혀 책망하는 일을 가리킵니다. 앗수르의 위협 앞에서 히스기야는 이렇게 말합니다. “오늘은 환난과 징벌과 모욕의 날이라.” 징벌의 날에도 그는 하나님께로 갔습니다.</p>
+        <p class="wref">왕하 19:3 · 시 149:7 · 합 1:12</p>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">גָּלָה</span><span class="tr">갈라</span><span class="mean">사로잡혀 가다 · 드러나다</span></div>
+        <p>‘벗겨져 나가다’라는 뜻에서 ‘포로로 끌려가다’가 되었습니다. 이 동사의 명사형이 우리말 성경의 ‘포로’와 ‘사로잡힘’입니다. 남유다의 마지막을 요약하는 말이 바로 이 단어입니다.</p>
+        <p class="wref">왕하 24:14 · 왕하 25:11 · 렘 29:1</p>
+      </div>
+      <div class="wcard">
+        <div class="wh"><span class="heb">שׁוּב</span><span class="tr">슈브</span><span class="mean">돌아오다 · 돌이키다</span></div>
+        <p>‘되돌아가다’를 뜻하며, 회개와 회복에 모두 쓰입니다. 하나님께로 돌이키는 일과 포로에서 돌아오는 일이 같은 동사로 표현됩니다. 히스기야의 유월절 초청과 칠십 년 회복의 약속이 이 한 단어로 이어집니다.</p>
+        <p class="wref">대하 30:6 · 렘 29:10 · 렘 29:14</p>
+      </div>
+    </div>
+
+    <p class="note">원어의 뜻은 사전적 어원보다 <b>본문 안에서 그 말이 쓰인 자리</b>를 먼저 보아야 합니다. 위의 설명도 그 원칙을 따랐습니다. 히브리어 표기는 자음과 모음 부호를 함께 적었습니다.</p>
+  </section>
+
+  <!-- ══════════ 16. 연표 ══════════ -->
+  <section class="sect" id="timeline">
+    <div class="sechead"><h2>남유다 연표</h2><span class="tag">약 BC 930 – 561</span>
+      <p class="lead">연대는 학자에 따라 수십 년의 차이가 있어 개략으로만 적었습니다. 사건의 순서와 성경의 자리를 확인하는 데 쓰십시오.</p>
+    </div>
+
+    <div class="panel">
+      <div class="flow">
+        <div class="step bad"><h4>분열 <span class="when">약 BC 930</span></h4><p>르호보암의 어리석은 대답으로 열 지파가 떠나고, 여로보암이 북쪽 왕국을 세웁니다. 왕상 12:15-16</p></div>
+        <div class="step bad"><h4>시삭의 침공 <span class="when">약 BC 925</span></h4><p>애굽이 예루살렘을 치고 성전과 왕궁의 보물을 가져갑니다. 왕상 14:25-26</p></div>
+        <div class="step good"><h4>아사의 개혁 <span class="when">9세기 전반</span></h4><p>우상과 아세라 목상을 제하고 언약을 다시 세웁니다. 대하 14–15장</p></div>
+        <div class="step good"><h4>여호사밧의 교육 <span class="when">9세기 중반</span></h4><p>율법책을 성읍마다 보내고 재판관을 세웁니다. 대하 17·19장</p></div>
+        <div class="step bad"><h4>아달랴의 여섯 해 <span class="when">약 BC 841–835</span></h4><p>왕의 자손이 거의 멸절되고 요아스가 성전에 숨습니다. 왕하 11:1-3</p></div>
+        <div class="step good"><h4>요아스의 성전 수리 <span class="when">9세기 말</span></h4><p>헌금 궤를 만들어 성전을 고칩니다. 왕하 12:6-16</p></div>
+        <div class="step"><h4>아마샤의 승리와 패배 <span class="when">8세기 전반</span></h4><p>에돔을 이기고 그 신들을 받아들였다가 북이스라엘에 패합니다. 대하 25장</p></div>
+        <div class="step good"><h4>웃시야의 오십이 년 <span class="when">8세기 전반</span></h4><p>형통하다가 교만해져 성전에 분향하려다 나병이 됩니다. 대하 26장</p></div>
+        <div class="step"><h4>요담과 선지자들 <span class="when">8세기 중반</span></h4><p>이사야와 미가가 활동하기 시작합니다. 왕하 15:32-38</p></div>
+        <div class="step bad"><h4>시리아·에브라임 전쟁 <span class="when">약 BC 735–732</span></h4><p>아하스가 앗수르에 조공하고 다메섹 제단을 세웁니다. 왕하 16장 · 사 7장</p></div>
+        <div class="step"><h4>사마리아 함락 <span class="when">약 BC 722</span></h4><p>북이스라엘이 앗수르에 끌려갑니다. 히스기야가 유월절로 남은 자를 부릅니다. 왕하 17:6</p></div>
+        <div class="step good"><h4>히스기야의 성전 개혁 <span class="when">8세기 말</span></h4><p>성전을 다시 열고 산당과 놋뱀을 제합니다. 대하 29–31장</p></div>
+        <div class="step good"><h4>앗수르의 패퇴 <span class="when">약 BC 701</span></h4><p>산헤립의 군대가 하룻밤에 무너집니다. 왕하 19:35</p></div>
+        <div class="step bad"><h4>바벨론 사자와 예고 <span class="when">8세기 말</span></h4><p>히스기야가 보물을 다 보이고 포로가 예고됩니다. 왕하 20:12-18</p></div>
+        <div class="step bad"><h4>므낫세의 오십오 년 <span class="when">7세기</span></h4><p>예루살렘에 우상이 가득 차고 예루살렘에 대한 심판이 확정됩니다. 왕하 21장</p></div>
+        <div class="step bad"><h4>아몬의 짧은 통치 <span class="when">약 BC 642–640</span></h4><p>아버지의 길을 그대로 걸었고 신하의 반역으로 죽습니다. 왕하 21:19-26</p></div>
+        <div class="step good"><h4>요시야의 개혁 <span class="when">약 BC 640–609</span></h4><p>율법책을 발견하고 언약을 세우며 유월절을 회복합니다. 왕하 22–23장</p></div>
+        <div class="step bad"><h4>므깃도의 죽음 <span class="when">약 BC 609</span></h4><p>요시야가 애굽의 느고를 막다가 죽고, 여호아하스가 끌려갑니다. 왕하 23:29-34</p></div>
+        <div class="step bad"><h4>갈그미스 뒤 첫 포로 <span class="when">약 BC 605</span></h4><p>바벨론이 유다를 손에 넣고 왕족과 귀인을 끌어갑니다. 다니엘이 그 자리에 있습니다. 왕하 24:1</p></div>
+        <div class="step bad"><h4>두 번째 포로 <span class="when">약 BC 597</span></h4><p>여호야긴이 항복하고 지도자와 장인들이 끌려갑니다. 에스겔이 그 자리에 있습니다. 왕하 24:10-16</p></div>
+        <div class="step bad"><h4>예루살렘의 함락 <span class="when">약 BC 586</span></h4><p>성전이 불타고 성벽이 헐리며 남은 백성이 끌려갑니다. 왕하 25:1-11</p></div>
+        <div class="step"><h4>여호야긴의 석방 <span class="when">약 BC 561</span></h4><p>바벨론의 에윌므로닥이 유다 왕 여호야긴을 옥에서 내놓습니다. 왕하 25:27-30</p></div>
+      </div>
+      <p class="note">연표의 사건 가운데 <b>722년, 701년, 605년, 597년, 586년</b>은 성경 밖 기록과의 대조에서도 자주 확인되는 기준점입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 17. 사용안내 ══════════ -->
+  <section class="sect" id="guide">
+    <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+    <div class="panel guide">
+      <h3>차례와 이동</h3>
+      <ul>
+        <li>왼쪽 <b>목차</b>에서 자리를 고르면 그 자리로 바로 갑니다. 지금 읽는 자리는 목차에서 색으로 표시됩니다.</li>
+        <li>휴대폰·태블릿에서는 위쪽 <b>☰ 목차</b>를 눌러 목차 서랍을 엽니다.</li>
+        <li>오른쪽 끝 <b>UP</b>은 이 서고의 첫 화면으로, <b>◀ 전</b>·<b>후 ▶</b>는 브라우저의 지난 화면·다음 화면으로 옮겨 갑니다.</li>
+        <li>양쪽에 붙은 <b>↑·↓ 알약 단추</b>는 본문과 목차를 각각 맨 위·맨 아래로 움직입니다. 휴대폰에서는 본문 쪽 단추 하나만 띄웁니다.</li>
+      </ul>
+
+      <h3>성경구절 팝업</h3>
+      <ul>
+        <li>본문에 적힌 <b>왕상 11:36</b>처럼 성경구절 표기를 누르면, 그 구절이 <b>개역개정</b>으로 창에 뜹니다. 여러 절을 한 번에 적은 곳도 그대로 펼쳐집니다.</li>
+        <li>인용 상자 아래의 출처도 눌러집니다. 창을 닫으려면 오른쪽 위 <b>✕</b>나 바깥을 누르거나 <b>Esc</b>를 누릅니다.</li>
+        <li>이 서고가 인용하는 열왕기상·하, 역대상·하, 이사야, 예레미야, 미가, 스바냐, 하박국, 애가와 신약의 관련 본문이 같은 팝업으로 열립니다.</li>
+      </ul>
+
+      <h3>읽기 편하게</h3>
+      <ul>
+        <li>위쪽 <b>A−</b>·<b>A+</b>로 글자 크기를 바꿉니다. 이 서고에서 정한 크기는 다음에 열 때도 기억됩니다.</li>
+        <li><b>◐ 다크</b>를 누르면 밤에 읽기 편한 어두운 바탕으로 바뀝니다.</li>
+        <li>표와 도해가 화면보다 넓으면 그 안에서 옆으로 밀어 볼 수 있습니다.</li>
+      </ul>
+
+      <h3>대문으로 돌아가기</h3>
+      <ul>
+        <li>첫 화면 위쪽의 <b>← 구약역사서고 대문</b>을 누르면 열여섯 자리 목록으로 돌아갑니다.</li>
+        <li>이 서고는 단독 주소로도 열립니다. 주소를 받은 분은 이 서고에서 시작하셔도 됩니다.</li>
+      </ul>
+
+      <h3>휴대폰에서</h3>
+      <ul>
+        <li>위쪽 <b>📱 홈 화면 바로가기 안내</b>를 누르면 크롬·삼성 인터넷·Safari에 바로가기를 만드는 순서가 나옵니다.</li>
+        <li>카카오톡에서 링크를 열었다면 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>를 먼저 누르십시오.</li>
+      </ul>
+
+      <h3>최신판으로 보기</h3>
+      <ul>
+        <li>PC에서 고친 내용이 보이지 않으면 <b>Ctrl+F5</b>로 새로고침합니다.</li>
+        <li>휴대폰은 브라우저의 새로고침을 누르거나, 다음 앱이면 맨 아래 <b>↻</b>를 누릅니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════ 18. 만든 이야기 ══════════ -->
+  <section class="sect" id="story">
+    <div class="sechead"><h2>만든 이야기</h2><span class="tag">만든이</span></div>
+    <div class="panel">
+      <div class="storyhead">
+        <div>
+          <p class="k">만든 이야기</p>
+          <h3>꺼지지 않는 등불 하나로 읽는 남유다</h3>
+        </div>
+        <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+          <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+          <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+          <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+          <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c56612@daum.net</span></div>
+        </div>
+      </div>
+
+      <div class="storybody">
+        <p>남유다의 역사는 짧지 않습니다. 약 삼백사십오 년, 스무 왕입니다. 열왕기와 역대기의 병행 기사를 펼치면 사건이 많아 어디서부터 잡아야 할지 막막해집니다. 그래서 이 서고는 왕 한 사람의 연표에서 출발하지 않고 <b>한 구절</b>에서 출발하였습니다. “내 종 다윗이 항상 내 앞에 등불을 가지고 있게 하리라”(왕상 11:36). 이 한 줄이 있으면 삼백사십오 년이 흩어지지 않습니다.</p>
+        <p>첫머리에 <b>‘여는 관문’</b>을 두고, 등불이 세 번 꺼질 뻔한 자리 — 아달랴의 칼, 아하스가 닫은 성전 문, 므낫세의 오십오 년 — 를 한자리에 놓았습니다. 그리고 등불이 성전의 보증이 아니라 한 사람을 가리키는 약속임을 밝히기 위하여, 예레미야 7장의 ‘성전 신화’를 관문에 함께 세웠습니다.</p>
+        <p>아홉 마당은 사건의 순서를 따릅니다. 분열, 아사와 여호사밧, 아달랴, 요아스·아마샤·웃시야, 아하스, 히스기야, 므낫세, 요시야, 그리고 마지막 날들입니다. 각 마당에서 성경이 실제로 평가한 문장을 먼저 놓고, 그다음에 그 문장이 오늘의 설교와 어떻게 만나는지를 적었습니다. 아사와 여호사밧의 개혁에서 <b>산당을 남겼다는 한 줄</b>을 지우지 않은 것도, 개혁이 끝까지 가지 못했다는 사실이 다음 마당의 배경이 되기 때문입니다.</p>
+        <p>히스기야와 므낫세는 특별히 길게 다루었습니다. 히스기야는 산당과 놋뱀까지 제한 유일한 개혁의 시기였고, 므낫세는 가장 오래 다스린 배교의 시기였습니다. 그런데 그 둘은 이웃해 있습니다. 아버지의 가장 큰 구원 뒤에 아들의 가장 깊은 배교가 이어집니다. 이 순서가 남유다의 설교에서 놓치기 쉬운 지점이라고 보았습니다.</p>
+        <p>‘스무 왕의 영적 곡선’은 이 서고에서 특별히 공을 들인 자리입니다. 스무 왕의 평가를 곡선 하나로 그리면, 개혁이 네 번의 물결로 왔다가 네 번 모두 다음 세대에 되돌려졌다는 사실이 눈에 들어옵니다. 그 곡선의 바닥에서 하나님은 늘 사람을 보내셨습니다 — 하나니, 엘리야의 글, 이사야, 미가, 예레미야, 스바냐, 하박국이 그 자리입니다. 그래서 ‘선지자들의 목소리’ 마당을 따로 두었습니다.</p>
+        <p>국제정세 표는 설교 준비를 위한 것입니다. 다메섹과 니느웨와 바벨론의 형세를 유다의 왕과 나란히 놓으면, 어느 왕이 누구를 의지했는지가 바로 보입니다. 앗수르는 가까워졌다가 멀어지고, 애굽은 늘 배신하고, 바벨론은 갑자기 자랍니다. 성경은 그 큰 손들을 하나님의 손 안에 놓인 도구로 읽습니다(사 10:5).</p>
+        <p>마지막 세 마당은 설교의 결론을 위하여 두었습니다. 언약의 저주와 칠십 년(레 26장·신 28장·렘 29:10)은 남유다의 멸망이 하나님이 늦게 진노한 일이 아니라 미리 말씀하신 언약의 성취임을 보여 줍니다. 그리고 ‘등불이 이어진 자리’는 불탄 성전에서 마태복음 1장의 족보로 이어집니다. 옥에서 머리를 든 여호야긴이 그 족보에 들어 있고, 그 족보의 끝에 우리의 구원자가 계십니다.</p>
+        <blockquote class="verse">성 안에서 내가 성전을 보지 못하였으니 이는 주 하나님 곧 전능하신 이와 및 어린 양이 그 성전이심이라<cite>계 21:22</cite></blockquote>
+        <p>모든 성전은 불타야 했습니다. 모든 왕은 무너져야 했습니다. 그렇게 무너진 자리에 하나님이 친히 성전이 되시고 왕이 되시려고 오셨습니다. 이 서고를 펼치실 때, 남유다의 긴 자국이 <b>한 사람</b>을 가리키고 있음을 보시기 바랍니다.</p>
+        <div class="corecallout">
+          <div class="cct">이 서고의 중심</div>
+          <h4>등불은 건물을 지키는 보증이 아니라 한 사람을 가리키는 약속입니다</h4>
+          <p>왕상 11:36 → 왕하 8:19 → 렘 23:5 → 마 1:1 → 계 22:16. 남유다의 삼백사십오 년은 하나님이 다윗을 위하여 참으신 시간이었고, 그 참으심의 끝에 다윗의 뿌리이신 그리스도가 서 계십니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="jh-foot" aria-label="만든이 안내">
+    <div class="wrap" style="padding:0">
+      <div class="fbrand">남유다 역사(南猶大 歷史)<span>THE SOUTHERN KINGDOM</span></div>
+      <div class="fmeta">
+        <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+        <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net<br>
+        <a href="./구약역사서고.html" style="color:#E7C98B;font-weight:800;text-decoration:underline">← 구약역사서고(書庫) 대문으로</a>
+      </div>
+      <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. 남유다의 절대 연대와 원어 어원 가운데 확정되지 않은 것은 본문 안에서 그 사실을 밝혔습니다.</p>
+    </div>
+  </footer>
+</div>
+</main>
+</div><!-- /layout -->
+
+<nav class="gopair left" id="goSide" aria-label="목차 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="목차 맨 위로" title="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="목차 맨 아래로" title="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<nav class="gopair" id="goMain" aria-label="본문 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="본문 맨 위로" title="본문 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="본문 맨 아래로" title="본문 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<!-- 홈 화면 바로가기 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+<script>
+/* 남유다 역사 — 화면 도구 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* ── 글자 크기 · 밝게/어둡게 ───────────────────────────── */
+  var FS_KEY = 'nj_fs', TH_KEY = 'nj_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* ── 목차 서랍 ─────────────────────────────────────────── */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* ── 이동 ─────────────────────────────────────────────── */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ── ↑·↓ 캡슐 ─────────────────────────────────────────── */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* ── 상단 UP · ◀ 전 / 후 ▶ ─────────────────────────────── */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* ── 지금 읽는 자리 표시 ───────────────────────────────── */
+  var targets = $$('main section[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 홈 화면 바로가기 안내 ─────────────────────────────── */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc = hpModal.querySelector('.hpguide-scroll');
+    if (sc) sc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+    hpModal.addEventListener('click', function (e) {
+      if (window.innerWidth > 1024) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('button,a,input,select,textarea,label')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+</script>
+<script src="./js/krv-pop.js?v=20261205c" defer></script>
+<script src="./js/mokhoe-board.js?v=20261205c" defer></script>
+</body>
+</html>
