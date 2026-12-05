@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>구약역사서고(書庫) · Old Testament History Library</title>
-<meta name="description" content="구약 역사를 성경 순서대로 열여섯 자리에 세운 서고 — 족장 언약실록·출애굽 광야노정기·가나안 정복전사·열두아들 지파총람·사사 행전·통일왕국 실록·남유다 역사·북이스라엘 역사·남유다 왕조실록·북이스라엘 왕조실록·포로·귀환 재건실록·선지서서고·선지자도해·섭리와 열방실록·신·구약 중간사·신구약 족보도해. 정성헌 목사, 대구선교교회.">
+<meta name="description" content="구약 역사를 성경 순서대로 열일곱 자리에 세운 서고 — 족장 언약실록·출애굽 광야노정기·가나안 정복전사·열두아들 지파총람·사사 행전·통일왕국 실록·남유다 역사·북이스라엘 역사·남유다 왕조실록·북이스라엘 왕조실록·포로·귀환 재건실록·선지서서고·선지자도해·열방 기원총람·섭리와 열방실록·신·구약 중간사·신구약 족보도해. 정성헌 목사, 대구선교교회.">
 <style>
 :root{
   --fs:17px;
@@ -84,27 +84,29 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .stat b{display:block;font-size:1.32em;line-height:1.2;font-weight:800;color:#F6DFAE;letter-spacing:-.02em}
 .stat span{display:block;font-size:.74em;color:#D5E2F0;font-weight:700;margin-top:3px}
 
-/* ── 상단 연번 단추 박스 (1~10) ───────────────────────────── */
+/* ── 상단 연번 단추 박스 (01~17) — 압축 배치 ─────────────── */
 .navblock{position:relative;z-index:40}
-.mainnav{background:#0b1a2b;padding:14px 0 16px;border-bottom:1px solid rgba(255,255,255,.14);
+.mainnav{background:#0b1a2b;padding:10px 0 12px;border-bottom:1px solid rgba(255,255,255,.14);
   box-shadow:0 10px 24px rgba(8,18,32,.2)}
+.mainnav>.wrap{max-width:1236px}
 html[data-theme="dark"] .mainnav{background:#080F18}
-.navwrap{max-width:1200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
+.navwrap{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:stretch}
 .nv{min-width:0}
-.nvb{position:relative;display:flex;align-items:center;gap:11px;width:100%;height:100%;
-  min-height:74px;padding:12px 14px;text-align:left;cursor:pointer;
+.nvb{position:relative;display:flex;align-items:center;gap:7px;width:100%;height:100%;
+  min-height:46px;padding:6px 9px;text-align:left;cursor:pointer;
   -webkit-appearance:none;appearance:none;border:1px solid rgba(255,255,255,.17);
-  border-radius:14px;color:#fff;background:#1b3350;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px rgba(4,12,24,.28);
+  border-radius:10px;color:#fff;background:#1b3350;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 10px rgba(4,12,24,.24);
   transition:filter .15s ease,box-shadow .15s ease,transform .15s ease}
 .nvb .num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-  width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);
-  color:#fff;font-size:.86em;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
-.nvb .txt{display:flex;flex-direction:column;gap:1px;min-width:0}
-.nvb .lb{font-size:1em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.28;white-space:normal}
-.nvb .sub{font-size:.72em;font-weight:600;color:rgba(255,255,255,.82);line-height:1.35}
-.nvb .car{position:absolute;top:8px;right:10px;font-size:.72em;line-height:1;color:rgba(255,255,255,.66)}
-.navnote{margin:11px 2px 0;text-align:center;font-size:.76em;font-weight:600;line-height:1.6;
+  width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);
+  color:#fff;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.nvb .txt{display:flex;flex-direction:column;gap:0;min-width:0}
+.nvb .lb{font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.24;white-space:normal}
+.nvb .sub{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.78);line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvb .car{position:absolute;top:4px;right:6px;font-size:.58em;line-height:1;color:rgba(255,255,255,.5)}
+.navnote{margin:9px 2px 0;text-align:center;font-size:.74em;font-weight:600;line-height:1.5;
   color:rgba(255,255,255,.72);letter-spacing:-.01em}
 .navnote b{color:#F6DFAE;font-weight:800}
 .nvb:hover{filter:brightness(1.14);transform:translateY(-1px)}
@@ -114,18 +116,19 @@ html[data-theme="dark"] .mainnav{background:#080F18}
 .nv[data-tone="t2"] .nvb{background:linear-gradient(160deg,#a4523a 0%,#723528 100%)}
 .nv[data-tone="t3"] .nvb{background:linear-gradient(160deg,#1d7a6e 0%,#12514a 100%)}
 .nv[data-tone="t4"] .nvb{background:linear-gradient(160deg,#6B2F4F 0%,#3D1A2E 100%)}
-.nv[data-tone="t5"] .nvb{background:linear-gradient(160deg,#2a5a86 0%,#1b3c5e 100%)}
-.nv[data-tone="t6"] .nvb{background:linear-gradient(160deg,#4a5f7d 0%,#313f55 100%)}
-.nv[data-tone="t7"] .nvb{background:linear-gradient(160deg,#63408f 0%,#452a68 100%)}
-.nv[data-tone="t8"] .nvb{background:linear-gradient(160deg,#8a4a6a 0%,#5f3048 100%)}
-.nv[data-tone="t9"] .nvb{background:linear-gradient(160deg,#9b3044 0%,#6b1f2d 100%)}
-.nv[data-tone="t10"] .nvb{background:linear-gradient(160deg,#a17a1d 0%,#755510 100%)}
-.nv[data-tone="t11"] .nvb{background:linear-gradient(160deg,#a05a2a 0%,#6d3a14 100%)}
-.nv[data-tone="t12"] .nvb{background:linear-gradient(160deg,#9b3044 0%,#6b1f2d 100%)}
-.nv[data-tone="t13"] .nvb{background:linear-gradient(160deg,#a17a1d 0%,#755510 100%)}
-.nv[data-tone="t14"] .nvb{background:linear-gradient(160deg,#3D5984 0%,#1E3358 100%)}
-.nv[data-tone="t15"] .nvb{background:linear-gradient(160deg,#57456F 0%,#2A2340 100%)}
-.nv[data-tone="t16"] .nvb{background:linear-gradient(160deg,#39406e 0%,#232748 100%)}
+.nv[data-tone="t5"] .nvb{background:linear-gradient(160deg,#8a6a1f 0%,#5e470f 100%)}
+.nv[data-tone="t6"] .nvb{background:linear-gradient(160deg,#2a5a86 0%,#1b3c5e 100%)}
+.nv[data-tone="t7"] .nvb{background:linear-gradient(160deg,#4a5f7d 0%,#313f55 100%)}
+.nv[data-tone="t8"] .nvb{background:linear-gradient(160deg,#63408f 0%,#452a68 100%)}
+.nv[data-tone="t9"] .nvb{background:linear-gradient(160deg,#8a4a6a 0%,#5f3048 100%)}
+.nv[data-tone="t10"] .nvb{background:linear-gradient(160deg,#9b3044 0%,#6b1f2d 100%)}
+.nv[data-tone="t11"] .nvb{background:linear-gradient(160deg,#a17a1d 0%,#755510 100%)}
+.nv[data-tone="t12"] .nvb{background:linear-gradient(160deg,#a05a2a 0%,#6d3a14 100%)}
+.nv[data-tone="t13"] .nvb{background:linear-gradient(160deg,#3f6b4e 0%,#26442f 100%)}
+.nv[data-tone="t14"] .nvb{background:linear-gradient(160deg,#a9502c 0%,#6b2f18 100%)}
+.nv[data-tone="t15"] .nvb{background:linear-gradient(160deg,#3D5984 0%,#1E3358 100%)}
+.nv[data-tone="t16"] .nvb{background:linear-gradient(160deg,#57456F 0%,#2A2340 100%)}
+.nv[data-tone="t17"] .nvb{background:linear-gradient(160deg,#39406e 0%,#232748 100%)}
 .nv.on .nvb{box-shadow:0 0 0 2.5px #f2dfb2,0 10px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.24)}
 
 /* ── 연번을 누르면 뜨는 팝업 창 ──────────────────────────── */
@@ -197,6 +200,7 @@ html.nm-open #mhbBtn,html.nm-open #upPill{display:none!important}
   box-shadow:var(--shadow);margin-top:14px}
 
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+@media (min-width:1180px){.cards{grid-template-columns:repeat(3,1fr)}}
 .card{position:relative;display:flex;flex-direction:column;gap:0;
   background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
   padding:16px 17px 15px;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
@@ -311,8 +315,16 @@ html[data-theme="dark"] .hpguide-step .num{color:#0F151D}
 html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
 /* ── 화면 크기별 ─────────────────────────────────────────── */
-@media (min-width:1080px){
-  .navwrap{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (min-width:1620px){
+  .mainnav>.wrap{max-width:1860px}
+  .navwrap{grid-template-columns:repeat(9,minmax(0,1fr))}
+}
+@media (min-width:941px) and (max-width:1619px){
+  .navwrap{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (min-width:941px) and (max-width:1179px){
+  .nvb{min-height:60px}
+  .nvb .lb{font-size:13px}
 }
 @media (max-width:940px){
   .navwrap{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -329,11 +341,11 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   .panel{padding:18px 16px}
   .feats{grid-template-columns:repeat(2,1fr)}
   .makerbox{width:100%}
-  .navwrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .nvb{min-height:64px;padding:9px 10px;gap:8px;border-radius:12px}
-  .nvb .num{width:28px;height:28px;font-size:.78em}
-  .nvb .lb{font-size:.9em}
-  .nvb .sub{font-size:.66em}
+  .navwrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .nvb{min-height:44px;padding:6px 8px;gap:6px;border-radius:10px}
+  .nvb .num{width:21px;height:21px;font-size:.64em}
+  .nvb .lb{font-size:12.5px}
+  .nvb .sub{font-size:9.5px}
   #upPill{right:12px;bottom:14px;padding:8px 13px;font-size:.78em}
 }
 @media (prefers-reduced-motion:reduce){
@@ -365,14 +377,8 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   <div class="wrap">
     <span class="kick">OLD TESTAMENT HISTORY LIBRARY</span>
     <h1>구약역사서고<span class="hanja">(書庫)</span></h1>
-    <p class="sub">아담에서 예수 그리스도까지 — 성경 순서대로 열여섯 자리에 세운 서고</p>
-    <p class="lede">구약의 역사를 <b>성경 순서 그대로 열여섯 자리</b>에 세웠습니다. 족장들의 언약과 광야 사십 년의 길, 가나안 정복의 전쟁, 열두 아들의 지파, 사사들의 행적, 통일왕국의 사울·다윗·솔로몬, 갈라진 두 나라의 역사와 왕조, 포로와 귀환의 재건, 그리고 그 시대를 향해 외친 선지자들의 책과 사람, 세상 제국의 흥망과 나란히 놓은 섭리와 열방의 실록, 말라기에서 세례 요한까지의 사백 년 중간사, 그리고 신구약의 족보까지 — 본문을 펼칠 때 그 사건이 어디에 놓여 있는지가 한눈에 잡히도록 자리를 잡았습니다. 이제 <b>열여섯 자리</b>가 모두 문을 열었습니다. 열여섯 번째 자리는 아담에서 예수 그리스도까지 이어지는 <b>신구약 족보도해</b>입니다.</p>
-    <div class="statrow">
-      <div class="stat"><b>16</b><span>서고</span></div>
-      <div class="stat"><b>16</b><span>완성 · 열림</span></div>
-      <div class="stat"><b>0</b><span>준비 중</span></div>
-      <div class="stat"><b>17권 250장</b><span>선지서서고</span></div>
-    </div>
+    <p class="sub">아담에서 그리스도까지 — 성경 순서대로 열일곱 자리</p>
+    <p class="lede">구약의 역사를 <b>성경 순서대로 열일곱 자리</b>에 세웠습니다. 족장의 언약과 광야 사십 년, 가나안 정복과 열두 지파, 사사와 통일왕국, 갈라진 두 나라와 그 왕조, 포로와 귀환, 선지자의 책과 사람, 노아의 세 아들에서 오순절까지 이어지는 <b>열방 기원총람</b>, 세상 제국과 나란히 놓은 섭리와 열방실록, 말라기 이후 사백 년, 신구약의 족보까지 — 본문을 펼칠 때 그 사건이 어디에 놓였는지가 먼저 보이도록 하였습니다.</p>
   </div>
 </header>
 
@@ -380,25 +386,26 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 <div class="navblock">
   <div class="mainnav">
     <div class="wrap">
-      <div class="navwrap" role="list" aria-label="구약역사서고 열여섯 자리">
-        <div class="nv" data-tone="t1" role="listitem"><button type="button" class="nvb" data-pick="1" aria-expanded="false" aria-controls="np-1"><span class="num">01</span><span class="txt"><span class="lb">족장 언약실록</span><span class="sub">族長約言 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t2" role="listitem"><button type="button" class="nvb" data-pick="2" aria-expanded="false" aria-controls="np-2"><span class="num">02</span><span class="txt"><span class="lb">출애굽 광야노정기</span><span class="sub">路程記 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t3" role="listitem"><button type="button" class="nvb" data-pick="3" aria-expanded="false" aria-controls="np-3"><span class="num">03</span><span class="txt"><span class="lb">가나안 정복전사</span><span class="sub">征服戰史 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t4" role="listitem"><button type="button" class="nvb" data-pick="4" aria-expanded="false" aria-controls="np-4"><span class="num">04</span><span class="txt"><span class="lb">열두아들 지파총람</span><span class="sub">總覽 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t5" role="listitem"><button type="button" class="nvb" data-pick="5" aria-expanded="false" aria-controls="np-5"><span class="num">05</span><span class="txt"><span class="lb">사사 행전</span><span class="sub">行傳 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t6" role="listitem"><button type="button" class="nvb" data-pick="6" aria-expanded="false" aria-controls="np-6"><span class="num">06</span><span class="txt"><span class="lb">통일왕국 실록</span><span class="sub">統一王國 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t7" role="listitem"><button type="button" class="nvb" data-pick="7" aria-expanded="false" aria-controls="np-7"><span class="num">07</span><span class="txt"><span class="lb">남유다 역사</span><span class="sub">南猶大 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t8" role="listitem"><button type="button" class="nvb" data-pick="8" aria-expanded="false" aria-controls="np-8"><span class="num">08</span><span class="txt"><span class="lb">북이스라엘 역사</span><span class="sub">北以色列 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t9" role="listitem"><button type="button" class="nvb" data-pick="9" aria-expanded="false" aria-controls="np-9"><span class="num">09</span><span class="txt"><span class="lb">남유다 왕조실록</span><span class="sub">王朝實錄 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t10" role="listitem"><button type="button" class="nvb" data-pick="10" aria-expanded="false" aria-controls="np-10"><span class="num">10</span><span class="txt"><span class="lb">북이스라엘 왕조실록</span><span class="sub">王朝實錄 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t11" role="listitem"><button type="button" class="nvb" data-pick="11" aria-expanded="false" aria-controls="np-11"><span class="num">11</span><span class="txt"><span class="lb">포로·귀환 재건실록</span><span class="sub">捕囚歸還 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t12" role="listitem"><button type="button" class="nvb" data-pick="12" aria-expanded="false" aria-controls="np-12"><span class="num">12</span><span class="txt"><span class="lb">선지서서고</span><span class="sub">書庫 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t13" role="listitem"><button type="button" class="nvb" data-pick="13" aria-expanded="false" aria-controls="np-13"><span class="num">13</span><span class="txt"><span class="lb">선지자도해</span><span class="sub">圖解 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t14" role="listitem"><button type="button" class="nvb" data-pick="14" aria-expanded="false" aria-controls="np-14"><span class="num">14</span><span class="txt"><span class="lb">섭리와 열방실록</span><span class="sub">攝理列邦 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t15" role="listitem"><button type="button" class="nvb" data-pick="15" aria-expanded="false" aria-controls="np-15"><span class="num">15</span><span class="txt"><span class="lb">신·구약 중간사</span><span class="sub">中間史 · 완성</span></span><span class="car">↗</span></button></div>
-        <div class="nv" data-tone="t16" role="listitem"><button type="button" class="nvb" data-pick="16" aria-expanded="false" aria-controls="np-16"><span class="num">16</span><span class="txt"><span class="lb">신구약 족보도해</span><span class="sub">族譜圖解 · 완성</span></span><span class="car">↗</span></button></div>
+      <div class="navwrap" role="list" aria-label="구약역사서고 열일곱 자리">
+        <div class="nv" data-tone="t1" role="listitem"><button type="button" class="nvb" data-pick="1" aria-expanded="false" aria-controls="np-1"><span class="num">01</span><span class="txt"><span class="lb">족장 언약실록</span><span class="sub">族長約言實錄</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t2" role="listitem"><button type="button" class="nvb" data-pick="2" aria-expanded="false" aria-controls="np-2"><span class="num">02</span><span class="txt"><span class="lb">출애굽 광야노정기</span><span class="sub">路程記</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t3" role="listitem"><button type="button" class="nvb" data-pick="3" aria-expanded="false" aria-controls="np-3"><span class="num">03</span><span class="txt"><span class="lb">가나안 정복전사</span><span class="sub">征服戰史</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t4" role="listitem"><button type="button" class="nvb" data-pick="4" aria-expanded="false" aria-controls="np-4"><span class="num">04</span><span class="txt"><span class="lb">열두아들 지파총람</span><span class="sub">總覽</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t5" role="listitem"><button type="button" class="nvb" data-pick="5" aria-expanded="false" aria-controls="np-5"><span class="num">05</span><span class="txt"><span class="lb">사사 행전</span><span class="sub">行傳</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t6" role="listitem"><button type="button" class="nvb" data-pick="6" aria-expanded="false" aria-controls="np-6"><span class="num">06</span><span class="txt"><span class="lb">통일왕국 실록</span><span class="sub">統一王國實錄</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t7" role="listitem"><button type="button" class="nvb" data-pick="7" aria-expanded="false" aria-controls="np-7"><span class="num">07</span><span class="txt"><span class="lb">남유다 역사</span><span class="sub">南猶大 歷史</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t8" role="listitem"><button type="button" class="nvb" data-pick="8" aria-expanded="false" aria-controls="np-8"><span class="num">08</span><span class="txt"><span class="lb">북이스라엘 역사</span><span class="sub">北以色列 歷史</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t9" role="listitem"><button type="button" class="nvb" data-pick="9" aria-expanded="false" aria-controls="np-9"><span class="num">09</span><span class="txt"><span class="lb">남유다 왕조실록</span><span class="sub">王朝實錄</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t10" role="listitem"><button type="button" class="nvb" data-pick="10" aria-expanded="false" aria-controls="np-10"><span class="num">10</span><span class="txt"><span class="lb">북이스라엘 왕조실록</span><span class="sub">王朝實錄</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t11" role="listitem"><button type="button" class="nvb" data-pick="11" aria-expanded="false" aria-controls="np-11"><span class="num">11</span><span class="txt"><span class="lb">포로·귀환 재건실록</span><span class="sub">捕囚歸還 再建實錄</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t12" role="listitem"><button type="button" class="nvb" data-pick="12" aria-expanded="false" aria-controls="np-12"><span class="num">12</span><span class="txt"><span class="lb">선지서서고</span><span class="sub">書庫</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t13" role="listitem"><button type="button" class="nvb" data-pick="13" aria-expanded="false" aria-controls="np-13"><span class="num">13</span><span class="txt"><span class="lb">선지자도해</span><span class="sub">圖解</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t14" role="listitem"><button type="button" class="nvb" data-pick="14" aria-expanded="false" aria-controls="np-14"><span class="num">14</span><span class="txt"><span class="lb">열방 기원총람</span><span class="sub">列邦起源總覽</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t15" role="listitem"><button type="button" class="nvb" data-pick="15" aria-expanded="false" aria-controls="np-15"><span class="num">15</span><span class="txt"><span class="lb">섭리와 열방실록</span><span class="sub">攝理列邦實錄</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t16" role="listitem"><button type="button" class="nvb" data-pick="16" aria-expanded="false" aria-controls="np-16"><span class="num">16</span><span class="txt"><span class="lb">신·구약 중간사</span><span class="sub">新舊約 中間史</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="t17" role="listitem"><button type="button" class="nvb" data-pick="17" aria-expanded="false" aria-controls="np-17"><span class="num">17</span><span class="txt"><span class="lb">신구약 족보도해</span><span class="sub">新舊約 族譜圖解</span></span><span class="car">↗</span></button></div>
       </div>
-      <p class="navnote"><b>열여섯 자리가 모두 열렸습니다.</b> 01번 족장 언약실록에서 16번 신구약 족보도해까지, 성경 순서 그대로 한 자리도 비어 있지 않습니다.</p>
+      <p class="navnote"><b>열일곱 자리가 모두 열렸습니다.</b> 01 족장 언약실록에서 17 신구약 족보도해까지, 성경 순서 그대로.</p>
     </div>
   </div>
 </div>
@@ -750,9 +757,36 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   <div class="nm-veil" data-nm-close="1"></div>
   <div class="nm-scroll"><div class="nm-box">
     <button type="button" class="nm-x" data-nm-close="1" aria-label="창 닫기">✕</button>
+    <div class="nm-head" style="background:linear-gradient(160deg,#a9502c 0%,#6b2f18 100%)">
+      <p class="nm-kick">14 · TABLE OF NATIONS · 창세기 10~11장</p>
+      <h2 id="np-14-t">열방 기원총람<span class="hanja">(列邦起源總覽)</span></h2>
+      <p class="nm-sub">노아의 세 아들, 일흔 족속 — 바벨에서 흩어져 오순절과 새 하늘에서 다시 모이는 한 혈통</p>
+    </div>
+    <div class="nm-body">
+      <p class="nm-p">창세기 10장의 일흔 이름(야벳 14 · 함 30 · 셈 26)을 하나도 건너뛰지 않고 지도와 카드로 세웠습니다. 이름마다 성경의 본문, 고대 사료, 거주지, 오늘의 연결을 붙이고, 바벨의 분산에서 아브라함의 언약과 오순절, 계 7:9까지 이어 읽습니다.</p>
+      <ul class="nm-list">
+        <li><b>여는 관문</b> — 한 혈통(행 17:26) · 일흔 이름 · 바벨에서 오순절로</li>
+        <li><b>70족속 지도</b> — 야벳·함·셈 색 구분, 점을 눌러 이름·본문·거주지 보기, 자손별 보기</li>
+        <li><b>전수 카드·요약표</b> — 70족속 전원의 성경·일반사료·거주지·현대 연결, 자손 필터와 찾기</li>
+        <li><b>바벨과 언어 분화</b> — 시날의 탑 · 언어 계열 대조표 · 벨렉</li>
+        <li><b>흩어짐이 무대가 되다</b> — 아브라함의 언약 · 오순절의 역전 · 계 7:9</li>
+        <li><b>한자리에</b> — 고대 사료 목록 · 현대 연결의 분별 기준(계승·다수설·전승) · 원어 여섯 마디</li>
+      </ul>
+    </div>
+    <div class="nm-foot">
+      <a class="nm-open" href="./열방기원총람.html" target="_blank" rel="noopener noreferrer">새 창으로 열기 ↗</a>
+      <button type="button" class="nm-close2" data-nm-close="1">닫기</button>
+    </div>
+  </div></div>
+</div>
+
+<div class="nm" id="np-15" role="dialog" aria-modal="true" aria-labelledby="np-15-t" hidden>
+  <div class="nm-veil" data-nm-close="1"></div>
+  <div class="nm-scroll"><div class="nm-box">
+    <button type="button" class="nm-x" data-nm-close="1" aria-label="창 닫기">✕</button>
     <div class="nm-head" style="background:linear-gradient(160deg,#3D5984 0%,#1E3358 100%)">
-      <p class="nm-kick">14 · PROVIDENCE &amp; NATIONS · 창세기 6장 홍수 ~ 말라기</p>
-      <h2 id="np-14-t">섭리와 열방실록<span class="hanja">(攝理列邦實錄)</span></h2>
+      <p class="nm-kick">15 · PROVIDENCE &amp; NATIONS · 창세기 6장 홍수 ~ 말라기</p>
+      <h2 id="np-15-t">섭리와 열방실록<span class="hanja">(攝理列邦實錄)</span></h2>
       <p class="nm-sub">1부 흩어짐과 부르심 · 2부 제국의 칼과 하나님의 막대기 · 3부 고레스와 돌아온 성전</p>
     </div>
     <div class="nm-body">
@@ -763,7 +797,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
         <li><b>2부 · 제국의 칼과 하나님의 막대기</b> (왕국 ~ 포로기) — 다윗·솔로몬과 열방 · 앗수르(사 10:5) · 바벨론(렘 25:9) · 다니엘·에스겔의 증언</li>
         <li><b>3부 · 고레스와 돌아온 성전</b> (바사 ~ 말라기) — 고레스(사 44:28) · 세 조서 속의 성전·말씀·성벽 · 말라기로 열린 열방의 지평</li>
         <li><b>한자리에 놓고</b> — 교회역사 ↔ 세계역사 병행 대조 연표(성경 · 일반 · 해석 구분) · 열방을 부르신 네 가지 이름 · 원어 여섯 마디</li>
-        <li>예언 본문의 뜻은 <b>12번 선지서서고</b>에, 말라기 이후 사백 년은 <b>15번 신·구약 중간사</b>에 맡기고, 이 자리는 <b>‘무엇을 이루셨는가’</b>만 봅니다</li>
+        <li>예언 본문의 뜻은 <b>12번 선지서서고</b>에, 말라기 이후 사백 년은 <b>16번 신·구약 중간사</b>에 맡기고, 이 자리는 <b>‘무엇을 이루셨는가’</b>만 봅니다</li>
       </ul>
     </div>
     <div class="nm-foot">
@@ -773,13 +807,14 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   </div></div>
 </div>
 
-<div class="nm" id="np-15" role="dialog" aria-modal="true" aria-labelledby="np-15-t" hidden>
+
+<div class="nm" id="np-16" role="dialog" aria-modal="true" aria-labelledby="np-16-t" hidden>
   <div class="nm-veil" data-nm-close="1"></div>
   <div class="nm-scroll"><div class="nm-box">
     <button type="button" class="nm-x" data-nm-close="1" aria-label="창 닫기">✕</button>
     <div class="nm-head" style="background:linear-gradient(160deg,#57456F 0%,#2A2340 100%)">
-      <p class="nm-kick">15 · BETWEEN THE TESTAMENTS · 말라기 ~ 세례 요한</p>
-      <h2 id="np-15-t">신·구약 중간사<span class="hanja">(新舊約 中間史)</span></h2>
+      <p class="nm-kick">16 · BETWEEN THE TESTAMENTS · 말라기 ~ 세례 요한</p>
+      <h2 id="np-16-t">신·구약 중간사<span class="hanja">(新舊約 中間史)</span></h2>
       <p class="nm-sub">말씀이 멈춘 듯 보였던 사백 년 — 하나님은 온 세상의 무대를 예비하셨습니다</p>
     </div>
     <div class="nm-body">
@@ -799,13 +834,14 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   </div></div>
 </div>
 
-<div class="nm" id="np-16" role="dialog" aria-modal="true" aria-labelledby="np-16-t" hidden>
+
+<div class="nm" id="np-17" role="dialog" aria-modal="true" aria-labelledby="np-17-t" hidden>
   <div class="nm-veil" data-nm-close="1"></div>
   <div class="nm-scroll"><div class="nm-box">
     <button type="button" class="nm-x" data-nm-close="1" aria-label="창 닫기">✕</button>
     <div class="nm-head" style="background:linear-gradient(160deg,#8a3a30 0%,#4a1d1c 100%)">
-      <p class="nm-kick">16 · GENEALOGY · 아담에서 그리스도까지</p>
-      <h2 id="np-16-t">신구약 족보도해<span class="hanja">(新舊約 族譜圖解)</span></h2>
+      <p class="nm-kick">17 · GENEALOGY · 아담에서 그리스도까지</p>
+      <h2 id="np-17-t">신구약 족보도해<span class="hanja">(新舊約 族譜圖解)</span></h2>
       <p class="nm-sub">사람의 이름만 적힌 줄 알았던 족보 — 한 분 예수 그리스도를 향해 흐른 약속의 강물</p>
     </div>
     <div class="nm-body">
@@ -829,137 +865,145 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
 <main class="wrap">
 
-  <!-- 열여섯 자리 카드 -->
+  <!-- 열일곱 자리 카드 -->
   <section class="sect" aria-labelledby="gateTitle" style="margin-top:34px">
-    <h2 id="gateTitle">열여섯 자리 한눈에</h2>
-    <p class="hnote">열여섯 자리가 모두 열렸습니다. 카드를 누르면 새 창으로 열립니다.</p>
+    <h2 id="gateTitle">열일곱 자리 한눈에</h2>
+    <p class="hnote">카드를 누르면 새 창으로 열립니다.</p>
     <div class="cards">
 
       <a class="card live" href="./족장언약실록.html" target="_blank" rel="noopener noreferrer" aria-label="족장 언약실록 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#6b3f1d 0%,#3e2410 100%)">01</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#6b3f1d 0%,#3e2410 100%)">01</span><span class="openicon">새 창 ↗</span></div>
         <h3>족장 언약실록<span class="hanja">(族長約言實錄)</span></h3>
-        <p class="cline">아브라함·이삭·야곱·요셉 네 사람을 지나 갈보리 십자가와 새 언약에 이르는 은혜 언약의 한 줄기</p>
-        <div class="chips"><span>창 12~50</span><span>언약 4마당</span><span>열두 아들</span><span>구속사 8자리</span></div>
+        <p class="cline">아브라함부터 요셉까지, 갈보리 새 언약으로 이어지는 언약의 한 줄기</p>
+        <div class="chips"><span>창 12~50</span><span>언약 4마당</span><span>열두 아들</span></div>
         <span class="openbtn">족장 언약실록 열기 →</span>
       </a>
 
       <a class="card live" href="./출애굽여정.html" target="_blank" rel="noopener noreferrer" aria-label="출애굽 광야노정기 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#8a5a3a 0%,#5e3d27 100%)">02</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#8a5a3a 0%,#5e3d27 100%)">02</span><span class="openicon">새 창 ↗</span></div>
         <h3>출애굽 광야노정기<span class="hanja">(路程記)</span></h3>
-        <p class="cline">애굽을 나온 날부터 여리고 앞 모압 평지까지 — 사십 년 광야 행진의 지도와 원망·징계·전쟁의 기록</p>
+        <p class="cline">애굽에서 모압 평지까지 사십 년 — 마흔두 정거장의 지도</p>
         <div class="chips"><span>출~신</span><span>정거장 42</span><span>노정 지도</span></div>
         <span class="openbtn">광야노정기 열기 →</span>
       </a>
 
       <a class="card live" href="./가나안정복.html" target="_blank" rel="noopener noreferrer" aria-label="가나안 정복전사 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#a4523a 0%,#723528 100%)">03</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#a4523a 0%,#723528 100%)">03</span><span class="openicon">새 창 ↗</span></div>
         <h3>가나안 정복전사<span class="hanja">(征服戰史)</span></h3>
-        <p class="cline">요단을 건 날부터 전쟁이 그친 날까지 — 세 전선의 지도와 서른한 왕, 갈렙의 헤브론과 기업 분배</p>
-        <div class="chips"><span>수</span><span>성읍 31</span><span>정복 지도</span><span>분배</span></div>
+        <p class="cline">요단 도하에서 안식까지 — 세 전선과 서른한 왕</p>
+        <div class="chips"><span>수</span><span>성읍 31</span><span>정복 지도</span></div>
         <span class="openbtn">정복전사 열기 →</span>
       </a>
 
       <a class="card live" href="./열두아들지파총람.html" target="_blank" rel="noopener noreferrer" aria-label="열두아들 지파총람 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#1d7a6e 0%,#12514a 100%)">04</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#1d7a6e 0%,#12514a 100%)">04</span><span class="openicon">새 창 ↗</span></div>
         <h3>열두아들 지파총람<span class="hanja">(總覽)</span></h3>
-        <p class="cline">야곱의 열두 아들에서 열두 지파까지 — 후손과 계보, 야곱·모세 축복의 대조와 성취, 다윗 왕국의 활약</p>
-        <div class="chips"><span>지파 12</span><span>창 49 · 33절</span><span>신 33 · 29절</span></div>
+        <p class="cline">야곱과 모세의 축복을 지파마다 나란히 — 계보와 성취</p>
+        <div class="chips"><span>지파 12</span><span>창 49 · 신 33</span><span>다윗 왕국</span></div>
         <span class="openbtn">지파총람 열기 →</span>
       </a>
 
       <a class="card live" href="./사사행전.html" target="_blank" rel="noopener noreferrer" aria-label="사사 행전 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#6B2F4F 0%,#3D1A2E 100%)">05</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#6B2F4F 0%,#3D1A2E 100%)">05</span><span class="openicon">새 창 ↗</span></div>
         <h3>사사 행전<span class="hanja">(行傳)</span></h3>
-        <p class="cline">왕을 버린 시대 — 왕이신 여호와의 통치 아래 열두 사사와 아비멜렉의 가문·행적·자손, 그리고 만왕의 왕 그리스도</p>
-        <div class="chips"><span>삿</span><span>사사 13</span><span>618절 전문</span><span>지파 도해</span></div>
+        <p class="cline">왕을 버린 시대 — 열두 사사와 참 사사이신 그리스도</p>
+        <div class="chips"><span>삿</span><span>사사 13</span><span>618절 전문</span></div>
         <span class="openbtn">사사 행전 열기 →</span>
       </a>
 
       <a class="card live" href="./통일왕국실록.html" target="_blank" rel="noopener noreferrer" aria-label="통일왕국 실록 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#8a6a1f 0%,#5e470f 100%)">06</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#8a6a1f 0%,#5e470f 100%)">06</span><span class="openicon">새 창 ↗</span></div>
         <h3>통일왕국 실록<span class="hanja">(統一王國實錄)</span></h3>
-        <p class="cline">사울·다윗·솔로몬 백이십 년 — 사람의 왕, 하나님의 언약, 참 왕 그리스도</p>
-        <div class="chips"><span>삼상~왕상 11</span><span>왕 3</span><span>다윗 언약</span><span>성전·분열</span></div>
+        <p class="cline">사울·다윗·솔로몬 백이십 년 — 왕과 언약과 성전</p>
+        <div class="chips"><span>삼상~왕상 11</span><span>왕 3</span><span>다윗 언약</span></div>
         <span class="openbtn">통일왕국 실록 열기 →</span>
       </a>
 
       <a class="card live" href="./남유다역사.html" target="_blank" rel="noopener noreferrer" aria-label="남유다 역사 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#2a5a86 0%,#1b3c5e 100%)">07</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#2a5a86 0%,#1b3c5e 100%)">07</span><span class="openicon">새 창 ↗</span></div>
         <h3>남유다 역사<span class="hanja">(南猶大 歷史)</span></h3>
-        <p class="cline">분열에서 바벨론 멸망까지 — 꺼지지 않는 등불과 무너진 성전, 이어진 약속</p>
-        <div class="chips"><span>왕상 12~왕하 25</span><span>스무 왕</span><span>개혁 4</span><span>70년</span></div>
+        <p class="cline">분열에서 바벨론 멸망까지 — 꺼지지 않은 등불</p>
+        <div class="chips"><span>왕상 12~왕하 25</span><span>스무 왕</span><span>개혁 4</span></div>
         <span class="openbtn">남유다 역사 열기 →</span>
       </a>
 
       <a class="card live" href="./북이스라엘역사.html" target="_blank" rel="noopener noreferrer" aria-label="북이스라엘 역사 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#4a5f7d 0%,#313f55 100%)">08</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#4a5f7d 0%,#313f55 100%)">08</span><span class="openicon">새 창 ↗</span></div>
         <h3>북이스라엘 역사<span class="hanja">(北以色列 歷史)</span></h3>
-        <p class="cline">여로보암의 금송아지에서 사마리아 함락까지 — 떠나지 않은 죄와 끝까지 보내신 선지자, 남은 자</p>
-        <div class="chips"><span>왕상 12~왕하 17</span><span>왕 19</span><span>선지자 5</span><span>7,000 남은 자</span></div>
+        <p class="cline">금송아지에서 사마리아 함락까지 — 보내신 선지자와 남은 자</p>
+        <div class="chips"><span>왕상 12~왕하 17</span><span>왕 19</span><span>남은 자 7,000</span></div>
         <span class="openbtn">북이스라엘 역사 열기 →</span>
       </a>
 
       <a class="card live" href="./남유다왕조실록.html" target="_blank" rel="noopener noreferrer" aria-label="남유다 왕조실록 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#63408f 0%,#452a68 100%)">09</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#63408f 0%,#452a68 100%)">09</span><span class="openicon">새 창 ↗</span></div>
         <h3>남유다 왕조실록<span class="hanja">(王朝實錄)</span></h3>
-        <p class="cline">스무 통치자를 한 사람씩 — 즉위·재위·모후·평가·장사, 여덟의 개혁과 한계, 아달랴의 밤과 여호야긴의 석방</p>
-        <div class="chips"><span>통치자 20</span><span>개혁 8</span><span>마태 1장 계보</span><span>여호야긴</span></div>
+        <p class="cline">스무 통치자를 한 사람씩 — 즉위·재위·평가·개혁</p>
+        <div class="chips"><span>통치자 20</span><span>개혁 8</span><span>마태 1장 계보</span></div>
         <span class="openbtn">남유다 왕조실록 열기 →</span>
       </a>
 
       <a class="card live" href="./북이스라엘왕조실록.html" target="_blank" rel="noopener noreferrer" aria-label="북이스라엘 왕조실록 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#8a4a6a 0%,#5f3048 100%)">10</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#8a4a6a 0%,#5f3048 100%)">10</span><span class="openicon">새 창 ↗</span></div>
         <h3>북이스라엘 왕조실록<span class="hanja">(王朝實錄)</span></h3>
-        <p class="cline">열아홉 왕과 아홉 왕조를 한 사람씩 — 칼로 바뀐 왕위, 열다섯 번 되풀이된 ‘여로보암의 죄’, 사마리아 함락과 한 목자</p>
-        <div class="chips"><span>왕 19</span><span>왕조 9</span><span>찬탈 8</span><span>선한 왕 0</span></div>
+        <p class="cline">열아홉 왕과 열한 왕조 — 왕조의 흥망</p>
+        <div class="chips"><span>왕 19</span><span>왕조 11</span><span>선지자 5</span></div>
         <span class="openbtn">북이스라엘 왕조실록 열기 →</span>
       </a>
 
       <a class="card live" href="./포로귀환재건실록.html" target="_blank" rel="noopener noreferrer" aria-label="포로·귀환 재건실록 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#a05a2a 0%,#6d3a14 100%)">11</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#a05a2a 0%,#6d3a14 100%)">11</span><span class="openicon">새 창 ↗</span></div>
         <h3>포로·귀환 재건실록<span class="hanja">(捕囚歸還 再建實錄)</span></h3>
-        <p class="cline">무너진 성전, 돌아온 백성 — 세 번의 포로와 세 번의 귀환, 성전·말씀·성벽의 재건과 그 세 기둥이 가리키는 한 분</p>
-        <div class="chips"><span>70년</span><span>포로 3차</span><span>귀환 3차</span><span>성벽 52일</span></div>
+        <p class="cline">바벨론 포로에서 성전·성벽 재건까지 — 돌아온 자들의 실록</p>
+        <div class="chips"><span>스·느·에</span><span>세 조서</span><span>성전·성벽</span></div>
         <span class="openbtn">포로·귀환 재건실록 열기 →</span>
       </a>
 
       <a class="card live" href="./선지서.html" target="_blank" rel="noopener noreferrer" aria-label="선지서서고 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#9b3044 0%,#6b1f2d 100%)">12</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#9b3044 0%,#6b1f2d 100%)">12</span><span class="openicon">새 창 ↗</span></div>
         <h3>선지서서고<span class="hanja">(書庫)</span></h3>
-        <p class="cline">책을 따라가는 갈래 — 대·소선지서 열일곱 권 250장을 책마다 한 자리에</p>
-        <div class="chips"><span>17권</span><span>250장</span><span>5,483절</span><span>신상 6부위</span></div>
+        <p class="cline">17권 250장 5,483절 — 책마다 여덟 칸, 포로 전·중·후</p>
+        <div class="chips"><span>17권</span><span>250장</span><span>5,483절</span></div>
         <span class="openbtn">선지서서고 열기 →</span>
       </a>
 
       <a class="card live" href="./선지자도해.html" target="_blank" rel="noopener noreferrer" aria-label="선지자도해 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#a17a1d 0%,#755510 100%)">13</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#a17a1d 0%,#755510 100%)">13</span><span class="openicon">새 창 ↗</span></div>
         <h3>선지자도해<span class="hanja">(圖解)</span></h3>
-        <p class="cline">사람을 따라가는 갈래 — 왕조의 시간축 위에 왕 42명과 선지자 33명, 사건 115건</p>
-        <div class="chips"><span>왕 42명</span><span>선지자 33명</span><span>사건 115건</span></div>
+        <p class="cline">왕 42명·선지자 33명·사건 115건을 한 도해에</p>
+        <div class="chips"><span>왕 42</span><span>선지자 33</span><span>사건 115</span></div>
         <span class="openbtn">선지자도해 열기 →</span>
       </a>
 
+      <a class="card live" href="./열방기원총람.html" target="_blank" rel="noopener noreferrer" aria-label="열방 기원총람 — 새 창으로 열기">
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#a9502c 0%,#6b2f18 100%)">14</span><span class="openicon">새 창 ↗</span></div>
+        <h3>열방 기원총람<span class="hanja">(列邦起源總覽)</span></h3>
+        <p class="cline">노아의 세 아들 일흔 족속 — 지도와 전수 카드, 바벨에서 오순절까지</p>
+        <div class="chips"><span>70족속</span><span>지도</span><span>자손 필터</span></div>
+        <span class="openbtn">열방 기원총람 열기 →</span>
+      </a>
+
       <a class="card live" href="./섭리와열방실록.html" target="_blank" rel="noopener noreferrer" aria-label="섭리와 열방실록 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#3D5984 0%,#1E3358 100%)">14</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#3D5984 0%,#1E3358 100%)">15</span><span class="openicon">새 창 ↗</span></div>
         <h3>섭리와 열방실록<span class="hanja">(攝理列邦實錄)</span></h3>
-        <p class="cline">홍수에서 말라기까지 — 다섯 제국의 흥망과 언약 백성의 길을 같은 시간축에 놓고 읽는 구속사 대조</p>
-        <div class="chips"><span>창 6~말라기</span><span>3부 12마당</span><span>병행 연표</span><span>네 이름</span></div>
+        <p class="cline">세상 제국의 흥망과 언약 백성의 길을 같은 시간축에</p>
+        <div class="chips"><span>3부</span><span>병행 연표</span><span>창 6~말</span></div>
         <span class="openbtn">섭리와 열방실록 열기 →</span>
       </a>
 
       <a class="card live" href="./신구약중간사.html" target="_blank" rel="noopener noreferrer" aria-label="신·구약 중간사 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#57456F 0%,#2A2340 100%)">15</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#57456F 0%,#2A2340 100%)">16</span><span class="openicon">새 창 ↗</span></div>
         <h3>신·구약 중간사<span class="hanja">(新舊約 中間史)</span></h3>
-        <p class="cline">말라기에서 세례 요한까지 사백 년 — 제국의 교차와 성전 모독과 수전절, 회당과 70인역과 네 분파, 그리고 때가 차매</p>
-        <div class="chips"><span>약 400년</span><span>4부 17마당</span><span>분파 4</span><span>중간사 연표</span></div>
+        <p class="cline">말라기에서 세례 요한까지 사백 년 — 제국과 성전과 분파</p>
+        <div class="chips"><span>4분파</span><span>70인역</span><span>수전절</span></div>
         <span class="openbtn">신·구약 중간사 열기 →</span>
       </a>
 
       <a class="card live" href="./신구약족보도해.html" target="_blank" rel="noopener noreferrer" aria-label="신구약 족보도해 — 새 창으로 열기">
-        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#8a3a30 0%,#4a1d1c 100%)">16</span><span class="card-tag done">완성</span><span class="openicon">새 창 ↗</span></div>
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#39406e 0%,#232748 100%)">17</span><span class="openicon">새 창 ↗</span></div>
         <h3>신구약 족보도해<span class="hanja">(新舊約 族譜圖解)</span></h3>
-        <p class="cline">아담에서 노아·셈·아브라함·유다·다윗을 지나 그리스도까지 — 창세기 5장·11장의 열 사람, 두 족보의 1:1 대조, 그리고 영적 족보</p>
-        <div class="chips"><span>창 5 → 마 1</span><span>열네 자리 도해</span><span>14 × 3</span><span>네 여인</span></div>
+        <p class="cline">아담에서 그리스도까지 — 두 족보의 정밀 대조</p>
+        <div class="chips"><span>창 5 → 마 1</span><span>열네 자리</span><span>14 × 3</span></div>
         <span class="openbtn">신구약 족보도해 열기 →</span>
       </a>
 
@@ -972,10 +1016,11 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <p class="hnote">설교 본문이 어디에 놓여 있는지부터 찾으시면 길이 열립니다.</p>
     <div class="panel">
       <ol class="steps">
-        <li><span class="n">1</span><span class="tx"><b>본문이 어느 시대인지 먼저 잡으시려면</b> — 맨 위 연번 01부터 16까지가 성경 순서 그대로 놓여 있습니다. 족장의 언약에 이어 출애굽과 정복, 사사, 통일왕국, 두 나라의 역사와 왕조, 포로와 귀환, 선지자의 차례입니다. 끝에는 세상 역사와 나란히 놓은 섭리와 열방실록, 말라기 이후 사백 년의 중간사, 신구약 족보도해가 놓여 있습니다. 번호를 누르면 그 자리에 무엇이 담길지 창으로 먼저 보실 수 있습니다.</span></li>
-        <li><span class="n">2</span><span class="tx"><b>지파와 계보가 궁금하시면</b> — 04번 <span class="go">열두아들 지파총람</span>을 여십시오. 야곱의 축복과 모세의 축복을 지파마다 나란히 놓아, 그 말씀이 어느 지파에서 어떻게 이루어졌는지가 한눈에 들어옵니다.</span></li>
-        <li><span class="n">3</span><span class="tx"><b>선지서를 설교하실 때는 두 갈래를 함께</b> — 12번 <span class="go">선지서서고</span>에서 책을 따라가고, 13번 <span class="go">선지자도해</span>에서 그 시대와 인물을 확인하십시오. 두 창을 나란히 두고 오가시면 말씀의 자리가 또렷해집니다.</span></li>
+        <li><span class="n">1</span><span class="tx"><b>시대부터 잡으시려면</b> — 연번 01~11이 성경 순서대로 놓여 있습니다. 번호를 누르면 그 자리에 무엇이 담길지 창으로 먼저 보실 수 있습니다.</span></li>
+        <li><span class="n">2</span><span class="tx"><b>지파와 계보는</b> — 04번 <span class="go">열두아들 지파총람</span>. 야곱과 모세의 축복을 지파마다 나란히 놓았습니다.</span></li>
+        <li><span class="n">3</span><span class="tx"><b>선지서를 설교하실 때는</b> — 12번 <span class="go">선지서서고</span>에서 책을, 13번 <span class="go">선지자도해</span>에서 시대와 인물을 함께 여십시오.</span></li>
       </ol>
+    </div>
     </div>
   </section>
 
@@ -984,9 +1029,9 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <h2 id="featTitle">이 서고에 함께 갖춘 것</h2>
     <div class="panel">
       <div class="feats">
-        <div class="feat"><b>📖 개역개정 팝업</b><span>본문의 성경구절 표시를 누르면 개역개정 본문이 창으로 열립니다.</span></div>
-        <div class="feat"><b>◐ 밝게 · 어둡게</b><span>한 번 누르면 어두운 화면으로 바뀌고, 다시 누르면 밝은 화면으로 돌아옵니다.</span></div>
-        <div class="feat"><b>A− A+</b><span>글자를 키우고 줄입니다. 정하신 크기는 다음에 열 때도 그대로 남습니다.</span></div>
+        <div class="feat"><b>📖 개역개정 팝업</b><span>성경구절 표기를 누르면 개역개정 본문이 창으로 열립니다.</span></div>
+        <div class="feat"><b>◐ 밝게 · 어둡게</b><span>한 번 누르면 어두운 화면, 다시 누르면 밝은 화면입니다.</span></div>
+        <div class="feat"><b>A− A+</b><span>글자를 키우고 줄입니다. 고른 크기는 다음에 열 때도 남습니다.</span></div>
         <div class="feat"><b>📱 폰 · 태블릿 겸용</b><span>화면 하나로 PC·태블릿·휴대폰에 맞추어 펼쳐집니다.</span></div>
         <div class="feat"><b>✍️ 방명록</b><span>오른쪽 위 <b>글쓰기</b>로 운영자에게 글을 남기실 수 있습니다.</span></div>
       </div>
@@ -1000,7 +1045,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
       <div class="storyhead">
         <div>
           <p class="k">만든 이야기</p>
-          <h3>구약의 역사를 성경 순서대로 열여섯 자리에 세우다</h3>
+          <h3>구약의 역사를 성경 순서대로 열일곱 자리에 세우다</h3>
         </div>
         <div class="makerbox" id="makerBox" aria-label="만든이 안내">
           <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
@@ -1011,17 +1056,15 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
       </div>
 
       <div class="storybody">
-        <p>설교를 준비하다 보면 구약의 사건들이 책마다 흩어져 있어, 한 사건이 어느 시대 어디에 놓여 있는지 다시 찾아야 할 때가 많습니다. 족장들의 언약은 창세기에, 출애굽의 길은 출애굽기에, 정복의 전쟁은 여호수아에, 왕들의 이야기는 사무엘서와 열왕기와 역대기에, 포로와 귀환은 에스라·느헤미야에, 같은 시대를 향한 외침은 선지서에 나뉘어 담겨 있기 때문입니다.</p>
-        <p>그래서 이 서고는 구약의 역사를 <b>성경 순서 그대로 열여섯 자리</b>에 세웠습니다. 아담에서 요셉까지의 족장 언약, 광야의 노정과 정복의 전쟁, 열두 지파와 사사, 사울과 다윗과 솔로몬의 통일왕국, 갈라진 두 나라의 역사와 왕조, 포로와 귀환의 재건, 그 시대를 향한 선지자들의 책과 사람, 그리고 세상 제국의 흥망과 나란히 놓고 읽는 섭리와 열방의 실록, 말라기에서 세례 요한까지 사백 년의 중간사, 마지막에 신구약의 족보까지 — 본문을 펼칠 때 그 사건이 어느 자리에 놓여 있는지가 먼저 보이도록 하였습니다.</p>
-        <p>선지서는 <b>책을 따라가는 갈래</b>와 <b>사람을 따라가는 갈래</b>로 나란히 세웠습니다. 책에서 읽은 한 절의 무게를 사람 쪽에서 시대의 무게로 다시 만나고, 사람 쪽에서 본 한 시대의 사연을 책 쪽에서 그 말씀의 자리로 확인하게 됩니다. 열두 아들의 지파는 그 위에 얹어, 계보와 축복과 성취가 어디에서 만나는지를 보이도록 하였습니다.</p>
+        <p>설교를 준비하다 보면 구약의 사건이 책마다 흩어져 있어, 한 사건이 어느 시대 어디에 놓였는지 다시 찾아야 할 때가 많습니다. 그래서 구약의 역사를 <b>성경 순서 그대로 열일곱 자리</b>에 세웠습니다. 본문을 펼칠 때 그 사건의 자리가 먼저 보이도록 하였습니다.</p>
+        <p>선지서는 <b>책을 따라가는 갈래</b>(12)와 <b>사람을 따라가는 갈래</b>(13)로 나란히 두었고, 열방의 기원(14)과 세상 역사(15), 말라기 이후 사백 년(16), 신구약의 족보(17)로 성경 밖과 성경 사이를 이었습니다.</p>
 
         <blockquote class="verse">이에 모세와 모든 선지자의 글로 시작하여 모든 성경에 쓴 바 자기에 관한 것을 자세히 설명하시니라<cite>누가복음 24:27</cite></blockquote>
-        <blockquote class="verse">또 이르시되 내가 너희와 함께 있을 때에 너희에게 말한 바 곧 모세의 율법과 선지자의 글과 시편에 나를 가리켜 기록된 모든 것이 이루어져야 하리라 한 말이 이것이라 하시고<cite>누가복음 24:44</cite></blockquote>
 
         <div class="corecallout">
           <p class="cct">이 서고의 핵심</p>
           <h4>역사의 자리에서 말씀의 자리로</h4>
-          <p>구약의 역사는 사건의 나열이 아니라 한 언약이 걸어온 길입니다. 열여섯 자리에 사건을 제자리에 세워 두면, 어떤 본문을 펼치든 그 말씀이 누구에게, 어느 시대 한가운데서 주어졌는지가 함께 드러납니다.</p>
+          <p>구약의 역사는 사건의 나열이 아니라 한 언약이 걸어온 길입니다. 사건을 제자리에 세워 두면, 어떤 본문을 펼치든 그 말씀이 누구에게 주어졌는지가 함께 드러납니다.</p>
         </div>
       </div>
     </div>

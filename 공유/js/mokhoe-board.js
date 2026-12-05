@@ -99,6 +99,7 @@
     '공유/남유다왕조실록.html': ['south-judah-dynasty', '구약역사 · 남유다 왕조실록'],
     '공유/북이스라엘왕조실록.html': ['north-israel-dynasty', '구약역사 · 북이스라엘 왕조실록'],
     '공유/포로귀환재건실록.html': ['exile-return', '구약역사 · 포로·귀환 재건실록'],
+    '공유/열방기원총람.html': ['table-of-nations', '구약역사 · 열방 기원총람'],
     '공유/섭리와열방실록.html': ['providence-nations', '구약역사 · 섭리와 열방실록'],
     '공유/신구약중간사.html': ['intertestamental', '구약역사 · 신·구약 중간사'],
     '공유/신구약족보도해.html': ['genealogy-diagram', '구약역사 · 신구약 족보도해'],
