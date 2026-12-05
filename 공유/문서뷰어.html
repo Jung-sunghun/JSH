@@ -4879,6 +4879,25 @@ const PaperSound = (function(){
     const nextB = document.querySelector('#docFoot [data-pg="next"]');
     const saved = state.pagePos[entry.key] || null;
 
+    /* 지금 보는 쪽이 인쇄본(PDF) 몇 쪽인지 — 원본 쪽 번호를 함께 알려 줍니다 */
+    const anchors = [];
+    Array.prototype.forEach.call(area.querySelectorAll('.pdf-anchor'), function(el){
+      const m = /^pdf-p-(\d+)$/.exec(el.id || '');
+      if(m) anchors.push({ el: el, no: Number(m[1]) });
+    });
+    let anchorPages = null;
+    function origPageOf(page){
+      if(!anchors.length) return 0;
+      if(!anchorPages || anchorPages.pages !== pager.pages){
+        const arr = [];
+        for(let i = 0; i < anchors.length; i++) arr.push(pager.pageOf(anchors[i].el));
+        anchorPages = { pages: pager.pages, arr: arr };
+      }
+      let best = 0;
+      for(let i = 0; i < anchorPages.arr.length; i++) if(anchorPages.arr[i] <= page) best = anchors[i].no;
+      return best;
+    }
+
     function outlineNow(){
       const items = (built.outline || []).map(function(it){
         let page = 0;
@@ -4901,7 +4920,10 @@ const PaperSound = (function(){
     const pager = createPager({
       viewport: vp, flow: flow, wrap: inner,
       onChange: function(page, pages){
-        if(countEl) countEl.textContent = (page + 1) + ' / ' + pages + '쪽';
+        if(countEl){
+          const orig = origPageOf(page);
+          countEl.textContent = (page + 1) + ' / ' + pages + '쪽' + (orig ? ' · 원본 ' + orig + '쪽' : '');
+        }
         if(prevB) prevB.disabled = page <= 0;
         if(nextB) nextB.disabled = page >= pages - 1;
         saveTextPage(entry, page, pages);
@@ -8630,11 +8652,32 @@ function epubStep(delta){
     });
 
     /* ---------- 쪽 표시·목차 따라가기 ---------- */
+    /* PDF 글자 보기 — 지금 쪽이 인쇄본 몇 쪽인지 */
+    var anchorCache = null;
+    function origPageOf(page){
+      if(st.mode !== 'pages' || !st.pager) return 0;
+      if(!anchorCache || anchorCache.pages !== st.pages){
+        var els = doc.querySelectorAll('.pdf-anchor');
+        var arr = [];
+        for(var i = 0; i < els.length; i++){
+          var m = /^pdf-p-(\d+)$/.exec(els[i].id || '');
+          if(m) arr.push({ el: els[i], no: Number(m[1]) });
+        }
+        var pos = [];
+        for(var k = 0; k < arr.length; k++) pos.push(st.pager.pageOf(arr[k].el));
+        anchorCache = { pages: st.pages, arr: arr, pos: pos };
+      }
+      var best = 0;
+      for(var j = 0; j < anchorCache.pos.length; j++) if(anchorCache.pos[j] <= page - 1) best = anchorCache.arr[j].no;
+      return best;
+    }
+
     function setCounter(){
       var box = doc.getElementById('dvpPgBox');
       if(box) box.style.display = (st.mode === 'pages' || st.mode === 'pdf' || st.mode === 'slides') ? 'flex' : 'none';
       doc.body.classList.toggle('paged-mode', st.mode === 'pages' || st.mode === 'pdf' || st.mode === 'slides');
-      if(pgCount) pgCount.textContent = st.page + ' / ' + st.pages + st.unit;
+      var origNo = origPageOf(st.page);
+      if(pgCount) pgCount.textContent = st.page + ' / ' + st.pages + st.unit + (origNo ? ' · 원본 ' + origNo + '쪽' : '');
       var pagedHere = (st.mode === 'pages' || st.mode === 'pdf' || st.mode === 'slides');
       if(btnPrev) btnPrev.disabled = st.page <= 1;
       if(btnNext) btnNext.disabled = st.page >= st.pages;
@@ -8857,6 +8900,7 @@ function epubStep(delta){
 
       pg.measure = function(keep){
         if(pg.dead) return;
+        anchorCache = null;
         var W = Math.max(160, Math.floor(vp.clientWidth || 0));
         var H = Math.max(120, Math.floor(vp.clientHeight || 0));
         if(W < 80 || H < 80) return;
