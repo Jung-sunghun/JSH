@@ -8500,7 +8500,7 @@ function epubStep(delta){
 'html,body{height:100%; margin:0}',
 'body{overflow:hidden; background:var(--bg); color:var(--ink); font-family:var(--font)}',
 'button{font-family:inherit}',
-'#dvpRoot{display:flex; height:100vh; height:100dvh; min-height:0; --pdf-reserve:88px}',
+'#dvpRoot{display:flex; height:100vh; height:100dvh; min-height:0; --pdf-reserve:20px}',
 '/* 왼쪽 — 목차 */',
 '#dvpTocPane{flex:0 0 248px; width:248px; min-width:0; display:flex; flex-direction:column; background:var(--panel); border-right:1px solid var(--line)}',
 '.dvp-toc-head{flex:0 0 auto; padding:13px 14px 10px; border-bottom:1px solid var(--line-soft)}',
@@ -8536,7 +8536,7 @@ function epubStep(delta){
 '#dvpDoc .pg-root{max-width:1200px}',
 'body.dvp-paged .pg-flow .paper{max-width:none; min-height:0; padding:0; border:0; border-radius:0; box-shadow:none; background:transparent}',
 '/* PDF — 창에 꼭 맞추고, 확대하면 창 안에서 스크롤됩니다 */',
-'.dvp-pdfstage{display:flex; align-items:center; justify-content:center; box-sizing:border-box; padding:6px 6px var(--pdf-reserve); width:max-content; min-width:100%; height:max-content; min-height:100%}',
+'.dvp-pdfstage{display:flex; align-items:center; justify-content:center; box-sizing:border-box; padding:10px 10px var(--pdf-reserve); width:max-content; min-width:100%; height:max-content; min-height:100%}',
 '.dvp-cv2{display:block; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.22)}',
 '.dvp-slidewrap{position:relative; width:100%; height:100%; display:flex; justify-content:center; align-items:flex-start; overflow:auto; padding:12px 16px 84px}',
 '.dvp-slidefit{transition:none}',
@@ -8590,7 +8590,7 @@ function epubStep(delta){
 '  #dvpPgBox{height:38px}',
 '  #dvpPgBox button{width:28px; height:28px}',
 '  #dvpDoc.is-scroll{padding:58px 14px 96px}',
-'  #dvpRoot{--pdf-reserve:80px}',
+'  #dvpRoot{--pdf-reserve:16px}',
 '  #dvpDoc .pg-stage{padding:56px 12px 80px}',
 '  .dvp-slidewrap{padding:56px 8px 80px}',
 '}'
@@ -8651,6 +8651,69 @@ function epubStep(delta){
         out.push(el);
       }
       return out;
+    }
+    /* 그 글자가 실제로 놓인 자리를 짚습니다 — 문단(요소) 앞머리가 아니라
+       글자 하나하나의 자리(Range)를 재어, 문단이 앞 쪽에서 시작해 이 쪽으로
+       이어졌을 때도 몇 쪽 앞으로 밀리지 않게 합니다. */
+    function findTextRange(root, want){
+      var needle = normText(want);
+      if(!root || !needle) return null;
+      var tries = [needle];
+      if(needle.length > 24) tries.push(needle.slice(0, 24));
+      if(needle.length > 16) tries.push(needle.slice(0, 16));
+      if(needle.length > 10) tries.push(needle.slice(0, 10));
+      var t, s, parts, pat, re, node, walker, raw, m, range, rects;
+      for(t = 0; t < tries.length; t++){
+        s = tries[t];
+        if(s.length < 6) continue;
+        parts = s.split(' ');
+        pat = [];
+        for(var q = 0; q < parts.length; q++){
+          if(!parts[q]) continue;
+          pat.push(parts[q].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        }
+        if(!pat.length) continue;
+        try{ re = new RegExp(pat.join('[\\s\\u00a0]+')); }catch(e){ continue; }
+        try{
+          walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+          while((node = walker.nextNode())){
+            raw = String(node.nodeValue || '');
+            if(raw.length < s.length) continue;
+            m = re.exec(raw);
+            if(!m) continue;
+            try{
+              range = doc.createRange();
+              range.setStart(node, m.index);
+              range.setEnd(node, m.index + m[0].length);
+            }catch(e){ continue; }
+            try{ rects = range.getClientRects(); }catch(e){ rects = null; }
+            if(!rects || !rects.length) continue;
+            if(!(rects[0].width > 0 || rects[0].height > 0)) continue;
+            return { range: range, rect: rects[0], text: m[0] };
+          }
+        }catch(e){}
+      }
+      return null;
+    }
+    /* 지금 놓인 자리가 몇 번째 칸(쪽)인지 — 칸 간격으로 셉니다.
+       칸 안 어느 자리에 있든 그 칸이 나오도록 반올림하지 않고 내림으로 셉니다. */
+    function pageOfRect(rect){
+      if(!rect || !st.pager) return -1;
+      var flow = host.querySelector('[data-pg="flow"]');
+      if(!flow) return -1;
+      var step = 0;
+      try{ step = st.pager.stride || st.pager.W || 0; }catch(e){ step = 0; }
+      if(!(step > 0)) return -1;
+      var fr, k = 1;
+      try{
+        fr = flow.getBoundingClientRect();
+        var cssW = parseFloat(flow.style.width) || 0;
+        if(cssW > 20 && fr.width > 20) k = fr.width / cssW;
+      }catch(e){ return -1; }
+      if(!(k > 0.1 && k < 10)) k = 1;
+      var n = Math.floor((rect.left - fr.left) / (step * k) + 0.02);
+      if(!isFinite(n)) return -1;
+      return clamp(n, 0, Math.max(0, st.pager.pages - 1));
     }
     function findStartElement(root, want, allowShort){
       var needle = normText(want);
@@ -9011,10 +9074,28 @@ function epubStep(delta){
       if(!st.pager || st.mode !== 'pages' || !txt) return;
       var inner = host.querySelector('[data-pg="inner"]');
       if(!inner) return;
-      var el = findStartElement(inner, txt, true) || findStartElement(inner, txt);
-      if(!el) return;
-      var pg2 = st.pager.pageOf(el);
-      if(pg2 !== st.pager.page) st.pager.goTo(pg2, true);
+      /* ① 그 글자 자리(Range)를 먼저 — 문단이 앞 쪽에서 이어졌어도 그 글자가 놓인 칸으로 */
+      var hit = findTextRange(inner, txt);
+      var pg2 = -1;
+      if(hit){
+        pg2 = pageOfRect(hit.rect);
+        /* 그 글이 쪽 맨 아래 한두 줄에 걸렸으면 — 그 쪽 내용이 이어지는 다음 쪽 머리부터
+           보여 드립니다 (앞 대목의 끝자락만 남기고 서면 정작 그 쪽 내용이 화면에 안 들어옴) */
+        try{
+          var vp = host.querySelector('[data-pg="viewport"]');
+          var vr = vp ? vp.getBoundingClientRect() : null;
+          if(vr && vr.height > 0 && pg2 >= 0 && pg2 < st.pager.pages - 1 &&
+             (hit.rect.top - vr.top) > vr.height * 0.78) pg2 = pg2 + 1;
+        }catch(e){}
+      }
+      /* ② 글자 자리를 못 찾았을 때만 문단 앞머리로 */
+      if(!(pg2 >= 0)){
+        var el = findStartElement(inner, txt, true) || findStartElement(inner, txt);
+        if(!el) return;
+        pg2 = st.pager.pageOf(el);
+      }
+      var n2 = clamp(pg2, 0, st.pager.pages - 1);
+      if(n2 !== st.pager.page) st.pager.goTo(n2, true);
       st.page = st.pager.page + 1; st.pages = st.pager.pages;
       st.holdHint = false;      /* 이 자리에서 더 흔들지 않습니다 */
       setCounter();
@@ -9490,9 +9571,24 @@ function epubStep(delta){
       var placeEl = hintEl || startEl;
       /* 본 창에서 보던 그 문단이 든 칸으로 곧장 갑니다.
          (칸을 break-before:column 으로 억지로 끊으면 칸 폭과 쪽 번호가 어긋나므로 쓰지 않습니다) */
+      var hintHit = null;      /* 그 글자가 실제로 놓인 자리 — 문단 앞머리보다 먼저 살립니다 */
+      var hintTries = 0;
       function jumpToPlace(){
-        if(!st.pager || !placeEl || !canLand()) return;
-        var pg2 = clamp(st.pager.pageOf(placeEl), 0, st.pager.pages - 1);
+        if(!st.pager || !canLand()) return;
+        if(!hintHit && hint && hint.text && hintTries < 3){
+          hintTries++;
+          hintHit = findTextRange(hintScope || inner, hint.text);
+        }
+        var pg2 = -1;
+        if(hintHit){
+          /* 다시 나눈 뒤에는 자리가 달라지므로, 기억한 글자의 자리를 지금 배치에서 다시 잽니다 */
+          var rc = null;
+          try{ var rs = hintHit.range.getClientRects(); if(rs && rs.length && (rs[0].width > 0 || rs[0].height > 0)) rc = rs[0]; }catch(e){ rc = null; }
+          if(rc) pg2 = pageOfRect(rc);
+        }
+        if(!(pg2 >= 0) && placeEl) pg2 = clamp(st.pager.pageOf(placeEl), 0, st.pager.pages - 1);
+        if(!(pg2 >= 0)) return;
+        pg2 = clamp(pg2, 0, st.pager.pages - 1);
         if(pg2 !== st.pager.page) st.pager.goTo(pg2, true);
         st.page = st.pager.page + 1; st.pages = st.pager.pages;
         setCounter();
@@ -9590,10 +9686,11 @@ function epubStep(delta){
       st.pdf.getPage(n).then(function(pg){
         if(token !== st.pdfToken) return;
         var base = pg.getViewport({ scale: 1 });
-        /* 창 높이에 꽉 차게 — 아래에 떠 있는 ◀▶·↑↓ 단추 자리만 비워 둡니다 */
-        var reserve = narrow() ? 80 : 88;
-        var W = Math.max(120, (host.clientWidth || 600) - 12);
-        var H = Math.max(120, (host.clientHeight || 700) - 12 - reserve);
+        /* 창에 시원하게 꽉 차게 — 가장자리에 여백(위 10 · 좌우 10 · 아래 20)만 둡니다.
+           (◀▶·↑↓ 단추는 쪽 위에 떠 있고, 넓은 창에서는 쪽 바깥 여백에 놓입니다) */
+        var padX = 10, padT = 10, padB = narrow() ? 16 : 20;
+        var W = Math.max(120, (host.clientWidth || 600) - padX * 2);
+        var H = Math.max(120, (host.clientHeight || 700) - padT - padB);
         var fit = Math.min(W / base.width, H / base.height);
         if(!(fit > 0)) fit = 1;
         /* 원본 쪽은 언제나 창 안에 — 그림을 창보다 크게 그려 스크롤을 만들지 않습니다 */
@@ -9614,8 +9711,16 @@ function epubStep(delta){
           if(!cv) return;
           cv.width = tmp.width;
           cv.height = tmp.height;
-          cv.style.width = Math.round(base.width * sc) + 'px';
-          cv.style.height = Math.round(base.height * sc) + 'px';
+          var cwPx = Math.floor(base.width * sc), chPx = Math.floor(base.height * sc);
+          /* 1px도 창 밖으로 넘어 스크롤이 생기지 않게 한 번 더 살핍니다 */
+          try{
+            var maxW = Math.max(120, (host.clientWidth || 600) - padX * 2);
+            var maxH = Math.max(120, (host.clientHeight || 700) - padT - padB);
+            if(chPx > maxH){ cwPx = Math.floor(cwPx * (maxH / chPx)); chPx = maxH; }
+            if(cwPx > maxW){ chPx = Math.floor(chPx * (maxW / cwPx)); cwPx = maxW; }
+          }catch(e){}
+          cv.style.width = cwPx + 'px';
+          cv.style.height = chPx + 'px';
           var ctx = cv.getContext('2d', { alpha: false });
           try{ ctx.drawImage(tmp, 0, 0); }catch(e){}
           try{
