@@ -39,6 +39,12 @@
   --topbar-h: 66px;
   --side-w: 306px;
   --viewer-bg: #e6eaef;
+  /* 문서 조작 단추 — 3D 입체 · 에메랄드 바탕 */
+  --btn-1: #2f8a68;
+  --btn-2: #174b38;
+  --btn-edge: #0d3527;
+  --btn-ink: #ffffff;
+  --btn-hi: rgba(255,255,255,.30);
 }
 html[data-theme="dark"]{
   --bg: #10141a;
@@ -60,6 +66,11 @@ html[data-theme="dark"]{
   --shadow: 0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.45);
   --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
   --viewer-bg: #0c1015;
+  --btn-1: #34a077;
+  --btn-2: #14503b;
+  --btn-edge: #06231a;
+  --btn-ink: #f3fffa;
+  --btn-hi: rgba(255,255,255,.26);
 }
 
 *{box-sizing:border-box}
@@ -563,17 +574,37 @@ table.grid td:first-child{border-left:0}
   background:var(--panel); border-bottom:1px solid var(--line); color:var(--ink);
   position:relative; z-index:3;
 }
+/* 3D 입체 단추 — 위는 밝은 광택, 아래는 두터운 바닥 그림자, 누르면 쏙 들어갑니다 */
 .pdf-btn{
-  appearance:none; -webkit-appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--ink);
-  border-radius:8px; height:32px; min-width:34px; padding:0 9px; font:inherit; font-size:13px;
+  appearance:none; -webkit-appearance:none;
+  border:1px solid var(--btn-edge);
+  background:linear-gradient(180deg, var(--btn-1) 0%, var(--btn-2) 100%);
+  color:var(--btn-ink); text-shadow:0 1px 1px rgba(0,0,0,.3);
+  border-radius:9px; height:32px; min-width:34px; padding:0 9px; font:inherit; font-size:13px;
   font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:4px;
   text-decoration:none; white-space:nowrap; line-height:1;
+  box-shadow:inset 0 1px 0 var(--btn-hi), inset 0 -2px 0 rgba(0,0,0,.18), 0 3px 0 var(--btn-edge), 0 6px 12px rgba(10,40,30,.26);
+  transition:transform .08s ease, box-shadow .12s ease, filter .12s ease;
 }
-.pdf-btn:hover{background:var(--accent-soft); border-color:var(--accent-2); color:var(--accent-2)}
-.pdf-btn:active{transform:translateY(1px)}
-.pdf-btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
-html[data-theme="dark"] .pdf-btn.on{color:#0b1720}
-.pdf-btn:focus-visible{outline:none; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
+.pdf-btn:hover{
+  filter:brightness(1.08); transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 var(--btn-hi), inset 0 -2px 0 rgba(0,0,0,.18), 0 4px 0 var(--btn-edge), 0 9px 16px rgba(10,40,30,.3);
+}
+.pdf-btn:active{
+  transform:translateY(2px); filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.22), 0 1px 0 var(--btn-edge), 0 3px 6px rgba(10,40,30,.26);
+}
+.pdf-btn.on{
+  background:linear-gradient(180deg, #c98a34 0%, #8c5514 100%); border-color:#6b4110;
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32), inset 0 -2px 0 rgba(0,0,0,.22), 0 3px 0 #6b4110, 0 6px 12px rgba(90,55,8,.3);
+}
+html[data-theme="dark"] .pdf-btn.on{color:#fff}
+.pdf-btn:disabled, .pdf-btn[disabled]{
+  cursor:not-allowed; opacity:.72; filter:none; transform:none;
+  background:linear-gradient(180deg, #9aa4a0 0%, #6f7a75 100%); border-color:#5b6560; box-shadow:0 2px 0 #4c554f;
+}
+.pdf-btn:focus-visible{outline:none; box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent), 0 3px 0 var(--btn-edge)}
 .pdf-pagebox{display:inline-flex; align-items:center; gap:4px; font-size:12.5px; color:var(--ink-soft); font-weight:700}
 .pdf-pagebox input{
   width:52px; height:32px; text-align:center; border:1px solid var(--line); border-radius:8px;
@@ -891,13 +922,26 @@ html[data-theme="dark"] .pg-viewport{border-color:#2a3440; box-shadow:none}
 .pg-flow > *{box-sizing:border-box}
 .pg-foot{flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:10px; padding:4px 0 2px}
 .pg-btn{
-  height:30px; min-width:46px; padding:0 12px; border-radius:999px; border:1px solid var(--line);
-  background:var(--panel); color:var(--ink-soft); font-size:13px; font-weight:800; line-height:1;
+  height:30px; min-width:46px; padding:0 12px; border-radius:999px; border:1px solid var(--btn-edge);
+  background:linear-gradient(180deg, var(--btn-1) 0%, var(--btn-2) 100%);
+  color:var(--btn-ink); font-size:13px; font-weight:800; line-height:1; text-shadow:0 1px 1px rgba(0,0,0,.3);
+  box-shadow:inset 0 1px 0 var(--btn-hi), inset 0 -2px 0 rgba(0,0,0,.18), 0 3px 0 var(--btn-edge), 0 6px 12px rgba(10,40,30,.24);
+  transition:transform .08s ease, box-shadow .12s ease, filter .12s ease;
 }
-.pg-btn:hover{background:var(--accent-soft); color:var(--accent); border-color:var(--accent-2)}
-.pg-btn:active{transform:translateY(1px)}
-.pg-btn[disabled]{opacity:.35; cursor:not-allowed}
-.pg-btn[disabled]:hover{background:var(--panel); color:var(--ink-soft); border-color:var(--line)}
+.pg-btn:hover{
+  filter:brightness(1.08); transform:translateY(-1px);
+  box-shadow:inset 0 1px 0 var(--btn-hi), inset 0 -2px 0 rgba(0,0,0,.18), 0 4px 0 var(--btn-edge), 0 9px 16px rgba(10,40,30,.28);
+}
+.pg-btn:active{
+  transform:translateY(2px); filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 1px 0 var(--btn-edge), 0 3px 6px rgba(10,40,30,.24);
+}
+.pg-btn[disabled]{
+  cursor:not-allowed; opacity:.72; filter:none; transform:none;
+  background:linear-gradient(180deg, #9aa4a0 0%, #6f7a75 100%); border-color:#5b6560;
+  box-shadow:0 2px 0 #4c554f;
+}
+.pg-btn[disabled]:hover{filter:none; transform:none; box-shadow:0 2px 0 #4c554f}
 .pg-count{min-width:86px; text-align:center; font-size:12.5px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums}
 /* EPUB 을 한 쪽씩으로 볼 때 */
 .epub-wrap.paged{display:flex; flex-direction:column; height:100%; min-height:0; max-width:none; padding-bottom:0}
@@ -910,13 +954,21 @@ html[data-theme="dark"] .pg-viewport{border-color:#2a3440; box-shadow:none}
 /* ===== 우측 아래 ↑ ↓ 빠른 이동 ===== */
 #quickNav{position:absolute; right:16px; bottom:20px; z-index:9; display:flex; flex-direction:column; gap:8px}
 #quickNav button{
-  width:42px; height:42px; border-radius:50%; border:1px solid var(--line);
-  background:color-mix(in srgb, var(--panel) 92%, transparent); color:var(--ink-soft);
+  width:44px; height:44px; border-radius:50%; border:1px solid var(--btn-edge);
+  background:linear-gradient(180deg, var(--btn-1) 0%, var(--btn-2) 100%); color:var(--btn-ink);
   font-size:17px; font-weight:800; line-height:1; display:flex; align-items:center; justify-content:center;
-  box-shadow:var(--shadow); backdrop-filter:blur(4px); padding:0;
+  text-shadow:0 1px 1px rgba(0,0,0,.32); padding:0;
+  box-shadow:inset 0 2px 0 var(--btn-hi), inset 0 -2px 0 rgba(0,0,0,.18), 0 4px 0 var(--btn-edge), 0 8px 16px rgba(10,40,30,.3);
+  transition:transform .08s ease, box-shadow .12s ease, filter .12s ease;
 }
-#quickNav button:hover{color:var(--accent); border-color:var(--accent-2); background:var(--panel)}
-#quickNav button:active{transform:translateY(1px)}
+#quickNav button:hover{
+  filter:brightness(1.08); transform:translateY(-1px);
+  box-shadow:inset 0 2px 0 var(--btn-hi), inset 0 -2px 0 rgba(0,0,0,.18), 0 5px 0 var(--btn-edge), 0 11px 20px rgba(10,40,30,.34);
+}
+#quickNav button:active{
+  transform:translateY(3px); filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 1px 0 var(--btn-edge), 0 3px 7px rgba(10,40,30,.3);
+}
 
 #docView.image-mode #quickNav, #docView.page-mode #quickNav{display:none}
 @media (max-width:860px){
@@ -1429,7 +1481,7 @@ html[data-theme="dark"] mark.qh-cur{background:#c99400; color:#101418}
           <li>전자책(EPUB)·워드·한글·글 문서(MD·TXT)·PDF·파워포인트는 위쪽 <b>📖 한 쪽씩</b> / <b>📜 위아래</b> 단추로 보기 방식을 바꿉니다. <b>한 쪽씩</b>은 화면 크기에 딱 맞춰 쪽을 나누어 좌우로 넘겨 봅니다. 단추에 지금 반대쪽 이름이 적혀 있습니다.</li>
           <li>한 쪽씩 볼 때는 <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b>, 키보드 <kbd>←</kbd> <kbd>→</kbd>, 좌우로 미는 손짓, 화면 왼쪽·오른쪽 가장자리를 눌러도 넘어갑니다. 지금 몇 쪽인지(<b>3 / 7쪽</b>)도 그 옆에 함께 보입니다.</li>
           <li>오른쪽 아래 <b>↑</b>·<b>↓</b> 단추는 어느 보기에서나 늘 보입니다 — 위아래 보기에서는 맨 위·맨 아래로, 한 쪽씩 보기에서는 첫 쪽·마지막 쪽으로 갑니다.</li>
-          <li>화면 맨 아래 <b>「새 창에서 크게 보기」</b>를 누르면, 위 메뉴도 검색창도 없이 <b>왼쪽에 목차, 오른쪽 아래에 ↑ ↓</b>만 있는 새 창에서 문서를 넓게 봅니다. 목차 항목을 누르면 그 자리로 가고, <kbd>Home</kbd>·<kbd>End</kbd>는 맨 위·맨 아래, <kbd>←</kbd> <kbd>→</kbd>는 한 화면씩( PDF는 한 쪽씩) 넘깁니다.</li>
+          <li>화면 맨 아래 <b>「새 창에서 크게 보기」</b>를 누르면, 위 메뉴도 검색창도 없이 <b>왼쪽에 목차, 오른쪽 아래에 ↑·↓ 단추</b>만 있는 새 창에서 문서를 넓게 봅니다. 목차 항목을 누르면 그 자리로 가고, <kbd>Home</kbd>·<kbd>End</kbd>는 맨 위·맨 아래, <kbd>←</kbd> <kbd>→</kbd>는 한 화면씩( PDF는 한 쪽씩) 넘깁니다. <b>Ctrl＋마우스 휠</b>을 굴리면 브라우저 화면 전체가 아니라 <b>새 창 안의 본문만</b> 커지고 작아지며, 목차와 단추 크기는 그대로입니다.</li>
           <li>맨 위 <b>검색창</b>에 숫자를 넣고 엔터하면 그 쪽(전자책은 그 편)으로 갑니다. 낱말을 넣고 엔터하면 문서 안에서 찾아 노랗게 표시하고 <b>1/5</b>처럼 몇 번째인지 보여 줍니다. <b>▲ ▼</b>로 앞뒤 결과를 오가고 <kbd>Ctrl</kbd>+<kbd>F</kbd>로 검색창에 바로 갑니다.</li>
           <li>문서를 열면 왼쪽 창이 <b>📑 목차</b>로 바뀝니다. 전자책은 책의 차례, PDF는 책갈피(없으면 쪽 목차), 워드·한글·글은 제목, 파워포인트는 슬라이드, 엑셀은 시트가 나오고, 항목을 누르면 그 쪽(그 자리)로 바로 갑니다. 목록으로 돌아가려면 <b>📂 열린 문서</b>를 누릅니다.</li>
           <li>최근에 본 문서는 문서 이름 옆 <b>「최근」</b> 박스에 한 줄로 늘어섭니다. 항목이 많아도 줄이 바뀌지 않고 글자가 조금씩 작아집니다.</li><li>휴대폰에서 다른 앱에 갔다 오거나 브라우저가 화면을 새로 열어도 <b>열어 둔 문서가 그대로 남습니다</b> — 이 브라우저 안(IndexedDB)에 파일과 보던 쪽을 담아 두었다가 다시 펼칩니다. 50MB가 넘는 파일은 담지 않고, 위 <b>✕ 닫기</b>를 누르면 담아 둔 것도 함께 지웁니다.</li>
@@ -7795,7 +7847,7 @@ function epubStep(delta){
 'html,body{height:100%; margin:0}',
 'body{overflow:hidden; background:var(--bg); color:var(--ink); font-family:var(--font)}',
 'button{font-family:inherit}',
-'#dvpRoot{display:flex; height:100vh; height:100dvh; min-height:0}',
+'#dvpRoot{display:flex; height:100vh; height:100dvh; min-height:0; --pdf-reserve:88px}',
 '/* 왼쪽 — 목차 */',
 '#dvpTocPane{flex:0 0 292px; width:292px; min-width:0; display:flex; flex-direction:column; background:var(--panel); border-right:1px solid var(--line)}',
 '.dvp-toc-head{flex:0 0 auto; padding:13px 14px 10px; border-bottom:1px solid var(--line-soft)}',
@@ -7818,13 +7870,16 @@ function epubStep(delta){
 '/* 가운데 — 한 쪽 본문 */',
 '#dvpMain{position:relative; flex:1 1 auto; min-width:0; min-height:0; display:flex; flex-direction:column}',
 '#dvpDoc{position:relative; flex:1 1 auto; min-height:0; min-width:0; overflow:hidden; box-sizing:border-box}',
-'#dvpDoc.is-scroll{overflow:auto; padding:26px 30px 60px}',
-'#dvpDoc.is-pdf{display:flex; align-items:center; justify-content:center; padding:10px}',
+'#dvpDoc.is-scroll{overflow:auto; padding:22px 28px 104px}',
+'#dvpDoc.is-pdf{display:block; overflow:auto; padding:0; -webkit-overflow-scrolling:touch}',
+'/* 한 쪽 보기 — 아래에 떠 있는 ◀▶·↑↓ 단추 자리를 늘 비워 둡니다 (본문이 단추에 가리지 않게) */',
+'#dvpDoc .pg-stage{padding:12px 16px 84px}',
 '#dvpDoc .pg-root{max-width:1200px}',
 'body.dvp-paged .pg-flow .paper{max-width:none; min-height:0; padding:0; border:0; border-radius:0; box-shadow:none; background:transparent}',
-'.dvp-pdfstage{position:relative; display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-height:0}',
+'/* PDF — 창에 꼭 맞추고, 확대하면 창 안에서 스크롤됩니다 */',
+'.dvp-pdfstage{display:flex; align-items:center; justify-content:center; box-sizing:border-box; padding:6px 6px var(--pdf-reserve); width:max-content; min-width:100%; height:max-content; min-height:100%}',
 '.dvp-cv2{display:block; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.22)}',
-'.dvp-slidewrap{position:relative; width:100%; height:100%; display:flex; justify-content:center; align-items:flex-start; overflow:hidden; padding:12px 16px}',
+'.dvp-slidewrap{position:relative; width:100%; height:100%; display:flex; justify-content:center; align-items:flex-start; overflow:auto; padding:12px 16px 84px}',
 '.dvp-slidefit{transition:none}',
 '.dvp-loading{display:flex; align-items:center; justify-content:center; gap:12px; height:60%; color:var(--ink-soft); font-size:14px}',
 '.dvp-err{max-width:640px; margin:10vh auto 0; padding:24px 26px; border:1px solid var(--line); border-radius:12px; background:var(--panel); font-size:14px; line-height:1.9; color:var(--ink-soft)}',
@@ -7841,21 +7896,27 @@ function epubStep(delta){
 '.wide-sheet .sheet-pane{display:block !important; margin:0 0 26px}',
 '.wide-sheet .wide-sheet-h{font-size:calc(17px * var(--fs)); font-weight:800; color:var(--accent); margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line)}',
 '.dvp-pdfpage-hint{position:absolute; left:50%; bottom:6px; transform:translateX(-50%); font-size:11.5px; color:var(--ink-faint)}',
-'/* 아래 — ◀ 1/N ▶ 와 ↑ ↓ 만 */',
-'#dvpBar{flex:0 0 auto; display:flex; align-items:center; justify-content:flex-end; gap:10px; padding:6px 14px 10px; min-height:52px; box-sizing:border-box; background:var(--bg)}',
-'html[data-theme="dark"] #dvpBar{background:var(--bg)}',
-'#dvpPgBox{display:none; align-items:center; gap:4px; padding:3px 4px; border:1px solid var(--line); border-radius:999px; background:var(--panel); box-shadow:var(--shadow-sm)}',
+'/* 아래 — ◀ 1/N ▶ 와 ↑ ↓ 만 — 창 위에 떠 있고, 크기는 언제나 고정 px (3D 입체 단추) */',
+'#dvpBar{position:fixed; right:18px; bottom:16px; z-index:60; display:flex; flex-direction:row; align-items:flex-end; justify-content:flex-end; gap:10px; padding:0; margin:0; background:transparent; pointer-events:none}',
+'#dvpBar > *{pointer-events:auto}',
+'#dvpPgBox{display:none; align-items:center; gap:3px; height:40px; padding:0 5px; box-sizing:border-box; border:1px solid var(--btn-edge); border-radius:999px; background:linear-gradient(180deg, var(--btn-1) 0%, var(--btn-2) 100%); box-shadow:inset 0 1px 0 var(--btn-hi), inset 0 -2px 0 rgba(0,0,0,.18), 0 4px 0 var(--btn-edge), 0 8px 16px rgba(10,40,30,.3)}',
 'body.paged-mode #dvpPgBox{display:flex}',
-'#dvpPgBox button{width:34px; height:34px; border:0; border-radius:999px; background:transparent; color:var(--ink-soft); font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center}',
-'#dvpPgBox button:hover{background:var(--accent-soft); color:var(--accent)}',
-'#dvpPgBox button:disabled{opacity:.3; cursor:default; background:transparent; color:var(--ink-soft)}',
-'#dvpPgCount{min-width:62px; text-align:center; font-size:12.5px; font-weight:800; color:var(--ink-soft); font-variant-numeric:tabular-nums; letter-spacing:-.01em}',
-'#dvpNav{display:flex; align-items:center; gap:8px}',
-'#dvpNav button{width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--ink-soft); font-size:18px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow); transition:background .15s, color .15s, transform .08s}',
-'#dvpNav button:hover{background:var(--accent-soft); color:var(--accent); border-color:var(--accent-2)}',
-'#dvpNav button:active{transform:translateY(1px)}',
-'#dvpNav button:disabled{opacity:.34; cursor:default; box-shadow:none}',
-'#dvpTocBtn{display:none; position:absolute; left:12px; top:12px; z-index:30; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--ink-soft); font-size:17px; cursor:pointer; box-shadow:var(--shadow); align-items:center; justify-content:center}',
+'#dvpPgBox button{width:30px; height:30px; border:1px solid rgba(255,255,255,.3); border-radius:999px; background:rgba(255,255,255,.16); color:#fff; font-size:12.5px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}',
+'#dvpPgBox button:hover{background:rgba(255,255,255,.3)}',
+'#dvpPgBox button:active{background:rgba(0,0,0,.18); transform:translateY(1px)}',
+'#dvpPgBox button:disabled{opacity:.42; cursor:default; background:rgba(255,255,255,.07); transform:none}',
+'#dvpPgCount{min-width:62px; text-align:center; font-size:12.5px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-.01em; text-shadow:0 1px 1px rgba(0,0,0,.32)}',
+'/* ↑ 위 · ↓ 아래 — 서고들과 같이 세로로 쌓은 한 알약 */',
+'#dvpNav{display:flex; flex-direction:column; align-items:stretch; gap:0; width:44px; border:1px solid var(--btn-edge); border-radius:999px; overflow:hidden; background:linear-gradient(180deg, var(--btn-1) 0%, var(--btn-2) 100%); box-shadow:inset 0 1px 0 var(--btn-hi), inset 0 -2px 0 rgba(0,0,0,.18), 0 4px 0 var(--btn-edge), 0 8px 16px rgba(10,40,30,.3)}',
+'#dvpNav button{width:100%; height:32px; padding:0; border:0; border-radius:0; background:transparent; color:#fff; font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:none; text-shadow:0 1px 1px rgba(0,0,0,.32); transition:background .15s ease}',
+'#dvpNav button:first-child{border-bottom:1px solid rgba(0,0,0,.26)}',
+'#dvpNav button:hover{background:rgba(255,255,255,.16)}',
+'#dvpNav button:active{background:rgba(0,0,0,.2); box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}',
+'#dvpNav button:disabled{opacity:.34; cursor:default; background:transparent; box-shadow:none}',
+'/* 확대·축소 알림 — 왼쪽 아래에 잠깐 */',
+'#dvpZoom{position:fixed; left:18px; bottom:20px; z-index:60; padding:7px 13px; border-radius:999px; background:rgba(18,85,111,.93); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:-.01em; box-shadow:0 6px 18px rgba(0,0,0,.24); opacity:0; transform:translateY(6px); transition:opacity .18s ease, transform .18s ease; pointer-events:none}',
+'#dvpZoom.on{opacity:1; transform:none}',
+'#dvpTocBtn{display:none; position:absolute; left:12px; top:12px; z-index:30; width:42px; height:42px; border-radius:50%; border:1px solid var(--btn-edge); background:linear-gradient(180deg, var(--btn-1) 0%, var(--btn-2) 100%); color:#fff; font-size:17px; cursor:pointer; align-items:center; justify-content:center; box-shadow:inset 0 2px 0 var(--btn-hi), 0 3px 0 var(--btn-edge), 0 7px 14px rgba(10,40,30,.3)}',
 '#dvpScrim{position:fixed; inset:0; z-index:35; background:rgba(10,16,22,.42); border:0; padding:0}',
 '@media (max-width: 860px){',
 '  #dvpTocPane{position:fixed; z-index:40; left:0; top:0; bottom:0; width:min(80vw, 304px); box-shadow:0 12px 40px rgba(0,0,0,.28); transform:translateX(-104%); transition:transform .22s ease}',
@@ -7863,10 +7924,15 @@ function epubStep(delta){
 '  body.toc-open #dvpTocBtn{display:none}',
 '  #dvpTocBtn{display:flex}',
 '  .dvp-x{display:inline-flex}',
-'  #dvpBar{padding:4px 8px 8px; min-height:46px; gap:6px}',
-'  #dvpNav button{width:42px; height:42px}',
-'  #dvpDoc.is-scroll{padding:60px 14px 40px}',
-'  .dvp-slidewrap{padding:56px 8px 8px}',
+'  #dvpBar{right:10px; bottom:12px; gap:7px}',
+'  #dvpNav{width:40px}',
+'  #dvpNav button{height:30px; font-size:14px}',
+'  #dvpPgBox{height:38px}',
+'  #dvpPgBox button{width:28px; height:28px}',
+'  #dvpDoc.is-scroll{padding:58px 14px 96px}',
+'  #dvpRoot{--pdf-reserve:80px}',
+'  #dvpDoc .pg-stage{padding:56px 12px 80px}',
+'  .dvp-slidewrap{padding:56px 8px 80px}',
 '}'
     ].join('\n');
   }
@@ -7888,12 +7954,14 @@ function epubStep(delta){
     var btnPrev = doc.getElementById('dvpPrev');
     var btnNext = doc.getElementById('dvpNext');
     var pgCount = doc.getElementById('dvpPgCount');
+    var zoomEl = doc.getElementById('dvpZoom');
 
     var st = {
       mode: 'scroll', outline: [], els: [], active: -2, sound: true, unit: '쪽',
       page: 1, pages: 1, pager: null, olPages: null, olPagesFor: -1,
       pdf: null, pdfPage: 1, pdfToken: 0, ratio: 1.4142, dpr: 1,
-      slides: [], raf: 0, wheelAt: 0, ro: null
+      slides: [], raf: 0, wheelAt: 0, ro: null,
+      fs: 1, zoom: 1, imgZoom: 1, zoomAcc: 0, zoomRaf: 0, zoomTimer: 0
     };
 
     function esc(s){
@@ -8147,6 +8215,79 @@ function epubStep(delta){
       stepPage(d > 0 ? 1 : -1);
     }, { passive: false });
 
+    /* ---------- Ctrl(⌘)＋휠 — 브라우저가 창 전체를 확대하지 않게 막고
+         이 창의 본문만 키우고 줄입니다 (목차·단추는 그대로) ---------- */
+    function sayZoom(txt){
+      if(!zoomEl) return;
+      zoomEl.textContent = txt;
+      zoomEl.classList.add('on');
+      clearTimeout(st.zoomTimer);
+      st.zoomTimer = setTimeout(function(){ zoomEl.classList.remove('on'); }, 1100);
+    }
+    function setBodyFont(fs){
+      st.fs = Math.max(0.7, Math.min(2.8, Math.round(fs * 100) / 100));
+      doc.documentElement.style.setProperty('--fs', st.fs);
+      repaginateSoon();
+      sayZoom('본문 글씨 ' + Math.round(st.fs * 100) + '%');
+    }
+    function applyWideZoom(){
+      if(st.mode === 'slides'){ slideShow(st.page, true); sayZoom('슬라이드 ' + Math.round(st.imgZoom * 100) + '%'); return; }
+      var img = host.querySelector('.wide-img img');
+      if(img){
+        img.style.maxWidth = 'none';
+        img.style.maxHeight = 'none';
+        img.style.width = (st.imgZoom * 100) + '%';
+        img.style.height = 'auto';
+        sayZoom('그림 ' + Math.round(st.imgZoom * 100) + '%');
+        return;
+      }
+      var sheet = host.querySelector('.wide-sheet');
+      if(sheet){ try{ sheet.style.zoom = st.imgZoom; }catch(e){} sayZoom('문서 ' + Math.round(st.imgZoom * 100) + '%'); return; }
+      setBodyFont(st.imgZoom);
+    }
+    function zoomStep(f){
+      if(st.mode === 'pdf'){
+        var z = st.zoom * f;
+        z = z < 0.5 ? 0.5 : (z > 3 ? 3 : z);
+        z = Math.round(z * 100) / 100;
+        if(Math.abs(z - st.zoom) < 0.005){ sayZoom('쪽 ' + Math.round(st.zoom * 100) + '%'); return; }
+        st.zoom = z;
+        pdfShow(st.page, true);
+        sayZoom('쪽 ' + Math.round(st.zoom * 100) + '%');
+      } else if(st.mode === 'pages'){
+        setBodyFont(st.fs * Math.pow(f, 0.32));
+      } else {
+        var iz = st.imgZoom * f;
+        iz = iz < 0.4 ? 0.4 : (iz > 4 ? 4 : iz);
+        st.imgZoom = Math.round(iz * 100) / 100;
+        applyWideZoom();
+      }
+    }
+    function onZoomWheel(e){
+      if(!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var dy = e.deltaY || 0;
+      if(!dy) return;
+      dy = Math.max(-160, Math.min(160, dy));
+      st.zoomAcc = Math.max(-0.55, Math.min(0.55, st.zoomAcc - dy * 0.0019));
+      if(st.zoomRaf) return;
+      st.zoomRaf = window.requestAnimationFrame(function(){
+        st.zoomRaf = 0;
+        var f = Math.exp(st.zoomAcc);
+        st.zoomAcc = 0;
+        if(Math.abs(f - 1) < 0.004) return;
+        zoomStep(f);
+      });
+    }
+    window.addEventListener('wheel', onZoomWheel, { passive: false, capture: true });
+    /* Ctrl ＋·−·0 으로도 이 창 전체가 확대되지 않게 합니다 */
+    doc.addEventListener('keydown', function(e){
+      if(!(e.ctrlKey || e.metaKey)) return;
+      var k = e.key;
+      if(k === '+' || k === '=' || k === '-' || k === '_' || k === '0') e.preventDefault();
+    }, true);
+
     doc.addEventListener('keydown', function(e){
       if(e.ctrlKey || e.metaKey || e.altKey) return;
       var k = e.key;
@@ -8388,14 +8529,28 @@ function epubStep(delta){
       setCounter();
       syncActive();
       var token = ++st.pdfToken;
-      var stage = host.querySelector('.dvp-pdfstage');
+      /* 확대·축소해도 보던 자리를 잃지 않도록 화면 중심을 기억합니다 */
+      var cv0 = doc.getElementById('dvpCv');
+      var keep = null;
+      if(cv0 && !moved){
+        var w0 = cv0.offsetWidth || 1, h0 = cv0.offsetHeight || 1;
+        keep = { x: (host.scrollLeft + host.clientWidth / 2) / w0, y: (host.scrollTop + host.clientHeight / 2) / h0 };
+      }
       st.pdf.getPage(n).then(function(pg){
         if(token !== st.pdfToken) return;
         var base = pg.getViewport({ scale: 1 });
-        var W = Math.max(120, (stage ? stage.clientWidth : 600) - 6);
-        var H = Math.max(120, (stage ? stage.clientHeight : 700) - 6);
+        /* 창 높이에 꽉 차게 — 아래에 떠 있는 ◀▶·↑↓ 단추 자리만 비워 둡니다 */
+        var reserve = narrow() ? 80 : 88;
+        var W = Math.max(120, (host.clientWidth || 600) - 12);
+        var H = Math.max(120, (host.clientHeight || 700) - 12 - reserve);
         var fit = Math.min(W / base.width, H / base.height);
-        var vp = pg.getViewport({ scale: fit * st.dpr });
+        if(!(fit > 0)) fit = 1;
+        var sc = fit * st.zoom;
+        var px = sc * st.dpr;
+        var cap = 12000000;   /* 너무 큰 그림을 그리지 않게 (PC 메모리 보호) */
+        var area = base.width * base.height * px * px;
+        if(area > cap) px = Math.sqrt(cap / (base.width * base.height));
+        var vp = pg.getViewport({ scale: px });
         var tmp = doc.createElement('canvas');
         tmp.width = Math.max(1, Math.floor(vp.width));
         tmp.height = Math.max(1, Math.floor(vp.height));
@@ -8407,10 +8562,18 @@ function epubStep(delta){
           if(!cv) return;
           cv.width = tmp.width;
           cv.height = tmp.height;
-          cv.style.width = Math.round(base.width * fit) + 'px';
-          cv.style.height = Math.round(base.height * fit) + 'px';
+          cv.style.width = Math.round(base.width * sc) + 'px';
+          cv.style.height = Math.round(base.height * sc) + 'px';
           var ctx = cv.getContext('2d', { alpha: false });
           try{ ctx.drawImage(tmp, 0, 0); }catch(e){}
+          try{
+            if(keep){
+              host.scrollLeft = Math.max(0, keep.x * cv.offsetWidth - host.clientWidth / 2);
+              host.scrollTop = Math.max(0, keep.y * cv.offsetHeight - host.clientHeight / 2);
+            } else if(moved){
+              host.scrollLeft = 0; host.scrollTop = 0;
+            }
+          }catch(e){}
           if(moved && !silent) sound.turn();
         });
       }).catch(function(){});
@@ -8490,8 +8653,8 @@ function epubStep(delta){
       fit.style.width = W + 'px';
       var h = Math.max(1, fit.offsetHeight);
       var H = Math.max(120, wrap.clientHeight - 24);
-      var s = Math.min(1, H / h);
-      if(s < 0.995){
+      var s = Math.min(1, H / h) * st.imgZoom;
+      if(Math.abs(s - 1) > 0.005){
         fit.style.transformOrigin = 'top center';
         fit.style.transform = 'scale(' + s.toFixed(4) + ')';
       }
@@ -8553,6 +8716,7 @@ function epubStep(delta){
       try{
         doc.title = (p.title || '문서') + ' · 크게 보기';
         doc.documentElement.setAttribute('data-theme', p.theme === 'dark' ? 'dark' : 'light');
+        st.fs = Number(p.fontScale) || 1;
         if(p.fontScale) doc.documentElement.style.setProperty('--fs', p.fontScale);
         if(p.lineHeight) doc.documentElement.style.setProperty('--lh', p.lineHeight);
         if(nameEl){ nameEl.textContent = p.title || ''; nameEl.title = p.title || ''; }
@@ -8570,7 +8734,7 @@ function epubStep(delta){
     };
     window.__dvpSetFont = function(fs, lh){
       try{
-        if(fs) doc.documentElement.style.setProperty('--fs', fs);
+        if(fs){ st.fs = Number(fs) || st.fs; doc.documentElement.style.setProperty('--fs', fs); }
         if(lh) doc.documentElement.style.setProperty('--lh', lh);
         repaginateSoon();
       }catch(e){}
@@ -8601,6 +8765,7 @@ function epubStep(delta){
           '<ul id="dvpToc"><li class="dvp-empty">문서를 준비하는 중…</li></ul>\n' +
         '</aside>\n' +
         '<button type="button" id="dvpTocBtn" aria-label="목차 열기">📑</button>\n' +
+        '<div id="dvpZoom" aria-live="polite"></div>\n' +
         '<button type="button" id="dvpScrim" hidden aria-label="목차 닫기"></button>\n' +
         '<main id="dvpMain">\n' +
           '<div id="dvpDoc"><div class="dvp-loading"><span class="spinner"></span> 문서를 여는 중…</div></div>\n' +
