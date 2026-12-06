@@ -3272,7 +3272,7 @@
     'html[data-theme="dark"] .krv-head,html[data-theme="dark"] .krv-foot{border-color:#38404c}' +
     'html[data-theme="dark"] .krv-cp{background:#242b45;border-color:#41506b;color:#c3d0ff}' +
     'html[data-theme="dark"] .krv-src{color:#9aa9bd}' +
-    '@media (max-width:700px){.krv-box{margin:4vh 10px 0;max-height:88vh;padding:16px 16px 13px;' +
+    '@media (max-width:700px){.krv-box{width:auto;margin:4vh 10px 0;max-height:88vh;padding:16px 16px 13px;' +
     'font-size:15.5px}}' +
     '@media print{.krv-modal{display:none!important}.krv-l{border-bottom:0;color:inherit}}';
 

@@ -684,7 +684,11 @@ main{padding-bottom:150px}
     if(e.key === 'Enter'){
       e.preventDefault();
       var first = box.querySelector('a.fres');
-      if(first) window.open(first.getAttribute('href'), '_blank', 'noopener');
+      if(first){
+        var u = first.getAttribute('href');
+        if(window.openSafe) window.openSafe(u);
+        else window.open(u, '_blank', 'noopener');
+      }
     }
     if(e.key === 'Escape'){ box.hidden = true; }
   });
@@ -891,7 +895,7 @@ main{padding-bottom:150px}
       e.preventDefault();
       /* 드롭다운은 마우스를 올리면 그대로 펼쳐지고, 단추를 누르면 바로 열거나 고르기 창을 띄운다 */
       var go=btn.getAttribute('data-go');
-      if(go){ hide(); window.open(go,'_blank','noopener'); return; }
+      if(go){ hide(); if(window.openSafe){ window.openSafe(go); } else { window.open(go,'_blank','noopener'); } return; }
       if(btn.getAttribute('data-pick')){ openPick(key); return; }
       if(cur===key) hide(); else show(key);
     });
@@ -1113,5 +1117,6 @@ main{padding-bottom:150px}
 </script>
 <!-- 목회서고 공통 — 방명록 글쓰기 · 교리설교 🎰 카운터 -->
 <script src="./js/mokhoe-board.js?v=20261202" defer></script>
+<script src="./js/link-safe.js?v=20261206a" defer></script>
 </body>
 </html>
