@@ -91,7 +91,7 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
   box-shadow:0 10px 24px rgba(8,18,32,.2)}
 .mainnav>.wrap{max-width:1236px}
 html[data-theme="dark"] .mainnav{background:#080F18}
-.navwrap{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:stretch}
+.navwrap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:stretch}
 .nv{min-width:0}
 .nvb{position:relative;display:flex;align-items:center;gap:7px;width:100%;height:100%;
   min-height:46px;padding:6px 9px;text-align:left;cursor:pointer;
@@ -131,6 +131,8 @@ html[data-theme="dark"] .mainnav{background:#080F18}
 .nv[data-tone="t16"] .nvb{background:linear-gradient(160deg,#57456F 0%,#2A2340 100%)}
 .nv[data-tone="t17"] .nvb{background:linear-gradient(160deg,#39406e 0%,#232748 100%)}
 .nv[data-tone="t18"] .nvb{background:linear-gradient(160deg,#2b7a6e 0%,#16453d 100%)}
+.nv[data-tone="tnt"] .nvb{background:linear-gradient(160deg,#1f4e78 0%,#122f4a 100%)}
+.nv[data-tone="tmh"] .nvb{background:linear-gradient(160deg,#5a4632 0%,#35271a 100%)}
 .nv.on .nvb{box-shadow:0 0 0 2.5px #f2dfb2,0 10px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.24)}
 
 /* ── 연번을 누르면 뜨는 팝업 창 ──────────────────────────── */
@@ -319,10 +321,10 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 /* ── 화면 크기별 ─────────────────────────────────────────── */
 @media (min-width:1620px){
   .mainnav>.wrap{max-width:1860px}
-  .navwrap{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .navwrap{grid-template-columns:repeat(10,minmax(0,1fr))}
 }
 @media (min-width:941px) and (max-width:1619px){
-  .navwrap{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .navwrap{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
 @media (min-width:941px) and (max-width:1179px){
   .nvb{min-height:60px}
@@ -427,6 +429,8 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
         <div class="nv" data-tone="t15" role="listitem"><button type="button" class="nvb" data-pick="16" aria-expanded="false" aria-controls="np-16"><span class="num">16</span><span class="txt"><span class="lb">섭리와 열방실록</span><span class="sub">攝理列邦實錄</span></span><span class="car">↗</span></button></div>
         <div class="nv" data-tone="t16" role="listitem"><button type="button" class="nvb" data-pick="17" aria-expanded="false" aria-controls="np-17"><span class="num">17</span><span class="txt"><span class="lb">신·구약 중간사</span><span class="sub">新舊約 中間史</span></span><span class="car">↗</span></button></div>
         <div class="nv" data-tone="t17" role="listitem"><button type="button" class="nvb" data-pick="18" aria-expanded="false" aria-controls="np-18"><span class="num">18</span><span class="txt"><span class="lb">신구약 족보도해</span><span class="sub">新舊約 族譜圖解</span></span><span class="car">↗</span></button></div>
+        <div class="nv" data-tone="tnt" role="listitem"><a class="nvb" href="./신약역사서고.html"><span class="num">🕊️</span><span class="txt"><span class="lb">신약역사서고</span><span class="sub">新約歷史書庫</span></span><span class="car">→</span></a></div>
+        <div class="nv" data-tone="tmh" role="listitem"><a class="nvb" href="./index.html"><span class="num">🏛️</span><span class="txt"><span class="lb">목회서고</span><span class="sub">牧會書庫 대문</span></span><span class="car">→</span></a></div>
       
       </div>
       <p class="navnote"><b>열여덟 자리가 모두 열렸습니다.</b> 01 원역사에서 18 신구약 족보도해까지, 성경 순서 그대로.</p>
@@ -1065,6 +1069,22 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
         <p class="cline">아담에서 그리스도까지 — 두 족보의 정밀 대조</p>
         <div class="chips"><span>창 5 → 마 1</span><span>열네 자리</span><span>14 × 3</span></div>
         <span class="openbtn">신구약 족보도해 열기 →</span>
+      </a>
+
+      <a class="card live" href="./신약역사서고.html" aria-label="신약역사서고 대문으로 이동">
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#1f4e78 0%,#122f4a 100%)">🕊️</span><span class="openicon">바로가기 →</span></div>
+        <h3>신약역사서고<span class="hanja">(新約歷史書庫)</span></h3>
+        <p class="cline">그리스도의 탄생에서 사도 시대의 끝까지 — 아홉 자리</p>
+        <div class="chips"><span>신약 대문</span><span>아홉 자리</span><span>연결 서고</span></div>
+        <span class="openbtn">신약역사서고 대문 열기 →</span>
+      </a>
+
+      <a class="card live" href="./index.html" aria-label="목회서고 대문으로 이동">
+        <div class="card-top"><span class="card-no" style="background:linear-gradient(160deg,#5a4632 0%,#35271a 100%)">🏛️</span><span class="openicon">바로가기 →</span></div>
+        <h3>목회서고<span class="hanja">(牧會書庫)</span></h3>
+        <p class="cline">열세 메뉴를 한자리에서 — 성경주석 · 신앙고백 · 서고들</p>
+        <div class="chips"><span>전체 대문</span><span>열세 메뉴</span><span>홈</span></div>
+        <span class="openbtn">목회서고 대문 열기 →</span>
       </a>
 
     </div>
