@@ -352,6 +352,24 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   .card,#upPill,.nvb{transition:none}
   html{scroll-behavior:auto}
 }
+/* ── 서고 사이 길 (상단 단추 줄 · 페이지 끝 이동 영역) ───── */
+.topbar a.tblink{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:.82em;font-weight:800;
+  padding:.42em .78em;border-radius:9px;text-decoration:none;white-space:nowrap;
+  background:#2B4162;border:1px solid #1C2E49;color:#fff}
+.topbar a.tblink:hover{background:#1C2E49;color:#fff}
+.topbar a.tblink:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:700px){ .topbar a.tblink{font-size:.78em;padding:.36em .62em} }
+.crossnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.crossbtn{display:flex;flex-direction:column;gap:3px;padding:15px 18px 16px;border-radius:14px;
+  background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.crossbtn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:var(--gold)}
+.crossbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.crossbtn .ck{font-size:.7em;font-weight:800;letter-spacing:.12em;color:var(--gold-d)}
+.crossbtn b{font-size:1.06em;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35}
+.crossbtn .cd{font-size:.82em;color:var(--muted);line-height:1.6}
+.crossbtn em{margin-top:7px;font-style:normal;font-size:.85em;font-weight:800;color:var(--gold-d)}
+@media (max-width:640px){ .crossnav{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -365,6 +383,8 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 <div class="topbar" role="group" aria-label="화면 도구">
   <button type="button" id="guideBtn" aria-controls="guideTitle">사용안내</button>
   <button type="button" id="storyBtn">만든 이야기</button>
+  <a class="tblink" href="./신약역사서고.html">🕊️ 신약서고</a>
+  <a class="tblink" href="./index.html">🏛️ 목회서고</a>
   <span class="grow"></span>
   <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
   <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
@@ -1067,6 +1087,26 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
           <p>구약의 역사는 사건의 나열이 아니라 한 언약이 걸어온 길입니다. 사건을 제자리에 세워 두면, 어떤 본문을 펼치든 그 말씀이 누구에게 주어졌는지가 함께 드러납니다.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 서고 사이 길 -->
+  <section class="sect" aria-labelledby="crossTitle">
+    <h2 id="crossTitle">다른 서고로</h2>
+    <p class="hnote">이 대문과 짝을 이루는 서고입니다. 누르면 그 대문으로 바로 갑니다.</p>
+    <div class="crossnav">
+      <a class="crossbtn" href="./신약역사서고.html">
+        <span class="ck">신약 · NEW TESTAMENT HISTORY</span>
+        <b>신약역사서고(書庫)</b>
+        <span class="cd">그리스도의 탄생에서 사도 시대의 끝까지 — 아홉 자리</span>
+        <em>대문 열기 →</em>
+      </a>
+      <a class="crossbtn" href="./index.html">
+        <span class="ck">대문 · MOKHOE LIBRARY</span>
+        <b>목회서고(書庫)</b>
+        <span class="cd">열세 메뉴를 한자리에서 — 성경주석 · 신앙고백 · 칼빈 강요 · 서고들</span>
+        <em>대문 열기 →</em>
+      </a>
     </div>
   </section>
 
