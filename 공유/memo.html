@@ -113,6 +113,23 @@ header{
 .ubtn.on{background:var(--soft-2); color:var(--accent); border-color:var(--line)}
 .sep{flex:none; width:1px; height:20px; background:var(--line); margin:0 1px}
 
+/* ---------- 앱 내 임시 창 안내 바 ---------- */
+#iabbar{
+  display:none; align-items:flex-start; gap:8px; padding:7px 7px 7px 10px;
+  border:1px solid var(--line); border-radius:10px; background:var(--soft-2); color:var(--ink);
+  font-size:12.5px; line-height:1.5; font-weight:600;
+}
+#iabbar.on{display:flex}
+#iabbar .ibt{flex:1 1 auto; min-width:0}
+#iabbar b{color:var(--accent-2); font-weight:800}
+body.dark #iabbar b{color:var(--accent)}
+#iabbar .ibx{
+  flex:none; width:26px; height:26px; margin:-3px -3px 0 0; border:0; border-radius:7px;
+  background:transparent; color:var(--sub); font:inherit; font-size:13px; font-weight:800;
+  cursor:pointer; touch-action:manipulation;
+}
+#iabbar .ibx:active{background:var(--soft)}
+
 #findbar{display:none}
 #findbar.on{display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:6px; border:1px solid var(--line); border-radius:11px; background:var(--soft)}
 #findbar input{
@@ -225,7 +242,7 @@ textarea.field{height:auto; min-height:110px; padding:10px 11px; line-height:1.6
   .ubtn .ul{display:none}
 }
 @media print{
-  header,footer,#toast{display:none!important}
+  header,footer,#toast,#iabbar{display:none!important}
   #app{box-shadow:none;max-width:none}
   #editor{font-size:12pt;padding:0}
 }
@@ -252,6 +269,10 @@ textarea.field{height:auto; min-height:110px; padding:10px 11px; line-height:1.6
 
 <div id="app">
   <header>
+    <div id="iabbar" role="note">
+      <span class="ibt">지금은 <b>앱 내 임시 창</b>으로 열려 있어 직접 다운로드가 막힐 수 있어요. 오른쪽 아래 <b>⋯ → Chrome으로 열기</b> 또는 아래 <b>‘공유’</b>로 파일을 보내 주세요.</span>
+      <button class="ibx" id="iabClose" type="button" aria-label="안내 닫기">✕</button>
+    </div>
     <div class="titleRow">
       <input id="title" type="text" maxlength="80" placeholder="제목 없음" autocomplete="off" spellcheck="false" aria-label="메모 제목">
       <span class="ext" id="extBadge" title="저장 형식">.md</span>
@@ -321,6 +342,7 @@ textarea.field{height:auto; min-height:110px; padding:10px 11px; line-height:1.6
     <div class="nameRow"><input class="field" id="saName" type="text" maxlength="80" autocomplete="off"><span class="ext" id="saExt">.md</span></div>
     <div class="lbl">형식</div>
     <div class="fmtGrid" id="fmtGrid" role="group" aria-label="파일 형식"></div>
+    <p class="note" id="saHint" hidden>앱 안의 창에서는 「저장」을 누르면 공유 창이 먼저 열립니다. 「내 파일」이나 「드라이브」를 고르면 그대로 저장됩니다.</p>
     <div class="dact"><button class="ghost" type="button" data-close="dlgSaveAs">취소</button><button class="primary" id="saOk" type="button">저장</button></div>
   </div>
 </dialog>
@@ -385,6 +407,19 @@ var FORMATS = [
   { ext:'docx', name:'워드',     desc:'DOCX' }
 ];
 var tpl = function(id){ return document.getElementById(id).textContent.trim(); };
+
+/* ---------- 앱 내 임시 창(인앱 브라우저·웹뷰) 감지 ---------- */
+var UA = navigator.userAgent || '';
+var isAndroid = /Android/i.test(UA);
+var IAB_UA = /KAKAOTALK|KAKAO|NAVER|DaumApps|Instagram|FBAN|FBAV|FB_IAB|Line\/|Snapchat|KAKAOSTORY|Twitter|everytime/i;
+var isAndroidWebView = isAndroid && (/;\s*wv\b/i.test(UA) || /Version\/\d+(\.\d+)*\s.*Chrome\//i.test(UA));
+var hasAppBridge = false;
+try{
+  hasAppBridge = !!(window.ReactNativeWebView || window.flutter_inappwebview 
+    || (window.webkit && window.webkit.messageHandlers && Object.keys(window.webkit.messageHandlers).length)
+    || window.AndroidBridge);
+}catch(e){ hasAppBridge = false; }
+var isInApp = IAB_UA.test(UA) || isAndroidWebView || hasAppBridge;
 
 function escXml(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
@@ -707,10 +742,37 @@ function selectAll(){
 async function shareDoc(){
   var text = editor.value;
   if(!text.trim()){ toast('공유할 내용이 없습니다'); return; }
+  var btn = $('#btnShare');
+  var ext = state.ext;
+  var title = docTitle();
+  var fileName = safeName(title) + '.' + ext;
+
+  /* 1) 지금 문서 형식 그대로 파일을 공유 (hwp·hwpx·md·txt·pdf 등) */
+  if(canShareFiles(makeFileObj(new Blob(['']), 'probe.txt'))){
+    btn.disabled = true;
+    try{
+      var blob = await buildFile(ext, title, text);
+      var file = makeFileObj(blob, fileName);
+      if(file){
+        var fr = await shareFileObj(file, title, '');
+        if(fr === 'ok'){ toast('「' + fileName + '」 파일로 공유했습니다', null, null, 3000); return; }
+        if(fr === 'abort') return;
+      }
+      console.warn('파일 공유가 막혀 글로 공유합니다');
+    }catch(e){
+      console.warn('파일을 만들어 공유하지 못해 글로 공유합니다', e);
+    }finally{
+      btn.disabled = false;
+    }
+  }
+
+  /* 2) 본문 글 공유 */
   if(navigator.share){
-    try{ await navigator.share({ title: docTitle(), text: text }); return; }
+    try{ await navigator.share({ title: title, text: text }); return; }
     catch(e){ if(e && e.name === 'AbortError') return; }
   }
+
+  /* 3) 클립보드 복사 안내 */
   var ok = false;
   try{ await navigator.clipboard.writeText(text); ok = true; }
   catch(e){ ok = legacyCopy(text); }
@@ -1113,15 +1175,85 @@ async function buildFile(ext, title, body){
     default:     throw new Error('지원하지 않는 형식입니다: ' + ext);
   }
 }
-function download(blob, filename){
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement('a');
-  a.href = url; a.download = filename;
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+function downloadBlob(blob, filename){
+  try{
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+    return true;
+  }catch(e){ return false; }
+}
+function dataUrlDownload(blob, filename){
+  return new Promise(function(res){
+    try{
+      var fr = new FileReader();
+      fr.onload = function(){
+        try{
+          var a = document.createElement('a');
+          a.href = String(fr.result); a.download = filename; a.rel = 'noopener';
+          a.style.display = 'none';
+          document.body.appendChild(a); a.click(); a.remove();
+          res(true);
+        }catch(e){ res(false); }
+      };
+      fr.onerror = function(){ res(false); };
+      fr.readAsDataURL(blob);
+    }catch(e){ res(false); }
+  });
+}
+
+/* ---------- 파일 보내기: 내려받기 → 공유 시트 → data: → 복사 안내 ---------- */
+function makeFileObj(blob, filename){
+  try{ return new File([blob], filename, { type: blob.type || 'application/octet-stream', lastModified: Date.now() }); }
+  catch(e){ return null; }
+}
+function canShareFiles(file){
+  try{ return !!(file && navigator.canShare && navigator.canShare({ files:[file] })); }
+  catch(e){ return false; }
+}
+async function shareFileObj(file, title, text){
+  try{
+    var data = { files:[file], title: title || file.name };
+    if(text) data.text = text;
+    await navigator.share(data);
+    return 'ok';
+  }catch(e){
+    if(e && e.name === 'AbortError') return 'abort';
+    return 'fail';
+  }
+}
+/* 파일 하나를 사용자에게 전달한다. 반환값: shared | downloaded | abort | none */
+async function deliverFile(blob, filename, opts){
+  opts = opts || {};
+  var preferShare = isInApp;
+  var file = makeFileObj(blob, filename);
+  if(preferShare && canShareFiles(file)){
+    var r = await shareFileObj(file, opts.title || filename, '');
+    if(r === 'ok'){
+      toast('공유 창이 열렸습니다. 「내 파일」이나 「드라이브」를 골라 저장하세요', null, null, 5200);
+      return 'shared';
+    }
+    if(r === 'abort'){ toast('저장을 취소했습니다'); return 'abort'; }
+    console.warn('파일 공유가 막혀 내려받기로 전환합니다');
+  }
+  if(downloadBlob(blob, filename)){
+    toast(preferShare
+      ? '내려받기를 시작했습니다. 아무 일도 없으면 아래 「공유」 버튼으로 저장해 주세요'
+      : '「' + filename + '」 파일을 내려받았습니다', null, null, preferShare ? 5600 : 2600);
+    return 'downloaded';
+  }
+  if(await dataUrlDownload(blob, filename)){
+    toast('「' + filename + '」 파일을 내려받았습니다', null, null, 2800);
+    return 'downloaded';
+  }
+  toast('이 창에서는 파일 저장이 막혀 있어요. 「복사」로 글을 옮기거나 오른쪽 아래 ⋯ → Chrome으로 열기로 다시 열어 주세요',
+        '복사', function(){ copyText(); }, 7000);
+  return 'none';
 }
 async function ensurePerm(handle){
   var opts = { mode:'readwrite' };
@@ -1151,14 +1283,17 @@ async function doSave(){
     }
     if(!wrote){
       var out = await buildFile(ext, title, body);
-      download(out, safeName(title) + '.' + ext);
+      var res = await deliverFile(out, safeName(title) + '.' + ext, { title: title });
+      if(res === 'abort') return false;
     }
     state.body = body; state.title = titleInput.value;
     saveNow();
     markClean();
-    toast('최근 상태 저장 완료');
+    if(wrote) toast('최근 상태 저장 완료');
+    return true;
   }catch(e){
     toast('저장하지 못했습니다: ' + (e && e.message ? e.message : '알 수 없는 오류'), null, null, 4200);
+    return false;
   }finally{
     btn.disabled = false;
   }
@@ -1188,6 +1323,8 @@ function openSaveAs(){
   selFmt = FORMATS.some(function(f){ return f.ext === state.ext; }) ? state.ext : 'md';
   $('#saExt').textContent = '.' + selFmt;
   renderFormats();
+  var hint = $('#saHint');
+  if(hint) hint.hidden = !(isInApp && canShareFiles(makeFileObj(new Blob(['']), 'probe.txt')));
   openDlg('#dlgSaveAs');
   setTimeout(function(){ $('#saName').focus(); $('#saName').select(); }, 50);
 }
@@ -1202,14 +1339,14 @@ async function doSaveAs(){
   try{
     var body = editor.value;
     var blob = await buildFile(ext, name, body);
-    download(blob, name + '.' + ext);
+    var res = await deliverFile(blob, name + '.' + ext, { title: name });
+    if(res === 'abort') return;
     state.title = name; state.ext = ext;
     state.handle = null; state.handleName = null;
     titleInput.value = name; setExt();
     saveNow();
     markClean();
     closeDlg('#dlgSaveAs');
-    toast('.' + ext + ' 파일로 저장했습니다');
   }catch(e){
     toast('파일을 만들지 못했습니다: ' + (e && e.message ? e.message : '알 수 없는 오류'), null, null, 4200);
   }finally{
@@ -1524,6 +1661,21 @@ async function openFile(){
   inp.click();
 }
 
+/* ---------- 앱 내 임시 창 안내 바 ---------- */
+function setupInAppBar(){
+  if(!isInApp) return;
+  var bar = $('#iabbar');
+  if(!bar) return;
+  var hidden = false;
+  try{ hidden = sessionStorage.getItem('memo.iabHidden') === '1'; }catch(e){}
+  if(!hidden) bar.classList.add('on');
+  var x = $('#iabClose');
+  if(x) x.addEventListener('click', function(){
+    bar.classList.remove('on');
+    try{ sessionStorage.setItem('memo.iabHidden','1'); }catch(e){}
+  });
+}
+
 /* ---------- 대화상자 ---------- */
 function openDlg(id){ var d = $(id); if(d && !d.open) d.showModal(); }
 function closeDlg(id){ var d = $(id); if(d && d.open) d.close(); }
@@ -1662,6 +1814,7 @@ function init(){
   state.recent = (lsGet(LS.recent, []) || []).filter(function(r){ return r && typeof r.body === 'string'; }).slice(0,5);
   renderRecent();
   bind();
+  setupInAppBar();
   if(matchMedia('(pointer:fine)').matches){
     try{ editor.focus(); }catch(e){}
   }
