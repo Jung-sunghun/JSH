@@ -4765,6 +4765,10 @@
     "왕하3:27":"이에 자기 왕위를 이어 왕이 될 맏아들을 데려와 성 위에서 번제를 드린지라 이스라엘에게 크게 격노함이 임하매 그들이 떠나 각기 고국으로 돌아갔더라"
   });
 
+  /* ── 01 원역사 · 창세기 1~11장 보강(2026-12-06) ──────── */
+  Object.assign(KRV, {
+    "사51:9":"여호와의 팔이여 깨소서 깨소서 능력을 베푸소서 옛날 옛시대에 깨신 것 같이 하소서 라합을 저미시고 용을 찌르신 이가 어찌 주가 아니시며"
+  });
   window.KRVPop = {
     ready: true, open: open, close: close, linkify: linkify,
     count: function () { return Object.keys(KRV).length; }
