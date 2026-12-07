@@ -2048,8 +2048,10 @@ window.JMMAP = {
     b.addEventListener('click', function () {
       var seg = b.getAttribute('data-seg');
       stageBtns.forEach(function (x) { x.classList.toggle('on', x === b); });
-      $$('#jmMap [data-seg]').forEach(function (g) {
-        var list = (g.getAttribute('data-seg') || '').split(/\s+/);
+      $$('#jmMap [data-seg], #jmMap .route').forEach(function (g) {
+        var sg = g.getAttribute('data-seg');
+        if (!sg) { var mt = (g.getAttribute('class') || '').match(/\bs([1-6])\b/); sg = mt ? 's' + mt[1] : ''; }
+        var list = sg.split(/\s+/);
         var on = (seg === 'all') || list.indexOf(seg) >= 0;
         g.classList.toggle('dim', !on);
         g.classList.toggle('lit', on);
