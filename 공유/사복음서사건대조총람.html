@@ -679,6 +679,7 @@ html[data-theme="dark"] .gbtn.on[data-g="M"]{background:#A87A16;color:#fff}
 
 /* 대조표 */
 .hgcard{margin-top:16px}
+.hgcard.empty{display:none}
 .hgcard h3.hgh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:1.02em;font-weight:800;
   letter-spacing:-.02em;color:var(--deep-d);margin-top:2px}
 .hgcard h3.hgh .hn{flex:none;font-size:.74em;font-weight:900;color:#fff;background:var(--deep);
@@ -1615,9 +1616,12 @@ html[data-theme="dark"] .iamc{border-color:#333A5C}
     });
     if (cntEl) cntEl.textContent = n + ' / ' + TOTAL;
     $$('.hgcard').forEach(function (card) {
+      var all = card.querySelectorAll('.hg-row').length;
       var vis = card.querySelectorAll('.hg-row:not(.hide)').length;
       var tb = card.querySelector('.tblwrap');
       if (tb) tb.style.display = vis ? '' : 'none';
+      var keep = !!card.querySelector('.iam');
+      card.classList.toggle('empty', all > 0 && vis === 0 && !keep);
     });
     var empty = $('#hgEmpty');
     if (empty) empty.style.display = n ? 'none' : 'block';
