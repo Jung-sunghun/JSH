@@ -4876,6 +4876,7 @@ PptxPack.prototype._treeBounds = function(tree){
     box.x = Math.min(box.x, x); box.y = Math.min(box.y, y);
     box.x2 = Math.max(box.x2, x + bw); box.y2 = Math.max(box.y2, y + bh);
   };
+  const self = this;
   const walk = function(node, tf){
     for(const c of Array.from(node.children)){
       const n = c.localName;
@@ -4883,7 +4884,7 @@ PptxPack.prototype._treeBounds = function(tree){
         const g = pKid(c, 'grpSpPr');
         const gx = g ? pKid(g, 'xfrm') : null;
         if(gx){
-          const t = this._composeXfrm(tf, gx);
+          const t = self._composeXfrm(tf, gx);
           const e = pKid(gx, 'ext');
           if(e) add(t.tx, t.ty, pEmu(pA(e, 'cx')) * t.sx, pEmu(pA(e, 'cy')) * t.sy);
           walk(c, t);
@@ -4896,7 +4897,7 @@ PptxPack.prototype._treeBounds = function(tree){
         if(!xf) continue;
         const e = pKid(xf, 'ext');
         if(!e) continue;
-        const t = this._composeXfrm(tf, xf);
+        const t = self._composeXfrm(tf, xf);
         const bw = pEmu(pA(e, 'cx')) * t.sx, bh = pEmu(pA(e, 'cy')) * t.sy;
         const rot = pNum(pA(xf, 'rot'), 0) / 60000;
         if(rot){
