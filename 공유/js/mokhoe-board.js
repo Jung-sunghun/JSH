@@ -185,9 +185,13 @@
   function paintVisit(n) {
     var el = document.getElementById('mhbVn');
     if (!el) return;
-    if (n == null || isNaN(Number(n))) { el.textContent = '···'; return; }
-    el.textContent = pad3(n);
     var box = document.getElementById('mhbVisit');
+    if (n == null || isNaN(Number(n))) {
+      el.textContent = '···';
+      if (box) box.setAttribute('title', '방문 수를 확인하지 못했습니다');
+      return;
+    }
+    el.textContent = pad3(n);
     if (box) box.setAttribute('title', '이 서고를 지금까지 ' + Number(n).toLocaleString() + '번 열었습니다');
   }
 
@@ -678,27 +682,27 @@
   function boot() {
     injectCSS();
 
+    /* 도구 화면(문서뷰어 등) — 방문만 세고 배지·글쓰기 단추는 세우지 않는다 */
+    if (visitOnly()) { markVisit(); return; }
+
     var bar = document.createElement('div');
     bar.id = 'mhbBar';
     bar.innerHTML =
       '<span id="mhbVisit" title="이 서고를 지금까지 연 횟수">' +
         '<span class="mhb-v-eye" aria-hidden="true">👁️</span><span id="mhbVn">···</span>' +
       '</span>';
-    if (!visitOnly()) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = 'mhbBtn';
-      btn.setAttribute('aria-label', '운영자에게 글쓰기');
-      btn.innerHTML = '<span class="mhb-b1">✍️ 글쓰기</span><span class="mhb-b2">운영자만 확인합니다</span>';
-      btn.addEventListener('click', function (e) { e.stopPropagation(); openWrite(); });
-      bar.appendChild(btn);
-    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'mhbBtn';
+    btn.setAttribute('aria-label', '운영자에게 글쓰기');
+    btn.innerHTML = '<span class="mhb-b1">✍️ 글쓰기</span><span class="mhb-b2">운영자만 확인합니다</span>';
+    btn.addEventListener('click', function (e) { e.stopPropagation(); openWrite(); });
+    bar.appendChild(btn);
     document.body.appendChild(bar);
     markVisit();
     setTimeout(avoidOverlap, 700);
     setTimeout(avoidOverlap, 2200);
     window.addEventListener('resize', function () { setTimeout(avoidOverlap, 300); });
-    if (visitOnly()) return;   /* 방문만 세는 화면 — 글쓰기 단추는 세우지 않는다 */
 
     /* 교리설교 화면이면 🎰 배지 */
     if (document.getElementById('docGrid')) {
