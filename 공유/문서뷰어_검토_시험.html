@@ -3081,14 +3081,15 @@ function pShapePath(prst, w, h, adj, adjRaw){
       'A' + num(rx) + ',' + num(ry) + ' 0 1 ' + sw + ' ' + seg(cx + rx, cy) + 'Z';
   };
   const startPt = function(cx, cy, rx, ry, a){ return [cx + Math.cos(a * Math.PI / 180) * rx, cy + Math.sin(a * Math.PI / 180) * ry]; };
-  const arcSeg = function(cx, cy, rx, ry, a0, a1){
-    let d = a1 - a0;
+  const arcSeg = function(cx, cy, rx, ry, a0, a1, ccw){
+    let d = ccw ? (a0 - a1) : (a1 - a0);
     while(d < 0) d += 360;
     while(d > 720) d -= 360;
     if(d > 359.5) d = 359.5;
     const large = d > 180 ? 1 : 0;
+    const sw = ccw ? 0 : 1;
     const p1 = startPt(cx, cy, rx, ry, a1);
-    return { end: p1, cmd: 'A' + num(rx) + ',' + num(ry) + ' 0 ' + large + ' 1 ' + seg(p1[0], p1[1]) };
+    return { end: p1, cmd: 'A' + num(rx) + ',' + num(ry) + ' 0 ' + large + ' ' + sw + ' ' + seg(p1[0], p1[1]) };
   };
   const rotPts = function(cx, cy, L, T, deg){
     const th = deg * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th);
@@ -3307,8 +3308,9 @@ function pShapePath(prst, w, h, adj, adjRaw){
     case 'mathMinus': case 'flowChartCollate':
       return polyOf([[0, h * 0.25],[w, h * 0.25],[w, h * 0.75],[0, h * 0.75]]);
     case 'mathMultiply': {
-      const th = ss * 0.2;
-      return polyOf(rotPts(w / 2, h / 2, Math.hypot(w, h) * 0.98, th, 45)) + polyOf(rotPts(w / 2, h / 2, Math.hypot(w, h) * 0.98, th, -45));
+      const ax = w * 0.25, ay = h * 0.25;
+      return polyOf([[0, 0],[ax, 0],[w / 2, h / 2 - ay],[w - ax, 0],[w, 0],[w, ay],[w / 2 + ax, h / 2],
+        [w, h - ay],[w, h],[w - ax, h],[w / 2, h / 2 + ay],[ax, h],[0, h],[0, h - ay],[w / 2 - ax, h / 2],[0, ay]]);
     }
     case 'mathDivide': {
       const r = ss * 0.11, th = ss * 0.09;
@@ -3404,7 +3406,7 @@ function pShapePath(prst, w, h, adj, adjRaw){
       const p0 = startPt(cx, cy, rx, ry, a0);
       const outer = arcSeg(cx, cy, rx, ry, a0, a1);
       const pI1 = startPt(cx, cy, irx, iry, a1);
-      const inner = arcSeg(cx, cy, irx, iry, a1, a0);
+      const inner = arcSeg(cx, cy, irx, iry, a1, a0, true);
       return 'M' + seg(p0[0], p0[1]) + outer.cmd + 'L' + seg(pI1[0], pI1[1]) + inner.cmd + 'Z';
     }
     case 'blockArc': {
@@ -3415,7 +3417,7 @@ function pShapePath(prst, w, h, adj, adjRaw){
       const outer = arcSeg(cx, cy, rx, ry, a0, a1);
       const pE = startPt(cx, cy, rx, ry, a1);
       const pI1 = startPt(cx, cy, rx - th, ry - th, a1);
-      const inner = arcSeg(cx, cy, Math.max(1, rx - th), Math.max(1, ry - th), a1, a0);
+      const inner = arcSeg(cx, cy, Math.max(1, rx - th), Math.max(1, ry - th), a1, a0, true);
       return 'M' + seg(p0[0], p0[1]) + outer.cmd + 'L' + seg(pI1[0], pI1[1]) + inner.cmd + 'Z';
     }
     case 'donut': {
