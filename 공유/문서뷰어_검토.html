@@ -1655,7 +1655,7 @@ html[data-theme="dark"] .ppt-btn.primary{color:#08131c}
           <li><b>한글(HWPX)</b> — 문단과 표를 살려 보여 드립니다. <b>한글(HWP)</b>은 글자를 추출해 보여 드립니다.</li>
           <li><b>워드(DOCX)</b> — 제목·굵게·기울임·목록·표를 살려 보여 드립니다.</li>
           <li><b>엑셀(XLSX·CSV)</b> — 시트 탭을 눌러 바꾸며 표로 봅니다. CSV는 글자 인코딩을 알아서 맞춥니다.</li>
-          <li><b>파워포인트(PPTX)</b> — 파워포인트 프로그램처럼 엽니다. 왼쪽에 1장부터 마지막 장까지 슬라이드 그림 목록이 서 있고, 오른쪽에 그림·도형·표·차트·글자를 슬라이드에 담긴 그대로 보여 드립니다. 목록을 누르면 그 장으로 바로 가고, <b>← → ↑ ↓</b>·<b>스페이스</b>로 넘기며, <b>▶ 발표 보기</b>(<kbd>F5</kbd>)를 누르면 화면 가득 크게 봅니다. 발표 보기에서는 <b>화면 오른쪽을 누르면 다음, 왼쪽을 누르면 이전, 가운데를 누르면 아래 조작 바</b>가 나타나고, <b>좌우로 밀어도</b> 넘어갑니다(손가락이 없어도 됩니다). 빠져나오려면 <b>오른쪽 위 ✕</b>나 조작 바의 <b>✕ 발표 끝내기</b>(또는 <kbd>Esc</kbd>)를 누릅니다. 키보드가 없는 태블릿·폰에서도 화면만 눌러 넘기고 나올 수 있습니다.</li>
+          <li><b>파워포인트(PPTX)</b> — 파워포인트 프로그램처럼 엽니다. 왼쪽에 1장부터 마지막 장까지 슬라이드 그림 목록이 서 있고, 오른쪽에 그림·도형·표·차트·글자를 슬라이드에 담긴 그대로 보여 드립니다. 목록을 누르면 그 장으로 바로 가고, <b>← → ↑ ↓</b>·<b>스페이스</b>로 넘기며, <b>▶ 발표 보기</b>(<kbd>F5</kbd>)를 누르면 화면 가득 크게 봅니다. 발표 보기에서는 <b>화면 오른쪽을 누르면 다음, 왼쪽을 누르면 이전, 가운데를 누르면 아래 조작 바</b>가 나타나고, 손가락으로는 <b>오른쪽으로 밀면 다음, 왼쪽으로 밀면 이전</b>으로 넘어갑니다(<kbd>←</kbd> <kbd>→</kbd> 키와 같은 방향, 손가락이 없어도 됩니다). 빠져나오려면 <b>오른쪽 위 ✕</b>나 조작 바의 <b>✕ 발표 끝내기</b>(또는 <kbd>Esc</kbd>)를 누릅니다. 키보드가 없는 태블릿·폰에서도 화면만 눌러 넘기고 나올 수 있습니다.</li>
           <li><b>글(MD·TXT)</b> — 제목·목록·표·인용을 살려 읽기 좋게 보여 드립니다.</li>
           <li><b>그림</b> — 마우스 휠로 확대하고 끌어서 옮겨 봅니다.</li>
           <li><b>EPUB(전자책)</b> — EPUB 2.0과 3.0을 모두 엽니다. 표지·차례·삽화·표와 히브리어·헬라어가 책에 담긴 그대로 나옵니다. <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b>나 위 <b>☰ 차례</b>, 편 고르기로 원하는 편에 바로 갑니다.</li>
@@ -9479,7 +9479,8 @@ function startTextPager(area, entry){
       else toggleCtl();
     }
 
-    /* 발표 보기의 손가락 — 좌우로 40px 넘게 밀면 넘기고, 살짝 틱하면 그 자리 규칙대로 */
+    /* 발표 보기의 손가락 — 오른쪽으로 40px 넘게 밀면 다음, 왼쪽으로 밀면 이전(키보드 ← →와 같은 방향)
+       살짝 틱하면 그 자리 규칙(왼쪽 35% 이전·오른쪽 35% 다음·가운데 조작 바)대로 */
     let pvX = 0, pvY = 0, pvAt = 0, pvTrack = false, pvHandled = false, pvClear = 0, lastTouchAt = 0;
     function onPvStart(e){
       if(!showMode || !e.touches || !e.touches[0]) return;
@@ -9501,7 +9502,7 @@ function startTextPager(area, entry){
       if(Date.now() - pvAt > 1400) return;
       const dx = t.clientX - pvX, dy = t.clientY - pvY;
       if(Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2){
-        show(index + (dx < 0 ? 1 : -1));
+        show(index + (dx > 0 ? 1 : -1));
         return;
       }
       if(Math.abs(dx) < 14 && Math.abs(dy) < 14) tapAt(t.clientX);
@@ -13012,7 +13013,7 @@ function epubStep(delta){
       pvClr = setTimeout(function(){ pvDone = false; }, 700);
       if(Date.now() - pvST > 1400) return;
       var dx = t.clientX - pvSX, dy = t.clientY - pvSY;
-      if(Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2){ stepPage(dx < 0 ? 1 : -1); return; }
+      if(Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2){ stepPage(dx > 0 ? 1 : -1); return; }
       if(Math.abs(dx) < 14 && Math.abs(dy) < 14) presentTap(t.clientX);
     }, { passive: true });
     host.addEventListener('click', function(e){
