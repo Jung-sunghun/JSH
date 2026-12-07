@@ -140,12 +140,13 @@
      「방문 신호」를 보낼 때 웹앱이 그 서고의 누적 횟수를 함께 돌려준다.
      (visit_ → {ok, key, count} · 열쇠 없이도 돌아온다. 열쇠가 필요한 것은 전체 목록 visits 뿐)
      응답을 읽지 않는 no-cors 신호로는 수를 알 수 없으므로, 읽을 수 있는 신호를 쓴다. */
-  function countVisit(key, label) {
+  function countVisit(key, label, tries) {
     if (!READY) return Promise.resolve(null);
+    tries = tries || 0;
     var body = JSON.stringify({ action: 'visit', key: key, label: label });
-    DIAG.stage = 'start';
+    DIAG.stage = tries ? 'retry' : 'start';
     return fetch(API, {
-      method: 'POST', mode: 'cors', redirect: 'follow', keepalive: true,
+      method: 'POST', mode: 'cors', redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body
     }).then(function (r) {
       DIAG.stage = 'response';
@@ -157,14 +158,12 @@
       return (d && d.ok) ? (Number(d.count) || 0) : null;
     }).catch(function (e) {
       DIAG.stage = 'catch'; DIAG.err = String(e);
-      /* 응답을 못 받아도 방문은 남긴다 — 두 번 세지 않도록 한 번만 */
-      try {
-        var again = fetch(API, {
-          method: 'POST', mode: 'no-cors', keepalive: true,
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body
+      /* 응답을 못 받으면 한 번만 더 청한다 — 그 사이에도 방문은 이미 적렸을 수 있다 */
+      if (tries < 1) {
+        return new Promise(function (res) { setTimeout(res, 3000); }).then(function () {
+          return countVisit(key, label, tries + 1);
         });
-        if (again && again.catch) again.catch(function () {});
-      } catch (e2) {}
+      }
       return null;
     });
   }
