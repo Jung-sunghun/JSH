@@ -3598,8 +3598,8 @@ function pCustGeomPath(cust, w, h){
   for(const path of pKids(pathLst, 'path')){
     const pw = pNum(pA(path, 'w'), 0), ph = pNum(pA(path, 'h'), 0);
     const sx = pw ? w / pw : 1, sy = ph ? h / ph : 1;
-    const X = ptt => (pNum(pA(tt, 'x'), 0) * sx).toFixed(2);
-    const Y = ptt => (pNum(pA(tt, 'y'), 0) * sy).toFixed(2);
+    const X = pt => (pNum(pA(pt, 'x'), 0) * sx).toFixed(2);
+    const Y = pt => (pNum(pA(pt, 'y'), 0) * sy).toFixed(2);
     for(const cmd of Array.from(path.children)){
       switch(cmd.localName){
         case 'moveTo': { const pt = pKid(cmd, 'pt'); if(pt) d += 'M' + X(pt) + ',' + Y(pt); break; }
@@ -3636,6 +3636,8 @@ class PptxPack {
     this.fonts = { major: {}, minor: {} };
     this.clrMap = {};
     this.masterTx = null;
+    this.themeCache = new Map();      /* 마스터(테마)별 색·글꼴·스타일 — 한 파일 안에서 슬라이드마다 테마가 다릅니다 */
+    this.masterTxCache = new Map();   /* 마스터별 글자 모양 기본값 */
     this.W = 960;
     this.H = 720;
     this.order = [];
@@ -3710,22 +3712,18 @@ class PptxPack {
   }
 
   _loadTheme(){
-    const master = this._firstMaster();
-    if(master){
-      const rels = this.relsOf(master);
-      for(const id in rels){
-        if(/\/theme$/.test(rels[id].type) && this.zip.has(rels[id].target)){
-          this._parseTheme(rels[id].target);
-          break;
-        }
-      }
-      try{
-        const mdoc = this.zip.xml(master);
-        const cm = pKid(mdoc.documentElement, 'clrMap');
-        if(cm){
-          for(const at of Array.from(cm.attributes)) this.clrMap[at.localName] = at.value;
-        }
-      }catch(e){}
+    /* 슬라이드는 레이아웃 → 마스터 → 테마를 따라갑니다. 한 파일에 마스터와 테마가 여러 개이면
+       슬라이드마다 색이 다르므로, 모든 마스터의 테마를 미리 읽어 둡니다. */
+    const masters = this._masterList();
+    for(const m of masters){ try{ this._themeFor(m, ''); }catch(e){} }
+    const first = masters.length ? this._themeFor(masters[0], '') : null;
+    if(first){
+      this.themeColors = first.colors;
+      this.clrMap = first.clrMap;
+      this.fonts = first.fonts;
+      this.themeFills = first.fills;
+      this.themeLines = first.lines;
+      this.themeEffects = first.effects;
     }
     if(!Object.keys(this.themeColors).length){
       this.themeColors = { dk1:'000000', lt1:'FFFFFF', dk2:'44546A', lt2:'E7E6E6',
@@ -3742,22 +3740,77 @@ class PptxPack {
   }
 
   _firstMaster(){
-    for(const p of this.order){
-      const rels = this.relsOf(p);
-      for(const id in rels){
-        if(/\/slideLayout$/.test(rels[id].type)){
-          const lr = this.relsOf(rels[id].target);
-          for(const k in lr){ if(/\/slideMaster$/.test(lr[k].type)) return lr[k].target; }
-        }
-      }
-    }
+    const list = this._masterList();
+    if(list.length) return list[0];
     const found = this.zip.find(/^ppt\/slideMasters\/slideMaster\d+\.xml$/i);
     return found.length ? found[0] : '';
   }
 
-  _parseTheme(path){
+  /* 슬라이드들이 실제로 쓰는 마스터 목록(순서대로, 중복 없이) */
+  _masterList(){
+    if(this._masters) return this._masters;
+    const out = [], seen = {};
+    for(const p of this.order){
+      const rels = this.relsOf(p);
+      for(const id in rels){
+        if(!/\/slideLayout$/.test(rels[id].type)) continue;
+        const lr = this.relsOf(rels[id].target);
+        for(const k in lr){
+          if(!/\/slideMaster$/.test(lr[k].type)) continue;
+          const t = lr[k].target;
+          if(!seen[t]){ seen[t] = 1; out.push(t); }
+        }
+      }
+    }
+    if(!out.length){
+      for(const f of this.zip.find(/^ppt\/slideMasters\/slideMaster\d+\.xml$/i)){
+        if(!seen[f]){ seen[f] = 1; out.push(f); }
+      }
+    }
+    this._masters = out;
+    return out;
+  }
+
+  /* 마스터 하나의 테마(색·글꼴·채우기·선·그림자) — 레이아웃의 themeOverride 까지 반영 */
+  _themeFor(masterPath, layoutPath){
+    const key = (masterPath || '') + '|' + (layoutPath || '');
+    if(this.themeCache.has(key)) return this.themeCache.get(key);
+    const theme = {
+      colors: {},
+      clrMap: {},
+      fonts: { major: { latin: 'Malgun Gothic', ea: '맑은 고딕' }, minor: { latin: 'Malgun Gothic', ea: '맑은 고딕' } },
+      fills: [], lines: [], effects: []
+    };
+    let themePath = '';
+    const mRels = masterPath ? this.relsOf(masterPath) : {};
+    for(const id in mRels){
+      if(/\/theme$/.test(mRels[id].type) && this.zip.has(mRels[id].target)){ themePath = mRels[id].target; break; }
+    }
+    if(themePath){ try{ this._parseTheme(themePath, theme, false); }catch(e){} }
+    if(layoutPath){
+      const lRels = this.relsOf(layoutPath);
+      for(const id in lRels){
+        if(/\/themeOverride$/.test(lRels[id].type) && this.zip.has(lRels[id].target)){
+          try{ this._parseTheme(lRels[id].target, theme, true); }catch(e){}
+        }
+      }
+    }
+    if(masterPath && this.zip.has(masterPath)){
+      try{
+        const mdoc = this.zip.xml(masterPath);
+        const cm = pKid(mdoc.documentElement, 'clrMap');
+        if(cm){ for(const at of Array.from(cm.attributes)) theme.clrMap[at.localName] = at.value; }
+      }catch(e){}
+    }
+    if(!Object.keys(theme.clrMap).length) theme.clrMap = { bg1:'lt1', tx1:'dk1', bg2:'lt2', tx2:'dk2' };
+    this.themeCache.set(key, theme);
+    return theme;
+  }
+
+  _parseTheme(path, out, isOverride){
     const doc = this.zip.xml(path);
     const te = pKid(doc.documentElement, 'themeElements');
+    if(!te) return out;
     const cs = pKid(te, 'clrScheme');
     if(cs){
       for(const slot of Array.from(cs.children)){
@@ -3766,33 +3819,39 @@ class PptxPack {
         let hex = null;
         if(c.localName === 'srgbClr') hex = pA(c, 'val');
         else if(c.localName === 'sysClr') hex = pA(c, 'lastClr');
-        if(hex) this.themeColors[slot.localName] = hex.replace('#', '');
+        if(hex) out.colors[slot.localName] = hex.replace('#', '');
       }
     }
     const fmt = pKid(te, 'fmtScheme');
-    this.themeFills = []; this.themeLines = []; this.themeEffects = [];
     if(fmt){
+      const fills = [], lines = [], effects = [];
       const fl = pKid(fmt, 'fillStyleLst');
-      if(fl) for(const c of Array.from(fl.children)) this.themeFills.push(c);
+      if(fl) for(const c of Array.from(fl.children)) fills.push(c);
       const ll = pKid(fmt, 'lnStyleLst');
-      if(ll) for(const c of Array.from(ll.children)) this.themeLines.push(c);
+      if(ll) for(const c of Array.from(ll.children)) lines.push(c);
       const es = pKid(fmt, 'effectStyleLst');
-      if(es) for(const c of Array.from(es.children)) this.themeEffects.push(c);
+      if(es) for(const c of Array.from(es.children)) effects.push(c);
+      if(fills.length) out.fills = fills;
+      if(lines.length) out.lines = lines;
+      if(effects.length) out.effects = effects;
     }
     const fs = pKid(te, 'fontScheme');
-    ['major', 'minor'].forEach(kind => {
-      const f = pKid(fs, kind + 'Font');
-      if(!f) return;
-      const o = { latin: '', ea: '' };
-      const latin = pKid(f, 'latin');
-      if(latin) o.latin = pA(latin, 'typeface') || '';
-      for(const fe of pKids(f, 'font')){
-        if(pA(fe, 'script') === 'Hang'){ o.ea = pA(fe, 'typeface') || ''; break; }
-      }
-      const ea = pKid(f, 'ea');
-      if(!o.ea && ea) o.ea = pA(ea, 'typeface') || '';
-      this.fonts[kind] = o;
-    });
+    if(fs){
+      ['major', 'minor'].forEach(kind => {
+        const f = pKid(fs, kind + 'Font');
+        if(!f) return;
+        const o = { latin: '', ea: '' };
+        const latin = pKid(f, 'latin');
+        if(latin) o.latin = pA(latin, 'typeface') || '';
+        for(const fe of pKids(f, 'font')){
+          if(pA(fe, 'script') === 'Hang'){ o.ea = pA(fe, 'typeface') || ''; break; }
+        }
+        const ea = pKid(f, 'ea');
+        if(!o.ea && ea) o.ea = pA(ea, 'typeface') || '';
+        if(o.latin || o.ea) out.fonts[kind] = o;
+      });
+    }
+    return out;
   }
 
   mediaUrl(target){
@@ -4002,7 +4061,7 @@ PptxPack.prototype._styleFill = function(ref, ctx){
   const idx = pNum(pA(ref, 'idx'), 0);
   const colorEl = ref.firstElementChild;
   const c = colorEl ? pColor(colorEl, ctx) : null;
-  const list = this.themeFills || [];
+  const list = (ctx && ctx.themeFills) || this.themeFills || [];
   if(list.length && idx > 0){
     const sub = Object.assign({}, ctx, { phClr: c || null });
     const f = this._fillFromElement(list[(idx - 1) % list.length], sub);
@@ -4016,7 +4075,7 @@ PptxPack.prototype._styleLine = function(ref, ctx){
   const idx = pNum(pA(ref, 'idx'), 0);
   const colorEl = ref.firstElementChild;
   const c = colorEl ? pColor(colorEl, ctx) : null;
-  const list = this.themeLines || [];
+  const list = (ctx && ctx.themeLines) || this.themeLines || [];
   if(list.length && idx > 0){
     const sub = Object.assign({}, ctx, { phClr: c || null });
     const ln = this._lineFromLn(list[(idx - 1) % list.length], sub);
@@ -4029,7 +4088,7 @@ PptxPack.prototype._styleLine = function(ref, ctx){
 /* p:style 의 effectRef → 테마 그림자 */
 PptxPack.prototype._styleEffects = function(ref, ctx){
   const idx = pNum(pA(ref, 'idx'), 0);
-  const list = this.themeEffects || [];
+  const list = (ctx && ctx.themeEffects) || this.themeEffects || [];
   if(!list.length || idx <= 0) return null;
   const el = list[(idx - 1) % list.length];
   const fx = pKid(el, 'effectLst');
@@ -4187,7 +4246,9 @@ PptxPack.prototype._lvlPr = function(lstStyle, lvl){
 };
 
 PptxPack.prototype._masterStyles = function(masterDoc, ctx){
-  if(this.masterTx) return this.masterTx;
+  if(!masterDoc) return { title: [], body: [], other: [] };
+  const cached = this.masterTxCache.get(masterDoc.documentElement);
+  if(cached) return cached;
   const out = { title: [], body: [], other: [] };
   if(masterDoc){
     const tx = pKid(masterDoc.documentElement, 'txStyles');
@@ -4204,7 +4265,7 @@ PptxPack.prototype._masterStyles = function(masterDoc, ctx){
     out.body = read(pKid(tx, 'bodyStyle'));
     out.other = read(pKid(tx, 'otherStyle'));
   }
-  this.masterTx = out;
+  this.masterTxCache.set(masterDoc.documentElement, out);
   return out;
 };
 
@@ -4260,8 +4321,16 @@ PptxPack.prototype.slideInfo = function(path){
     path: path, doc: slideDoc, rels: rels,
     tree: treeOf(slideDoc),
     layoutDoc: layoutDoc, layoutRels: layoutRels, layoutTree: treeOf(layoutDoc),
-    masterDoc: masterDoc, masterRels: masterRels, masterTree: treeOf(masterDoc)
+    masterDoc: masterDoc, masterRels: masterRels, masterTree: treeOf(masterDoc),
+    layoutPath: layoutPath, masterPath: masterPath
   };
+  /* 이 슬라이드가 따르는 테마 — 슬라이드마다 마스터·테마가 다를 수 있습니다 */
+  try{ info.theme = this._themeFor(masterPath, layoutPath); }
+  catch(e){ info.theme = null; }
+  if(!info.theme || !Object.keys(info.theme.colors).length){
+    info.theme = { colors: this.themeColors, clrMap: this.clrMap, fonts: this.fonts,
+      fills: this.themeFills || [], lines: this.themeLines || [], effects: this.themeEffects || [] };
+  }
   this.infoCache.set(path, info);
   return info;
 };
@@ -4270,8 +4339,9 @@ PptxPack.prototype.slideInfo = function(path){
 PptxPack.prototype._levelsFor = function(sp, info, ctx){
   const levels = [];
   if(ctx && ctx.diagram){
+    const fnt = (ctx && ctx.fonts) || this.fonts;
     for(let l = 0; l < 9; l++){
-      levels.push({ sz: 18, color: null, latin: this.fonts.minor.latin, ea: this.fonts.minor.ea });
+      levels.push({ sz: 18, color: null, latin: fnt.minor.latin, ea: fnt.minor.ea });
     }
     return levels;
   }
@@ -4283,7 +4353,8 @@ PptxPack.prototype._levelsFor = function(sp, info, ctx){
   const slideLst = pKid(pKid(sp, 'txBody'), 'lstStyle');
   const layoutLst = layoutPh ? pKid(pKid(layoutPh, 'txBody'), 'lstStyle') : null;
   const masterLst = masterPh ? pKid(pKid(masterPh, 'txBody'), 'lstStyle') : null;
-  const themeFont = styleName === 'title' ? this.fonts.major : this.fonts.minor;
+  const fnt = (ctx && ctx.fonts) || this.fonts;
+  const themeFont = styleName === 'title' ? fnt.major : fnt.minor;
   for(let l = 0; l < 9; l++){
     let base = pMergeStyle({ sz: styleName === 'title' ? 44 : (styleName === 'body' ? 28 : 18),
       color: null, latin: themeFont.latin, ea: themeFont.ea }, masterArr ? masterArr[l] : null);
@@ -4501,8 +4572,18 @@ PptxPack.prototype.renderSp = function(sp, ctx){
     }
     const nvSpPr = pKid(sp, 'nvSpPr');
     const isTextBox = pA(pKid(nvSpPr, 'cNvSpPr'), 'txBox') === '1';
-    const tx = this.textBoxHtml(txBody, r, ctx, levels, { defColor: defColor, defaultAlgn: isTextBox ? 'l' : 'ctr' });
-    if(tx) html = '<div class="px-el" style="' + this.frameStyle(r, ctx, '', true) + '">' + inner + tx + '</div>';
+    /* dsp:txXfrm — 도형과 따로 놓인 글자 상자(스마트아트 그림). off/ext 는 회전이 풀린 최종 상자이고,
+       글자 회전은 도형 회전에 txXfrm 회전을 더한 값입니다(90도 누운 도형 + -90도 보정 = 0도). */
+    const txXf = pKid(sp, 'txXfrm');
+    const txRect = (txXf && pKid(txXf, 'off') && pKid(txXf, 'ext')) ? this.rectOf(txXf, ctx) : null;
+    const tx = this.textBoxHtml(txBody, txRect || r, ctx, levels, { defColor: defColor, defaultAlgn: isTextBox ? 'l' : 'ctr' });
+    if(tx && txRect){
+      const tr = { x: txRect.x, y: txRect.y, w: txRect.w, h: txRect.h,
+        rot: (r.rot || 0) + (txRect.rot || 0), flipH: false, flipV: false };
+      html = html + '<div class="px-el" style="' + this.frameStyle(tr, ctx, '', true) + '">' + tx + '</div>';
+    } else if(tx){
+      html = '<div class="px-el" style="' + this.frameStyle(r, ctx, '', true) + '">' + inner + tx + '</div>';
+    }
   }
   return html;
 };
@@ -5472,9 +5553,13 @@ PptxPack.prototype.backgroundCss = function(info, ctx){
 PptxPack.prototype.renderSlide = function(idx, suffix){
   const path = this.order[idx];
   const info = this.slideInfo(path);
+  const th = info.theme || {};
   const ctx = {
     W: this.W, H: this.H, info: info, isSlide: true, defs: [], n: 0,
-    themeColors: this.themeColors, clrMap: this.clrMap, grp: null, rels: info.rels,
+    themeColors: th.colors || this.themeColors, clrMap: th.clrMap || this.clrMap,
+    fonts: th.fonts || this.fonts, themeFills: th.fills || this.themeFills,
+    themeLines: th.lines || this.themeLines, themeEffects: th.effects || this.themeEffects,
+    grp: null, rels: info.rels,
     nid: function(prefix){
       this.n++;
       return 'px' + prefix + this.n + '_' + suffix;
