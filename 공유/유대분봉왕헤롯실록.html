@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>유대 분봉왕과 헤롯 가문 실록(實錄) · The Herodian Dynasty</title>
+<meta name="description" content="BC 63년 폼페이우스에서 AD 70년 성전 멸망까지 — 헤롯 대왕과 아켈라오·안티파스·빌립·아그립바 1세·아그립바 2세의 실록. 로마 황제·분봉왕·총독·신약 사건 연대 대조, 요세푸스 사료 대조, 네 갈래 분파와 산헤드린. 정성헌 목사, 대구선교교회.">
+<style>
+:root{
+  --fs:17px;
+  --bg:#FAF6EE; --bg2:#F2E8D7; --card:#FFFDF7; --ink:#251A1C; --muted:#6C5A54;
+  --line:#E4D7C0; --line2:#EFE6D4;
+  --wine:#6E1D33; --wine-d:#4C1122; --wine-2:#8E2B4A; --wine-l:#F8E9ED;
+  --navy:#1E3557; --navy-d:#132339; --navy-l:#E8EEF7;
+  --gold:#B8892B; --gold-d:#8A6414; --gold-l:#FBF2DA;
+  --terra:#A24A2C; --terra-d:#7E371E; --terra-l:#FAEAE1;
+  --olive:#55643A; --olive-d:#3D4927; --olive-l:#EEF1E3;
+  --teal:#1F6B66; --teal-d:#154B48; --teal-l:#E6F2F0;
+  --plum:#5A3B6E; --plum-d:#402852; --plum-l:#F1EAF5;
+  --rose:#9C3B54; --rose-l:#FAE9EE;
+  --done:#1D6B3F; --done-l:#E9F5EE;
+  --shadow:0 10px 26px rgba(60,30,20,.09);
+  --shadow-big:0 18px 44px rgba(60,30,20,.18);
+}
+html[data-theme="dark"]{
+  --bg:#12100F; --bg2:#1C1815; --card:#1D1917; --ink:#EFE8DE; --muted:#B9A89C;
+  --line:#382F29; --line2:#2B2420;
+  --wine:#E79BAE; --wine-d:#F2BDCB; --wine-2:#D9829B; --wine-l:#2A1519;
+  --navy:#A9C0E2; --navy-d:#C8D8EF; --navy-l:#151D29;
+  --gold:#E0B45E; --gold-d:#EFCB86; --gold-l:#2A2313;
+  --terra:#E79C7A; --terra-d:#F3B79B; --terra-l:#2B1B13;
+  --olive:#B4C68F; --olive-d:#CBD9AD; --olive-l:#1B2015;
+  --teal:#79C6BE; --teal-d:#9CD8D1; --teal-l:#12211F;
+  --plum:#C3A6DA; --plum-d:#D8C3E9; --plum-l:#1F1729;
+  --rose:#E79CAF; --rose-l:#291720;
+  --done:#7FD3A0; --done-l:#12251A;
+  --shadow:0 10px 26px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.56);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--wine-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--wine-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 288px;width:288px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 170px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#3A0E1D 0%,#4C1122 52%,#6E1D33 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.66em;letter-spacing:.1em;color:#F0CFA0;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#E7D6CE}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--wine);color:var(--wine)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--gold-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--wine-l);color:var(--wine-d)}
+.tocgroup a.on{background:var(--wine-l);color:var(--wine-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.7em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--wine-d)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 96px 8px 12px;background:rgba(250,246,238,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(18,16,15,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--wine);color:var(--wine)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--wine-l);color:var(--wine-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#2A1D06!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#FFF9EC!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:42px 0 36px;
+  background:radial-gradient(120% 140% at 8% 0%,#7A2340 0%,#4C1122 48%,#2A0D18 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,137,43,.32),rgba(184,137,43,0) 68%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .backlink{display:inline-block;margin-bottom:12px;font-size:.76em;font-weight:800;color:#F0CFA0;
+  border:1px solid rgba(240,207,160,.5);border-radius:999px;padding:3px 12px}
+.hero .backlink:hover{background:rgba(240,207,160,.16)}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.22em;font-weight:800;color:#F0CFA0}
+.hero h1{margin-top:10px;font-size:2.05em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.58em;font-weight:700;letter-spacing:0;color:#F2DDB4;margin-left:3px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#E8CFD3}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#F2E1E4}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.16em;line-height:1.2;font-weight:800;color:#F5DDB4;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#EBD4D8;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--wine)}
+.axis:nth-child(2){border-top-color:var(--gold)}
+.axis:nth-child(3){border-top-color:var(--teal)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--wine);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #E7D4A4;border-radius:999px;padding:3px 11px}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel>h3{font-size:.99em;font-weight:800;color:var(--wine-d);letter-spacing:-.01em}
+.panel>h3+p{margin-top:8px}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);
+  background:var(--gold-l);border-radius:0 10px 10px 0;font-size:.92em;line-height:1.85}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+
+/* ── 표 ─────────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:660px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  border-bottom:1.5px solid var(--line);position:sticky;top:0}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--wine);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--wine)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td .sm{display:block;font-size:.86em;color:var(--muted);font-weight:600}
+table.gt tr.hl td{background:var(--gold-l)}
+.tagok,.tagbible,.tagonly,.tagview{display:inline-block;font-size:.72em;font-weight:800;border-radius:999px;
+  padding:1px 8px;white-space:nowrap;border:1px solid transparent}
+.tagok{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
+.tagbible{background:var(--wine-l);color:var(--wine);border-color:#E6C2CC}
+.tagonly{background:var(--gold-l);color:var(--gold-d);border-color:#E7D4A4}
+.tagview{background:var(--navy-l);color:var(--navy);border-color:#C6D3E6}
+html[data-theme="dark"] .tagok{border-color:#2C5540}
+html[data-theme="dark"] .tagbible{border-color:#5A2C38}
+html[data-theme="dark"] .tagonly{border-color:#574922}
+html[data-theme="dark"] .tagview{border-color:#31415A}
+
+/* ── 여는 관문 (강조 박스) ───────────────────────────────── */
+.pgate{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#FBF3F1;background:linear-gradient(152deg,#250A14 0%,#4C1122 46%,#7A2340 100%);
+  border:1px solid #C79A38;box-shadow:var(--shadow-big)}
+.pgate::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,180,94,.30),rgba(224,180,94,0) 68%)}
+.pgate::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#BE8A1C,#F0CD88,#BE8A1C)}
+.pgate>*{position:relative;z-index:2}
+.pgate .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F2CE8C;
+  border:1px solid rgba(240,205,136,.5);border-radius:999px;padding:2px 12px}
+.pgate h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF6E4}
+.pgate p{margin-top:11px;font-size:.92em;line-height:1.92;color:#F6E3E6}
+.pgate p b{color:#FFE9BE}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,136,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(240,205,136,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#FFE9BE}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#F4E4E6}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(15,3,8,.38);border:1px solid rgba(240,205,136,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#FDF6F5}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F2CE8C}
+.pgate .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(240,205,136,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#FFE9BE}
+.pgate .krv-l{color:#F7CE86;border-bottom-color:rgba(247,206,134,.55)}
+.pgate .krv-l:hover{color:#FFE9BE;background:rgba(240,205,136,.16)}
+@media(max-width:640px){.pgate{padding:20px 16px 18px;border-radius:16px}.pgate h2{font-size:1.2em}.pgate .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}}
+
+/* ── 성경 밖 사료 상자 ──────────────────────────────────── */
+.xw{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.xwh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#3A0E1D 0%,#6E1D33 100%);color:#fff}
+.xwh .xk{font-size:.66em;letter-spacing:.18em;font-weight:800;color:#F3D68C}
+.xwh b{font-size:.95em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.xwh .xtag{font-size:.68em;font-weight:800;color:#2A1E05;background:#F3D68C;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.xwb{padding:15px 18px 17px}
+.xwlead{font-size:.88em;line-height:1.85;color:var(--ink)}
+.xwsrcs{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:13px}
+.xwsrc{border:1px solid var(--line2);border-left:4px solid var(--xc,var(--gold));border-radius:11px;padding:11px 13px;background:var(--bg)}
+.xwsrc.full{grid-column:1/-1}
+.xwsrc h4{font-size:.87em;font-weight:800;color:var(--wine-d);display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.xwsrc h4 .yr{font-size:.72em;font-weight:800;color:var(--gold-d);background:var(--gold-l);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.xwsrc p{margin-top:6px;font-size:.8em;line-height:1.75;color:var(--muted)}
+.xwsrc p b{color:var(--ink)}
+.xwq{margin-top:13px;padding:11px 14px;border-left:4px solid var(--gold);background:var(--gold-l);border-radius:0 11px 11px 0;font-size:.85em;line-height:1.8}
+.xwq cite{display:block;margin-top:5px;font-style:normal;font-size:.78em;font-weight:800;color:var(--gold-d)}
+.xwprov{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.76em;line-height:1.75;color:var(--muted)}
+.xwprov b{color:var(--ink)}
+.xwc{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--wine-l);font-size:.85em;line-height:1.8}
+.xwc b{color:var(--wine-d)}
+@media (max-width:760px){.xwsrcs{grid-template-columns:1fr}.xwh{padding:11px 14px}.xwh .xtag{margin-left:0}.xwb{padding:13px 14px 15px}}
+
+/* ── 인물 카드 ──────────────────────────────────────────── */
+.pcard{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow)}
+.phead{position:relative;padding:20px 22px 18px;color:#fff;
+  background:linear-gradient(150deg,var(--pc,#6E1D33) 0%,var(--pcd,#4C1122) 100%)}
+.phead .pk{font-size:.7em;letter-spacing:.16em;font-weight:800;color:rgba(255,255,255,.82)}
+.phead h3{margin-top:5px;font-size:1.34em;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.phead h3 .lat{display:block;margin-top:3px;font-size:.52em;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.75)}
+.phead .psub{margin-top:7px;font-size:.86em;font-weight:700;color:rgba(255,255,255,.92);line-height:1.6}
+.pmeta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 22px;background:var(--bg2);
+  border-bottom:1px solid var(--line)}
+.pmeta div{min-width:0}
+.pmeta b{display:block;font-size:.68em;letter-spacing:.06em;font-weight:800;color:var(--muted)}
+.pmeta span{display:block;margin-top:2px;font-size:.86em;font-weight:800;line-height:1.5}
+.pbody{padding:18px 22px 20px;font-size:.93em;line-height:1.9}
+.pbody p+p{margin-top:11px}
+.pbody b{font-weight:800}
+.pbody h4{margin-top:16px;font-size:.93em;font-weight:800;color:var(--wine-d)}
+.pbody h4:first-child{margin-top:0}
+.pbody ul{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.pbody ul li{position:relative;padding-left:16px;font-size:.9em;line-height:1.72}
+.pbody ul li::before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.pbody .src{margin-top:14px;padding:11px 14px;border-radius:11px;background:var(--bg);border:1px dashed var(--line);
+  font-size:.82em;line-height:1.75;color:var(--muted)}
+.pbody .src b{color:var(--ink)}
+.pbody .fate{margin-top:14px;padding:11px 14px;border-left:4px solid var(--gold);background:var(--gold-l);
+  border-radius:0 10px 10px 0;font-size:.86em;line-height:1.78}
+@media (max-width:760px){.pmeta{grid-template-columns:repeat(2,1fr)}.phead{padding:16px 16px 15px}.pbody{padding:15px 16px 18px}}
+
+/* ── 가계도 ─────────────────────────────────────────────── */
+.treecard{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.treebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--bg2);
+  font-size:.78em;color:var(--muted)}
+.treebar b{color:var(--ink);font-weight:800}
+.treebar .sw{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.treebar .sw i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.treescroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 6px 14px}
+.treesvg{display:block;width:100%;min-width:920px;height:auto}
+.treesvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.treesvg .bx{fill:#FFF9F1;stroke:#C9B18A;stroke-width:1.4;rx:11}
+.treesvg .bx.hl{fill:#FBF2DA;stroke:#B8892B;stroke-width:2}
+.treesvg .nm{font-size:14px;font-weight:800;fill:#251A1C}
+.treesvg .sm{font-size:11.5px;font-weight:600;fill:#6C5A54}
+.treesvg .sm2{font-size:11px;font-weight:700;fill:#8A6414}
+.treesvg .ln{fill:none;stroke:#B08A6E;stroke-width:1.6}
+.treesvg .ln.dash{stroke-dasharray:5 4;stroke:#B8892B}
+.treesvg .cap{font-size:12px;font-weight:800;fill:#8A6414;letter-spacing:.04em}
+html[data-theme="dark"] .treesvg .bx{fill:#241E1A;stroke:#4E4238}
+html[data-theme="dark"] .treesvg .nm{fill:#F1EAE1}
+html[data-theme="dark"] .treesvg .sm{fill:#BDAFA2}
+html[data-theme="dark"] .treesvg .ln{stroke:#7A5F4A}
+html[data-theme="dark"] .treesvg .cap{fill:#E0B45E}
+
+/* ── 칩·목록 ────────────────────────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:.74em;font-weight:800;border-radius:8px;padding:2px 9px;background:var(--bg);
+  border:1px solid var(--line);color:var(--muted)}
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pair{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--bg)}
+.pair .k{font-size:.7em;letter-spacing:.1em;font-weight:800;color:var(--gold-d)}
+.pair p{margin-top:5px;font-size:.88em;line-height:1.8}
+.pair p b{color:var(--wine-d)}
+.pair.imp{background:var(--wine-l);border-color:#E6C2CC}
+@media (max-width:760px){.pairgrid{grid-template-columns:1fr}}
+
+/* ── 꼬리 ───────────────────────────────────────────────── */
+.jh-foot{margin-top:48px;background:#2A0D18;color:#F0DDE1;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#0B0807}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.72em;letter-spacing:.1em;color:#F0D196;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#EBCCD3}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#DCC0C7;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #E4CB98;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(140,97,19,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #E4CB98}
+.gopair .gobtn:hover{background:#F5E6C8}
+html[data-theme="dark"] .gopair{background:#2A2313;border-color:#4A3A22}
+html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(20,6,12,.66)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--wine);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--wine-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--wine);background:var(--wine);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 함께 갖춘 것 · 만든 이야기 ─────────────────────────── */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feat{background:var(--bg);border:1px solid var(--line2);border-radius:13px;padding:13px 14px}
+.feat b{display:block;font-size:.86em;font-weight:800;line-height:1.35}
+.feat span{display:block;margin-top:4px;font-size:.78em;color:var(--muted);line-height:1.65}
+html[data-theme="dark"] .feat{background:#171310}
+.storyhead{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.storyhead>div:first-child{flex:1 1 300px;min-width:0}
+.storyhead .k{font-size:.74em;letter-spacing:.14em;font-weight:800;color:var(--gold-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:236px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:2.9em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.storybody b{font-weight:800}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #E8D3A4;border-radius:14px;padding:16px 18px}
+html[data-theme="dark"] .corecallout{border-color:#4A3D22}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.78}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:84px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(20,6,12,.3);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(20,6,12,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 15px}
+  .hero{padding:28px 0 26px}
+  .hero h1{font-size:1.5em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat b{font-size:1.04em}
+  .panel{padding:16px 14px}
+  .sechead h2{font-size:1.1em}
+  #goMain{right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  aside.side,.gopair,svg .dim{transition:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar{display:none!important}
+  main{padding:0}
+  .tblwrap,.treescroll{overflow:visible}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#gate">본문으로</a>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>유대 분봉왕과 헤롯 가문 실록</b>
+    <span>THE HERODIAN DYNASTY</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">유대 분봉왕과 헤롯 가문 실록</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a class="tj" href="#gate"><span class="no">⚑</span><span>여는 관문 — 때가 차매</span></a>
+      <a href="#hasmon"><span class="no">1</span><span>하스몬에서 헤롯까지</span></a>
+      <a href="#tree"><span class="no">2</span><span>헤롯 가문 가계도</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>인물 실록</h3>
+      <a href="#herod"><span class="no">3</span><span>헤롯 대왕</span></a>
+      <a href="#archelaus"><span class="no">4</span><span>아켈라오</span></a>
+      <a href="#antipas"><span class="no">5</span><span>헤롯 안티파스</span></a>
+      <a href="#philip"><span class="no">6</span><span>빌립</span></a>
+      <a href="#agrippa1"><span class="no">7</span><span>아그립바 1세</span></a>
+      <a href="#agrippa2"><span class="no">8</span><span>아그립바 2세</span></a>
+      <a href="#women"><span class="no">9</span><span>가문의 여인들</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>한자리에 놓고</h3>
+      <a href="#cross"><span class="no">10</span><span>황제 · 분봉왕 · 총독 · 신약</span></a>
+      <a href="#sources"><span class="no">11</span><span>성경과 요세푸스 대조</span></a>
+      <a href="#sects"><span class="no">12</span><span>네 갈래 분파와 산헤드린</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>구속사의 눈으로</h3>
+      <a href="#redemption"><span class="no">13</span><span>헤롯의 자리에서 보이는 그리스도</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">14</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">15</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+  <div class="sidefoot">유대 분봉왕과 헤롯 가문 실록(實錄)<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="backlink" href="./신약역사서고.html">← 신약역사서고(書庫) 대문으로</a>
+    <span class="kick">THE HERODIAN DYNASTY · HEROD TO AGRIPPA II</span>
+    <h1>유대 분봉왕과 헤롯 가문 실록<span class="hanja">(實錄)</span></h1>
+    <p class="sub">로마의 손이 왕좌를 세우던 시대 — 한 가문이 지나간 자리에 복음이 섰습니다</p>
+    <p class="lede">복음서와 사도행전에는 <b>헤롯</b>이라는 이름이 여러 번 나옵니다. 그 이름은 한 사람이 아니라 <b>한 가문</b>입니다. 유아를 죽이라 명한 헤롯 대왕, 예수를 심문한 갈릴리의 분봉왕 헤롯 안티파스, 야고보를 칼로 죽이고 베드로를 옥에 가둔 헤롯 왕 아그립바 1세, 바울의 변론을 들은 아그립바 2세 — 이 서고는 그 가문과 그 시대를 <b>성경</b>과 <b>성경 밖 1차 사료</b>로 나란히 세웁니다. 어느 이름이 성경의 어느 헤롯인지, 어느 황제와 어느 총독 아래에서 그 일이 있었는지를 한자리에 놓습니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>BC 63</b><span>폼페이우스의 예루살렘</span></div>
+      <div class="stat"><b>7</b><span>한 가문의 통치자</span></div>
+      <div class="stat"><b>BC 37–AD 4</b><span>헤롯 대왕의 재위</span></div>
+      <div class="stat"><b>AD 44</b><span>아그립바 1세의 죽음</span></div>
+      <div class="stat"><b>AD 70</b><span>성전의 마지막</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="axes">
+    <div class="axis"><b>人物 인물</b><h3>누가 어디를 다스렸는가</h3><p>헤롯 대왕과 세 아들, 그리고 손자·증손까지 — 누가 어느 지역을 맡았고, 성경은 그를 무엇이라 부르는지를 실록으로 세웁니다. 같은 이름이 다른 사람을 가리키는 자리를 먼저 밝혀 둡니다.</p></div>
+    <div class="axis"><b>年代 연대</b><h3>언제 무슨 일이 있었는가</h3><p>아구스도에서 네로까지, 아켈라오에서 아그립바 2세까지, 빌라도에서 베스도까지 — 로마의 연표와 유대의 연표와 신약의 사건을 같은 시간축에 놓습니다. 성경이 밝히지 않은 연대는 밝히지 않은 채로 둡니다.</p></div>
+    <div class="axis"><b>史料 사료</b><h3>무엇으로 확인되는가</h3><p>요세푸스와 필론과 타키투스, 그리고 빌라도 비문. 성경과 사료가 함께 말하는 것, 성경에만 있는 것, 사료에만 있는 것을 구분해 표시합니다. 성경 밖 문헌은 성경을 대신하지 않고 성경의 무대를 비춥니다.</p></div>
+  </div>
+
+  <!-- ══════════ 여는 관문 ══════════ -->
+  <section class="sect" id="gate">
+    <div class="pgate">
+      <p class="kb-kick">⚑ 이 서고의 관문 — 한 가문이 지나간 자리에</p>
+      <h2>왕좌는 로마가 세웠으나,<br>그 자리를 지나 참 왕이 오셨습니다</h2>
+      <p>구약의 마지막 예언이 그친 뒤 사백 년, 유대 땅은 <b>제국의 변경</b>이 되었습니다. 하스몬 왕조의 마지막 세대는 형제끼리 왕좌를 다투었고, 그 다툼은 로마를 불러들였습니다. 폼페이우스가 예루살렘에 들어온 해가 <b>BC 63년</b>입니다. 그 뒤 이두매 사람 안티파테르가 로마의 신임을 얻어 실권을 쥐었고, 그의 아들 헤롯이 <b>BC 40년</b> 로마 원로원에서 유대의 왕으로 임명되어 <b>BC 37년</b> 예루살렘을 손에 넣었습니다.</p>
+      <p>그러나 바로 그 세대에 사도 바울이 이렇게 적었습니다 — “때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은”(갈 4:4). 로마의 길과 헬라어와 회당과 성전이 다 준비된 그 자리에, 이방 왕이 다스리던 그 성에, 약속하신 아들이 오셨습니다. 헤롯 가문의 실록은 그래서 <b>악인의 연대기</b>가 아니라 <b>때를 지키신 하나님의 시간표</b>입니다.</p>
+      <div class="kbsteps">
+        <div class="kbstep"><span class="n">1</span><b>하스몬의 저녁 — 열심이 낳은 왕조</b><p>BC 167년 마타디아스와 다섯 아들이 안티오코스 4세에게 맞섰고, 그 항전이 독립을 얻었습니다. 그러나 대제사장의 자리가 왕의 자리로 바뀌고, 왕좌는 형제와 어머니와 아들 사이의 피로 물들었습니다. 경건의 열심이 권력의 자리에서 식어 갔습니다.</p></div>
+        <div class="kbstep"><span class="n">2</span><b>로마의 손 — 왕을 임명하는 제국</b><p>BC 63년 폼페이우스가 예루살렘과 성전에 들어왔고, BC 40년 로마 원로원이 헤롯을 왕으로 선포하였습니다. 이때부터 유대의 왕은 <b>하나님이 기름 부으신 자</b>가 아니라 <b>원로원이 세운 자</b>가 됩니다. 왕좌 위에 앉은 이는 유대인이 아니라 이두매 사람이었습니다.</p></div>
+        <div class="kbstep"><span class="n">3</span><b>때가 차매 — 준비된 자리에 오신 아들</b><p>갈라디아서 4장 4절의 “때가 차매”는 우연한 시점이 아닙니다. 다니엘의 일흔 이레(단 9:24), 유다를 떠나지 않을 규(창 49:10), 이전 영광보다 큰 나중 영광(학 2:9) — 그 약속의 시계가 가리킨 자리에 아들이 나셨습니다.</p></div>
+      </div>
+      <div class="kbverses">
+        <div class="kbv"><p>“때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은”</p><cite>갈라디아서 4:4 — 이 서고가 서는 자리</cite></div>
+        <div class="kbv"><p>“규가 유다를 떠나지 아니하며 통치자의 지팡이가 그 발 사이에서 떠나지 아니하기를 실로가 오시기까지 이르리니 그에게 모든 백성이 복종하리로다”</p><cite>창세기 49:10 — 야곱의 마지막 예언</cite></div>
+        <div class="kbv"><p>“이 성전의 나중 영광이 이전 영광보다 크리라 만군의 여호와의 말이니라 내가 이 곳에 평강을 주리라 만군의 여호와의 말이니라”</p><cite>학개 2:9 — 헤롯의 성전이 서기 전에 주신 말씀</cite></div>
+      </div>
+      <p class="kbsig">왕좌를 둘러싼 피의 역사 한가운데서, 하나님은 자기 아들을 보내실 때를 하루도 어기지 않으셨습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>한 가문, 일곱 통치자 — 한눈 도표</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:8.6em">통치자</th><th style="width:8.4em">기간</th><th style="width:9.6em">맡은 땅</th><th>신약의 자리</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">헤롯 대왕</td><td class="ref">BC 37–4</td><td>유대 · 사마리아 · 갈릴리 · 이두매 (유대의 왕)</td><td>예수의 탄생 때의 왕(마 2:1). 성전을 크게 증축하였고, 베들레헴의 사내아이들을 죽이라 명하였습니다(마 2:16).</td></tr>
+            <tr><td class="no">아켈라오</td><td class="ref">BC 4–AD 6</td><td>유대 · 사마리아 · 이두매 (민족장)</td><td>요셉이 “아켈라오가 유대를 다스림을 듣고” 갈릴리로 물러갔습니다(마 2:22). 폐위되어 유대는 로마의 속주가 됩니다.</td></tr>
+            <tr><td class="no">안티파스</td><td class="ref">BC 4–AD 39</td><td>갈릴리 · 베레아 (분봉왕)</td><td>세례 요한을 옥에 가두고 목 베었으며(막 6:17, 막 6:27), 예수를 심문하였습니다(눅 23:7). 예수께서 “저 여우”라 하신 그 왕입니다(눅 13:32).</td></tr>
+            <tr><td class="no">빌립</td><td class="ref">BC 4–AD 34</td><td>이두래 · 드라고닛 · 바다니아 (분봉왕)</td><td>누가복음 3:1이 이름을 적습니다. 가이사랴 빌립보와 벳새다를 세운 왕입니다.</td></tr>
+            <tr><td class="no">헤롯(칼키스)</td><td class="ref">AD 41–48</td><td>칼키스 (왕)</td><td>성경에는 나오지 않습니다. 아그립바 1세의 형제이며, 버니게가 결혼한 칼키스의 왕입니다.</td></tr>
+            <tr class="hl"><td class="no">아그립바 1세</td><td class="ref">AD 37–44</td><td>빌립의 영지 → 갈릴리 · 베레아 → 유대 · 사마리아 (왕)</td><td>야고보를 칼로 죽이고 베드로를 옥에 가두었으며, 가이사랴에서 죽었습니다(행 12장).</td></tr>
+            <tr><td class="no">아그립바 2세</td><td class="ref">AD 50–90년대</td><td>칼키스 → 빌립의 영지와 아빌레네 (왕)</td><td>베스도와 함께 바울의 변론을 들었습니다(행 25:13, 행 26:1). 헤롯 가문의 마지막 왕입니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>연대 표기</b> — 이 서고는 주전·주후를 BC·AD로 적고, 확정되지 않은 해는 “무렵”이라 밝힙니다. 헤롯 대왕의 죽음을 BC 4년으로 잡는 것은 요세푸스가 전한 일식과 유월절 사이의 사정을 따른 것이며, 이 계산에 따라 예수의 탄생도 BC 6~4년 무렵으로 계산됩니다.</p>
+    </div>
+
+    <div class="xw">
+      <div class="xwh"><span class="xk">성경 밖 증언</span><span class="xtag">1차 사료</span><b>헤롯을 말한 사람들 — 요세푸스와 그 밖의 기록</b></div>
+      <div class="xwb">
+        <p class="xwlead">복음서는 헤롯 가문의 일을 신학의 눈으로 적고, 요세푸스는 같은 가문의 일을 제국의 눈으로 적습니다. 두 기록을 나란히 놓으면, 성경이 말한 그 시대의 윤곽이 성경 밖에서도 어떻게 비치는지가 보입니다.</p>
+        <div class="xwsrcs">
+          <div class="xwsrc" style="--xc:#6E1D33">
+            <h4>요세푸스 《유대 고대사》 <span class="yr">AD 93년 무렵</span></h4>
+            <p>유대인 역사가 요세푸스는 로마에서 《유대 고대사》 스무 권을 썼습니다. 헤롯의 등장(14~17권), 아켈라오와 속주화(17~18권), 안티파스와 빌립과 빌라도(18권), 아그립바 1세의 죽음(19권), 아그립바 2세와 총독들(20권)이 이 책에 있습니다.</p>
+            <p><b>성경의 자리</b> — 복음서와 사도행전이 이름만 적고 지나간 왕과 총독의 행적이 이 책에 자세합니다.</p>
+          </div>
+          <div class="xwsrc" style="--xc:#A24A2C">
+            <h4>요세푸스 《유대 전쟁사》 <span class="yr">AD 75년 무렵</span></h4>
+            <p>일곱 권으로 된 이 책은 유대 전쟁(AD 66–70)과 성전의 멸망을 다룹니다. 헤롯 가문의 마지막 세대와 아그립바 2세가 로마 편에 섰던 일, 그리고 예루살렘이 무너진 경위가 여기에 있습니다.</p>
+            <p><b>사료의 성격</b> — 요세푸스는 로마 편에 선 사람으로서 썼습니다. 그가 적은 사실과 그의 판단을 구분해 읽습니다.</p>
+          </div>
+          <div class="xwsrc" style="--xc:#1E3557">
+            <h4>필론 《가이우스 사절》 <span class="yr">AD 40년 무렵</span></h4>
+            <p>알렉산드리아의 필론은 칼리굴라 황제에게 유대인을 변호하는 글을 보내며, 빌라도의 완고함과 폭력성을 한 대목으로 전합니다. 빌라도가 성전에 방패를 세우려다 유대인의 항의로 물러난 일이 여기 있습니다.</p>
+            <p><b>성경의 자리</b> — 복음서의 빌라도는 유대인의 요구에 밀리는 재판장입니다. 필론의 빌라도는 그보다 강퍅한 인물입니다.</p>
+          </div>
+          <div class="xwsrc" style="--xc:#55643A">
+            <h4>타키투스 · 수에토니우스 <span class="yr">AD 110~120년 무렵</span></h4>
+            <p>로마의 역사가 타키투스는 《연대기》에서 네로가 그리스도인을 박해한 일을 적으며 “그리스도는 티베리우스 때 총독 본디오 빌라도에게 사형을 당하였다”고 전합니다. 수에토니우스는 《클라우디우스 전》에서 클라우디오가 유대인을 로마에서 내보낸 일을 적습니다.</p>
+            <p><b>성경의 자리</b> — 사도행전 18:2의 “글라우디오가 모든 유대인을 명하여 로마에서 떠나라 한 고로”와 만나는 대목입니다.</p>
+          </div>
+          <div class="xwsrc full" style="--xc:#B8892B">
+            <h4>빌라도 비문 — 돌에 새겨진 이름 <span class="yr">1961년 가이사랴 발굴</span></h4>
+            <p>가이사랴 마리티마의 극장 자리에서, ‘본디오 빌라도’의 이름과 ‘유대의 장관’이라는 직함이 새겨진 석회암 조각이 발견되었습니다. 이 비문은 빌라도가 실존 인물이며 유대를 맡았음을 성경 밖에서 확인해 주는 유물입니다.</p>
+            <p><b>직함</b> — 비문의 라틴어 직함은 총독(프레펙투스)입니다. 복음서는 그를 ‘총독’이라 부르며, 이는 통치자를 가리키는 당시의 일반적인 호칭입니다.</p>
+          </div>
+        </div>
+        <p class="xwprov"><b>구분</b> — <b>성경</b>은 하나님의 구속사 안에서 이 가문을 심판과 성취의 자리에 놓습니다. <b>사료</b>는 요세푸스·필론·타키투스·수에토니우스와 비문이며 모두 성경 밖 자료입니다. <b>견해</b>는 사료의 성격과 신빙성을 두고 학계가 나누는 판단입니다.</p>
+        <p class="xwc"><b>섭리</b> — 하나님은 이방 왕의 왕좌와 로마의 총독 자리를 통해서도 자기 백성을 지키시고 심판하셨습니다. 헤롯의 성전과 빌라도의 재판정은 우연한 무대가 아니라, 아들이 오실 때를 향하여 놓인 자리였습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 1. 하스몬에서 헤롯까지 ══════════ -->
+  <section class="sect" id="hasmon">
+    <div class="sechead"><h2>하스몬에서 헤롯까지</h2><span class="tag">BC 167 – BC 37</span>
+      <p class="lead">헤롯은 어느 날 갑자기 왕이 된 사람이 아닙니다. 그 앞에는 백이십 년의 역사가 있습니다 — 안티오코스에게 맞선 항전, 독립을 얻은 왕조, 왕좌를 둘러싼 내분, 그리고 그 내분을 정리하러 들어온 로마의 군단. 이 흐름을 알면 복음서 첫 장의 “헤롯 왕 때에”(마 2:1)가 어느 자리인지가 보입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>한 민족의 왕좌가 제국의 손으로 넘어가기까지</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:7.4em">연대</th><th style="width:11em">유대 땅</th><th>그때 무슨 일이</th><th style="width:11.6em">신약과의 거리</th></tr></thead>
+          <tbody>
+            <tr><td class="no">BC 175</td><td>셀레우코스 왕조</td><td>안티오코스 4세가 즉위하고, 예루살렘에 헬라 문화가 밀려듭니다. 대제사장 자리를 두고 다툼이 일어납니다.</td><td class="ref">중간사</td></tr>
+            <tr class="hl"><td class="no">BC 167</td><td>마타디아스 · 유다 마카비</td><td>안티오코스가 성전에 제우스 제단을 세우고 유대교를 금하자, 제사장 마타디아스와 다섯 아들이 모딘에서 일어섭니다. 유다 마카비가 항전을 이끕니다.</td><td class="ref">중간사</td></tr>
+            <tr><td class="no">BC 164</td><td>성전 재봉헌</td><td>유다가 예루살렘을 되찾아 성전을 다시 봉헌합니다. 그 기념이 수전절(하누카)입니다.</td><td class="ref">요 10:22</td></tr>
+            <tr><td class="no">BC 142</td><td>시몬 · 하스몬 왕조</td><td>시몬이 유대의 통치자와 대제사장이 되어 독립을 굳힙니다. 왕조의 첫 세대입니다.</td><td class="ref">중간사</td></tr>
+            <tr><td class="no">BC 104</td><td>아리스토불루스 1세</td><td>대제사장이 스스로 왕의 관을 씁니다. 제사장의 자리와 왕의 자리가 한 사람에게 겹칩니다.</td><td class="ref">중간사</td></tr>
+            <tr><td class="no">BC 76</td><td>살로메 알렉산드라</td><td>남편 알렉산더 얀네우스가 죽은 뒤 여왕이 다스립니다. 그가 죽자 두 아들이 왕좌를 다툽니다.</td><td class="ref">—</td></tr>
+            <tr class="hl"><td class="no">BC 63</td><td>폼페이우스의 예루살렘</td><td>형제의 다툼에 로마가 개입합니다. 폼페이우스가 예루살렘에 들어와 성전 안까지 들어가고, 유대는 로마의 속국이 됩니다.</td><td class="ref">중간사</td></tr>
+            <tr><td class="no">BC 47</td><td>안티파테르</td><td>이두매 사람 안티파테르가 카이사르의 신임을 얻어 유대의 실권을 쥡니다. 그의 아들이 헤롯과 파사엘입니다.</td><td class="ref">—</td></tr>
+            <tr><td class="no">BC 43</td><td>안티파테르의 죽음</td><td>안티파테르가 독살되고, 헤롯과 파사엘이 그 자리를 이어받습니다.</td><td class="ref">—</td></tr>
+            <tr class="hl"><td class="no">BC 40</td><td>헤롯, 왕으로 임명</td><td>파르티아가 쳐들어와 아리스토불루스 2세의 아들 안티고노스를 왕으로 세웁니다. 헤롯은 로마로 달아나 원로원에서 유대의 왕으로 임명됩니다.</td><td class="ref">—</td></tr>
+            <tr class="hl"><td class="no">BC 37</td><td>헤롯, 예루살렘을 얻다</td><td>로마 군대와 함께 예루살렘을 함락합니다. 안티고노스가 처형되고 헤롯의 왕권이 시작됩니다. 그는 하스몬 가문의 마리암네를 아내로 맞이합니다.</td><td class="ref">마 2:1의 배경</td></tr>
+            <tr><td class="no">BC 31 · 30</td><td>악티움 · 알렉산드리아</td><td>옥타비아누스가 안토니우스를 이깁니다. 헤롯은 재빨리 옥타비아누스에게 충성을 맹세하고 왕권을 인정받습니다.</td><td class="ref">—</td></tr>
+            <tr><td class="no">BC 20 무렵</td><td>성전 증축 착공</td><td>헤롯이 성전을 다시 짓기 시작합니다. 요세푸스는 이를 그의 재위 열여덟째 해로 적습니다.</td><td class="ref">요 2:20</td></tr>
+            <tr class="hl"><td class="no">BC 4</td><td>헤롯 대왕의 죽음</td><td>여리고에서 죽습니다. 유언에 따라 아들들에게 영지를 나누지만, 아구스도가 이를 조정합니다.</td><td class="ref">마 2:19</td></tr>
+            <tr><td class="no">AD 6</td><td>아켈라오 폐위</td><td>아켈라오가 폐위되어 갈리아로 추방되고, 유대는 로마의 속주가 됩니다. 구레뇨의 호적이 이때 있습니다.</td><td class="ref">눅 2:2의 논의</td></tr>
+            <tr><td class="no">AD 39</td><td>안티파스 폐위</td><td>칼리굴라가 안티파스를 폐위하고 갈리아로 추방합니다. 그의 영지는 아그립바 1세에게 넘어갑니다.</td><td class="ref">눅 23:7 이후</td></tr>
+            <tr class="hl"><td class="no">AD 41</td><td>아그립바 1세의 유대</td><td>글라우디오가 아그립바 1세에게 유대와 사마리아를 맡깁니다. 유대에 다시 왕이 섭니다.</td><td class="ref">행 12장의 배경</td></tr>
+            <tr class="hl"><td class="no">AD 44</td><td>아그립바 1세의 죽음</td><td>가이사랴에서 죽고, 유대는 다시 총독의 관할이 됩니다.</td><td class="ref">행 12:23</td></tr>
+            <tr><td class="no">AD 66</td><td>유대 전쟁</td><td>총독 플로루스의 횡포와 성전 예물 문제로 전쟁이 터집니다. 아그립바 2세는 전쟁을 말렸으나 막지 못합니다.</td><td class="ref">눅 21:20</td></tr>
+            <tr><td class="no">AD 70</td><td>예루살렘 멸망</td><td>티투스의 군대가 예루살렘을 함락하고 성전이 불탑니다. 헤롯이 사십육 년에 걸쳐 지은 성전의 마지막입니다.</td><td class="ref">마 24:2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>주의</b> — 위 표의 연대 가운데 BC 20년의 성전 착공, BC 4년 헤롯의 죽음, AD 6년 아켈라오의 폐위는 요세푸스의 기록을 따른 것입니다. 요세푸스의 연대 계산에는 연구자 사이에 몇 해의 차이를 두는 논의가 있습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>왕이 바뀐 사백 년 — 이 시대를 읽는 세 가지 열쇠</h3>
+      <p>첫째, <b>왕좌의 성격이 바뀌었습니다.</b> 다윗의 자리는 언약의 자리였습니다. 하스몬 왕조는 그 자리를 제사장의 열심으로 얻었으나, 마지막 세대에는 형제가 로마의 중재를 청하는 자리가 되었습니다. 헤롯 이후의 왕은 원로원이 세우고 황제가 확인하는 자리입니다.</p>
+      <p>둘째, <b>성전은 남아 있었습니다.</b> 왕조가 무너지고 왕이 이방 사람으로 바뀌어도 성전과 제사와 절기는 이어졌습니다. 사가랴가 성전에서 제사장의 직무를 수행하던 때가 바로 이 시대입니다(눅 1:5). 하나님의 예배는 제국의 그늘 아래서도 계속되고 있었습니다.</p>
+      <p>셋째, <b>기다림이 익어 가고 있었습니다.</b> 다니엘의 일흔 이레, 학개의 나중 영광, 말라기의 사자 예언이 모두 이 시대를 지나며 “언제인가” 하는 물음으로 남아 있었습니다. 그 물음에 답이 온 것이 눅 2:1의 호적과 마 2:1의 별입니다.</p>
+      <div class="verse">때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은 율법 아래에 있는 자들을 속량하시고 우리로 아들의 명분을 얻게 하려 하심이라<cite>갈라디아서 4:4-5</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 가계도 ══════════ -->
+  <section class="sect" id="tree">
+    <div class="sechead"><h2>헤롯 가문 가계도</h2><span class="tag">세대별 도해</span>
+      <p class="lead">헤롯 대왕에게는 여러 아내가 있었고, 그 아내마다 아들이 있었습니다. 어머니가 누구였는지가 그 아들의 영지와 운명을 갈랐습니다. 가계도를 보면 복음서와 사도행전에 나오는 이름들이 어디에 놓이는지가 한눈에 드러납니다.</p>
+    </div>
+
+    <div class="treecard">
+      <div class="treebar">
+        <b>헤롯 가문 4대</b>
+        <span class="sw"><i style="background:#6E1D33"></i>왕</span>
+        <span class="sw"><i style="background:#5A3B6E"></i>민족장·분봉왕</span>
+        <span class="sw"><i style="background:#A24A2C"></i>신약에 나오는 인물</span>
+        <span class="sw"><i style="background:#B8892B"></i>처형·폐위</span>
+        <span class="sw">가로 화면에서 온전히 보입니다 · 좁은 화면은 옆으로 밀어 보세요</span>
+      </div>
+      <div class="treescroll">
+        <svg class="treesvg" viewBox="0 0 1120 690" role="img" aria-labelledby="treeT treeD">
+          <title id="treeT">헤롯 가문 가계도 — 안티파테르에서 아그립바 2세까지</title>
+          <desc id="treeD">이두매 사람 안티파테르의 아들 헤롯 대왕이 다섯 아내에게서 아들들을 두었고, 그 아들 가운데 아켈라오와 안티파스와 빌립이 영지를 나누어 받았으며, 알렉산더와 아리스토불루스의 후손에서 아그립바 1세와 헤로디아가 났고, 아그립바 1세의 자녀가 아그립바 2세와 버니게와 드루실라입니다.</desc>
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#B08A6E"/>
+            </marker>
+          </defs>
+
+          <!-- 1대 -->
+          <rect class="bx" x="452" y="14" width="216" height="56" rx="11"/>
+          <text class="nm" x="560" y="36" text-anchor="middle">안티파테르</text>
+          <text class="sm" x="560" y="54" text-anchor="middle">이두매 사람 · BC 47 유대의 실권</text>
+          <line class="ln" x1="560" y1="70" x2="560" y2="96"/>
+
+          <!-- 2대 -->
+          <rect class="bx hl" x="412" y="96" width="296" height="64" rx="11"/>
+          <text class="nm" x="560" y="120" text-anchor="middle">헤롯 대왕 (BC 37–4)</text>
+          <text class="sm" x="560" y="138" text-anchor="middle">유대의 왕 · 성전 증축 · BC 4 죽음</text>
+          <text class="sm2" x="560" y="153" text-anchor="middle">복음서의 “헤롯 왕”</text>
+
+          <!-- 왕비 안내 -->
+          <rect class="bx" x="748" y="96" width="352" height="64" rx="11" style="stroke-dasharray:5 4"/>
+          <text class="sm2" x="764" y="117">다섯 아내</text>
+          <text class="sm" x="764" y="135">도리스 · 마리암네 1세(하스몬) · 마리암네 2세</text>
+          <text class="sm" x="764" y="151">말다게(사마리아) · 클레오파트라</text>
+          <line class="ln dash" x1="708" y1="128" x2="748" y2="128"/>
+
+          <!-- 3대 버스 -->
+          <line class="ln" x1="560" y1="160" x2="560" y2="186"/>
+          <line class="ln" x1="112" y1="186" x2="1030" y2="186"/>
+          <line class="ln" x1="112" y1="186" x2="112" y2="206"/>
+          <line class="ln" x1="296" y1="186" x2="296" y2="206"/>
+          <line class="ln" x1="484" y1="186" x2="484" y2="206"/>
+          <line class="ln" x1="668" y1="186" x2="668" y2="206"/>
+          <line class="ln" x1="852" y1="186" x2="852" y2="206"/>
+          <line class="ln" x1="1030" y1="186" x2="1030" y2="206"/>
+
+          <!-- 3대: 아들들 -->
+          <rect class="bx" x="30" y="206" width="164" height="70" rx="11" style="stroke:#8A6414"/>
+          <text class="nm" x="112" y="228" text-anchor="middle">안티파테르</text>
+          <text class="sm" x="112" y="246" text-anchor="middle">도리스의 아들</text>
+          <text class="sm2" x="112" y="264" text-anchor="middle">BC 4 처형</text>
+
+          <rect class="bx" x="204" y="206" width="184" height="70" rx="11" style="stroke:#8A6414"/>
+          <text class="nm" x="296" y="226" text-anchor="middle" style="font-size:13px">알렉산더 · 아리스토불루스</text>
+          <text class="sm" x="296" y="244" text-anchor="middle">마리암네 1세의 아들들</text>
+          <text class="sm2" x="296" y="262" text-anchor="middle">BC 7 처형</text>
+
+          <rect class="bx" x="402" y="206" width="164" height="70" rx="11"/>
+          <text class="nm" x="484" y="228" text-anchor="middle">헤롯(빌립)</text>
+          <text class="sm" x="484" y="246" text-anchor="middle">마리암네 2세의 아들</text>
+          <text class="sm" x="484" y="263" text-anchor="middle">헤로디아의 첫 남편</text>
+
+          <rect class="bx" x="586" y="206" width="164" height="70" rx="11" style="stroke:#5A3B6E"/>
+          <text class="nm" x="668" y="226" text-anchor="middle">아켈라오</text>
+          <text class="sm" x="668" y="244" text-anchor="middle">말다게의 아들 · 민족장</text>
+          <text class="sm" x="668" y="262" text-anchor="middle">유대 · 사마리아 · 이두매</text>
+
+          <rect class="bx" x="770" y="206" width="164" height="70" rx="11" style="stroke:#5A3B6E"/>
+          <text class="nm" x="852" y="226" text-anchor="middle">헤롯 안티파스</text>
+          <text class="sm" x="852" y="244" text-anchor="middle">말다게의 아들 · 분봉왕</text>
+          <text class="sm" x="852" y="262" text-anchor="middle">갈릴리 · 베레아</text>
+
+          <rect class="bx" x="948" y="206" width="164" height="70" rx="11" style="stroke:#5A3B6E"/>
+          <text class="nm" x="1030" y="226" text-anchor="middle">빌립</text>
+          <text class="sm" x="1030" y="244" text-anchor="middle">클레오파트라의 아들</text>
+          <text class="sm" x="1030" y="262" text-anchor="middle">이두래 · 드라고닛</text>
+
+          <!-- 4대: 아리스토불루스의 자녀 -->
+          <line class="ln" x1="296" y1="276" x2="296" y2="306"/>
+          <line class="ln" x1="220" y1="306" x2="470" y2="306"/>
+          <line class="ln" x1="220" y1="306" x2="220" y2="326"/>
+          <line class="ln" x1="400" y1="306" x2="400" y2="326"/>
+
+          <rect class="bx hl" x="128" y="326" width="184" height="66" rx="11" style="stroke:#A24A2C"/>
+          <text class="nm" x="220" y="348" text-anchor="middle">아그립바 1세</text>
+          <text class="sm" x="220" y="366" text-anchor="middle">AD 37–44 · 유대의 왕</text>
+          <text class="sm2" x="220" y="383" text-anchor="middle">사도행전 12장의 “헤롯”</text>
+
+          <rect class="bx" x="318" y="326" width="164" height="66" rx="11" style="stroke:#A24A2C"/>
+          <text class="nm" x="400" y="348" text-anchor="middle">헤로디아</text>
+          <text class="sm" x="400" y="366" text-anchor="middle">아리스토불루스의 딸</text>
+          <text class="sm" x="400" y="383" text-anchor="middle">안티파스의 아내</text>
+
+          <!-- 5대: 아그립바 1세의 자녀 / 살로메 -->
+          <line class="ln" x1="220" y1="392" x2="220" y2="424"/>
+          <line class="ln" x1="126" y1="424" x2="330" y2="424"/>
+          <line class="ln" x1="126" y1="424" x2="126" y2="444"/>
+          <line class="ln" x1="228" y1="424" x2="228" y2="444"/>
+          <line class="ln" x1="330" y1="424" x2="330" y2="444"/>
+
+          <rect class="bx" x="56" y="444" width="142" height="66" rx="11" style="stroke:#A24A2C"/>
+          <text class="nm" x="127" y="466" text-anchor="middle">아그립바 2세</text>
+          <text class="sm" x="127" y="484" text-anchor="middle">AD 50–90년대</text>
+          <text class="sm2" x="127" y="501" text-anchor="middle">행 25~26장</text>
+
+          <rect class="bx" x="164" y="444" width="128" height="66" rx="11"/>
+          <text class="nm" x="228" y="466" text-anchor="middle">버니게</text>
+          <text class="sm" x="228" y="484" text-anchor="middle">행 25:13</text>
+          <text class="sm" x="228" y="501" text-anchor="middle">아그립바의 누이</text>
+
+          <rect class="bx" x="266" y="444" width="128" height="66" rx="11"/>
+          <text class="nm" x="330" y="466" text-anchor="middle">드루실라</text>
+          <text class="sm" x="330" y="484" text-anchor="middle">행 24:24</text>
+          <text class="sm" x="330" y="501" text-anchor="middle">벨릭스의 아내</text>
+
+          <line class="ln" x1="400" y1="392" x2="400" y2="410"/>
+          <line class="ln" x1="400" y1="410" x2="484" y2="410"/>
+          <line class="ln" x1="484" y1="410" x2="484" y2="444"/>
+          <rect class="bx" x="420" y="444" width="128" height="66" rx="11" style="stroke:#B8892B"/>
+          <text class="nm" x="484" y="466" text-anchor="middle">살로메</text>
+          <text class="sm" x="484" y="484" text-anchor="middle">헤로디아의 딸</text>
+          <text class="sm" x="484" y="501" text-anchor="middle">막 6:22의 춤</text>
+
+          <!-- 헤로디아와 안티파스의 혼인 표시 -->
+          <line class="ln dash" x1="482" y1="359" x2="852" y2="278"/>
+          <text class="sm2" x="620" y="330" text-anchor="middle">헤로디아의 재혼</text>
+
+          <!-- 마지막 세대 표시 -->
+          <rect class="bx" x="560" y="560" width="520" height="96" rx="12" style="stroke-dasharray:6 5"/>
+          <text class="cap" x="580" y="586">이 가문이 지나간 자리</text>
+          <text class="sm" x="580" y="608">BC 63 로마의 개입 → BC 37 헤롯의 왕권 → AD 6 유대 속주화</text>
+          <text class="sm" x="580" y="626">→ AD 44 아그립바 1세의 죽음 → AD 70 성전의 멸망</text>
+          <text class="sm" x="580" y="644">사도행전은 이 가문의 마지막 왕 앞에서 복음이 선포된 일로 끝을 맺습니다</text>
+
+          <!-- 범례 -->
+          <rect class="bx" x="40" y="560" width="480" height="96" rx="12" style="fill:none;stroke:#C9B18A;stroke-dasharray:3 4"/>
+          <text class="cap" x="60" y="586">범례</text>
+          <text class="sm" x="60" y="608">직선 — 부자·자녀 관계 / 점선 — 혼인 관계</text>
+          <text class="sm" x="60" y="626">붉은 테두리 — 처형·폐위된 사람</text>
+          <text class="sm" x="60" y="644">성경은 이름을 적지 않고 ‘헤롯’이라 부르는 자리가 있습니다</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>성경의 “헤롯”은 누구인가 — 이름 대조표</h3>
+      <p>복음서와 사도행전은 여러 사람을 모두 ‘헤롯’이라 부릅니다. 그래서 같은 이름이 다른 사람을 가리키는 자리가 생깁니다. 이 표를 먼저 익히면 본문이 흔들리지 않습니다.</p>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:9.4em">본문</th><th style="width:11em">본문의 호칭</th><th>가리키는 사람</th></tr></thead>
+          <tbody>
+            <tr><td class="ref">마 2:1</td><td class="nm">헤롯 왕</td><td>헤롯 대왕 (BC 37–4). 예수의 탄생 때의 왕입니다.</td></tr>
+            <tr><td class="ref">눅 1:5</td><td class="nm">유대 왕 헤롯</td><td>헤롯 대왕. 사가랴의 시대입니다.</td></tr>
+            <tr><td class="ref">마 2:22</td><td class="nm">아켈라오</td><td>헤롯 대왕의 아들. 유대를 다스리던 민족장입니다.</td></tr>
+            <tr><td class="ref">막 6:14</td><td class="nm">헤롯 왕</td><td>헤롯 안티파스. 마가복음의 호칭은 ‘왕’이지만 실제 지위는 분봉왕입니다.</td></tr>
+            <tr><td class="ref">눅 3:1</td><td class="nm">헤롯 · 빌립</td><td>헤롯 안티파스(갈릴리)와 빌립(이두래·드라고닛), 두 분봉왕입니다.</td></tr>
+            <tr><td class="ref">눅 13:32</td><td class="nm">저 여우</td><td>헤롯 안티파스. 예수께서 그를 가리켜 하신 말씀입니다.</td></tr>
+            <tr><td class="ref">눅 23:7</td><td class="nm">헤롯</td><td>헤롯 안티파스. 빌라도가 예수를 그에게 보냈습니다.</td></tr>
+            <tr><td class="ref">행 4:27</td><td class="nm">헤롯</td><td>헤롯 안티파스. 초대 교회가 시편 2편을 인용하여 기도한 자리에 나옵니다.</td></tr>
+            <tr><td class="ref">행 12:1</td><td class="nm">헤롯 왕</td><td>아그립바 1세. 야고보를 죽이고 베드로를 가둔 왕입니다.</td></tr>
+            <tr><td class="ref">행 13:1</td><td class="nm">분봉 왕 헤롯</td><td>헤롯 안티파스. 안디옥 교회의 마나엔이 그의 젖동생입니다.</td></tr>
+            <tr><td class="ref">행 23:35</td><td class="nm">헤롯 궁</td><td>사람이 아니라 건물입니다. 헤롯 대왕이 가이사랴에 지은 궁으로, 로마 총독의 관저로 쓰였습니다.</td></tr>
+            <tr><td class="ref">행 25:13</td><td class="nm">아그립바 왕</td><td>아그립바 2세. 베스도에게 문안하러 온 왕입니다.</td></tr>
+            <tr><td class="ref">행 26:1</td><td class="nm">아그립바</td><td>아그립바 2세. 바울이 그의 앞에서 변론합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>강단을 위한 한마디</b> — “헤롯이 죽은 뒤”(마 2:19)와 “그 때에 헤롯 왕이”(행 12:1)는 같은 사람의 일이 아닙니다. 마태복음 2장의 헤롯은 대왕이고, 사도행전 12장의 헤롯은 그의 손자입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 헤롯 대왕 ══════════ -->
+  <section class="sect" id="herod">
+    <div class="sechead"><h2>헤롯 대왕</h2><span class="tag">BC 37–4 · 유대의 왕</span></div>
+    <article class="pcard" style="--pc:#6E1D33;--pcd:#4C1122">
+      <div class="phead">
+        <p class="pk">01 · HEROD THE GREAT</p>
+        <h3>헤롯 대왕<span class="lat">재위 BC 37–4 · 유대의 왕</span></h3>
+        <p class="psub">성전을 다시 지은 왕, 자기 아들들을 죽인 아버지, 베들레헴의 아이들을 죽이라 명한 왕</p>
+      </div>
+      <div class="pmeta">
+        <div><b>아버지</b><span>안티파테르</span></div>
+        <div><b>영지</b><span>유대 · 사마리아 · 갈릴리 · 이두매</span></div>
+        <div><b>임명</b><span>BC 40 로마 원로원</span></div>
+        <div><b>죽음</b><span>BC 4 여리고</span></div>
+      </div>
+      <div class="pbody">
+        <h4>이두매 사람의 아들</h4>
+        <p>헤롯은 다윗의 자손이 아닙니다. 그의 아버지 안티파테르는 <b>이두매</b> 사람입니다. 이두매는 에돔의 후손이 사는 땅으로, 하스몬 왕조 때 유대교 안으로 들어온 지역입니다. 헤롯은 이방 피가 섞인 사람으로서 유대의 왕이 되었고, 그래서 하스몬 왕조의 공주 <b>마리암네 1세</b>와 결혼하여 그 혈통을 자기 왕좌에 이어 붙였습니다. 왕위의 정당성은 피가 아니라 로마의 임명에서 왔습니다.</p>
+        <p>그는 BC 47년 갈릴리의 총독이 되었고, BC 40년 파르티아의 침입으로 유대가 어지러워지자 로마로 달아나 원로원에서 <b>유대의 왕</b>으로 임명되었습니다. BC 37년 로마 군대와 함께 예루살렘을 함락하여 왕권을 손에 넣었습니다. 그때부터 그가 죽는 날까지가 성경의 “헤롯 왕 때”(마 2:1)입니다.</p>
+
+        <h4>무엇을 지었는가</h4>
+        <p>헤롯의 시대는 건축의 시대였습니다. 그는 예루살렘 성전을 헐고 다시 짓기 시작하여(BC 20년 무렵), 예수께서 사역하실 때 그 공사가 사십육 년째 이어지고 있었습니다(요 2:20). 성전뿐 아니라 <b>안토니아 요새</b>, <b>가이사랴 마리티마</b>의 항구 도시, 사마리아의 <b>세바스테</b>, 사막의 <b>마사다</b>, 자기 이름을 딴 <b>헤로디움</b>, 예리코의 궁전까지 세웠습니다. 이 건축들은 유대를 로마와 헬라 세계에 이어 붙이는 일이었고, 동시에 백성에게는 무거운 세금이었습니다.</p>
+        <p>성전 증축은 이 서고에서 특별한 자리를 차지합니다. 학개는 “이 성전의 나중 영광이 이전 영광보다 크리라”(학 2:9) 하셨고, 그 ‘나중 성전’이 바로 헤롯의 성전입니다. 그 성전에 주가 임하실 것을 말라기가 예언하였습니다(말 3:1). 헤롯이 자기 이름을 위하여 지은 성전에, 헤롯이 알지 못한 왕이 오셨습니다.</p>
+
+        <h4>가정의 비극</h4>
+        <p>그의 집안은 피로 얼룩졌습니다. 아내 마리암네 1세가 BC 29년 처형되었고, 그녀의 두 아들 알렉산더와 아리스토불루스가 BC 7년 처형되었으며, 첫 아내 도리스의 아들 안티파테르가 BC 4년 아버지보다 먼저 처형되었습니다. 왕좌를 지키려는 아버지가 아들들을 죽인 것입니다. 아구스도 황제가 이 소식을 듣고 “헤롯의 아들보다 헤롯의 돼지가 되는 편이 낫겠다” 하였다는 말은 후대 로마의 기록(마크로비우스)에 전합니다.</p>
+
+        <h4>마지막 해의 명령</h4>
+        <p>마태복음 2장은 그 마지막 세대에 있었던 일을 적습니다. 동방 박사들이 “유대인의 왕으로 나신 이”(마 2:2)를 찾아왔을 때, 헤롯은 “가만히 박사들을 불러 별이 나타난 때를 자세히 묻고”(마 2:7) 베들레헴으로 보냈습니다. 그가 속은 줄을 알고 내린 명령이 <b>두 살부터 그 아래의 사내아이를 다 죽이는 일</b>이었습니다(마 2:16). 그러나 그보다 먼저 하나님의 사자가 요셉에게 나타나 “헤롯이 아기를 찾아 죽이려 하니 일어나 아기와 그의 어머니를 데리고 애굽으로 피하여”(마 2:13) 하셨습니다.</p>
+        <p>BC 4년 봄, 헤롯이 여리고에서 죽자 주의 사자가 애굽의 요셉에게 “아기의 목숨을 찾던 자들이 죽었느니라”(마 2:20) 하셨습니다. 왕이 죽어도 왕의 명령은 이미 땅에 떨어졌고, 하나님의 아들은 그 땅으로 돌아오셨습니다.</p>
+
+        <h4>신약의 자리</h4>
+        <ul>
+          <li><b>마 2:1</b> — “헤롯 왕 때에 예수께서 유대 베들레헴에서 나시매”</li>
+          <li><b>마 2:13</b> — 애굽으로 피하라는 명령, 헤롯이 아기를 찾는다는 말씀</li>
+          <li><b>마 2:16</b> — 베들레헴과 그 지경의 사내아이를 죽이라 명함</li>
+          <li><b>마 2:19</b> — “헤롯이 죽은 후에” 애굽에서 돌아오라는 말씀</li>
+          <li><b>눅 1:5</b> — “유대 왕 헤롯 때에” 사가랴가 제사장의 직무를 행함</li>
+        </ul>
+
+        <div class="src"><b>사료</b> — 요세푸스 《유대 고대사》 14–17권, 《유대 전쟁사》 1권. 성전 착공(재위 열여덟째 해), 마리암네와 아들들의 처형, 여리고에서의 죽음과 유언이 여기에 있습니다. <b>마태복음 2장의 유아 학살은 성경 밖 사료에 따로 기록되지 않았습니다.</b> 요세푸스는 헤롯 말년의 잔혹을 여러 차례로 전하지만 이 사건은 적지 않았고, 그래서 이 사건의 사료적 자리를 두고는 연구자 사이에 논의가 있습니다.</div>
+        <div class="fate">BC 4년 여리고에서 죽어 헤로디움에 묻혔습니다. 요세푸스는 그가 죽기 전에 유력한 사람들을 가두어 두고, 자기가 죽을 때 그들이 죽어 백성이 통곡하게 하라고 명하였다고 전합니다. 자기 죽음에도 백성의 눈물을 강요한 왕이었습니다.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ 4. 아켈라오 ══════════ -->
+  <section class="sect" id="archelaus">
+    <div class="sechead"><h2>아켈라오</h2><span class="tag">BC 4–AD 6 · 유대의 민족장</span></div>
+    <article class="pcard" style="--pc:#5A3B6E;--pcd:#402852">
+      <div class="phead">
+        <p class="pk">02 · ARCHELAUS</p>
+        <h3>아켈라오<span class="lat">재위 BC 4–AD 6 · 민족장(에스나르크)</span></h3>
+        <p class="psub">헤롯의 유언이 지목한 후계자, 십 년 만에 폐위되어 유대를 속주로 만든 아들</p>
+      </div>
+      <div class="pmeta">
+        <div><b>아버지 · 어머니</b><span>헤롯 · 말다게</span></div>
+        <div><b>영지</b><span>유대 · 사마리아 · 이두매</span></div>
+        <div><b>지위</b><span>왕이 아닌 민족장</span></div>
+        <div><b>결말</b><span>AD 6 폐위 · 갈리아 추방</span></div>
+      </div>
+      <div class="pbody">
+        <h4>왕의 유언과 황제의 결정</h4>
+        <p>헤롯의 유언은 아들 가운데 <b>아켈라오</b>를 첫 자리에 두고, 그에게 유대와 사마리아와 이두매를 맡겼습니다. 그러나 아켈라오는 왕의 관을 쓰지 못했습니다. 아구스도는 그에게 ‘민족장(에스나르크)’이라는 낮은 지위를 주고, 나머지 영지를 형제들에게 나누었습니다. 그래서 유대에는 왕이 없고 왕의 아들이 다스리는 자리가 생겼습니다.</p>
+        <p>그의 통치는 짧고 거칠었습니다. 즉위하자마자 유월절에 일어난 소요를 군대로 진압하여 많은 사람이 죽었고, 이 일로 유대와 사마리아의 대표들이 로마에 고발하러 갔습니다. AD 6년 아구스도는 그를 폐위하여 갈리아의 비엔나로 추방하였습니다. 그때부터 유대는 독립된 왕의 땅이 아니라 <b>로마의 속주</b>가 되었고, 황제가 보낸 장관이 다스리게 되었습니다.</p>
+
+        <h4>유대가 속주가 된 해</h4>
+        <p>AD 6년은 이 서고에서 중요한 해입니다. 유대가 속주가 되면서 <b>구레뇨</b>가 시리아 총독으로서 유대의 재산을 조사하고 호적을 실시하였고, 그 호적에 반대하여 갈릴리 사람 유다가 일어났습니다. 요세푸스는 이 무리를 ‘제4의 철학’이라 부르며, 그 열심이 훗날 전쟁의 불씨가 되었다고 적습니다.</p>
+        <p>누가복음 2:2는 예수의 탄생 때의 호적을 “구레뇨가 수리아 총독이 되었을 때에 처음 한 것”이라 적습니다. 요세푸스가 전하는 구레뇨의 호적은 AD 6년이므로, 두 기록을 어떻게 함께 읽을지는 오래 논의되어 왔습니다. 이 서고는 이 문제를 <b>견해</b>로 표시하고, 성경이 밝히지 않은 것을 성경으로 채우지 않습니다.</p>
+
+        <h4>신약의 자리</h4>
+        <ul>
+          <li><b>마 2:22</b> — “아켈라오가 그의 아버지 헤롯을 이어 유대의 임금 됨을 듣고 거기로 가기를 무서워하더니” — 요셉이 유대로 가지 않고 갈릴리로 갔습니다.</li>
+          <li><b>마 2:23</b> — 그 길 끝에 나사렛이 있었고, 그곳에서 “나사렛 사람”이라 불리실 예언이 이루어졌습니다.</li>
+          <li>아켈라오의 폐위와 속주화는 이후 모든 총독의 시대를 연 사건입니다 — 빌라도, 벨릭스, 베스도가 모두 이 자리의 후임입니다.</li>
+        </ul>
+
+        <div class="src"><b>사료</b> — 요세푸스 《유대 고대사》 17권 11~13장, 《유대 전쟁사》 2권 1~7장. 유언의 분배, 유월절 소요와 진압, 폐위와 추방, 속주화와 구레뇨의 호적이 여기에 있습니다.</div>
+        <div class="fate">폐위된 뒤의 기록은 남아 있지 않습니다. 그의 실각은 헤롯 가문이 로마의 왕으로서 유대를 다스리던 시대가 끝나고, <b>총독의 시대</b>가 열렸음을 뜻합니다.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ 5. 헤롯 안티파스 ══════════ -->
+  <section class="sect" id="antipas">
+    <div class="sechead"><h2>헤롯 안티파스</h2><span class="tag">BC 4–AD 39 · 갈릴리와 베레아</span></div>
+    <article class="pcard" style="--pc:#55643A;--pcd:#3D4927">
+      <div class="phead">
+        <p class="pk">03 · HEROD ANTIPAS</p>
+        <h3>헤롯 안티파스<span class="lat">재위 BC 4–AD 39 · 분봉왕</span></h3>
+        <p class="psub">세례 요한을 죽인 왕, 예수를 심문한 왕, 예수께 “저 여우”라 불린 왕</p>
+      </div>
+      <div class="pmeta">
+        <div><b>아버지 · 어머니</b><span>헤롯 · 말다게</span></div>
+        <div><b>영지</b><span>갈릴리 · 베레아</span></div>
+        <div><b>신약</b><span>막 6 · 눅 3 · 눅 13 · 눅 23</span></div>
+        <div><b>결말</b><span>AD 39 폐위 · 갈리아 추방</span></div>
+      </div>
+      <div class="pbody">
+        <h4>갈릴리의 왕</h4>
+        <p>안티파스는 아켈라오의 동생으로, 갈릴리와 요단 건너편 베레아를 받았습니다. 예수께서 자라시고 사역하신 갈릴리가 바로 그의 영지였습니다. 누가복음 3:1은 세례 요한이 나타난 때를 “헤롯이 갈릴리의 분봉 왕으로” 있던 때로 적습니다. 그는 <b>세포리스</b>와 <b>티베리아</b>를 세웠고, 티베리아는 당시 황제 티베리우스의 이름을 딴 도시였습니다.</p>
+
+        <h4>헤로디아와 세례 요한</h4>
+        <p>안티파스는 이복형제 헤롯(빌립)의 아내였던 <b>헤로디아</b>를 데려와 아내로 삼았습니다. 세례 요한은 그 일을 책망하였고(막 6:18), 그 책망 때문에 옥에 갇혔습니다(눅 3:19-20). 마가복음은 잔치 자리에서 헤로디아의 딸이 춤을 추어 왕을 기쁘게 한 뒤, 요한의 머리를 요구하여 목 베인 일을 적습니다(막 6:22, 막 6:27). 요세푸스는 그 처형이 <b>마케루스</b> 요새에서 있었다고 전합니다.</p>
+
+        <h4>예수와의 만남</h4>
+        <p>예수께서 갈릴리에서 사역하실 때, 안티파스는 그 소문을 듣고 당황하였습니다. “요한은 내가 목을 베었거늘 이제 이런 일이 들리니 이 사람이 누군가 하며 그를 보고자 하더라”(눅 9:9). 그러나 그가 예수를 만난 것은 재판정에서였습니다. 바리새인들이 “헤롯이 당신을 죽이고자 하나이다”(눅 13:31) 하였을 때, 예수께서는 “너희는 가서 저 여우에게 이르되”(눅 13:32) 하시며 그를 여우라 부르셨습니다.</p>
+        <p>빌라도는 예수가 갈릴리 사람인 것을 알고 그를 안티파스에게 보냈습니다(눅 23:7). 안티파스는 오래 보기를 바라던 예수를 보았으나(눅 23:8), 그 앞에서 아무 답도 얻지 못하고 군인들과 함께 그를 멸시하고 희롱하여 도로 보냈습니다(눅 23:11). 그 날 빌라도와 헤롯이 서로 친구가 되었습니다(눅 23:12).</p>
+
+        <h4>신약의 자리</h4>
+        <ul>
+          <li><b>막 6:17</b> · <b>막 6:18</b> — 헤로디아의 일로 요한을 잡아 옥에 가둠</li>
+          <li><b>막 6:22</b> · <b>막 6:27</b> — 잔치의 춤과 요한의 목 베임</li>
+          <li><b>눅 3:1</b> — 갈릴리의 분봉 왕, <b>눅 3:19-20</b> — 요한의 책망과 옥에 가둠</li>
+          <li><b>눅 9:9</b> — “이 사람이 누군가 하며 그를 보고자 하더라”</li>
+          <li><b>눅 13:31</b> · <b>눅 13:32</b> — “저 여우에게 이르되”</li>
+          <li><b>눅 23:7</b> · <b>눅 23:8</b> · <b>눅 23:11</b> · <b>눅 23:12</b> — 빌라도가 보낸 재판, 희롱, 친구가 됨</li>
+          <li><b>행 4:27</b> — 초대 교회가 “헤롯과 본디오 빌라도”를 함께 기도한 자리</li>
+          <li><b>행 13:1</b> — 안디옥 교회의 마나엔은 “분봉 왕 헤롯의 젖동생”</li>
+        </ul>
+
+        <div class="src"><b>사료</b> — 요세푸스 《유대 고대사》 18권 2장(도시 건설), 4~5장(헤로디아, 요한의 처형), 7장(폐위와 추방). 요세푸스는 요한을 “선한 사람”으로 소개하며, 헤롯이 그를 두려워하여 죽였다고 적습니다.</div>
+        <div class="fate">AD 39년 아그립바 1세의 고발로 칼리굴라에게 폐위되어, 아내 헤로디아와 함께 갈리아의 루그두눔(리옹)으로 추방되었습니다. 영지는 아그립바에게 넘어갔습니다.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ 6. 빌립 ══════════ -->
+  <section class="sect" id="philip">
+    <div class="sechead"><h2>빌립</h2><span class="tag">BC 4–AD 34 · 이두래와 드라고닛</span></div>
+    <article class="pcard" style="--pc:#1F6B66;--pcd:#154B48">
+      <div class="phead">
+        <p class="pk">04 · PHILIP THE TETRARCH</p>
+        <h3>빌립<span class="lat">재위 BC 4–AD 34 · 분봉왕</span></h3>
+        <p class="psub">누가복음 3:1에만 이름이 나오는 왕 — 북쪽의 도시들을 세운 조용한 통치자</p>
+      </div>
+      <div class="pmeta">
+        <div><b>아버지 · 어머니</b><span>헤롯 · 클레오파트라</span></div>
+        <div><b>영지</b><span>이두래 · 드라고닛 · 바다니아 일대</span></div>
+        <div><b>신약</b><span>눅 3:1</span></div>
+        <div><b>결말</b><span>AD 34 죽음 · 영지는 로마로</span></div>
+      </div>
+      <div class="pbody">
+        <h4>북쪽의 분봉왕</h4>
+        <p>빌립은 헤롯 대왕이 클레오파트라에게서 얻은 아들로, 갈릴리 동북쪽의 땅 — 이두래와 드라고닛, 바다니아와 가울라니티스, 파네아스 일대 — 를 받았습니다. 누가복음 3:1은 세례 요한이 나타난 때의 통치자들을 열거하며 “그 동생 빌립이 이두래와 드라고닛 지방의 분봉 왕”이라 적습니다. 이 한 절이 성경이 그를 부르는 유일한 자리입니다.</p>
+        <p>그는 자기 영지에서 조용하고 온화하게 다스린 왕으로 요세푸스가 전합니다. 파네아스의 이름을 <b>가이사랴 빌립보</b>로 고치고, 벳새다를 황제의 가족 이름을 따라 <b>율리아스</b>로 다시 세웠습니다. 예수께서 사역하신 갈릴리와 가까운 이 지역은 복음서에서도 자주 나옵니다.</p>
+
+        <h4>그의 죽음과 영지</h4>
+        <p>빌립은 AD 34년 자녀 없이 죽었습니다. 그의 영지는 잠시 시리아 총독의 관할 아래 있다가, AD 37년 칼리굴라가 아그립바 1세에게 넘겨주었습니다. 아그립바 1세가 왕이 된 첫 자리가 바로 이 빌립의 영지였습니다. 빌립의 죽음은 한 사람의 몫이 아니라 한 시대의 몫이었습니다.</p>
+        <p>요세푸스는 빌립이 헤로디아의 딸 <b>살로메</b>와 결혼하였다고 전합니다. 마가복음 6:22에 나오는 그 소녀입니다.</p>
+
+        <h4>신약의 자리</h4>
+        <ul>
+          <li><b>눅 3:1</b> — “그 동생 빌립이 이두래와 드라고닛 지방의 분봉 왕으로”</li>
+          <li>그의 영지는 예수께서 사역하신 갈릴리와 이어지는 북쪽 길에 있었습니다.</li>
+          <li>그의 죽음(AD 34)은 아그립바 1세의 등장(AD 37)과 이어집니다 — 한 사람의 빈자리가 다음 사람의 왕좌가 되었습니다.</li>
+        </ul>
+
+        <div class="src"><b>사료</b> — 요세푸스 《유대 고대사》 18권 2장(도시), 4장(그의 성품과 죽음), 5장(살로메와의 혼인). 《유대 전쟁사》 2권에도 그의 영지와 죽음이 적혀 있습니다.</div>
+        <div class="fate">AD 34년 죽어 자기가 세운 벳새다 근처의 무덤에 묻혔습니다. 자녀가 없었기에 그의 영지는 왕위를 잇지 못하고 로마의 손으로 돌아갔습니다.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ 7. 아그립바 1세 ══════════ -->
+  <section class="sect" id="agrippa1">
+    <div class="sechead"><h2>아그립바 1세</h2><span class="tag">AD 37–44 · 유대의 왕</span></div>
+    <article class="pcard" style="--pc:#A24A2C;--pcd:#7E371E">
+      <div class="phead">
+        <p class="pk">05 · AGRIPPA I</p>
+        <h3>아그립바 1세<span class="lat">재위 AD 37–44 · 유대의 왕</span></h3>
+        <p class="psub">할아버지의 영토를 되찾은 손자 — 야고보를 죽이고 베드로를 가둔 뒤 가이사랴에서 죽은 왕</p>
+      </div>
+      <div class="pmeta">
+        <div><b>아버지 · 어머니</b><span>아리스토불루스 · 베레니케</span></div>
+        <div><b>영지</b><span>필립의 영지 → 갈릴리 → 유대 · 사마리아</span></div>
+        <div><b>신약</b><span>행 12장</span></div>
+        <div><b>죽음</b><span>AD 44 가이사랴</span></div>
+      </div>
+      <div class="pbody">
+        <h4>로마에서 자란 손자</h4>
+        <p>아그립바는 헤롯 대왕의 손자입니다. 아버지 아리스토불루스는 BC 7년 처형되었고, 아그립바는 로마에서 티베리우스 황제의 아들 드루수스와 함께 자랐습니다. 젊은 시절 그는 빚에 쫓기고 방탕한 생활로 여러 번 벼랑 끝에 섰습니다. 그러나 그가 로마의 권력자들과 맺은 인연이 훗날 그의 왕좌가 되었습니다.</p>
+        <p>AD 37년 칼리굴라가 즉위하자 빌립의 영지와 아빌레네를 받아 <b>왕</b>이 되었고, AD 39년 안티파스가 폐위된 뒤에는 갈릴리와 베레아를 더받았습니다. AD 41년 글라우디오가 황제가 되었을 때, 아그립바는 원로원과 황제 사이를 중재한 공으로 <b>유대와 사마리아</b>까지 받았습니다. 이로써 할아버지의 영토가 다시 한 사람의 손에 모였습니다.</p>
+
+        <h4>성전과 황제의 상</h4>
+        <p>아그립바는 유대인의 신임을 얻으려 애쓴 왕이었습니다. 그는 대제사장을 임명하고 성전을 관리하였으며, 칼리굴라가 자기 상을 성전에 세우려 하였을 때(AD 40) 유대인의 편에 서서 그 일을 막았습니다. 유대인들에게는 경건한 왕으로, 로마에게는 충성스러운 왕으로 보이려 한 통치였습니다.</p>
+
+        <h4>사도행전 12장의 왕</h4>
+        <p>사도행전 12장의 “헤롯 왕”이 바로 이 사람입니다. “그 때에 헤롯 왕이 손을 들어 교회 중에서 몇 사람을 해하려 하여 요한의 형제 야고보를 칼로 죽이니”(행 12:1-2). 유대인들이 이 일을 기뻐하는 것을 보고 베드로도 잡아 옥에 가두었습니다(행 12:3-4). 그러나 교회가 그를 위하여 기도할 때, 주의 사자가 와서 베드로를 헤롯의 손에서 벗어나게 하였습니다(행 12:11).</p>
+        <p>그는 두로와 시돈 사람들의 청을 받은 날, 왕복을 입고 단상에 앉아 연설하였고(행 12:21), 백성이 “이것은 신의 소리요 사람의 소리가 아니라”(행 12:22) 하였습니다. 그는 영광을 하나님께 돌리지 않았으므로 주의 사자가 곧 쳐서 죽었습니다(행 12:23). 요세푸스는 같은 사건을 가이사랴에서의 축제로 적으며, 은빛 옷과 갑작스러운 복통, 닷새 만의 죽음을 전합니다.</p>
+
+        <h4>신약의 자리</h4>
+        <ul>
+          <li><b>행 12:1</b> · <b>행 12:2</b> — 야고보의 순교</li>
+          <li><b>행 12:3</b> · <b>행 12:4</b> — 베드로의 투옥, 무교절 기간</li>
+          <li><b>행 12:11</b> — 베드로가 헤롯의 손에서 벗어남</li>
+          <li><b>행 12:19</b> — 그는 유대를 떠나 가이사랴로 내려감</li>
+          <li><b>행 12:21</b> ~ <b>행 12:23</b> — 연설, 신의 소리, 죽음</li>
+        </ul>
+
+        <div class="src"><b>사료</b> — 요세푸스 《유대 고대사》 18권 5~8장(왕위와 성전), 19권 8장(가이사랴에서의 죽음), 《유대 전쟁사》 2권 11장. <b>야고보의 순교는 요세푸스에게 없고 사도행전에만</b> 있으며, 아그립바의 죽음은 성경과 요세푸스가 함께 전합니다.</div>
+        <div class="fate">AD 44년 가이사랴에서 죽었습니다. 그의 아들 아그립바 2세는 아직 나이가 어려 왕위를 잇지 못하였고, 유대는 다시 총독의 관할로 돌아갔습니다. 사도행전 12장의 마지막 절 “하나님의 말씀은 흥왕하여 더하더라”(행 12:24)가 이 왕의 죽음 뒤에 놓입니다.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ 8. 아그립바 2세 ══════════ -->
+  <section class="sect" id="agrippa2">
+    <div class="sechead"><h2>아그립바 2세</h2><span class="tag">AD 50~90년대 · 마지막 왕</span></div>
+    <article class="pcard" style="--pc:#1E3557;--pcd:#132339">
+      <div class="phead">
+        <p class="pk">06 · AGRIPPA II</p>
+        <h3>아그립바 2세<span class="lat">재위 AD 50~90년대 · 왕</span></h3>
+        <p class="psub">바울의 변론을 들은 왕 — 헤롯 가문의 마지막 왕</p>
+      </div>
+      <div class="pmeta">
+        <div><b>아버지</b><span>아그립바 1세</span></div>
+        <div><b>영지</b><span>칼키스 → 필립의 영지 · 아빌레네</span></div>
+        <div><b>신약</b><span>행 25~26장</span></div>
+        <div><b>결말</b><span>후사 없이 죽음</span></div>
+      </div>
+      <div class="pbody">
+        <h4>아버지의 왕좌를 잇지 못한 아들</h4>
+        <p>아그립바 2세는 아버지가 죽었을 때(AD 44) 열일곱 살이었고, 로마에서 자라고 있었습니다. 글라우디오는 그가 너무 어리다 하여 유대의 왕위를 주지 않았습니다. 그는 AD 50년 무렵 작은 영지 <b>칼키스</b>를 받아 왕이 되었고, AD 53년 칼키스를 빌립의 영지와 아빌레네로 바꾸었습니다. 이후 갈릴리의 몇 도시가 더해졌습니다.</p>
+        <p>그는 성전을 관리하고 대제사장을 임명하는 권한을 가진 왕이었습니다. 유대인의 종교 문제에 깊이 관여한 마지막 왕이었습니다.</p>
+
+        <h4>행 25~26장 — 바울 앞의 왕</h4>
+        <p>바울이 가이사랴에 갇혀 있을 때, 새 총독 베스도에게 아그립바와 그의 누이 <b>버니게</b>가 문안하러 왔습니다(행 25:13). 베스도가 바울의 사건을 왕에게 말하자, 왕은 “나도 이 사람의 말을 듣고자 하노라”(행 25:22) 하였습니다. 이튿날 왕과 버니게가 위엄을 갖추고 접견 장소에 들어오고, 바울이 그 앞에서 변론합니다(행 25:23, 행 26:1).</p>
+        <p>바울이 부활과 회심과 사명을 말하였을 때, 아그립바는 “네가 적은 말로 나를 권하여 그리스도인이 되게 하려 하는도다”(행 26:28) 하였습니다. 사도행전의 마지막 큰 장면은 이 왕 앞에서 선포된 복음입니다.</p>
+
+        <h4>유대 전쟁과 마지막</h4>
+        <p>AD 66년 전쟁이 터졌을 때 아그립바는 유대인들을 말려 전쟁을 막으려 하였으나 실패하였고, 결국 로마 편에 서서 싸웠습니다. 예루살렘과 성전은 AD 70년에 무너졌습니다. 그 뒤 그는 로마로 갔고, 이후의 기록은 흐려집니다. 그가 남긴 주화는 AD 90년대 중반까지 이어지며, 죽은 해에 대하여는 자료마다 차이가 있습니다.</p>
+
+        <h4>신약의 자리</h4>
+        <ul>
+          <li><b>행 25:13</b> — “수일 후에 아그립바 왕과 버니게가 베스도에게 문안하러 가이사랴에 와서”</li>
+          <li><b>행 25:22</b> — “나도 이 사람의 말을 듣고자 하노라”</li>
+          <li><b>행 25:23</b> — 위엄을 갖춘 접견, 바울이 끌려 들어옴</li>
+          <li><b>행 26:1</b> — 왕이 바울에게 말할 것을 허락함</li>
+          <li><b>행 26:28</b> — “네가 적은 말로 나를 권하여”</li>
+        </ul>
+
+        <div class="src"><b>사료</b> — 요세푸스 《유대 고대사》 20권 7~9장, 《유대 전쟁사》 2권 12~17장. 칼키스와 영지 교환, 성전 관리권, 전쟁 전야의 연설, 로마 편에서의 참전이 여기에 있습니다.</div>
+        <div class="fate">왕조의 마지막 왕이었으나 왕위를 이을 아들이 없었습니다. 그가 죽은 뒤 헤롯 가문은 역사에서 사라졌고, 유대는 이미 로마의 속주로 남아 있었습니다.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════ 9. 가문의 여인들 ══════════ -->
+  <section class="sect" id="women">
+    <div class="sechead"><h2>가문의 여인들</h2><span class="tag">혼인으로 이어진 왕좌</span>
+      <p class="lead">헤롯 가문의 왕좌는 남자들만의 것이 아니었습니다. 혼인은 혈통을 잇고 권력을 옮기는 수단이었고, 그 혼인들 가운데 몇은 복음서의 사건과 직접 이어집니다.</p>
+    </div>
+    <div class="panel">
+      <div class="tblwrap" style="margin-top:0">
+        <table class="gt">
+          <thead><tr><th style="width:8.4em">이름</th><th style="width:10.4em">신분</th><th>가문 안에서의 자리</th><th style="width:9.4em">신약 · 사료</th></tr></thead>
+          <tbody>
+            <tr><td class="no">마리암네 1세</td><td class="nm">하스몬 공주</td><td>헤롯 대왕의 아내. 하스몬 왕조의 혈통을 헤롯의 왕좌에 이어 붙였으나, BC 29년 처형되었습니다. 그녀의 두 아들이 BC 7년 함께 처형되면서 하스몬 혈통의 왕위 계승은 끊겼습니다.</td><td class="ref">요세푸스 15권</td></tr>
+            <tr class="hl"><td class="no">헤로디아</td><td class="nm">아리스토불루스의 딸</td><td>헤롯 대왕의 손녀. 첫 남편 헤롯(빌립)을 떠나 그의 이복형제 안티파스에게 갔습니다. 세례 요한이 이 혼인을 책망하다 옥에 갇혔습니다.</td><td class="ref">막 6:17 · 눅 3:19</td></tr>
+            <tr><td class="no">살로메</td><td class="nm">헤로디아의 딸</td><td>마가복음 6장의 잔치에서 춤을 추어 안티파스를 기쁘게 한 소녀입니다. 뒤에 빌립(분봉왕)과 결혼하였습니다.</td><td class="ref">막 6:22</td></tr>
+            <tr class="hl"><td class="no">버니게</td><td class="nm">아그립바 1세의 딸</td><td>칼키스 왕 헤롯의 아내였고, 남편이 죽은 뒤 오빠 아그립바 2세와 함께 다녔습니다. 바울의 변론 자리에 왕과 함께 있었습니다.</td><td class="ref">행 25:13</td></tr>
+            <tr><td class="no">드루실라</td><td class="nm">아그립바 1세의 딸</td><td>총독 벨릭스의 아내가 되었습니다. 바울이 그 부부 앞에서 “의와 절제와 장차 오는 심판”을 강론하였습니다.</td><td class="ref">행 24:24</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>강단을 위한 한마디</b> — 마가복음 6장의 잔치와 사도행전 12장의 처형과 사도행전 25장의 접견은 모두 한 가문의 혼인과 혈연으로 이어져 있습니다. 복음이 들어간 자리는 추상적인 시대가 아니라 이름과 혼인이 있는 사람들의 집안이었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. 대조표 ══════════ -->
+  <section class="sect" id="cross">
+    <div class="sechead"><h2>로마 황제 · 분봉왕 · 총독 · 신약 사건 대조</h2><span class="tag">일반 역사 ↔ 성경 역사</span>
+      <p class="lead">신약의 사건은 로마의 연표 위에서 일어났습니다. 어느 황제의 치세에, 어느 왕이 어느 땅을 맡고, 어느 총독이 재판하였는지를 같은 줄에 놓으면, 복음서와 사도행전의 시간이 한눈에 서게 됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>한 줄로 읽는 신약의 시간</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:11.4em">로마 황제 (재위)</th><th style="width:11.4em">유대의 통치자</th><th style="width:12.4em">총독 · 대제사장</th><th>신약의 사건 (개략 연대)</th></tr></thead>
+          <tbody>
+            <tr><td class="no">아구스도<br><span class="sm">BC 27–AD 14</span></td><td>헤롯 대왕<br><span class="sm">BC 37–4</span></td><td>헤롯이 직접 다스림<br><span class="sm">대제사장을 임명</span></td><td>사가랴의 제사(눅 1:5), 예수의 탄생(마 2:1), 박사들의 방문, 애굽으로 피함(마 2:13), 베들레헴의 아이들(마 2:16) — <b>BC 6~4년 무렵</b></td></tr>
+            <tr><td class="no">아구스도</td><td>아켈라오<br><span class="sm">BC 4–AD 6</span></td><td>—</td><td>요셉이 아켈라오를 두려워하여 갈릴리로 감(마 2:22), 나사렛에 삶(마 2:23)</td></tr>
+            <tr><td class="no">아구스도</td><td>유대가 속주가 됨<br><span class="sm">AD 6</span></td><td>코포니우스<br><span class="sm">AD 6–9 · 첫 장관</span><br>안나스 <span class="sm">AD 6–15</span></td><td>구레뇨의 호적(눅 2:2의 논의), 갈릴리 사람 유다의 항거</td></tr>
+            <tr><td class="no">티베리우스<br><span class="sm">AD 14–37</span></td><td>안티파스(갈릴리) · 빌립(북방)</td><td>발레리우스 그라투스<br><span class="sm">15–26</span><br>가야바 <span class="sm">18–36</span></td><td>세례 요한의 사역 시작(눅 3:1), 예수의 세례와 공생애 시작 — <b>AD 28/29 무렵</b></td></tr>
+            <tr class="hl"><td class="no">티베리우스</td><td>안티파스</td><td>본디오 빌라도<br><span class="sm">26–36</span></td><td>빌라도의 갈릴리 사람 학살(눅 13:1), 예수의 재판(마 27:2, 요 18:31), 십자가 — <b>AD 30 또는 33년설</b></td></tr>
+            <tr><td class="no">티베리우스</td><td>안티파스</td><td>마르켈루스<br><span class="sm">36–37</span></td><td>빌라도가 직무에서 물러난 뒤</td></tr>
+            <tr><td class="no">칼리굴라<br><span class="sm">AD 37–41</span></td><td>아그립바 1세<br><span class="sm">AD 37 빌립의 영지</span></td><td>마룰루스<br><span class="sm">37–41</span></td><td>아그립바가 왕이 됨, 황제 상을 성전에 세우려던 일(AD 40)</td></tr>
+            <tr><td class="no">칼리굴라</td><td>아그립바 1세<br><span class="sm">AD 39 갈릴리 · 베레아</span></td><td>—</td><td>안티파스 폐위, 그의 영지가 아그립바에게</td></tr>
+            <tr class="hl"><td class="no">글라우디오<br><span class="sm">AD 41–54</span></td><td>아그립바 1세<br><span class="sm">AD 41 유대 · 사마리아</span></td><td>왕이 직접 다스림<br><span class="sm">대제사장 임명권</span></td><td>야고보의 순교, 베드로의 투옥과 탈출, 아그립바의 죽음(행 12:1-23) — <b>AD 44년</b></td></tr>
+            <tr><td class="no">글라우디오</td><td>다시 속주</td><td>파두스 44–46<br>알렉산더 46–48<br>쿠마누스 48–52</td><td>클라우디오의 유대인 추방령(행 18:2) — <b>AD 49년 무렵</b>, 안디옥의 기근(행 11:28)</td></tr>
+            <tr><td class="no">글라우디오</td><td>아그립바 2세<br><span class="sm">AD 50 칼키스</span></td><td>벨릭스<br><span class="sm">52–60</span></td><td>바울이 가이사랴에 갇힘, 벨릭스와 드루실라 앞의 변론(행 24:24) — <b>AD 57~59년</b></td></tr>
+            <tr class="hl"><td class="no">네로<br><span class="sm">AD 54–68</span></td><td>아그립바 2세<br><span class="sm">AD 53 영지 교환</span></td><td>베스도<br><span class="sm">60–62</span></td><td>베스도 앞의 재판, 아그립바 2세와 버니게 앞의 변론(행 25:13, 행 26:1) — <b>AD 59/60년</b></td></tr>
+            <tr><td class="no">네로</td><td>아그립바 2세</td><td>알비누스 62–64<br>플로루스 64–66</td><td>로마 대화재와 그리스도인 박해(AD 64), 유대 전쟁의 시작(AD 66)</td></tr>
+            <tr><td class="no">베스파시아누스<br><span class="sm">AD 69–79</span></td><td>아그립바 2세<br><span class="sm">로마 편에 섬</span></td><td>—</td><td>예루살렘의 함락과 성전의 멸망(눅 21:20, 마 24:2) — <b>AD 70년</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>연대 계산</b> — 예수의 공생애 시작은 누가복음 3:1의 “디베료 황제가 통치한 지 열다섯 해”를 따라 <b>AD 28/29년 무렵</b>으로 계산합니다. 십자가의 해는 빌라도의 재임(26–36) 안에서 <b>AD 30년설</b>과 <b>33년설</b>이 함께 쓰입니다. 사도행전의 연대는 갈리오 비문(AD 52년 전후의 고린도 총독)과 총독들의 재임 기간으로 맞춥니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>유대를 다스린 총독들</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:10.4em">총독</th><th style="width:8.6em">재임</th><th>성경과 사료의 자리</th></tr></thead>
+          <tbody>
+            <tr><td class="no">코포니우스</td><td class="ref">AD 6–9</td><td>유대가 속주가 된 뒤의 첫 장관. 구레뇨의 호적과 같은 시기입니다.</td></tr>
+            <tr><td class="no">발레리우스 그라투스</td><td class="ref">15–26</td><td>대제사장을 여러 번 갈았습니다. 가야바가 이 시기에 대제사장이 되었습니다(눅 3:2).</td></tr>
+            <tr class="hl"><td class="no">본디오 빌라도</td><td class="ref">26–36</td><td>예수를 재판한 총독(마 27:2, 요 18:31). 갈릴리 사람들의 피를 제물에 섞은 일(눅 13:1), 성전 예물로 수도를 놓은 일, 방패 사건이 사료에 있습니다.</td></tr>
+            <tr><td class="no">마르켈루스 · 마룰루스</td><td class="ref">36–41</td><td>빌라도가 물러난 뒤 아그립바 1세가 왕이 되기까지의 짧은 재임입니다.</td></tr>
+            <tr><td class="no">파두스 · 알렉산더 · 쿠마누스</td><td class="ref">44–52</td><td>아그립바 1세가 죽은 뒤 유대가 다시 속주가 된 시기입니다.</td></tr>
+            <tr class="hl"><td class="no">안토니우스 벨릭스</td><td class="ref">52–60</td><td>바울을 가이사랴에 가두고 드루실라와 함께 그의 말을 들었습니다(행 24:24). 이태 뒤 베스도가 그 직을 이어받았습니다(행 24:27).</td></tr>
+            <tr class="hl"><td class="no">보르기오 베스도</td><td class="ref">60–62</td><td>바울이 황제에게 상소한 재판장입니다(행 25장). 아그립바 2세 앞의 변론도 그의 재임 때입니다(행 25:13).</td></tr>
+            <tr><td class="no">알비누스 · 플로루스</td><td class="ref">62–66</td><td>플로루스의 횡포가 유대 전쟁의 방아쇠가 되었습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>명칭</b> — 복음서는 이들을 ‘총독’이라 부릅니다. 가이사랴에서 발견된 빌라도 비문의 라틴어 직함은 ‘프레펙투스(장관)’이며, 후대의 총독들은 ‘프로쿠라토르(대리)’라 불렸습니다. 성경의 호칭과 로마의 직함은 이처럼 조금씩 다릅니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 11. 사료 대조 ══════════ -->
+  <section class="sect" id="sources">
+    <div class="sechead"><h2>성경과 요세푸스 대조</h2><span class="tag">무엇으로 확인되는가</span>
+      <p class="lead">성경과 성경 밖 사료를 나란히 놓고, 두 기록이 함께 말하는 것과 한쪽만 말하는 것을 구분합니다. 이 구분이 없으면 사료가 성경을 대신하게 되고, 사료가 없는 자리를 성경이 메우지 않은 것으로 오해하게 됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="tblwrap" style="margin-top:0">
+        <table class="gt">
+          <thead><tr><th style="width:12em">사건</th><th style="width:9.6em">성경</th><th style="width:13.6em">성경 밖 사료</th><th style="width:6.6em">판정</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">헤롯이 유대의 왕이 됨</td><td class="ref">마 2:1</td><td>요세푸스 《유대 고대사》 14~15권, 《유대 전쟁사》 1권</td><td><span class="tagok">함께 말함</span></td></tr>
+            <tr><td class="nm">헤롯의 성전 증축</td><td class="ref">요 2:20</td><td>요세푸스 《유대 고대사》 15권 (재위 열여덟째 해에 착공)</td><td><span class="tagok">함께 말함</span></td></tr>
+            <tr><td class="nm">아켈라오가 유대를 다스림</td><td class="ref">마 2:22</td><td>요세푸스 《유대 고대사》 17권 11~13장</td><td><span class="tagok">함께 말함</span></td></tr>
+            <tr><td class="nm">아켈라오의 폐위와 속주화</td><td class="ref">—</td><td>요세푸스 《유대 고대사》 17권 13장, 《유대 전쟁사》 2권 7장</td><td><span class="tagonly">사료에만</span></td></tr>
+            <tr><td class="nm">빌립의 영지(이두래 · 드라고닛)</td><td class="ref">눅 3:1</td><td>요세푸스 《유대 고대사》 18권 2장 · 4장</td><td><span class="tagok">함께 말함</span></td></tr>
+            <tr class="hl"><td class="nm">세례 요한의 처형</td><td class="ref">막 6:17 · 막 6:27</td><td>요세푸스 《유대 고대사》 18권 5장 (마케루스에서 처형)</td><td><span class="tagok">함께 말함</span></td></tr>
+            <tr><td class="nm">빌라도의 재판과 십자가</td><td class="ref">마 27:2 · 요 18:31</td><td>요세푸스 《유대 고대사》 18권 3장, 타키투스 《연대기》 15권, 빌라도 비문</td><td><span class="tagok">함께 말함</span></td></tr>
+            <tr><td class="nm">안티파스의 폐위와 추방</td><td class="ref">—</td><td>요세푸스 《유대 고대사》 18권 7장</td><td><span class="tagonly">사료에만</span></td></tr>
+            <tr class="hl"><td class="nm">야고보의 순교</td><td class="ref">행 12:2</td><td>요세푸스에 이 사건이 없음</td><td><span class="tagbible">성경에만</span></td></tr>
+            <tr class="hl"><td class="nm">아그립바 1세의 죽음</td><td class="ref">행 12:21 · 행 12:23</td><td>요세푸스 《유대 고대사》 19권 8장 (가이사랴, 닷새 만의 죽음)</td><td><span class="tagok">함께 말함</span></td></tr>
+            <tr><td class="nm">베들레헴의 유아 학살</td><td class="ref">마 2:16</td><td>요세푸스와 그 밖의 1세기 사료에 이 사건이 없음</td><td><span class="tagbible">성경에만</span></td></tr>
+            <tr><td class="nm">호적과 구레뇨</td><td class="ref">눅 2:2</td><td>요세푸스 《유대 고대사》 18권 1장 (AD 6년의 호적)</td><td><span class="tagview">견해</span></td></tr>
+            <tr><td class="nm">아그립바 2세 앞의 바울</td><td class="ref">행 25:13 · 행 26:1</td><td>요세푸스에 이 변론이 없음</td><td><span class="tagbible">성경에만</span></td></tr>
+            <tr><td class="nm">빌라도의 직함</td><td class="ref">마 27:2 (“총독”)</td><td>가이사랴의 빌라도 비문 (라틴어 ‘장관’)</td><td><span class="tagok">함께 말함</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>판정의 뜻</b> — <span class="tagok">함께 말함</span>은 성경과 성경 밖 사료가 같은 일을 전하는 자리, <span class="tagbible">성경에만</span>은 성경에만 기록된 자리, <span class="tagonly">사료에만</span>은 성경이 다루지 않은 자리, <span class="tagview">견해</span>는 연구자 사이에 판단이 갈리는 자리입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>사료를 읽는 세 가지 규칙</h3>
+      <ul style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+        <li><b>첫째, 사료는 성경을 대신하지 않습니다.</b> 요세푸스가 헤롯의 성전을 자세히 적었다고 해서 그가 복음의 의미를 말한 것은 아닙니다. 사료는 무대를 비추고, 성경은 그 무대에서 하나님이 하신 일을 밝힙니다.</li>
+        <li><b>둘째, 사료에는 기록자의 자리가 있습니다.</b> 요세푸스는 로마 편에 서서 전쟁을 겪은 사람입니다. 그가 적은 사실과 그가 판단한 것을 나누어 읽습니다.</li>
+        <li><b>셋째, 사료가 없는 자리는 사료가 없는 자리로 둡니다.</b> 베들레헴의 유아 학살과 야고보의 순교는 성경에만 기록되어 있습니다. 그것을 ‘사료에 없으니 없던 일’로도, ‘있었음이 틀림없다’로도 단정하지 않습니다. 성경은 그 일을 하나님의 구속사 안에서 증언합니다.</li>
+      </ul>
+      <div class="verse">헤롯이 죽은 후에 주의 사자가 애굽에서 요셉에게 현몽하여 이르되 일어나 아기와 그의 어머니를 데리고 이스라엘 땅으로 가라 아기의 목숨을 찾던 자들이 죽었느니라 하시니<cite>마태복음 2:19-20</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 12. 분파와 산헤드린 ══════════ -->
+  <section class="sect" id="sects">
+    <div class="sechead"><h2>네 갈래 분파와 산헤드린</h2><span class="tag">1세기 유대 사회</span>
+      <p class="lead">예수께서 논쟁하시고 바울이 심문받은 자리는 막연한 ‘유대교’가 아니라, 서로 다른 네 갈래와 한 공회가 있는 자리였습니다. 누가 무엇을 믿었고, 누가 어디에 앉아 있었는지를 알면 복음서의 논쟁이 또렷해집니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>네 갈래 — 바리새 · 사두개 · 에세네 · 열심당</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:7.6em">분파</th><th style="width:11.4em">뿌리와 이름</th><th>가르침의 강조</th><th style="width:9.4em">지지층</th><th style="width:12.4em">신약의 자리</th></tr></thead>
+          <tbody>
+            <tr><td class="no">바리새파</td><td>‘분리된 자들’이라는 이름. 율법의 세밀한 해석과 조상의 전승을 지켰습니다.</td><td>율법과 전승, 부활과 천사와 영, 하나님의 섭리와 사람의 책임을 함께 가르쳤습니다. 회당과 백성의 신임을 얻은 무리였습니다.</td><td>서기관 · 중간층 · 백성</td><td>“모세의 자리에 앉은” 자들(마 23:2), 바울 자신이 바리새인(빌 3:5, 행 23:6)</td></tr>
+            <tr><td class="no">사두개파</td><td>제사장 계열에서 나온 무리로, 이름은 사독 계보와 이어집니다.</td><td>모세오경만 권위로 삼고, 부활과 천사와 영을 부인하였습니다(행 23:8). 성전과 제사와 정치에 무게를 두었습니다.</td><td>대제사장 가문 · 귀족</td><td>부활을 논쟁한 자리(막 12장의 사두개인), 공회에서 바울과 다툰 자리(행 23:8)</td></tr>
+            <tr><td class="no">에세네파</td><td>사해 사본을 남긴 공동체와 이어집니다. 세상과 떨어져 공동 생활을 하였습니다.</td><td>정결과 공동 소유, 엄격한 안식일, 독자적인 달력. 광야에서 언약의 순결을 지키려 한 무리였습니다.</td><td>광야 공동체</td><td>복음서에 이름이 나오지 않습니다. 세례 요한과의 관계는 연구자마다 다르게 봅니다.</td></tr>
+            <tr><td class="no">열심당 · 제4의 철학</td><td>AD 6년 호적에 반대하여 일어난 갈릴리 사람 유다와 그 무리에서 이어집니다.</td><td>하나님 외에 다른 주권을 인정하지 않으려 한 무리로, 로마에 대한 저항을 신앙의 문제로 삼았습니다. 시카리(단검)라 불린 분파도 여기에 속합니다.</td><td>갈릴리 · 광야 · 열심당원</td><td>마태복음의 “열심당원 시몬”(마 10장), AD 66년 전쟁의 불씨</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>주의</b> — 네 갈래의 구분은 요세푸스의 설명(《유대 고대사》 13권 · 18권, 《유대 전쟁사》 2권)과 랍비 문헌을 따른 것입니다. 실제 사회는 이 네 칸보다 훨씬 복잡하였고, 한 사람이 어느 갈래에 속하는지가 늘 분명한 것도 아니었습니다. 복음서도 이 구분을 단순한 표로 쓰지 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>산헤드린 — 유대의 최고 공회</h3>
+      <p>산헤드린은 예루살렘에 있던 유대의 최고 의결·재판 기관입니다. 복음서는 예수의 재판에서, 사도행전은 베드로와 요한과 스데반과 바울의 심문에서 이 공회를 등장시킵니다.</p>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:8.6em">항목</th><th>내용</th><th style="width:10.4em">근거</th></tr></thead>
+          <tbody>
+            <tr><td class="no">구성</td><td>대제사장과 <b>대제사장들</b>(전직 대제사장과 제사장 가문), <b>장로들</b>(귀족), <b>서기관들</b>(율법 전문가)의 세 무리로 이루어졌습니다.</td><td>마 26:59 · 막 15:1</td></tr>
+            <tr><td class="no">수</td><td>대공회는 <b>71명</b>으로 전합니다. 이는 모세가 세운 일흔 장로에 모세를 더한 수에서 온 전승입니다. 지방에는 23명으로 된 소공회가 있었습니다.</td><td>민수기 11:16 · 미쉬나 산헤드린 1장</td></tr>
+            <tr><td class="no">의장</td><td>로마 시대에는 대제사장이 공회를 주재하는 자리에 있었습니다. 가야바가 예수의 재판 때 대제사장이었습니다.</td><td>마 26:59 · 요 18:13</td></tr>
+            <tr><td class="no">재판권</td><td>유대의 법과 성전 문제를 다루었습니다. 다만 <b>사형을 집행하는 권한</b>은 로마가 쥐고 있었습니다 — “우리에게는 사람을 죽이는 권한이 없나이다”(요 18:31).</td><td>요 18:31 · 요 19장</td></tr>
+            <tr><td class="no">신약의 장면</td><td>예수의 심문(마 26:59), 베드로와 요한의 심문(행 4장), 스데반의 재판(행 6~7장), 바울의 심문과 아나니아의 명령(행 23:2)</td><td>행 23:2 · 행 23:6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>구분</b> — 공회의 수와 구성에 관한 세부는 <b>미쉬나</b>(후대의 랍비 전승)에 근거합니다. 신약은 공회의 회의 장면을 보여 주지만 그 조직을 설명하지는 않습니다. 그래서 위 표의 ‘71명 · 23명’은 전승에 따른 설명으로 읽어야 합니다.</p>
+      <div class="verse">이는 사두개인은 부활도 없고 천사도 없고 영도 없다 하고 바리새인은 다 있다 함이라<cite>사도행전 23:8</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 13. 구속사의 눈으로 ══════════ -->
+  <section class="sect" id="redemption">
+    <div class="sechead"><h2>헤롯의 자리에서 보이는 그리스도</h2><span class="tag">구속사의 눈으로</span>
+      <p class="lead">이 서고는 왕조의 흥망을 기록하는 것으로 끝나지 않습니다. 헤롯의 왕좌, 헤롯의 성전, 헤롯의 손 — 그 세 자리에서 성경은 참 왕이 누구신지를 보여 줍니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>직설과 명령이 한 자리에</h3>
+      <p>하나님의 말씀은 상황을 알려 주는 말(직설)과 사람이 할 일을 이르는 말(명령)을 떼어 놓지 않습니다. 마태복음 2장의 한 절 안에서 그 둘이 나란히 붙어 있습니다.</p>
+      <div class="pairgrid">
+        <div class="pair imp">
+          <p class="k">직설 — 상황을 알려 주심</p>
+          <p>“헤롯이 아기를 찾아 죽이려 하니”<br><b>마태복음 2:13</b></p>
+        </div>
+        <div class="pair imp">
+          <p class="k">명령 — 사람이 할 일</p>
+          <p>“일어나 아기와 그의 어머니를 데리고 애굽으로 피하여 내가 네게 이르기까지 거기 있으라”<br><b>마태복음 2:13</b></p>
+        </div>
+      </div>
+      <p style="margin-top:12px">누가복음 13장에도 같은 짝이 있습니다. 사람들이 “헤롯이 당신을 죽이고자 하나이다”(눅 13:31)라고 상황을 알렸을 때, 주님은 “너희는 가서 저 여우에게 이르되”(눅 13:32) 하시며 명령으로 답하셨습니다. 두 자리 모두, 상황을 아는 것과 그 상황에서 순종하는 것이 한 말씀 안에 있습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>첫째, 왕의 자리 — 로마가 세운 왕과 하늘이 주신 왕</h3>
+      <p>헤롯의 왕좌는 원로원이 세웠습니다. 그래서 그는 왕이면서도 황제의 눈치를 살펴야 했고, 왕좌를 지키려고 아내와 아들들을 죽였습니다. 그 자리에 참 왕이 서셨을 때, 그 왕은 왕좌를 지키려 하지 않으셨습니다.</p>
+      <p>빌라도가 “네가 유대인의 왕이냐” 물었을 때 예수께서는 “네 말이 옳도다”(마 27:11) 하셨고, “네 말과 같이 내가 왕이니라 내가 이를 위하여 태어났으며 이를 위하여 세상에 왔나니 곧 진리에 대하여 증언하려 함이로라”(요 18:37) 하셨습니다. 헤롯이 지키려 한 자리를, 예수께서는 증언하시려고 오신 자리로 바꾸셨습니다. 그 왕의 오심을 가브리엘은 이렇게 말하였습니다 — “주 하나님께서 그 조상 다윗의 왕위를 그에게 주시리니 영원히 야곱의 집을 왕으로 다스리실 것이며 그 나라가 무궁하리라”(눅 1:32-33).</p>
+      <p>그리고 그 왕은 말을 타고 오지 않으셨습니다. “네 왕이 네게 임하나니 그는 겸손하여 나귀, 곧 멍에 메는 짐승의 새끼를 탔도다”(마 21:5) — 스가랴가 예언한 그대로입니다(슥 9:9).</p>
+    </div>
+
+    <div class="panel">
+      <h3>둘째, 성전 — 헤롯이 지은 성전과 성전이 되신 몸</h3>
+      <p>헤롯은 자기 이름을 위하여 성전을 지었습니다. 사십육 년의 공사 끝에 선 그 건물을 가리켜 유대인들은 자랑하였습니다 — “이 성전은 사십육 년 동안에 지었거늘”(요 2:20). 그러나 예수께서는 “너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라”(요 2:19) 하셨고, 요한은 “예수는 성전된 자기 육체를 가리켜 말씀하신 것이라”(요 2:21)고 밝힙니다.</p>
+      <p>학개가 예언한 “이 성전의 나중 영광”(학 2:9)은 건물의 화려함이 아니라 그 성전에 임하신 주님에게서 이루어졌습니다. 말라기가 예언한 “너희가 구하는 바 주가 갑자기 그의 성전에 임하시리니”(말 3:1)도 그때에 이루어졌습니다. 헤롯이 지은 성전은 결국 AD 70년에 불탔고, 성전이 되신 그 몸은 부활하셨습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>셋째, 헤롯의 손 — 함께 모여도 이룰 수 없었던 일</h3>
+      <p>예수께서 십자가에 못 박히신 뒤, 예루살렘의 교회는 시편 2편을 인용하여 기도하였습니다 — “과연 헤롯과 본디오 빌라도는 이방인과 이스라엘 백성과 합세하여 하나님께서 기름 부으신 거룩한 종 예수를 거슬러”(행 4:27). 왕과 총독과 백성이 한자리에 모였습니다. 그러나 그 기도는 거기서 끝나지 않습니다 — “하나님의 권능과 뜻대로 이루려고 예정하신 그것을 행하려고 이 성에 모였나이다”(행 4:28).</p>
+      <p>베드로는 오순절 설교에서 같은 진리를 이렇게 말하였습니다 — “그가 하나님께서 정하신 뜻과 미리 아신 대로 내준 바 되었거늘 너희가 법 없는 자들의 손을 빌려 못 박아 죽였으나”(행 2:23). 헤롯의 손과 빌라도의 손과 백성의 손은 하나님의 정하신 뜻을 이룰 수 없었습니다. 오히려 그 손들이 모인 자리에서 구원이 이루어졌습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>넷째, 라헬의 통곡 — 슬픔 가운데 지나간 하나님의 아들</h3>
+      <p>베들레헴의 아이들이 죽었을 때, 마태는 예레미야를 인용합니다 — “라마에서 슬퍼하며 크게 통곡하는 소리가 들리니 라헬이 그 자식을 위하여 애곡하는 것이라”(마 2:18, 렘 31:15). 이 슬픔은 부정되지 않습니다. 성경은 그 울음을 그대로 적고, 그 울음 너머에 하나님의 아들이 지나갔음을 보여 줍니다.</p>
+      <p>그리고 예레미야의 그 대목은 거기서 끝나지 않습니다 — “여호와께서 이와 같이 말씀하시니라 라마에서 슬퍼하며 통곡하는 소리가 들리니”(렘 31:15) 뒤에 오는 말씀은 “네 자녀들이 자기 지경으로 돌아오리라”입니다. 하나님은 울음의 자리에서도 돌아옴을 말씀하십니다. 헤롯이 죽은 뒤 아기는 애굽에서 돌아왔습니다(마 2:19).</p>
+    </div>
+
+    <div class="panel">
+      <h3>한 가문의 실록이 가리키는 것</h3>
+      <p>헤롯 가문의 일곱 통치자는 모두 한 가지를 보여 줍니다 — <b>사람이 세운 왕좌는 오래가지 못한다</b>는 것입니다. 대왕은 아들들에게 왕좌를 남겼으나 그 아들들은 폐위되었고, 손자는 왕이 되었으나 열매 없이 죽었으며, 증손은 마지막 왕으로 남았습니다. 그 가문이 사라진 뒤에도 교회는 남았습니다.</p>
+      <p>그러므로 이 서고의 마지막 자리는 왕조의 몰락이 아니라 <b>왕의 오심</b>입니다. 헤롯이 두려워한 그 아기가, 헤롯의 성전에 임하신 그 주님이, 빌라도의 재판정에 서신 그 왕이 — 지금도 참 왕이십니다.</p>
+      <div class="verse">그가 큰 자가 되고 지극히 높으신 이의 아들이라 일컬어질 것이요 주 하나님께서 그 조상 다윗의 왕위를 그에게 주시리니 영원히 야곱의 집을 왕으로 다스리실 것이며 그 나라가 무궁하리라<cite>누가복음 1:32-33</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 14. 사용안내 ══════════ -->
+  <section class="sect" id="guide">
+    <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+    <div class="panel">
+      <div class="feats">
+        <div class="feat"><b>☰ 목차</b><span>왼쪽 목차에서 절을 고르면 그 자리로 갑니다. 좁은 화면은 위의 <b>☰ 목차</b>로 엽니다.</span></div>
+        <div class="feat"><b>📖 성경구절</b><span>본문의 구절 표기를 누르면 개역개정 본문이 창에 뜹니다. <b>Esc</b>나 바깥을 누르면 닫힙니다.</span></div>
+        <div class="feat"><b>🖼 가계도</b><span>가계도는 옆으로 밀어 볼 수 있습니다. 각 칸의 이름과 어머니가 그 사람의 영지를 가릅니다.</span></div>
+        <div class="feat"><b>A− A+</b><span>글자를 키우고 줄입니다. 고른 크기는 다음에 열 때도 남습니다.</span></div>
+        <div class="feat"><b>◐ 다크</b><span>한 번 누르면 어두운 화면, 다시 누르면 밝은 화면입니다.</span></div>
+        <div class="feat"><b>◀ 전 · 후 ▶</b><span>브라우저처럼 앞뒤 화면으로 옮깁니다. <b>UP</b>은 맨 위로 갑니다.</span></div>
+        <div class="feat"><b>✍️ 방명록</b><span>오른쪽 위 <b>글쓰기</b>로 운영자에게 글을 남기실 수 있습니다.</span></div>
+        <div class="feat"><b>🔢 방문 수</b><span>이 서고를 연 횟수가 배지에 조용히 쌓입니다. 30분 안에 다시 열면 한 번으로 셉니다.</span></div>
+      </div>
+      <p class="note"><b>표기 안내</b> — 성경 인용은 개역개정을 따랐습니다. 성경 밖 사료는 요세푸스·필론·타키투스·수에토니우스와 비문이며, 본문에서 <b>성경 · 사료 · 견해</b>를 구분해 적었습니다. 확정되지 않은 연대는 “무렵”이라 밝혔습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 15. 만든 이야기 ══════════ -->
+  <section class="sect" id="story">
+    <div class="sechead"><h2>만든 이야기</h2><span class="tag">만든이</span></div>
+    <div class="panel">
+      <div class="storyhead">
+        <div>
+          <p class="k">만든 이야기</p>
+          <h3>복음서의 ‘헤롯’을 한 사람으로 읽지 않기 위하여</h3>
+        </div>
+        <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+          <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+          <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+          <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+          <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c56612@daum.net</span></div>
+        </div>
+      </div>
+      <div class="storybody">
+        <p>복음서를 읽다 보면 ‘헤롯’이라는 이름이 여러 번 나옵니다. 마태복음 2장에서는 아기를 찾아 죽이려 하고, 마가복음 6장에서는 세례 요한을 죽이고, 사도행전 12장에서는 야고보를 칼로 죽입니다. 처음에는 같은 사람의 일처럼 보이지만, 그 사이에는 오십 년이 있고 세 사람이 있습니다. 이 서고는 그 이름들을 한자리에 세워 <b>누가 언제 무엇을 하였는지</b>를 구분하려고 만들었습니다.</p>
+        <p>신약역사서고의 첫 자리로 이 가문을 세운 까닭은, 예수님의 탄생과 재판과 부활이 모두 이 가문의 시대 안에 있기 때문입니다. 헤롯 대왕의 마지막 해에 아기가 나셨고, 그 손자의 시대에 사도들이 복음을 전하였습니다. 왕조의 연표를 먼저 세워 두면, 어떤 본문을 펼치든 그 말씀이 어느 왕의 땅에서 주어졌는지가 함께 보입니다.</p>
+        <p>성경 밖 사료는 성경을 대신하지 않습니다. 다만 요세푸스가 남긴 기록은 이 가문의 무대를 훨씬 넓게 보여 줍니다. 그래서 성경과 사료가 함께 말하는 자리, 성경에만 있는 자리, 사료에만 있는 자리를 표시해 두었습니다. 확인되지 않은 것은 확인되지 않았다고 적었습니다.</p>
+        <div class="corecallout">
+          <p class="cct">이 서고의 핵심</p>
+          <h4>왕좌의 자리에서 참 왕을 바라보게</h4>
+          <p>헤롯 가문의 실록은 사람이 세운 왕좌가 얼마나 짧은지를 보여 주고, 바로 그 시대에 오신 참 왕을 가리킵니다. 그 왕의 나라는 무궁합니다.</p>
+        </div>
+        <div class="verse">때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은 율법 아래에 있는 자들을 속량하시고 우리로 아들의 명분을 얻게 하려 하심이라<cite>갈라디아서 4:4-5</cite></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+</div><!-- /layout -->
+
+<footer class="jh-foot" aria-label="만든이 안내">
+  <div class="wrap">
+    <div class="fbrand">유대 분봉왕과 헤롯 가문 실록(實錄)<span>THE HERODIAN DYNASTY</span></div>
+    <div class="fmeta">
+      <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+      <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net
+    </div>
+    <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. 성경 밖 사료는 요세푸스·필론·타키투스·수에토니우스와 고고학 유물이며, 본문에서 성경·사료·견해를 구분해 밝혔습니다.</p>
+  </div>
+</footer>
+
+<div class="gopair left" id="goSide" role="group" aria-label="목차 안에서 위아래로">
+  <button type="button" class="gobtn up" title="목차 맨 위로" aria-label="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="목차 맨 아래로" aria-label="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div class="gopair" id="goMain" role="group" aria-label="본문 위아래로">
+  <button type="button" class="gobtn up" title="맨 위로" aria-label="맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="맨 아래로" aria-label="맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<!-- 홈 화면 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+/* 유대 분봉왕과 헤롯 가문 실록 — 화면 도구 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* 글자 크기 · 밝게/어둡게 */
+  var FS_KEY = 'herod_fs', TH_KEY = 'herod_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* 목차 서랍 */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* 이동 */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ↑·↓ 캡슐 */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* 상단 UP · ◀ 전 / 후 ▶ */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* 지금 읽는 자리 표시 */
+  var targets = $$('main section[id], main div.sect[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* 홈 화면 바로가기 안내 */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc = hpModal.querySelector('.hpguide-scroll');
+    if (sc) sc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+</script>
+<script src="./js/krv-pop.js?v=20261207h" defer></script>
+<script src="./js/mokhoe-board.js?v=20261207d" defer></script>
+</body>
+</html>
