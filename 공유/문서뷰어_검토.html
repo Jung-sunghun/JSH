@@ -4649,7 +4649,7 @@ PptxPack.prototype.paragraphsHtml = function(txBody, ctx, levels, opts){
     const pPr = pKid(p, 'pPr');
     const lvl = Math.max(0, Math.min(8, pNum(pA(pPr, 'lvl'), 0)));
     const base = (levels && levels[lvl]) || { sz: 18, color: null };
-    const algn = (pA(pPr, 'algn') || base.algn || opts.defaultAlgn || 'l');
+    const algn = (pA(pPr, 'algn') || opts.defaultAlgn || base.algn || 'l');
     const marL = (pA(pPr, 'marL') != null) ? pEmu(pA(pPr, 'marL')) : (base.marL || 0);
     const indent = (pA(pPr, 'indent') != null) ? pEmu(pA(pPr, 'indent')) : (base.indent || 0);
     const lnSpc = pKid(pPr, 'lnSpc');
