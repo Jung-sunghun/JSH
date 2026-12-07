@@ -175,6 +175,26 @@ button{font:inherit; color:inherit; border:0; background:none; cursor:pointer}
 .cbtns .wide{width:100%}
 .cbtns .full{grid-column:1 / -1}
 
+/* ── library (목회서고) ── */
+.libcard{display:flex; flex-direction:column; gap:18px; margin-top:36px; padding:24px 26px;
+  background:linear-gradient(135deg,#FFFFFF 0%,#F3FAFE 58%,#E3F2FB 100%);
+  border:1px solid rgba(31,134,197,.22); border-radius:var(--r);
+  box-shadow:0 22px 46px -34px rgba(12,46,74,.6)}
+.lib-top{display:flex; align-items:flex-start; gap:16px}
+.lib-ico{flex:none; width:54px; height:54px; border-radius:16px; display:grid; place-items:center;
+  background:#fff; border:1px solid rgba(31,134,197,.22); box-shadow:0 12px 24px -18px rgba(12,46,74,.7)}
+.lib-ico svg{width:26px; height:26px; stroke:var(--sky); fill:none; stroke-width:1.6;
+  stroke-linecap:round; stroke-linejoin:round}
+.lib-txt{min-width:0}
+.lib-txt b{display:block; margin:0 0 6px; font-size:16.5px; font-weight:800; letter-spacing:-.03em; color:var(--navy)}
+.lib-txt p{margin:0; font-size:13.8px; line-height:1.75; color:#2C4E68}
+.lib-go{align-self:flex-start; padding:0 26px; background:var(--navy); color:#fff;
+  box-shadow:0 16px 30px -18px rgba(15,43,70,.7)}
+.lib-go:hover{background:#123555}
+.lib-go svg{width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round; transition:transform .18s}
+.lib-go:hover svg{transform:translateX(3px)}
+
 /* ── footer ── */
 footer{margin-top:66px; background:var(--navy); color:#D6E7F2}
 .f-in{max-width:1050px; margin:0 auto; padding:44px 22px 36px; display:grid;
@@ -347,6 +367,13 @@ img.heb{vertical-align:-.36em; margin:0 .14em}
   .ctxt em{font-size:10px}
   .cbtns{padding:14px 15px 16px; gap:8px}
   .cbtns .btn{font-size:12.5px}
+  .libcard{margin-top:26px; padding:18px 16px; gap:14px}
+  .lib-top{gap:12px}
+  .lib-ico{width:44px; height:44px; border-radius:13px}
+  .lib-ico svg{width:22px; height:22px}
+  .lib-txt b{font-size:15px}
+  .lib-txt p{font-size:12.8px; line-height:1.72}
+  .lib-go{align-self:stretch; padding:0 16px}
   body{padding-bottom:76px}
   .mbar{display:grid; grid-template-columns:repeat(4,1fr); position:fixed; left:0; right:0; bottom:0; z-index:70;
     background:rgba(255,255,255,.95); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
@@ -513,6 +540,26 @@ img.heb{vertical-align:-.36em; margin:0 .14em}
     <span class="badge on">간행</span>
   </span>
 </button>
+  </div>
+</section>
+
+<section class="wrap sec" id="library">
+  <div class="sec-head">
+    <h2 class="sec-h">목회서고(書庫)</h2>
+    <p class="sec-sub">설교와 연구의 자료 창고</p>
+  </div>
+  <div class="libcard">
+    <div class="lib-top">
+      <span class="lib-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a1.6 1.6 0 0 0-1.6-1.4H5.5A1.5 1.5 0 0 1 4 16.1z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a1.6 1.6 0 0 1 1.6-1.4h4.9A1.5 1.5 0 0 0 20 16.1z"/></svg></span>
+      <div class="lib-txt">
+        <b>성경주석 66권에서 신앙고백·역사서고까지</b>
+        <p>칼빈 《기독교 강요》, 원어·개역개정 용어매핑, 신학지남과 설교 자료까지 — 설교와 연구에 쓰는 자료를 한자리에서 엽니다.</p>
+      </div>
+    </div>
+    <a class="btn lib-go" href="https://jung-sunghun.github.io/JSH/" target="_blank" rel="noopener">
+      목회서고(書庫) 바로가기
+      <svg viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="M13 5.5l6.5 6.5-6.5 6.5"/></svg>
+    </a>
   </div>
 </section>
 
