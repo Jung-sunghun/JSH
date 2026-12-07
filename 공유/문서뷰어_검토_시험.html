@@ -3900,12 +3900,84 @@ PptxPack.prototype.fillOf = function(props, ctx){
   const blip = pKid(props, 'blipFill');
   if(blip) return this.blipFill(blip, ctx);
   const patt = pKid(props, 'pattFill');
-  if(patt){
-    const fg = pColor(pKid(patt, 'fgClr') ? pKid(patt, 'fgClr').firstElementChild : null, ctx) || '#888888';
-    const bg = pColor(pKid(patt, 'bgClr') ? pKid(patt, 'bgClr').firstElementChild : null, ctx) || '#FFFFFF';
-    return { type: 'solid', color: fg, css: 'repeating-linear-gradient(45deg,' + fg + ' 0 2px,' + bg + ' 2px 4px)' };
-  }
+  if(patt) return this.pattFill(patt, ctx);
   return { type: 'none' };
+};
+
+/* 무늬 채우기(a:pattFill) — 프리셋 무늬를 SVG 패턴으로 */
+PptxPack.prototype.pattFill = function(patt, ctx){
+  const fg = pColor(pKid(patt, 'fgClr') ? pKid(patt, 'fgClr').firstElementChild : null, ctx) || '#888888';
+  const bg = pColor(pKid(patt, 'bgClr') ? pKid(patt, 'bgClr').firstElementChild : null, ctx) || '#FFFFFF';
+  const prst = pA(patt, 'prst') || 'pct50';
+  const id = ctx.nid('pt');
+  const S = 8;
+  const ln = function(x1, y1, x2, y2, w){
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + fg + '" stroke-width="' + (w || 1) + '" stroke-linecap="square"/>';
+  };
+  const rect = function(x, y, w, h){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fg + '"/>'; };
+  const dot = function(x, y, r){ return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fg + '"/>'; };
+  let body = '';
+  const pct = prst.match(/^pct(\d+)$/);
+  if(pct){
+    const n = parseInt(pct[1], 10) || 50;
+    const r = Math.max(0.5, n / 100 * 2.6);
+    body = dot(2, 2, r) + dot(6, 6, r);
+  } else if(prst === 'horz' || prst === 'ltHorz' || prst === 'dkHorz' || prst === 'narHorz' || prst === 'dashHorz'){
+    const w = prst === 'dkHorz' ? 3 : (prst === 'ltHorz' ? 0.8 : (prst === 'narHorz' ? 1.6 : 1.2));
+    const gap = prst === 'narHorz' ? 2 : 4;
+    for(let y = 1; y < S; y += gap) body += ln(0, y, S, y, w);
+  } else if(prst === 'vert' || prst === 'ltVert' || prst === 'dkVert' || prst === 'narVert' || prst === 'dashVert'){
+    const w = prst === 'dkVert' ? 3 : (prst === 'ltVert' ? 0.8 : (prst === 'narVert' ? 1.6 : 1.2));
+    const gap = prst === 'narVert' ? 2 : 4;
+    for(let x = 1; x < S; x += gap) body += ln(x, 0, x, S, w);
+  } else if(prst === 'cross' || prst === 'diagCross'){
+    body = ln(0, 0, S, S, 1) + ln(S, 0, 0, S, 1);
+    if(prst === 'cross') body += ln(0, 4, S, 4, 1) + ln(4, 0, 4, S, 1);
+  } else if(prst === 'wdUpDiag' || prst === 'upDiag'){
+    body = ln(-2, 6, 6, -2, 2.6) + ln(2, 10, 10, 2, 2.6);
+  } else if(prst === 'wdDnDiag' || prst === 'dnDiag'){
+    body = ln(-2, 2, 6, 10, 2.6) + ln(2, -2, 10, 6, 2.6);
+  } else if(prst === 'ltUpDiag'){
+    body = ln(0, 0, S, S, 0.9) + ln(-S, 0, 0, S, 0.9) + ln(S, 0, S * 2, S, 0.9);
+  } else if(prst === 'ltDnDiag'){
+    body = ln(S, 0, 0, S, 0.9) + ln(S * 2, 0, S, S, 0.9) + ln(0, 0, -S, S, 0.9);
+  } else if(prst === 'smGrid' || prst === 'lgGrid'){
+    const g = prst === 'smGrid' ? 4 : 8;
+    for(let v = 0; v <= S; v += g) body += ln(v, 0, v, S, 1) + ln(0, v, S, v, 1);
+  } else if(prst === 'dotGrid'){
+    body = dot(1, 1, 0.8) + dot(5, 5, 0.8);
+  } else if(prst === 'smCheck' || prst === 'lgCheck'){
+    const g = prst === 'smCheck' ? 2 : 4;
+    body = rect(0, 0, g, g) + rect(g, g, g, g) +
+      rect(g, 0, g, g) + rect(0, g, g, g);
+    if(prst === 'lgCheck') body = rect(0, 0, 4, 4) + rect(4, 4, 4, 4);
+  } else if(prst === 'wave' || prst === 'doubleWave'){
+    body = '<path d="M0,6 Q2,3 4,6 T8,6" fill="none" stroke="' + fg + '" stroke-width="1"/>' +
+      (prst === 'doubleWave' ? '<path d="M0,2 Q2,-1 4,2 T8,2" fill="none" stroke="' + fg + '" stroke-width="1"/>' : '');
+  } else if(prst === 'zigZag'){
+    body = '<path d="M0,6 L2,2 L4,6 L6,2 L8,6" fill="none" stroke="' + fg + '" stroke-width="1"/>';
+  } else if(prst === 'trellis'){
+    body = ln(0, 0, S, S, 1) + ln(S, 0, 0, S, 1) + ln(4, 0, 4, S, 0.8) + ln(0, 4, S, 4, 0.8);
+  } else if(prst === 'plaid'){
+    body = ln(0, 2, S, 2, 2) + ln(2, 0, 2, S, 1);
+  } else if(prst === 'divot' || prst === 'shingle'){
+    body = ln(0, 4, 4, 0, 1.2) + ln(4, 8, 8, 4, 1.2);
+  } else if(prst === 'dmnd' || prst === 'openDmnd' || prst === 'dotDmnd' || prst === 'solidDmnd'){
+    body = ln(4, 0, 8, 4, 1) + ln(8, 4, 4, 8, 1) + ln(4, 8, 0, 4, 1) + ln(0, 4, 4, 0, 1) +
+      ln(4, 4, 0, 0, 0.8) + ln(4, 4, 8, 0, 0.8) + ln(4, 4, 0, 8, 0.8) + ln(4, 4, 8, 8, 0.8);
+    if(prst === 'solidDmnd' || prst === 'dotDmnd') body = rect(0, 0, 2, 2) + rect(4, 4, 2, 2);
+  } else if(prst === 'smConfetti' || prst === 'lgConfetti'){
+    body = '<path d="M1,1 l2,1" stroke="' + fg + '" stroke-width="1"/><path d="M5,5 l-2,1" stroke="' + fg + '" stroke-width="1"/>';
+  } else if(prst === 'horzBrick' || prst === 'diagBrick'){
+    body = ln(0, 4, S, 4, 1) + ln(2, 0, 2, 4, 1) + ln(6, 4, 6, 8, 1);
+  } else if(prst === 'weave'){
+    body = ln(0, 0, 4, 4, 1) + ln(4, 4, 8, 0, 1);
+  } else {
+    body = ln(0, 0, S, S, 1) + ln(S, 0, 0, S, 1);
+  }
+  ctx.defs.push('<pattern id="' + id + '" width="' + S + '" height="' + S + '" patternUnits="userSpaceOnUse">' +
+    '<rect width="' + S + '" height="' + S + '" fill="' + bg + '"/>' + body + '</pattern>');
+  return { type: 'grad', url: 'url(#' + id + ')', css: 'url(#' + id + ')' };
 };
 
 /* 채우기 요소 하나(solidFill·gradFill·pattFill·blipFill)를 해석 */
@@ -3919,11 +3991,7 @@ PptxPack.prototype._fillFromElement = function(el, ctx){
   }
   if(n === 'gradFill') return this.gradFill(el, ctx);
   if(n === 'blipFill') return this.blipFill(el, ctx);
-  if(n === 'pattFill'){
-    const fg = pColor(pKid(el, 'fgClr') ? pKid(el, 'fgClr').firstElementChild : null, ctx) || '#888888';
-    const bg = pColor(pKid(el, 'bgClr') ? pKid(el, 'bgClr').firstElementChild : null, ctx) || '#FFFFFF';
-    return { type: 'solid', color: fg, css: 'repeating-linear-gradient(45deg,' + fg + ' 0 2px,' + bg + ' 2px 4px)' };
-  }
+  if(n === 'pattFill') return this.pattFill(el, ctx);
   return null;
 };
 
