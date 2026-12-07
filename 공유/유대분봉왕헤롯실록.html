@@ -93,7 +93,7 @@ aside.side{flex:0 0 288px;width:288px;position:sticky;top:0;height:100vh;overflo
 
 /* ── 상단 붙박이 줄 ──────────────────────────────────────── */
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
-  padding:8px 96px 8px 12px;background:rgba(250,246,238,.95);border-bottom:1px solid var(--line);
+  padding:8px 196px 8px 12px;background:rgba(250,246,238,.95);border-bottom:1px solid var(--line);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
 html[data-theme="dark"] .topbar{background:rgba(18,16,15,.95)}
 .topbar::-webkit-scrollbar{display:none}
@@ -321,6 +321,7 @@ html[data-theme="dark"] .jh-foot{background:#0B0807}
   margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #E4CB98;
   background:var(--gold-l);box-shadow:0 10px 26px rgba(140,97,19,.24);transition:opacity .16s ease}
 .gopair.left{left:26px;right:auto}
+@media (min-width:1025px){ #goSide{display:none} }
 .gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
   border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
 .gopair .gobtn.up{border-bottom:1px solid #E4CB98}
@@ -385,7 +386,7 @@ html[data-theme="dark"] .corecallout{border-color:#4A3D22}
 }
 @media (max-width:1024px){
   .topbar .navbtn{display:inline-flex}
-  .topbar{padding-right:84px}
+  .topbar{padding-right:176px}
   aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
     transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(20,6,12,.3);
     padding-bottom:132px}
@@ -414,6 +415,10 @@ html[data-theme="dark"] .corecallout{border-color:#4A3D22}
   main{padding-bottom:240px}
   .axes{grid-template-columns:1fr}
   .feats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  .topbar{padding-right:118px;gap:5px}
+  .topbar button{font-size:.78em;padding:.36em .62em}
 }
 @media (max-width:640px){
   .wrap{padding:0 15px}
@@ -561,7 +566,7 @@ html[data-theme="dark"] .corecallout{border-color:#4A3D22}
       <h3>한 가문, 일곱 통치자 — 한눈 도표</h3>
       <div class="tblwrap" style="margin-top:10px">
         <table class="gt">
-          <thead><tr><th style="width:8.6em">통치자</th><th style="width:8.4em">기간</th><th style="width:9.6em">맡은 땅</th><th>신약의 자리</th></tr></thead>
+          <thead><tr><th style="width:8.2em">통치자</th><th style="width:7.6em">기간</th><th style="width:13.4em">맡은 땅</th><th>신약의 자리</th></tr></thead>
           <tbody>
             <tr class="hl"><td class="no">헤롯 대왕</td><td class="ref">BC 37–4</td><td>유대 · 사마리아 · 갈릴리 · 이두매 (유대의 왕)</td><td>예수의 탄생 때의 왕(마 2:1). 성전을 크게 증축하였고, 베들레헴의 사내아이들을 죽이라 명하였습니다(마 2:16).</td></tr>
             <tr><td class="no">아켈라오</td><td class="ref">BC 4–AD 6</td><td>유대 · 사마리아 · 이두매 (민족장)</td><td>요셉이 “아켈라오가 유대를 다스림을 듣고” 갈릴리로 물러갔습니다(마 2:22). 폐위되어 유대는 로마의 속주가 됩니다.</td></tr>
@@ -751,12 +756,12 @@ html[data-theme="dark"] .corecallout{border-color:#4A3D22}
           <line class="ln" x1="220" y1="306" x2="220" y2="326"/>
           <line class="ln" x1="400" y1="306" x2="400" y2="326"/>
 
-          <rect class="bx hl" x="128" y="326" width="184" height="66" rx="11" style="stroke:#A24A2C"/>
+          <rect class="bx hl" x="128" y="326" width="184" height="74" rx="11" style="stroke:#A24A2C"/>
           <text class="nm" x="220" y="348" text-anchor="middle">아그립바 1세</text>
           <text class="sm" x="220" y="366" text-anchor="middle">AD 37–44 · 유대의 왕</text>
           <text class="sm2" x="220" y="383" text-anchor="middle">사도행전 12장의 “헤롯”</text>
 
-          <rect class="bx" x="318" y="326" width="164" height="66" rx="11" style="stroke:#A24A2C"/>
+          <rect class="bx" x="318" y="326" width="164" height="74" rx="11" style="stroke:#A24A2C"/>
           <text class="nm" x="400" y="348" text-anchor="middle">헤로디아</text>
           <text class="sm" x="400" y="366" text-anchor="middle">아리스토불루스의 딸</text>
           <text class="sm" x="400" y="383" text-anchor="middle">안티파스의 아내</text>
@@ -768,28 +773,28 @@ html[data-theme="dark"] .corecallout{border-color:#4A3D22}
           <line class="ln" x1="228" y1="424" x2="228" y2="444"/>
           <line class="ln" x1="330" y1="424" x2="330" y2="444"/>
 
-          <rect class="bx" x="56" y="444" width="142" height="66" rx="11" style="stroke:#A24A2C"/>
+          <rect class="bx" x="56" y="444" width="142" height="74" rx="11" style="stroke:#A24A2C"/>
           <text class="nm" x="127" y="466" text-anchor="middle">아그립바 2세</text>
           <text class="sm" x="127" y="484" text-anchor="middle">AD 50–90년대</text>
           <text class="sm2" x="127" y="501" text-anchor="middle">행 25~26장</text>
 
-          <rect class="bx" x="164" y="444" width="128" height="66" rx="11"/>
+          <rect class="bx" x="164" y="444" width="128" height="74" rx="11"/>
           <text class="nm" x="228" y="466" text-anchor="middle">버니게</text>
           <text class="sm" x="228" y="484" text-anchor="middle">행 25:13</text>
-          <text class="sm" x="228" y="501" text-anchor="middle">아그립바의 누이</text>
+          <text class="sm" x="228" y="500" text-anchor="middle">아그립바의 누이</text>
 
-          <rect class="bx" x="266" y="444" width="128" height="66" rx="11"/>
+          <rect class="bx" x="266" y="444" width="128" height="74" rx="11"/>
           <text class="nm" x="330" y="466" text-anchor="middle">드루실라</text>
           <text class="sm" x="330" y="484" text-anchor="middle">행 24:24</text>
-          <text class="sm" x="330" y="501" text-anchor="middle">벨릭스의 아내</text>
+          <text class="sm" x="330" y="500" text-anchor="middle">벨릭스의 아내</text>
 
-          <line class="ln" x1="400" y1="392" x2="400" y2="410"/>
+          <line class="ln" x1="400" y1="400" x2="400" y2="410"/>
           <line class="ln" x1="400" y1="410" x2="484" y2="410"/>
           <line class="ln" x1="484" y1="410" x2="484" y2="444"/>
-          <rect class="bx" x="420" y="444" width="128" height="66" rx="11" style="stroke:#B8892B"/>
+          <rect class="bx" x="420" y="444" width="128" height="74" rx="11" style="stroke:#B8892B"/>
           <text class="nm" x="484" y="466" text-anchor="middle">살로메</text>
           <text class="sm" x="484" y="484" text-anchor="middle">헤로디아의 딸</text>
-          <text class="sm" x="484" y="501" text-anchor="middle">막 6:22의 춤</text>
+          <text class="sm" x="484" y="500" text-anchor="middle">막 6:22의 춤</text>
 
           <!-- 헤로디아와 안티파스의 혼인 표시 -->
           <line class="ln dash" x1="482" y1="359" x2="852" y2="278"/>
