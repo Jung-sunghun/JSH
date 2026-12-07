@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>예수 공생애 노정기(路程記) · The Ministry of Jesus</title>
+<meta name="description" content="탄생과 애굽 피신에서 세례·시험, 갈릴리 대사역, 북방과 이방 순회, 후기 유대와 베레아, 고난주간과 부활·승천까지 — 예수 그리스도의 공생애를 여섯 단계와 팔레스타인 지도 위에 세운 노정기. 아구스도·티베리우스·빌라도·헤롯 안티파스·안나스와 가야바의 연대 대조, 요세푸스·타키투스 사료 검증, 구속사. 정성헌 목사, 대구선교교회.">
+<style>
+:root{
+  --fs:17px;
+  --bg:#F7F3E8; --bg2:#EFE7D5; --card:#FFFDF6; --ink:#1B2A33; --muted:#5C6B72;
+  --line:#DED3BC; --line2:#EDE5D3;
+  --deep:#0F3B4C; --deep-d:#0A2B39; --deep-2:#17566D; --deep-l:#E7F0F3;
+  --emerald:#1B6B57; --emerald-d:#12503F; --emerald-l:#E7F2EE;
+  --gold:#B4873A; --gold-d:#8A6420; --gold-l:#FBF2DC;
+  --terra:#A2542F; --terra-d:#7E3F21; --terra-l:#FAEAE1;
+  --crimson:#8E2B3F; --crimson-d:#6E1D2E; --crimson-l:#F8E7EB;
+  --olive:#5A6A3B; --olive-l:#EEF1E3;
+  --done:#1D6B3F; --done-l:#E9F5EE;
+  --shadow:0 10px 26px rgba(28,44,52,.10);
+  --shadow-big:0 18px 44px rgba(28,44,52,.18);
+}
+html[data-theme="dark"]{
+  --bg:#0E1418; --bg2:#161F24; --card:#172026; --ink:#EAF0F0; --muted:#A9B8B8;
+  --line:#2A383D; --line2:#212C31;
+  --deep:#8FC3D8; --deep-d:#B4D9E8; --deep-2:#A6D0E0; --deep-l:#12222A;
+  --emerald:#79C6AE; --emerald-d:#9CD9C4; --emerald-l:#11241F;
+  --gold:#E0B45E; --gold-d:#EFCB86; --gold-l:#2A2313;
+  --terra:#E79C7A; --terra-d:#F3B79B; --terra-l:#2B1B13;
+  --crimson:#E79BAE; --crimson-d:#F2BDCB; --crimson-l:#2A1519;
+  --olive:#B4C68F; --olive-l:#1B2015;
+  --done:#7FD3A0; --done-l:#12251A;
+  --shadow:0 10px 26px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.56);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--deep-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--deep-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+html[data-theme="dark"] #hpguideBar{background:#0B2A34;border-bottom-color:rgba(255,255,255,.16)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 288px;width:288px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 170px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#08222C 0%,#0A2B39 52%,#0F3B4C 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.66em;letter-spacing:.1em;color:#EBD3A2;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#CFE0E4}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--deep);color:var(--deep)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--gold-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--deep-l);color:var(--deep-d)}
+.tocgroup a.on{background:var(--deep-l);color:var(--deep-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.7em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a .no.s1{color:#34597F}.tocgroup a .no.s2{color:#1E7A74}.tocgroup a .no.s3{color:#2F7A4F}
+.tocgroup a .no.s4{color:#8A6A2A}.tocgroup a .no.s5{color:#9A5A2E}.tocgroup a .no.s6{color:#8E2B3F}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--deep-d)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 196px 8px 12px;background:rgba(247,243,232,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(14,20,24,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--deep);color:var(--deep)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--deep-l);color:var(--deep-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#2A1D06!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#FFF9EC!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:42px 0 36px;
+  background:radial-gradient(120% 140% at 8% 0%,#17566D 0%,#0A2B39 48%,#06202A 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,135,58,.30),rgba(180,135,58,0) 68%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .backlink{display:inline-block;margin-bottom:12px;font-size:.76em;font-weight:800;color:#EBD3A2;
+  border:1px solid rgba(235,211,162,.5);border-radius:999px;padding:3px 12px}
+.hero .backlink:hover{background:rgba(235,211,162,.16)}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.22em;font-weight:800;color:#EBD3A2}
+.hero h1{margin-top:10px;font-size:2.05em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.58em;font-weight:700;letter-spacing:0;color:#EBD9B0;margin-left:3px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#CFE3E7}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#E7F0F2}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.12em;line-height:1.2;font-weight:800;color:#F2DEAE;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#CFE3E7;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--deep)}
+.axis:nth-child(2){border-top-color:var(--gold)}
+.axis:nth-child(3){border-top-color:var(--emerald)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--deep);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead h2 .st{font-size:.62em;font-weight:900;letter-spacing:.02em;border-radius:6px;padding:2px 8px;color:#fff}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #E7D4A4;border-radius:999px;padding:3px 11px}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel>h3{font-size:.99em;font-weight:800;color:var(--deep-d);letter-spacing:-.01em}
+.panel>h3+p{margin-top:8px}
+.panel p+p{margin-top:10px}
+.panel b{font-weight:800}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);
+  background:var(--gold-l);border-radius:0 10px 10px 0;font-size:.92em;line-height:1.85}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+
+/* ── 표 ─────────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:660px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  border-bottom:1.5px solid var(--line);position:sticky;top:0}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--deep);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--deep)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td .sm{display:block;font-size:.86em;color:var(--muted);font-weight:600}
+table.gt tr.hl td{background:var(--gold-l)}
+.tagok,.tagbible,.tagonly,.tagview{display:inline-block;font-size:.72em;font-weight:800;border-radius:999px;
+  padding:1px 8px;white-space:nowrap;border:1px solid transparent}
+.tagok{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
+.tagbible{background:var(--deep-l);color:var(--deep);border-color:#C2D8DE}
+.tagonly{background:var(--gold-l);color:var(--gold-d);border-color:#E7D4A4}
+.tagview{background:var(--olive-l);color:var(--olive);border-color:#D5DCC2}
+html[data-theme="dark"] .tagok{border-color:#2C5540}
+html[data-theme="dark"] .tagbible{border-color:#2C4A55}
+html[data-theme="dark"] .tagonly{border-color:#574922}
+html[data-theme="dark"] .tagview{border-color:#3A4228}
+
+/* ── 여는 관문 (강조 박스) ───────────────────────────────── */
+.pgate{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#F3FAFB;background:linear-gradient(152deg,#05202A 0%,#0A2B39 46%,#17566D 100%);
+  border:1px solid #C79A38;box-shadow:var(--shadow-big)}
+.pgate::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,180,94,.28),rgba(224,180,94,0) 68%)}
+.pgate::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#BE8A1C,#F0CD88,#BE8A1C)}
+.pgate>*{position:relative;z-index:2}
+.pgate .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F2CE8C;
+  border:1px solid rgba(240,205,136,.5);border-radius:999px;padding:2px 12px}
+.pgate h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF6E4}
+.pgate p{margin-top:11px;font-size:.92em;line-height:1.92;color:#DEEBEE}
+.pgate p b{color:#FFE9BE}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,136,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(240,205,136,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#FFE9BE}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#E4F0F2}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(3,16,22,.42);border:1px solid rgba(240,205,136,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#F7FCFD}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F2CE8C}
+.pgate .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(240,205,136,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#FFE9BE}
+.pgate .krv-l{color:#F7CE86;border-bottom-color:rgba(247,206,134,.55)}
+.pgate .krv-l:hover{color:#FFE9BE;background:rgba(240,205,136,.16)}
+@media(max-width:640px){.pgate{padding:20px 16px 18px;border-radius:16px}.pgate h2{font-size:1.2em}.pgate .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}}
+
+/* ── 성경 밖 사료 상자 ──────────────────────────────────── */
+.xw{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.xwh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#08222C 0%,#0F3B4C 100%);color:#fff}
+.xwh .xk{font-size:.66em;letter-spacing:.18em;font-weight:800;color:#F3D68C}
+.xwh b{font-size:.95em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.xwh .xtag{font-size:.68em;font-weight:800;color:#2A1E05;background:#F3D68C;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.xwb{padding:15px 18px 17px}
+.xwlead{font-size:.88em;line-height:1.85;color:var(--ink)}
+.xwsrcs{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:13px}
+.xwsrc{border:1px solid var(--line2);border-left:4px solid var(--xc,var(--gold));border-radius:11px;padding:11px 13px;background:var(--bg)}
+.xwsrc.full{grid-column:1/-1}
+.xwsrc h4{font-size:.87em;font-weight:800;color:var(--deep-d);display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.xwsrc h4 .yr{font-size:.72em;font-weight:800;color:var(--gold-d);background:var(--gold-l);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.xwsrc p{margin-top:6px;font-size:.8em;line-height:1.75;color:var(--muted)}
+.xwsrc p b{color:var(--ink)}
+.xwq{margin-top:13px;padding:11px 14px;border-left:4px solid var(--gold);background:var(--gold-l);border-radius:0 11px 11px 0;font-size:.85em;line-height:1.8}
+.xwq cite{display:block;margin-top:5px;font-style:normal;font-size:.78em;font-weight:800;color:var(--gold-d)}
+.xwprov{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.76em;line-height:1.75;color:var(--muted)}
+.xwprov b{color:var(--ink)}
+.xwc{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--deep-l);font-size:.85em;line-height:1.8}
+.xwc b{color:var(--deep-d)}
+@media (max-width:760px){.xwsrcs{grid-template-columns:1fr}.xwh{padding:11px 14px}.xwh .xtag{margin-left:0}.xwb{padding:13px 14px 15px}}
+
+/* ── 가설과 반론 상자 ─────────────────────────────────── */
+.hypo{margin-top:18px;border:1.5px solid #D9C9A6;border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.hyh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#3A2A10 0%,#6A4E1E 100%);color:#fff}
+.hyh .hk{font-size:.66em;letter-spacing:.18em;font-weight:800;color:#F3D68C}
+.hyh b{font-size:.95em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.hyh .htag{font-size:.66em;font-weight:800;color:#2A1E05;background:#F3D68C;border-radius:999px;padding:2px 10px;white-space:nowrap;margin-left:auto}
+.hyb{padding:15px 18px 17px}
+.hylead{font-size:.88em;line-height:1.85;color:var(--ink)}
+.hygrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+.hybox{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.hybox:nth-child(1){border-left:4px solid #34597F}
+.hybox:nth-child(2){border-left:4px solid #1E7A74}
+.hybox:nth-child(3){border-left:4px solid #B4873A}
+.hybox:nth-child(4){border-left:4px solid #A2542F}
+.hybox h4{font-size:.88em;font-weight:800;color:var(--deep-d);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.hybox p{margin-top:6px;font-size:.82em;line-height:1.78;color:var(--ink)}
+.hybox p b{font-weight:800;color:var(--deep-d)}
+.hyfoot{margin-top:11px;font-size:.8em;line-height:1.78;color:var(--muted);padding-top:9px;border-top:1px dashed var(--line)}
+.hyfoot b{color:var(--ink)}
+.hyconv{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--gold-l);font-size:.85em;line-height:1.8}
+.hyconv b{color:var(--gold-d)}
+@media (max-width:760px){.hygrid{grid-template-columns:1fr}.hyh{padding:11px 14px}.hyh .htag{margin-left:0}.hyb{padding:13px 14px 15px}}
+
+/* ── 지도 ───────────────────────────────────────────────── */
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  margin-top:16px;overflow:hidden}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;
+  border-bottom:1px solid var(--line);background:var(--bg2)}
+.stages{display:flex;flex-wrap:wrap;gap:5px}
+.stages button{font-size:.78em;font-weight:800;padding:.42em .72em;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.stages button:hover{border-color:var(--deep)}
+.stages button.on{background:var(--deep);border-color:var(--deep-d);color:#fff}
+.stages button .k{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:.02em}
+.zoombox{margin-left:auto;display:flex;align-items:center;gap:4px}
+.zoombox button{font-size:.8em;font-weight:800;min-width:32px;height:32px;padding:0 9px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
+.zoombox button:hover{border-color:var(--deep);color:var(--deep)}
+#zLbl{font-size:.76em;font-weight:800;color:var(--muted);min-width:3.4em;text-align:center}
+#soloClose{display:none;background:#dc2626;border-color:#b91c1c;color:#fff}
+#soloClose:hover{background:#b91c1c;color:#fff}
+.mapscroll{overflow:auto;max-height:76vh;background:#F4EAD2;cursor:grab;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mapscroll.dragging{cursor:grabbing}
+.mapscroll svg{display:block;width:100%;height:auto}
+.mapcard.solo{position:fixed;inset:0;z-index:900;margin:0;border-radius:0;display:flex;flex-direction:column}
+.mapcard.solo .mapscroll{flex:1 1 auto;max-height:none}
+.mapfoot{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 14px;font-size:.79em;color:var(--muted);
+  border-top:1px solid var(--line);background:var(--card);line-height:1.65}
+.mapfoot .lgt{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.mapfoot .lgt i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px}
+.mapfoot .lgt i.dash{border-top-style:dashed}
+.mapfoot .tip{margin-left:auto;font-weight:800;color:var(--terra-d)}
+body.mapsolo{overflow:hidden}
+
+/* 지도 SVG 내부 */
+.mapsvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.mapsvg .sea{fill:#CBE0E4}
+.mapsvg .sea2{fill:#B3D2D8}
+.mapsvg .land{fill:#F6EEDA}
+.mapsvg .desert{fill:#EDDDB8}
+.mapsvg .coast{fill:none;stroke:#8FB0B8;stroke-width:1.8}
+.mapsvg .river{fill:none;stroke:#8FBDC7;stroke-width:4.5;stroke-linecap:round}
+.mapsvg .lake{fill:#A9CDD6;stroke:#7FA9B4;stroke-width:1.4}
+.mapsvg .ridge{fill:none;stroke:#C6AC7C;stroke-width:1.4;stroke-linecap:round}
+.mapsvg .route{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;opacity:.92}
+.mapsvg .route.thin{stroke-width:2.2}
+.mapsvg .route.dash{stroke-dasharray:8 6}
+.mapsvg .lbl{font-weight:700;fill:#22323A;paint-order:stroke;stroke:#F7F0DE;stroke-width:3.4;stroke-linejoin:round}
+.mapsvg .lbl.city{font-size:13px}
+.mapsvg .lbl.big{font-size:15px;font-weight:800}
+.mapsvg .lbl.region{font-size:11.5px;fill:#8E7B52;letter-spacing:.16em;font-weight:800;stroke-width:3}
+.mapsvg .lbl.water{font-size:13px;fill:#3D7783;font-style:italic;font-weight:800;letter-spacing:.04em;stroke:#CBE0E4}
+.mapsvg .lbl.tiny{font-size:11px;fill:#4A5A62}
+.mapsvg .pin{cursor:pointer}
+.mapsvg .pin .pt{fill:var(--pc,#0F3B4C);stroke:#FFFDF6;stroke-width:2.2}
+.mapsvg .pin .pn{font-size:11px;font-weight:900;fill:#FFFDF6;text-anchor:middle;dominant-baseline:central}
+.mapsvg .pin .halo{fill:var(--pc,#0F3B4C);opacity:0;transition:opacity .12s}
+.mapsvg .pin.s1{--pc:#34597F}
+.mapsvg .pin.s2{--pc:#1E7A74}
+.mapsvg .pin.s3{--pc:#2F7A4F}
+.mapsvg .pin.s4{--pc:#8A6A2A}
+.mapsvg .pin.s5{--pc:#9A5A2E}
+.mapsvg .pin.s6{--pc:#8E2B3F}
+.mapsvg .pin.x{--pc:#5C6B72}
+.mapsvg .route.s1{stroke:#34597F}
+.mapsvg .route.s2{stroke:#1E7A74}
+.mapsvg .route.s3{stroke:#2F7A4F}
+.mapsvg .route.s4{stroke:#8A6A2A}
+.mapsvg .route.s5{stroke:#9A5A2E}
+.mapsvg .route.s6{stroke:#8E2B3F}
+.mapsvg .pin:hover .halo,.mapsvg .pin:focus .halo{opacity:.5}
+.mapsvg .pin:hover .pt,.mapsvg .pin:focus .pt{stroke-width:2.8}
+.mapsvg .pin:focus{outline:none}
+svg .dim{opacity:.13;transition:opacity .18s}
+svg .lit{opacity:1}
+
+/* 지도 표지 겹창 */
+#mpop{display:none;position:fixed;inset:0;z-index:2147482700}
+#mpop.on{display:block}
+.mpop-veil{position:absolute;inset:0;background:rgba(6,26,34,.62)}
+.mpop-scroll{position:absolute;inset:0;overflow-y:auto;padding:26px 14px;display:flex;justify-content:center;align-items:flex-start}
+.mpop-box{position:relative;width:100%;max-width:680px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:0 0 18px;box-shadow:0 24px 60px rgba(0,0,0,.38);overflow:hidden}
+.mpop-top{display:flex;align-items:flex-start;gap:10px;padding:16px 56px 12px 20px;background:var(--deep-l);
+  border-bottom:1px solid var(--line)}
+.mpop-top .badge{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--deep);border-radius:7px;padding:3px 8px;margin-top:3px}
+.mpop-top h3{font-size:1.14em;font-weight:800;letter-spacing:-.02em;color:var(--deep-d);line-height:1.35}
+.mpop-top .mref{margin-top:3px;font-size:.8em;font-weight:800;color:var(--terra-d)}
+.mpop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#dc2626;
+  border:1px solid #b91c1c;color:#fff;font-size:1.05em;font-weight:800;line-height:1;cursor:pointer}
+.mpop-x:hover{background:#b91c1c}
+.mpop-body{padding:14px 20px 0;font-size:.9em;line-height:1.85}
+.mpop-body p+p{margin-top:9px}
+.mpop-body .qbox{margin-top:10px;padding:10px 13px;border-left:3px solid var(--gold);background:var(--gold-l);
+  border-radius:0 9px 9px 0;font-size:.86em;line-height:1.82}
+.mpop-body .qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.mpop-foot{display:flex;justify-content:flex-end;padding:14px 20px 0}
+
+/* ── 사건 카드 ───────────────────────────────────────────── */
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.evcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#0F3B4C);
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px}
+.evhead{display:flex;align-items:flex-start;gap:9px}
+.evno{flex:none;font-size:.72em;font-weight:900;letter-spacing:.03em;color:#fff;background:var(--c,#0F3B4C);
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.evhead h3{font-size:1.02em;font-weight:800;letter-spacing:-.02em;color:var(--c,#0F3B4C);line-height:1.4}
+.evhead .refs{margin-left:auto;flex:none;font-size:.74em;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.evbody{margin-top:9px;font-size:.88em;line-height:1.8}
+.evbody p+p{margin-top:8px}
+.evrow{display:grid;grid-template-columns:5.2em 1fr;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.evrow dt{font-size:.78em;font-weight:800;color:var(--c,#0F3B4C);letter-spacing:.02em;padding-top:.18em}
+.evrow dd{font-size:.86em;line-height:1.78}
+.qbox{margin-top:9px;padding:10px 13px;border-left:3px solid var(--c,#0F3B4C);
+  background:var(--bg);border-radius:0 9px 9px 0;font-size:.85em;line-height:1.82}
+.qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--c,#0F3B4C)}
+
+/* ── 시간 띠 ────────────────────────────────────────────── */
+.tlcard{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.tlbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);
+  background:var(--bg2);font-size:.78em;color:var(--muted)}
+.tlbar b{color:var(--ink);font-weight:800}
+.tlbar .sw{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.tlbar .sw i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tlscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 6px 14px}
+.tlsvg{display:block;width:100%;min-width:860px;height:auto}
+.tlsvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.tlsvg .band{fill:#FFFDF6;stroke:#DED3BC;stroke-width:1.2}
+.tlsvg .yr{font-size:12px;font-weight:800;fill:#8A6420;letter-spacing:.04em}
+.tlsvg .seg{stroke:#FFFDF6;stroke-width:2}
+.tlsvg .nm{font-size:13px;font-weight:800;fill:#1B2A33}
+.tlsvg .sm{font-size:11px;font-weight:600;fill:#5C6B72}
+.tlsvg .ln{stroke:#C9B78E;stroke-width:1.4}
+html[data-theme="dark"] .tlsvg .band{fill:#172026;stroke:#2A383D}
+html[data-theme="dark"] .tlsvg .nm{fill:#EAF0F0}
+html[data-theme="dark"] .tlsvg .sm{fill:#A9B8B8}
+html[data-theme="dark"] .tlsvg .ln{stroke:#5A4A32}
+html[data-theme="dark"] .tlsvg .yr{fill:#EFCB86}
+@media (max-width:760px){.evgrid{grid-template-columns:1fr}}
+
+/* ── 짝 도표(직설법·명령법) ─────────────────────────────── */
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pair{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--bg)}
+.pair .k{font-size:.7em;letter-spacing:.1em;font-weight:800;color:var(--gold-d)}
+.pair p{margin-top:5px;font-size:.88em;line-height:1.8}
+.pair p b{color:var(--deep-d)}
+.pair.imp{background:var(--emerald-l);border-color:#C6DCD2}
+.pair.imp p b{color:var(--emerald-d)}
+@media (max-width:760px){.pairgrid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:.74em;font-weight:800;border-radius:8px;padding:2px 9px;background:var(--bg);
+  border:1px solid var(--line);color:var(--muted)}
+
+/* ── 꼬리 ───────────────────────────────────────────────── */
+.jh-foot{margin-top:48px;background:#06202A;color:#D9E9EC;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#080D10}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.72em;letter-spacing:.1em;color:#F0D196;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#C6DDE2}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#B7CDD2;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #E4CB98;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(140,97,19,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+@media (min-width:1025px){ #goSide{display:none} }
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #E4CB98}
+.gopair .gobtn:hover{background:#F5E6C8}
+html[data-theme="dark"] .gopair{background:#2A2313;border-color:#4A3A22}
+html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(4,18,24,.68)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--deep);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--deep-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--deep);background:var(--deep);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 함께 갖춘 것 · 만든 이야기 ─────────────────────────── */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feat{background:var(--bg);border:1px solid var(--line2);border-radius:13px;padding:13px 14px}
+.feat b{display:block;font-size:.86em;font-weight:800;line-height:1.35}
+.feat span{display:block;margin-top:4px;font-size:.78em;color:var(--muted);line-height:1.65}
+html[data-theme="dark"] .feat{background:#131B20}
+.storyhead{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.storyhead>div:first-child{flex:1 1 300px;min-width:0}
+.storyhead .k{font-size:.74em;letter-spacing:.14em;font-weight:800;color:var(--gold-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:236px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:2.9em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.storybody b{font-weight:800}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #E8D3A4;border-radius:14px;padding:16px 18px}
+html[data-theme="dark"] .corecallout{border-color:#4A3D22}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.78}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:176px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(8,24,30,.3);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(8,24,30,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .mapscroll{max-height:64vh}
+}
+@media (max-width:700px){
+  .topbar{padding-right:118px;gap:5px}
+  .topbar button{font-size:.78em;padding:.36em .62em}
+}
+@media (max-width:640px){
+  .wrap{padding:0 15px}
+  .hero{padding:28px 0 26px}
+  .hero h1{font-size:1.5em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat b{font-size:1.02em}
+  .panel{padding:16px 14px}
+  .sechead h2{font-size:1.1em}
+  .evcard{padding:14px 14px 15px}
+  .evhead{flex-wrap:wrap}
+  .evhead .refs{margin-left:0;width:100%;padding-top:0}
+  .evrow{grid-template-columns:1fr;gap:3px}
+  .evrow dt{padding-top:0}
+  .mapbar{padding:8px 8px}
+  .stages button{font-size:.72em;padding:.38em .58em}
+  .zoombox{margin-left:0;width:100%;justify-content:flex-end}
+  .mapfoot{font-size:.74em}
+  .mapfoot .tip{margin-left:0}
+  .mpop-top{padding:14px 50px 10px 15px}
+  .mpop-body{padding:12px 15px 0}
+  .makerbox{width:100%}
+  #goMain{right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  aside.side,.gopair,svg .dim{transition:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar,.mapbar{display:none!important}
+  main{padding:0}
+  .tblwrap,.tlscroll{overflow:visible}
+  .mapscroll{max-height:none;overflow:visible}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#gate">본문으로</a>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>예수 공생애 노정기</b>
+    <span>THE MINISTRY OF JESUS</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">예수 공생애 노정기</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a class="tj" href="#gate"><span class="no">⚑</span><span>여는 관문 — 때가 차매</span></a>
+      <a href="#overview"><span class="no">1</span><span>공생애 여섯 단계 한눈에</span></a>
+      <a href="#map"><span class="no">2</span><span>팔레스타인 노정 지도</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>여섯 단계</h3>
+      <a href="#stage1"><span class="no s1">①</span><span>탄생 · 애굽 피신 · 세례 · 시험</span></a>
+      <a href="#stage2"><span class="no s2">②</span><span>초기 유대 · 사마리아 · 가나</span></a>
+      <a href="#stage3"><span class="no s3">③</span><span>갈릴리 대사역</span></a>
+      <a href="#stage4"><span class="no s4">④</span><span>북방 · 이방 지역 순회</span></a>
+      <a href="#stage5"><span class="no s5">⑤</span><span>후기 유대 · 베레아 · 여리고 · 베다니</span></a>
+      <a href="#stage6"><span class="no s6">⑥</span><span>고난주간 — 입성에서 승천까지</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>한자리에 놓고</h3>
+      <a href="#cross"><span class="no">9</span><span>황제 · 총독 · 분봉왕 · 대제사장</span></a>
+      <a href="#sources"><span class="no">10</span><span>성경 밖 사료 검증</span></a>
+      <a href="#chronology"><span class="no">11</span><span>공생애의 햇수와 연대</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>구속사의 눈으로</h3>
+      <a href="#redemption"><span class="no">12</span><span>참 성전 · 참 유월절 · 새 언약</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">13</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">14</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+  <div class="sidefoot">예수 공생애 노정기(路程記)<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="backlink" href="./신약역사서고.html">← 신약역사서고(書庫) 대문으로</a>
+    <span class="kick">THE MINISTRY OF JESUS · BETHLEHEM TO THE MOUNT OF OLIVES</span>
+    <h1>예수 공생애 노정기<span class="hanja">(路程記)</span></h1>
+    <p class="sub">탄생에서 승천까지 — 갈릴리에서 예루살렘으로 이어진 그 발걸음</p>
+    <p class="lede">복음서는 예수께서 <b>언제 어디에 계셨는지</b>를 적어 둡니다. 베들레헴에서 나시고 애굽으로 피하셨으며, 나사렛에서 자라시고 요단에서 세례를 받으신 뒤 광야에서 시험을 받으셨습니다. 갈릴리의 회당과 바닷가에서 가르치시고 병을 고치셨으며, 두로와 시돈과 가이사랴 빌립보로 발걸음을 옮기셨고, 마지막에는 예루살렘으로 올라가 십자가를 지시고 사흘 만에 다시 사셨습니다. 이 서고는 그 <b>여섯 단계</b>를 노정표와 <b>지도</b> 위에 세우고, 같은 시대의 황제·총독·분봉왕·대제사장과 나란히 놓습니다. 장절 강해는 성경주석서고가 맡고, 이 자리는 <b>사건의 시간과 자리</b>를 맡습니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>BC 6~4 무렵</b><span>베들레헴의 탄생</span></div>
+      <div class="stat"><b>AD 28/29</b><span>요단의 세례</span></div>
+      <div class="stat"><b>6</b><span>공생애의 단계</span></div>
+      <div class="stat"><b>세 유월절</b><span>요한복음이 센 절기</span></div>
+      <div class="stat"><b>AD 30 · 33</b><span>십자가의 해 — 두 견해</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="axes">
+    <div class="axis"><b>路程 노정</b><h3>어디에서 무엇을 하셨는가</h3><p>탄생과 애굽 피신에서 시작하여 세례와 시험, 갈릴리 대사역, 북방과 이방 순회, 후기 유대와 베레아, 고난주간과 부활·승천까지 — 여섯 단계로 나누어 사건의 차례와 자리를 세웁니다. 복음서가 적은 순서를 따르고, 복음서 사이의 차이는 견해로 밝힙니다.</p></div>
+    <div class="axis"><b>地理 지리</b><h3>그 길이 지나간 땅</h3><p>갈릴리와 유대, 사마리아와 데가볼리, 두로와 시돈, 가이사랴 빌립보와 베레아 — 거점마다 성경의 자리를 지도에 놓고, 시기별 동선을 거를 수 있게 하였습니다. 자리가 확정되지 않은 곳은 전하여 오는 자리에 표시하고 그 사실을 함께 적습니다.</p></div>
+    <div class="axis"><b>年代 연대</b><h3>어느 황제와 어느 총독 아래서</h3><p>아구스도와 티베리우스, 본디오 빌라도, 헤롯 안티파스와 빌립, 안나스와 가야바 — 성경 밖 사료로 확인되는 통치자의 재위와 신약의 사건을 같은 시간축에 놓습니다. 요세푸스와 타키투스가 남긴 증언은 따로 모아 검증합니다.</p></div>
+  </div>
+
+  <!-- ══════════ 여는 관문 ══════════ -->
+  <section class="sect" id="gate">
+    <div class="pgate">
+      <p class="kb-kick">⚑ 이 서고의 관문 — 그 걸음이 성경을 이루었습니다</p>
+      <h2>한 아기의 발걸음이<br>선지자의 모든 말씀을 이루었습니다</h2>
+      <p>구약은 한 사람을 기다리게 하였습니다. 미가 선지자는 그가 날 자리를 <b>베들레헴</b>이라 미리 적었고(미 5:2), 이사야는 갈릴리가 큰 빛을 보리라 하였습니다(사 9:1-2). 그 기다림의 끝에서 말씀이 육신이 되어 우리 가운데 거하셨습니다(요 1:14). 그분은 하늘에서 내려오신 것이 아니라 <b>한 아기로 나셔서</b>, 한 지방의 길을 걸으시고, 한 도시에서 죽으시고, 사흘 만에 다시 사셨습니다.</p>
+      <p>그러므로 복음서의 지명은 배경이 아니라 <b>약속의 자리표시</b>입니다. 나사렛은 “그가 나사렛 사람이라 칭함을 받으리라”(마 2:23) 하신 말씀의 자리이고, 가버나움은 “큰 빛을 보았느니라”(마 4:16) 하신 말씀의 자리이며, 갈릴리 바다는 “내가 너희를 사람을 낚는 어부가 되게 하리라”(마 4:19) 하신 부르심의 자리입니다. 이 서고는 그 자리들을 차례대로 세워, 예수께서 걸으신 길 전체가 <b>하나님의 시간표</b>였음을 보이려 합니다.</p>
+      <div class="kbsteps">
+        <div class="kbstep"><span class="n">1</span><b>약속의 자리에서 나셨습니다</b><p>베들레헴에서 나시고 애굽으로 피하셨다가 나사렛에서 자라셨습니다. 낮아짐의 길이 한 아기의 피난과 한 목수의 집에서 시작되었습니다. 그 길은 사람이 꾸민 길이 아니라 선지자로 미리 말씀하신 길이었습니다.</p></div>
+        <div class="kbstep"><span class="n">2</span><b>세례에서 광야로, 광야에서 갈릴리로</b><p>요단에서 “이는 내 사랑하는 아들이요”(마 3:17) 하는 소리가 하늘로부터 왔고, 성령에 이끌리어 광야에서 시험을 받으셨습니다. 아담이 실패한 자리에서 둘째 아담이 이기시고, 그 이김으로 갈릴리에 “회개하라 천국이 가까이 왔느니라”(마 4:17) 하는 복음이 터졌습니다.</p></div>
+        <div class="kbstep"><span class="n">3</span><b>갈릴리에서 예루살렘으로, 그리고 땅 끝까지</b><p>공생애의 발걸음은 갈릴리에서 시작하여 예루살렘으로 올라갔습니다. 그 마지막 주간에 십자가와 부활이 있고, 그 뒤에 승천과 오순절이 있습니다. 길은 예루살렘에서 끝나지 않고 사마리아와 땅 끝까지 이어졌습니다(행 1:8-9).</p></div>
+      </div>
+      <div class="kbverses">
+        <div class="kbv"><p>“때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은”</p><cite>갈라디아서 4:4 — 이 서고가 서는 자리</cite></div>
+        <div class="kbv"><p>“이는 내 사랑하는 아들이요 내 기뻐하는 자라”</p><cite>마태복음 3:17 — 요단에서 들린 소리</cite></div>
+        <div class="kbv"><p>“인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라”</p><cite>누가복음 19:10 — 그 길의 목적</cite></div>
+      </div>
+      <p class="kbsig">그분이 지나신 모든 자리가 말씀의 성취였습니다. 지명 하나와 절기 하나까지 남김없이.</p>
+    </div>
+
+    <div class="panel">
+      <h3>공생애 여섯 단계 — 한눈 도표</h3>
+      <p>복음서가 적은 차례와 요한복음이 센 절기를 따라 여섯 단계로 나누었습니다. 단계의 경계는 사건이 옮겨 간 자리(자리와 절기)에 두었습니다.</p>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:4.2em">단계</th><th style="width:9.4em">이름</th><th style="width:9.6em">시기</th><th style="width:11.4em">중심 자리</th><th>이 단계에 있는 일</th><th style="width:8.6em">본문</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">①</td><td class="nm">탄생 · 애굽 피신 · 세례 · 시험</td><td class="ref">BC 6~4 무렵 ~ AD 28/29</td><td>베들레헴 · 애굽 · 나사렛 · 요단 · 광야</td><td>탄생과 목자의 소식, 동방 박사, 애굽 피신과 귀환, 나사렛에서의 성장, 요단의 세례, 광야의 세 가지 시험</td><td class="ref">마 1~4장<br>눅 1~4장<br>요 1:1-18</td></tr>
+            <tr><td class="no">②</td><td class="nm">초기 유대 · 사마리아 · 가나</td><td class="ref">AD 28/29 ~ 29</td><td>가나 · 가버나움 · 예루살렘 · 유대 땅 · 수가성</td><td>가나의 혼인잔치, 첫 유월절의 성전 정화, 니고데모와의 대화, 유대 땅의 세례, 수가성의 사마리아 여인, 왕의 신하의 아들 치유</td><td class="ref">요 2~4장</td></tr>
+            <tr class="hl"><td class="no">③</td><td class="nm">갈릴리 대사역</td><td class="ref">AD 29 ~ 30</td><td>가버나움 · 나사렛 · 나인 · 갈릴리 바다</td><td>나사렛 회당의 배척, 네 어부의 부르심, 산상수훈, 열둘의 세움, 풍랑과 귀신, 오천 명을 먹이심</td><td class="ref">마 4~14장<br>막 1~7장<br>눅 4~9장</td></tr>
+            <tr><td class="no">④</td><td class="nm">북방 · 이방 지역 순회</td><td class="ref">AD 29/30 무렵</td><td>두로 · 시돈 · 데가볼리 · 벳새다 · 가이사랴 빌립보 · 변화산</td><td>가나안 여인의 믿음, 데가볼리에서의 치유, 사천 명을 먹이심, 베드로의 고백, 변화산의 영광, 두 번째 수난 예고</td><td class="ref">마 15~17장<br>막 7~9장</td></tr>
+            <tr class="hl"><td class="no">⑤</td><td class="nm">후기 유대 · 베레아 · 여리고 · 베다니</td><td class="ref">AD 30 무렵</td><td>예루살렘 · 베레아 · 여리고 · 베다니</td><td>초막절과 수전절의 논쟁, 선한 목자, 나사로를 살리심, 부자 청년, 여리고의 바디매오와 삭개오, 베다니의 향유</td><td class="ref">눅 9:51 이후<br>요 7~12장</td></tr>
+            <tr><td class="no">⑥</td><td class="nm">고난주간 — 입성에서 승천까지</td><td class="ref">유월절 (AD 30 또는 33)</td><td>베다니 · 감람산 · 예루살렘 · 골고다 · 무덤</td><td>종려주일의 입성, 성전 정화와 논쟁, 최후의 만찬과 새 언약, 겟세마네, 심문과 십자가, 부활과 만남, 승천</td><td class="ref">마 21~28장<br>요 12~21장<br>행 1:1-11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>단계 구분</b> — ②단계를 따로 세운 것은 요한복음이 예루살렘과 유대와 사마리아의 사역을 먼저 적고 있기 때문입니다. 공관복음은 갈릴리 사역을 먼저 두므로, 둘을 겹쳐 놓을 때 생기는 차이는 <a href="#chronology">11 공생애의 햇수와 연대</a>에서 다룹니다. 단계의 햇수는 복음서가 밝히지 않은 부분이며, 아래의 연대는 모두 <b>“무렵”</b>으로 적었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 1. 여섯 단계 한눈에 ══════════ -->
+  <section class="sect" id="overview">
+    <div class="sechead"><h2>공생애 여섯 단계 한눈에</h2><span class="tag">BC 6~4 무렵 ~ AD 30/33</span>
+      <p class="lead">탄생에서 승천까지를 한 줄의 시간 띠 위에 놓았습니다. 띠의 길이는 햇수를 그대로 잰 것이 아니라 사건의 무게에 맞춘 것입니다. 단계를 누르면 그 자리로 갑니다.</p>
+    </div>
+
+    <div class="tlcard">
+      <div class="tlbar">
+        <b>공생애 시간 띠</b>
+        <span class="sw"><i style="background:#34597F"></i>① 탄생 · 세례 · 시험</span>
+        <span class="sw"><i style="background:#1E7A74"></i>② 초기 유대 · 사마리아</span>
+        <span class="sw"><i style="background:#2F7A4F"></i>③ 갈릴리 대사역</span>
+        <span class="sw"><i style="background:#8A6A2A"></i>④ 북방 · 이방</span>
+        <span class="sw"><i style="background:#9A5A2E"></i>⑤ 후기 유대 · 베레아</span>
+        <span class="sw"><i style="background:#8E2B3F"></i>⑥ 고난주간</span>
+        <span class="sw">좁은 화면은 옆으로 밀어 보세요</span>
+      </div>
+      <div class="tlscroll">
+        <svg class="tlsvg" viewBox="0 0 1040 268" role="img" aria-labelledby="tlT tlD">
+          <title id="tlT">예수 공생애 여섯 단계 시간 띠</title>
+          <desc id="tlD">베들레헴의 탄생과 애굽 피신에서 시작하여 요단의 세례와 광야의 시험, 초기 유대와 사마리아 사역, 갈릴리 대사역, 북방과 이방 지역 순회, 후기 유대와 베레아 사역, 그리고 고난주간과 부활과 승천으로 이어지는 여섯 단계를 차례로 놓은 시간 띠입니다.</desc>
+
+          <line class="ln" x1="40" y1="196" x2="1000" y2="196"/>
+          <line class="ln" x1="40" y1="190" x2="40" y2="202"/>
+          <line class="ln" x1="240" y1="190" x2="240" y2="202"/>
+          <line class="ln" x1="390" y1="190" x2="390" y2="202"/>
+          <line class="ln" x1="590" y1="190" x2="590" y2="202"/>
+          <line class="ln" x1="740" y1="190" x2="740" y2="202"/>
+          <line class="ln" x1="890" y1="190" x2="890" y2="202"/>
+          <line class="ln" x1="1000" y1="190" x2="1000" y2="202"/>
+          <text class="yr" x="40" y="220" text-anchor="start">BC 6~4 무렵</text>
+          <text class="yr" x="244" y="220" text-anchor="start">AD 28/29</text>
+          <text class="yr" x="394" y="220" text-anchor="start">AD 29</text>
+          <text class="yr" x="594" y="220" text-anchor="start">29/30 무렵</text>
+          <text class="yr" x="744" y="220" text-anchor="start">30 무렵</text>
+          <text class="yr" x="894" y="220" text-anchor="start">유월절</text>
+          <text class="yr" x="1000" y="220" text-anchor="end">승천</text>
+          <text class="sm" x="40" y="242">탄생 → 애굽 → 나사렛 → 세례 → 광야</text>
+          <text class="sm" x="390" y="242">유월절 셋 — 요 2:13 · 6:4 · 11:55</text>
+
+          <a href="#stage1"><rect class="seg" x="40" y="66" width="194" height="96" rx="10" fill="#34597F"/>
+            <text x="52" y="90" fill="#fff" font-size="13" font-weight="800">① 탄생 · 애굽</text>
+            <text x="52" y="110" fill="#E7F0F3" font-size="12" font-weight="700">세례 · 시험</text>
+            <text x="52" y="132" fill="#CBDFE6" font-size="11">BC 6~4 무렵</text>
+            <text x="52" y="149" fill="#CBDFE6" font-size="11">~ AD 28/29</text></a>
+
+          <a href="#stage2"><rect class="seg" x="240" y="66" width="144" height="96" rx="10" fill="#1E7A74"/>
+            <text x="252" y="90" fill="#fff" font-size="13" font-weight="800">② 초기 유대</text>
+            <text x="252" y="110" fill="#DFF1EE" font-size="12" font-weight="700">사마리아 · 가나</text>
+            <text x="252" y="132" fill="#CBE6E1" font-size="11">AD 28/29~29</text>
+            <text x="252" y="149" fill="#CBE6E1" font-size="11">요 2~4장</text></a>
+
+          <a href="#stage3"><rect class="seg" x="390" y="66" width="194" height="96" rx="10" fill="#2F7A4F"/>
+            <text x="402" y="90" fill="#fff" font-size="13" font-weight="800">③ 갈릴리 대사역</text>
+            <text x="402" y="110" fill="#DFF0E6" font-size="12" font-weight="700">가버나움 중심</text>
+            <text x="402" y="132" fill="#C8E4D2" font-size="11">AD 29~30</text>
+            <text x="402" y="149" fill="#C8E4D2" font-size="11">마 4~14장</text></a>
+
+          <a href="#stage4"><rect class="seg" x="590" y="66" width="144" height="96" rx="10" fill="#8A6A2A"/>
+            <text x="602" y="90" fill="#fff" font-size="13" font-weight="800">④ 북방 · 이방</text>
+            <text x="602" y="110" fill="#F3E8CF" font-size="12" font-weight="700">두로 · 가이사랴</text>
+            <text x="602" y="132" fill="#EADABB" font-size="11">29/30 무렵</text>
+            <text x="602" y="149" fill="#EADABB" font-size="11">변화산</text></a>
+
+          <a href="#stage5"><rect class="seg" x="740" y="66" width="144" height="96" rx="10" fill="#9A5A2E"/>
+            <text x="752" y="90" fill="#fff" font-size="13" font-weight="800">⑤ 후기 유대</text>
+            <text x="752" y="110" fill="#F7E5D8" font-size="12" font-weight="700">베레아 · 베다니</text>
+            <text x="752" y="132" fill="#EDD3C2" font-size="11">30 무렵</text>
+            <text x="752" y="149" fill="#EDD3C2" font-size="11">눅 9:51 이후</text></a>
+
+          <a href="#stage6"><rect class="seg" x="890" y="66" width="110" height="96" rx="10" fill="#8E2B3F"/>
+            <text x="902" y="90" fill="#fff" font-size="13" font-weight="800">⑥ 고난주간</text>
+            <text x="902" y="110" fill="#F7DDE4" font-size="12" font-weight="700">부활 · 승천</text>
+            <text x="902" y="132" fill="#EEC7D1" font-size="11">유월절</text>
+            <text x="902" y="149" fill="#EEC7D1" font-size="11">AD 30 · 33</text></a>
+
+          <text class="nm" x="40" y="40" font-size="14" font-weight="800" fill="#1B2A33">공생애의 큰 흐름</text>
+          <text class="sm" x="220" y="40" font-size="11.5">나사렛에서 자라심 · 요단의 세례 · 광야의 시험 · 갈릴리의 사역 · 예루살렘으로 올라가심</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>여섯 단계를 이렇게 나눈 까닭</h3>
+      <p><b>첫째, 자리가 바뀌는 곳에 경계를 두었습니다.</b> 나사렛에서 요단으로, 요단에서 광야로, 광야에서 갈릴리로, 갈릴리에서 북방으로, 다시 예루살렘으로 — 복음서는 이 이동을 따라 사건을 적습니다. 이동이 곧 단계의 표지입니다.</p>
+      <p><b>둘째, 절기가 경계가 되는 곳이 있습니다.</b> 요한복음은 유월절(요 2:13), 또 다른 절기(요 5:1), 유월절(요 6:4), 초막절(요 7:2), 수전절(요 10:22), 마지막 유월절(요 11:55)을 차례로 적습니다. 예수께서 예루살렘에 올라가신 때가 이 절기들이었습니다.</p>
+      <p><b>셋째, 마지막 주간은 따로 세웠습니다.</b> 네 복음서가 모두 이 한 주간을 가장 자세히 적습니다. 전체 분량의 넷째 부분이 이 주간에 모여 있습니다. 그래서 ⑥단계는 나머지 다섯 단계와 같은 무게로 놓았습니다.</p>
+      <div class="chips"><span>복음서 순서</span><span>요한복음의 절기</span><span>자리의 이동</span><span>마지막 주간</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 노정 지도 ══════════ -->
+  <section class="sect" id="map">
+    <div class="sechead"><h2>팔레스타인 노정 지도</h2><span class="tag">거점 24 · 동선 6</span>
+      <p class="lead">표지를 누르면 그 자리의 사건과 구절이 열립니다. 위의 단계 단추로 한 시기의 동선만 남겨 볼 수 있고, <b>＋ −</b>로 확대하며, 지도를 끌어 옮길 수 있습니다. <b>⛶ 크게 보기</b>를 누르면 화면 가득 펼쳐집니다.</p>
+    </div>
+
+    <div class="mapcard" id="mapCard">
+      <div class="mapbar">
+        <div class="stages" role="group" aria-label="시기별 동선 거르기">
+          <button type="button" class="on" data-seg="all">전체</button>
+          <button type="button" data-seg="s1"><span class="k" style="background:#34597F"></span>① 탄생 · 세례 · 시험</button>
+          <button type="button" data-seg="s2"><span class="k" style="background:#1E7A74"></span>② 초기 유대 · 사마리아</button>
+          <button type="button" data-seg="s3"><span class="k" style="background:#2F7A4F"></span>③ 갈릴리 대사역</button>
+          <button type="button" data-seg="s4"><span class="k" style="background:#8A6A2A"></span>④ 북방 · 이방</button>
+          <button type="button" data-seg="s5"><span class="k" style="background:#9A5A2E"></span>⑤ 후기 유대 · 베레아</button>
+          <button type="button" data-seg="s6"><span class="k" style="background:#8E2B3F"></span>⑥ 고난주간</button>
+        </div>
+        <div class="zoombox" role="group" aria-label="지도 확대">
+          <button type="button" id="zOut" title="축소" aria-label="축소">−</button>
+          <span id="zLbl">100%</span>
+          <button type="button" id="zIn" title="확대" aria-label="확대">＋</button>
+          <button type="button" id="zReset" title="처음 크기" aria-label="처음 크기">⟲</button>
+          <button type="button" id="soloBtn" title="화면 가득 보기" aria-pressed="false">⛶ 크게 보기</button>
+          <button type="button" id="soloClose" title="닫기" aria-label="크게 보기 닫기">✕</button>
+        </div>
+      </div>
+      <div class="mapscroll" id="mapScroll">
+<svg id="jmMap" class="mapsvg" viewBox="0 0 1000 780" role="img" aria-label="예수 공생애 노정 약도 — 베들레헴에서 갈릴리와 예루살렘까지">
+  <title>예수 공생애 노정 약도</title>
+  <desc>베들레헴에서 나시어 애굽으로 피하셨다가 나사렛에서 자라시고, 요단 강 건너편 베다니에서 세례를 받으신 뒤 광야에서 시험을 받으시고, 가나와 가버나움과 갈릴리 바다 곁에서 사역하시며, 두로와 시돈과 데가볼리와 가이사랴 빌립보와 변화산으로 발걸음을 옮기시고, 후기에는 예루살렘과 베레아와 여리고와 베다니에서 사역하신 뒤 고난주간에 예루살렘에 들어가 십자가를 지시고 부활하시어 감람산에서 승천하신 길을 그린 약도입니다.</desc>
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34597F"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E7A74"/></marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F7A4F"/></marker>
+    <marker id="a4" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A6A2A"/></marker>
+    <marker id="a5" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9A5A2E"/></marker>
+    <marker id="a6" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8E2B3F"/></marker>
+    <marker id="ax" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6B72"/></marker>
+  </defs>
+
+  <!-- ── 땅과 바다 ── -->
+  <rect class="land" x="0" y="0" width="1000" height="780"/>
+  <path class="desert" d="M712,300 C790,318 900,352 1000,322 L1000,780 L700,780 C716,640 704,470 712,300 Z" opacity=".5"/>
+  <path class="sea" d="M0,0 H138 C150,70 168,140 186,210 C200,266 206,320 200,374 C192,436 174,494 158,552 C142,614 130,700 128,780 H0 Z"/>
+  <path class="coast" d="M138,0 C150,70 168,140 186,210 C200,266 206,320 200,374 C192,436 174,494 158,552 C142,614 130,700 128,780"/>
+
+  <!-- ── 물 ── -->
+  <ellipse class="lake" cx="690" cy="172" rx="21" ry="33" transform="rotate(6 690 172)"/>
+  <path class="river" d="M672,44 C678,90 682,118 686,146"/>
+  <path class="river" d="M687,204 C683,250 677,300 673,360 C669,420 666,468 664,510"/>
+  <ellipse class="lake" cx="662" cy="576" rx="25" ry="60" transform="rotate(-5 662 576)"/>
+  <text class="lbl water" x="74" y="322" text-anchor="middle" transform="rotate(-90 74,322)">지 중 해</text>
+  <text class="lbl water" x="716" y="180" text-anchor="start" style="font-size:11.5px">갈릴리 바다</text>
+  <text class="lbl water" x="678" y="330" text-anchor="start" style="font-size:10.5px;font-style:normal" transform="rotate(88 678,330)">요단 강</text>
+  <text class="lbl water" x="662" y="656" text-anchor="middle">사 해</text>
+
+  <!-- ── 산줄기 ── -->
+  <g class="ridge">
+    <path d="M196,232 l13,-19 l13,19 M222,244 l11,-17 l11,17"/>
+    <path d="M776,52 l12,-20 l12,20 M798,64 l11,-18 l11,18 M754,66 l10,-17 l10,17"/>
+    <path d="M654,244 l11,-18 l11,18 M676,256 l10,-16 l10,16"/>
+    <path d="M846,150 l12,-20 l12,20 M868,164 l11,-18 l11,18"/>
+    <path d="M556,438 l11,-18 l11,18 M578,452 l10,-16 l10,16"/>
+    <path d="M522,470 l11,-18 l11,18"/>
+    <path d="M760,556 l12,-20 l12,20 M782,572 l11,-18 l11,18"/>
+  </g>
+  <text class="lbl tiny" x="792" y="42" text-anchor="middle">헤르몬 산</text>
+  <text class="lbl tiny" x="648" y="272" text-anchor="middle">다볼 산</text>
+
+  <!-- ── 땅 이름 ── -->
+  <text class="lbl region" x="612" y="118" text-anchor="middle">갈 릴 리</text>
+  <text class="lbl region" x="560" y="288" text-anchor="middle">사 마 리 아</text>
+  <text class="lbl region" x="548" y="428" text-anchor="middle">유 대</text>
+  <text class="lbl region" x="872" y="240" text-anchor="middle">데 가 볼 리</text>
+  <text class="lbl region" x="800" y="392" text-anchor="middle">베 레 아</text>
+  <text class="lbl region" x="888" y="126" text-anchor="middle">이 두 래</text>
+  <text class="lbl tiny" x="214" y="104" text-anchor="start">베니게</text>
+  <text class="lbl tiny" x="756" y="486" text-anchor="start">유대 광야</text>
+  <text class="lbl region" x="856" y="640" text-anchor="middle">나 바 테 아</text>
+  <text class="lbl tiny" x="382" y="726" text-anchor="middle" style="fill:#8C3B2E;font-weight:800">애굽으로</text>
+
+  <!-- ── 동선 ① 탄생 · 애굽 · 세례 · 시험 ── -->
+  <g data-seg="s1">
+    <path class="route s1 dash" d="M622,520 C556,558 480,634 420,692" marker-end="url(#a1)"/>
+    <path class="route s1 dash thin" d="M412,676 C500,588 560,404 598,296 C614,258 626,244 636,240" marker-end="url(#a1)"/>
+    <path class="route s1" d="M642,242 C662,250 682,260 696,270" marker-end="url(#a1)"/>
+    <path class="route s1" d="M700,278 C704,312 708,360 711,402" marker-end="url(#a1)"/>
+    <text class="lbl tiny" x="498" y="606" text-anchor="middle" style="fill:#34597F;font-weight:800" transform="rotate(-38 498,606)">애굽 피신과 귀환</text>
+    <text class="lbl tiny" x="716" y="344" text-anchor="start" style="fill:#34597F;font-weight:800">광야의 시험</text>
+  </g>
+
+  <!-- ── 동선 ② 초기 유대 · 사마리아 · 가나 ── -->
+  <g data-seg="s2">
+    <path class="route s2" d="M697,266 C686,244 668,224 656,216" marker-end="url(#a2)"/>
+    <path class="route s2" d="M652,208 C666,190 690,160 698,152" marker-end="url(#a2)"/>
+    <path class="route s2 thin" d="M696,158 C666,242 636,360 636,460" marker-end="url(#a2)"/>
+    <path class="route s2" d="M642,472 C660,462 680,446 690,436" marker-end="url(#a2)"/>
+    <path class="route s2" d="M690,426 C676,382 638,344 610,326" marker-end="url(#a2)"/>
+    <path class="route s2" d="M602,316 C618,280 638,240 646,218" marker-end="url(#a2)"/>
+    <text class="lbl tiny" x="600" y="392" text-anchor="end" style="fill:#1E7A74;font-weight:800">유월절에 올라가심</text>
+  </g>
+
+  <!-- ── 동선 ③ 갈릴리 대사역 ── -->
+  <g data-seg="s3">
+    <path class="route s3" d="M696,156 C682,186 660,216 646,230" marker-end="url(#a3)"/>
+    <path class="route s3" d="M698,162 C690,186 678,206 672,218" marker-end="url(#a3)"/>
+    <path class="route s3 thin" d="M704,146 C707,140 709,136 710,133" marker-end="url(#a3)"/>
+    <path class="route s3" d="M708,154 C742,162 776,180 794,194" marker-end="url(#a3)"/>
+    <path class="route s3 thin" d="M676,180 C686,172 700,172 708,180" marker-end="url(#a3)"/>
+  </g>
+
+  <!-- ── 동선 ④ 북방 · 이방 ── -->
+  <g data-seg="s4">
+    <path class="route s4" d="M694,144 C560,100 330,106 190,126" marker-end="url(#a4)"/>
+    <path class="route s4 thin" d="M178,126 C170,108 168,90 168,80" marker-end="url(#a4)"/>
+    <path class="route s4" d="M172,66 C300,116 470,158 600,184 C676,198 740,200 790,199" marker-end="url(#a4)"/>
+    <path class="route s4" d="M798,194 C762,174 732,152 716,136" marker-end="url(#a4)"/>
+    <path class="route s4" d="M714,128 C746,114 780,98 806,90" marker-end="url(#a4)"/>
+    <path class="route s4 thin" d="M812,84 C804,76 796,68 790,62" marker-end="url(#a4)"/>
+    <path class="route s4 dash thin" d="M784,62 C754,98 724,132 706,146" marker-end="url(#a4)"/>
+    <text class="lbl tiny" x="392" y="96" text-anchor="middle" style="fill:#8A6A2A;font-weight:800">두로 · 시돈 지경으로</text>
+    <text class="lbl tiny" x="620" y="176" text-anchor="middle" style="fill:#8A6A2A;font-weight:800">데가볼리로 돌아오심</text>
+  </g>
+
+  <!-- ── 동선 ⑤ 후기 유대 · 베레아 ── -->
+  <g data-seg="s5">
+    <path class="route s5 dash" d="M704,158 C656,266 616,382 632,456" marker-end="url(#a5)"/>
+    <path class="route s5" d="M644,470 C682,454 720,434 754,416" marker-end="url(#a5)"/>
+    <path class="route s5" d="M758,406 C742,424 720,440 704,448" marker-end="url(#a5)"/>
+    <path class="route s5 thin" d="M698,454 C686,460 676,466 670,470" marker-end="url(#a5)"/>
+    <text class="lbl tiny" x="668" y="300" text-anchor="start" style="fill:#9A5A2E;font-weight:800">예루살렘으로 올라가심</text>
+    <text class="lbl tiny" x="736" y="428" text-anchor="middle" style="fill:#9A5A2E">베레아</text>
+  </g>
+
+  <!-- ── 동선 ⑥ 고난주간 · 승천 ── -->
+  <g data-seg="s6">
+    <path class="route s6" d="M666,466 C660,462 656,458 653,455" marker-end="url(#a6)"/>
+    <path class="route s6" d="M652,454 C646,458 641,463 638,467" marker-end="url(#a6)"/>
+    <path class="route s6 dash thin" d="M650,448 L650,424" marker-end="url(#a6)"/>
+    <text class="lbl tiny" x="658" y="424" text-anchor="start" style="fill:#8E2B3F;font-weight:800">승천</text>
+    <text class="lbl tiny" x="600" y="500" text-anchor="end" style="fill:#8E2B3F">부활 · 엠마오 길</text>
+  </g>
+
+  <!-- ── 표지 ── -->
+  <g class="pin s1" data-seg="s1" data-key="bethlehem" transform="translate(630,512)" role="button" tabindex="0" aria-label="1번 베들레헴"><title>1 · 베들레헴</title><circle class="halo" r="19"/><circle class="pt" r="11"/><text class="pn">1</text></g>
+  <g class="pin s1" data-seg="s1" data-key="egypt" transform="translate(416,694)" role="button" tabindex="0" aria-label="2번 애굽"><title>2 · 애굽</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">2</text></g>
+  <g class="pin s1 s3" data-seg="s1 s3" data-key="nazareth" transform="translate(640,236)" role="button" tabindex="0" aria-label="3번 나사렛"><title>3 · 나사렛</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">3</text></g>
+  <g class="pin s1" data-seg="s1" data-key="jordan" transform="translate(700,272)" role="button" tabindex="0" aria-label="4번 요단 강 건너편 베다니"><title>4 · 요단 세례터</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">4</text></g>
+  <g class="pin s1" data-seg="s1" data-key="wilderness" transform="translate(711,410)" role="button" tabindex="0" aria-label="5번 광야"><title>5 · 광야</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn">5</text></g>
+
+  <g class="pin s2" data-seg="s2" data-key="cana" transform="translate(650,212)" role="button" tabindex="0" aria-label="6번 갈릴리 가나"><title>6 · 가나</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">6</text></g>
+  <g class="pin s2 s3 s4" data-seg="s2 s3 s4" data-key="capernaum" transform="translate(700,150)" role="button" tabindex="0" aria-label="7번 가버나움"><title>7 · 가버나움</title><circle class="halo" r="20"/><circle class="pt" r="12"/><text class="pn">7</text></g>
+  <g class="pin s2 s5 s6" data-seg="s2 s5 s6" data-key="jerusalem" transform="translate(636,472)" role="button" tabindex="0" aria-label="8번 예루살렘"><title>8 · 예루살렘</title><circle class="halo" r="21"/><circle class="pt" r="12.5"/><text class="pn">8</text></g>
+  <g class="pin s2" data-seg="s2" data-key="judea" transform="translate(694,430)" role="button" tabindex="0" aria-label="9번 유대 땅"><title>9 · 유대 땅</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn">9</text></g>
+  <g class="pin s2" data-seg="s2" data-key="sychar" transform="translate(604,320)" role="button" tabindex="0" aria-label="10번 수가성"><title>10 · 수가성</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">10</text></g>
+
+  <g class="pin s3" data-seg="s3" data-key="nain" transform="translate(668,224)" role="button" tabindex="0" aria-label="11번 나인"><title>11 · 나인</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn">11</text></g>
+  <g class="pin s3 s4" data-seg="s3 s4" data-key="gerasa" transform="translate(800,200)" role="button" tabindex="0" aria-label="12번 거라사"><title>12 · 거라사</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">12</text></g>
+  <g class="pin s3 s4" data-seg="s3 s4" data-key="bethsaida" transform="translate(712,132)" role="button" tabindex="0" aria-label="13번 벳새다"><title>13 · 벳새다</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn">13</text></g>
+  <g class="pin x" data-key="tiberias" transform="translate(700,196)" role="button" tabindex="0" aria-label="디베랴"><title>디베랴</title><circle class="halo" r="16"/><circle class="pt" r="9"/><text class="pn" style="font-size:10px">디</text></g>
+
+  <g class="pin s4" data-seg="s4" data-key="tyre" transform="translate(176,132)" role="button" tabindex="0" aria-label="15번 두로"><title>15 · 두로</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">15</text></g>
+  <g class="pin s4" data-seg="s4" data-key="sidon" transform="translate(166,72)" role="button" tabindex="0" aria-label="16번 시돈"><title>16 · 시돈</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn">16</text></g>
+  <g class="pin s4" data-seg="s4" data-key="caesarea-philippi" transform="translate(812,88)" role="button" tabindex="0" aria-label="17번 가이사랴 빌립보"><title>17 · 가이사랴 빌립보</title><circle class="halo" r="19"/><circle class="pt" r="11"/><text class="pn">17</text></g>
+  <g class="pin s4" data-seg="s4" data-key="transfiguration" transform="translate(786,66)" role="button" tabindex="0" aria-label="18번 변화산"><title>18 · 변화산</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn">18</text></g>
+
+  <g class="pin s5" data-seg="s5" data-key="perea" transform="translate(760,410)" role="button" tabindex="0" aria-label="19번 베레아"><title>19 · 베레아</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">19</text></g>
+  <g class="pin s5" data-seg="s5" data-key="jericho" transform="translate(700,450)" role="button" tabindex="0" aria-label="20번 여리고"><title>20 · 여리고</title><circle class="halo" r="18"/><circle class="pt" r="10"/><text class="pn">20</text></g>
+  <g class="pin s5 s6" data-seg="s5 s6" data-key="bethany" transform="translate(668,470)" role="button" tabindex="0" aria-label="21번 베다니"><title>21 · 베다니</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn">21</text></g>
+
+  <g class="pin s6" data-seg="s6" data-key="olivet" transform="translate(650,450)" role="button" tabindex="0" aria-label="22번 감람산 겟세마네"><title>22 · 감람산 · 겟세마네</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn">22</text></g>
+  <g class="pin s6" data-seg="s6" data-key="emmaus" transform="translate(586,492)" role="button" tabindex="0" aria-label="23번 엠마오"><title>23 · 엠마오</title><circle class="halo" r="17"/><circle class="pt" r="9.5"/><text class="pn">23</text></g>
+  <g class="pin x" data-key="caesarea" transform="translate(238,346)" role="button" tabindex="0" aria-label="가이사랴 마리티마"><title>가이사랴 마리티마</title><circle class="halo" r="16"/><circle class="pt" r="9"/><text class="pn" style="font-size:9.5px">총</text></g>
+
+  <!-- ── 도시 이름 ── -->
+  <text class="lbl city big" x="630" y="534" text-anchor="middle">베들레헴</text>
+  <text class="lbl city" x="366" y="686" text-anchor="middle" style="font-size:11px">애굽</text>
+  <text class="lbl city" x="640" y="260" text-anchor="middle">나사렛</text>
+  <text class="lbl city" x="722" y="266" text-anchor="start" style="font-size:11.5px">요단 세례터</text>
+  <text class="lbl city" x="730" y="404" text-anchor="start" style="font-size:11.5px">광야</text>
+  <text class="lbl city" x="630" y="204" text-anchor="end">가나</text>
+  <text class="lbl city big" x="718" y="146" text-anchor="start">가버나움</text>
+  <text class="lbl city big" x="618" y="470" text-anchor="end">예루살렘</text>
+  <text class="lbl city" x="712" y="426" text-anchor="start" style="font-size:11.5px">유대 땅</text>
+  <text class="lbl city" x="586" y="318" text-anchor="end">수가성</text>
+  <text class="lbl city" x="686" y="218" text-anchor="start" style="font-size:11.5px">나인</text>
+  <text class="lbl city" x="818" y="196" text-anchor="start">거라사</text>
+  <text class="lbl city" x="728" y="126" text-anchor="start">벳새다</text>
+  <text class="lbl city" x="716" y="208" text-anchor="start" style="font-size:11px">디베랴</text>
+  <text class="lbl city" x="194" y="128" text-anchor="start">두로</text>
+  <text class="lbl city" x="184" y="68" text-anchor="start">시돈</text>
+  <text class="lbl city" x="830" y="84" text-anchor="start" style="font-size:11.5px">가이사랴 빌립보</text>
+  <text class="lbl city" x="786" y="112" text-anchor="middle" style="font-size:11px">변화산</text>
+  <text class="lbl city" x="778" y="406" text-anchor="start">베레아</text>
+  <text class="lbl city" x="718" y="446" text-anchor="start">여리고</text>
+  <text class="lbl city" x="688" y="478" text-anchor="start">베다니</text>
+  <text class="lbl city" x="650" y="436" text-anchor="middle" style="font-size:11px">감람산</text>
+  <text class="lbl city" x="568" y="492" text-anchor="end">엠마오</text>
+  <text class="lbl city" x="256" y="342" text-anchor="start" style="font-size:11px">가이사랴</text>
+</svg>
+      </div>
+      <div class="mapfoot">
+        <span class="lgt"><i style="border-color:#34597F"></i>① 탄생 · 세례 · 시험</span>
+        <span class="lgt"><i style="border-color:#1E7A74"></i>② 초기 유대 · 사마리아</span>
+        <span class="lgt"><i style="border-color:#2F7A4F"></i>③ 갈릴리 대사역</span>
+        <span class="lgt"><i style="border-color:#8A6A2A"></i>④ 북방 · 이방</span>
+        <span class="lgt"><i style="border-color:#9A5A2E"></i>⑤ 후기 유대 · 베레아</span>
+        <span class="lgt"><i style="border-color:#8E2B3F"></i>⑥ 고난주간</span>
+        <span class="lgt"><i class="dash" style="border-color:#5C6B72"></i>여러 시기에 걸친 길</span>
+        <span class="tip">표지를 누르면 그 자리가 열립니다</span>
+      </div>
+    </div>
+    <p class="note">지도는 성경 본문과 교회가 전하여 온 자리를 따라 그린 <b>약도</b>입니다. 가나와 변화산과 엠마오처럼 자리가 확정되지 않은 곳은 대표적인 자리에 표시하고, 표지 창에 그 사실을 함께 적었습니다. 애굽 피신과 귀환의 길, 요단 강 건너편 베다니의 자리에도 전하여 오는 이해를 따랐습니다. 동선은 사건의 차례를 보이기 위한 것이며 실제 걸으신 길의 노선을 재현한 것이 아닙니다.</p>
+  </section>
+
+<script>
+/* 지도 표지 — 자리마다의 사건과 구절 */
+window.JMMAP = {
+  bethlehem:{b:'① 탄생',t:'베들레헴',r:'마 2:1-12 · 눅 2:1-20 · 미 5:2',h:'<p>다윗의 동네 베들레헴에서 예수께서 나셨습니다. 선지자 미가는 그 자리를 미리 이름으로 적었습니다 — “베들레헴 에브라다야 너는 유다 족속 중에 작을지라도 이스라엘을 다스릴 자가 네게서 내게로 나올 것이라”(미 5:2).</p><p>호적 때문에 요셉과 마리아가 나사렛에서 이곳으로 올라왔고, 여관에 있을 곳이 없어 아기는 강보에 싸여 구유에 누였습니다. 목자들에게는 천사가 나타나 “오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니”라고 전하였습니다. 동방 박사들이 별을 따라 찾아와 경배한 일도 이 마을에서 있었습니다.</p><div class="qbox">오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라<cite>누가복음 2:11</cite></div>'},
+  egypt:{b:'① 피신',t:'애굽',r:'마 2:13-15 · 마 2:19-23',h:'<p>헤롯 대왕이 아기를 찾아 죽이려 하자, 요셉은 꿈에 지시를 받아 밤에 아기와 어머니를 데리고 애굽으로 피하였습니다. 마태는 이 일을 호세아의 말씀으로 풀어 적습니다 — “내가 내 아들을 애굽에서 불러냈느니라”(마 2:15).</p><p>애굽의 어느 자리에 머무셨는지는 복음서가 적지 않습니다. 헤롯이 죽은 뒤 요셉은 다시 지시를 받아 돌아왔으나, 유대를 다스리던 아켈라오 때문에 갈릴리로 물러가 나사렛이라 하는 동네에 살게 되었습니다.</p><div class="qbox">이는 주께서 선지자를 통하여 말씀하신 바 애굽에서 내 아들을 불러냈노라 하신 것을 이루려 하심이라<cite>마태복음 2:15</cite></div>'},
+  nazareth:{b:'①③ 나사렛',t:'나사렛',r:'마 2:23 · 눅 2:39-40 · 눅 4:16-30 · 막 6:3',h:'<p>예수께서 자라신 동네입니다. 요셉은 목수였고 예수도 목수라 불렸습니다(막 6:3). 열두 살 때 예루살렘 성전에서 학자들과 문답하신 뒤에도 부모와 함께 내려와 나사렛에 사셨습니다.</p><p>공생애가 시작된 뒤 예수께서는 안식일에 늘 하시던 대로 이 동네 회당에 들어가 이사야의 글을 읽으셨습니다 — “주의 성령이 내게 임하셨으니”(눅 4:18). 그러나 동네 사람들이 그를 밀어내어 벼랑에서 떨어뜨리려 하였고, 그는 그 가운데로 지나가셨습니다. 이때부터 사역의 중심이 가버나움으로 옮겨 갑니다.</p><div class="qbox">예수는 그 지혜와 그 키가 자라가며 하나님과 사람에게 더 사랑스러워 가시더라<cite>누가복음 2:52</cite></div>'},
+  jordan:{b:'① 세례',t:'요단 강 건너편 베다니',r:'요 1:28 · 마 3:13-17 · 막 1:9-11',h:'<p>세례 요한이 세례를 주던 곳으로, 요한복음은 이 자리를 요단 강 건너편 베다니라 적습니다(요 1:28). 예수께서 갈릴리 나사렛을 떠나 이곳으로 오셔서 요한에게 세례를 받으셨습니다.</p><p>물에서 올라오실 때 하늘이 열리고 성령이 비둘기같이 내려오셨으며, 하늘로부터 소리가 있었습니다 — “이는 내 사랑하는 아들이요 내 기뻐하는 자라.” 이 소리는 세례와 함께 변화산에서 다시 들립니다.</p><div class="qbox">예수께서 세례를 받으시고 곧 물에서 올라오실새 하늘이 열리고 하나님의 성령이 비둘기 같이 내려 자기 위에 임하심을 보시되<cite>마태복음 3:16</cite></div>'},
+  wilderness:{b:'① 시험',t:'광야 (시험의 자리)',r:'마 4:1-11 · 막 1:12-13 · 눅 4:1-13',h:'<p>세례를 받으신 뒤 예수께서는 성령에게 이끌리어 광야로 가사 사십 일을 지내시며 마귀에게 시험을 받으셨습니다. 마귀는 떡과 성전 꼭대기와 만국과 그 영광으로 시험하였고, 예수께서는 세 번 모두 기록된 말씀으로 답하셨습니다(신 8:3, 신 6:16, 신 6:13).</p><p>이 자리가 어느 광야인지는 복음서가 적지 않습니다. 요단 곁의 유대 광야로 보는 이가 많으나, 이 서고는 자리를 단정하지 않고 요단에서 가까운 광야로 표시하였습니다. 광야의 시험 뒤에 예수께서는 갈릴리로 돌아가 전파하기 시작하십니다.</p><div class="qbox">예수께서 대답하여 이르시되 기록되었으되 사람이 떡으로만 살 것이 아니요 하나님의 입으로부터 나오는 모든 말씀으로 살 것이라 하였느니라<cite>마태복음 4:4</cite></div>'},
+  cana:{b:'② 첫 표적',t:'갈릴리 가나',r:'요 2:1-11 · 요 4:46-54',h:'<p>예수께서 행하신 첫 표적이 이곳 혼인잔치에서 있었습니다. 포도주가 떨어졌을 때 물 항아리 여섯에 물을 채우라 하시고, 그 물로 변한 것을 잔치 맡은 자가 맛보았습니다. 요한은 이 일을 “그의 영광을 나타내시매 제자들이 그를 믿으니라”고 적습니다(요 2:11).</p><p>얼마 뒤 왕의 신하의 아들이 가버나움에서 병들었을 때, 예수께서는 이 가나에서 “네 아들이 살았다”고 말씀하셨고 그 시간에 아이가 나았습니다(요 4:46-53). 가나의 자리는 확정되지 않아 여러 곳이 거론됩니다.</p><div class="qbox">예수께서 이 첫 표적을 갈릴리 가나에서 행하여 그의 영광을 나타내시매 제자들이 그를 믿으니라<cite>요한복음 2:11</cite></div>'},
+  capernaum:{b:'②③④ 중심',t:'가버나움',r:'마 4:13-17 · 막 1:21-34 · 요 6:59',h:'<p>나사렛을 떠나신 예수께서 가버나움에 가사 사셨습니다. 마태는 이를 이사야의 말씀으로 풀어 적습니다 — 스불론과 납달리 땅, 요단 강 건너편 바다의 길, 이방인의 갈릴리에 큰 빛이 비치었다는 말씀입니다(사 9:1-2).</p><p>가버나움은 갈릴리 사역의 중심이었습니다. 회당에서 가르치시고 더러운 귀신을 쫓아내셨으며, 베드로의 집에서 그의 장모의 열병을 고치셨습니다. 중풍병자를 지붕을 뜯어 내려 영접하신 일, 회당장 야이로의 딸을 살리신 일, 회당에서 생명의 떡을 말씀하신 일이 모두 이 성읍과 그 곁에서 있었습니다.</p><div class="qbox">이 때부터 예수께서 비로소 전파하여 이르시되 회개하라 천국이 가까이 왔느니라 하시더라<cite>마태복음 4:17</cite></div>'},
+  jerusalem:{b:'②⑤⑥ 예루살렘',t:'예루살렘',r:'요 2:13-22 · 눅 19:28-44 · 마 27:45-54',h:'<p>예수께서 절기를 따라 올라가신 성읍입니다. 첫 유월절에는 성전에서 장사하는 자들을 내쫓으시고 “이 성전을 헐라 사흘 동안에 일으키리라” 하셨는데, 이는 성전된 자기 육체를 가리킨 말씀이었습니다(요 2:19-21).</p><p>마지막 주간에는 나귀를 타고 감람산에서 이 성으로 들어가셨고, 성을 보시고 우셨습니다. 성 밖 골고다에서 십자가에 못 박히셨고, 사흘 만에 부활하신 뒤 이 성과 그 곁에서 제자들에게 여러 번 나타나셨습니다.</p><div class="qbox">예수께서 대답하여 이르시되 너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라<cite>요한복음 2:19</cite></div>'},
+  judea:{b:'② 유대 땅',t:'유대 땅',r:'요 3:22-24 · 요 4:1-3',h:'<p>첫 유월절 뒤 예수께서는 제자들과 함께 유대 땅으로 가사 거기서 얼마 동안 머무시며 세례를 베푸셨습니다. 요한복음은 이때 요한도 살렘 곁 아이논에서 세례를 주고 있었고, 그 제자들과 유대인 사이에 정결례를 두고 변론이 일어났다고 적습니다.</p><p>바리새인들이 예수의 제자가 요한보다 더 많이 세례를 준다는 말을 듣자, 예수께서는 유대를 떠나 다시 갈릴리로 가시려 하셨고 그 길에 사마리아를 지나셨습니다.</p><div class="qbox">그는 흥하여야 하겠고 나는 쇠하여야 하리라<cite>요한복음 3:30 — 세례 요한의 증언</cite></div>'},
+  sychar:{b:'② 사마리아',t:'수가성 (야곱의 우물)',r:'요 4:1-42',h:'<p>예수께서 갈릴리로 가시는 길에 사마리아의 수가성에 이르러 야곱의 우물 곁에서 쉬셨습니다. 한 여인이 물을 길러 왔을 때, 예수께서는 “네게 생수를 주리라” 하시고 그 여인의 삶과 예배를 꺼내어 말씀하셨습니다.</p><p>이 자리에서 예배의 참된 자리가 밝혀집니다 — 그리심 산도 예루살렘도 아니라, 영과 진리로 드리는 예배입니다. 여인은 마을로 돌아가 많은 사람을 데려왔고, 사마리아 사람들이 예수를 청하여 이틀을 머무시며 “이 사람이 참으로 세상의 구주”라 하였습니다.</p><div class="qbox">아버지께 참되게 예배하는 자들은 영과 진리로 예배할 때가 오나니 곧 이 때라 아버지께서는 자기에게 이렇게 예배하는 자들을 찾으시느니라<cite>요한복음 4:23</cite></div>'},
+  nain:{b:'③ 나인',t:'나인',r:'눅 7:11-17',h:'<p>예수께서 제자들과 큰 무리와 함께 나인이라 하는 성읍에 가까이 이르셨을 때, 마침 과부의 외아들이 죽어 상여로 나오고 있었습니다. 예수께서는 그 어머니를 보시고 불쌍히 여기사 “울지 말라” 하시고, 상여에 손을 대시며 청년에게 말씀하셨습니다.</p><p>죽은 자가 일어나 앉아 말하기 시작하였고, 예수께서 그를 어머니에게 돌려주셨습니다. 이 소문이 온 유대와 사방에 퍼졌습니다. 나인은 나사렛에서 남동쪽으로 가까운 갈릴리의 성읍입니다.</p><div class="qbox">청년아 내가 네게 말하노니 일어나라 하시니 그 죽은 자가 일어나 앉고 말도 하거늘 예수께서 그를 그 어머니에게 주시니<cite>누가복음 7:14-15</cite></div>'},
+  gerasa:{b:'③④ 데가볼리',t:'거라사 (데가볼리)',r:'마 8:28-34 · 막 5:1-13 · 눅 8:26-39',h:'<p>갈릴리 바다 건너편 데가볼리 지경에 이르셨을 때, 무덤 사이에 살던 귀신 들린 사람이 예수께 나아왔습니다. 마가는 그를 “군대”라 하는 귀신에게 사로잡힌 자로 적고, 귀신들이 자기들을 돼지 떼로 보내 달라 하여 바다에 빠져 죽은 일을 전합니다.</p><p>그 지방 사람들은 이 일을 보고 두려워하여 예수를 떠나 달라 청하였습니다. 그러나 회복된 사람은 “데가볼리에 가서 예수께서 자기에게 어떻게 큰 일을 행하셨는지 전파”하였습니다(막 5:20). 이 지방의 이름은 마태·마가·누가가 거라사·게라사·가다라로 각각 적어 표기가 갈립니다.</p><div class="qbox">그러나 예수께서 허락하지 아니하시고 그에게 이르시되 집으로 돌아가 주께서 네게 어떻게 큰 일을 행하셨는지 네 가족에게 알리라 하시니<cite>마가복음 5:19</cite></div>'},
+  bethsaida:{b:'③④ 벳새다',t:'벳새다',r:'눅 9:10-17 · 요 1:44 · 막 8:22-26',h:'<p>벳새다는 갈릴리 바다 북쪽 기슭의 마을로, 빌립과 안드레와 베드로의 고향입니다(요 1:44). 예수께서는 사도들이 돌아와 자기들이 한 일을 말할 때 그들을 데리고 이 외딴 곳으로 따로 가셨고, 거기 모인 오천 명을 떡 다섯 개와 물고기 두 마리로 먹이셨습니다.</p><p>뒤에는 벳새다에서 소경의 눈을 뜨게 하신 일도 있었습니다(막 8:22-26). 이 마을은 헤롯 빌립이 마을에서 도시로 세운 곳이며, 예수께서는 이곳을 향하여 심판의 경고도 하셨습니다(눅 10:13).</p><div class="qbox">예수께서 이르시되 나는 생명의 떡이니 내게 오는 자는 결코 주리지 아니할 터이요 나를 믿는 자는 영원히 목마르지 아니하리라<cite>요한복음 6:35 — 이 지경에서 하신 말씀</cite></div>'},
+  tiberias:{b:'바다의 이름',t:'디베랴',r:'요 6:1 · 요 6:23 · 요 21:1',h:'<p>디베랴는 갈릴리 바다 서쪽 기슭에 헤롯 안티파스가 세운 도시입니다. 요한복음은 갈릴리 바다를 “디베랴 바다”라고도 부릅니다(요 6:1). 예수께서 떡을 먹이신 뒤 디베랴에서 배들이 그 자리에 이르렀다는 기록도 있습니다(요 6:23).</p><p>복음서는 이 도시를 바다의 이름과 배가 떠난 자리로 적습니다. 예수께서 이 도시 안에 드셨다는 기록은 복음서에 나오지 않으므로, 지도에는 갈릴리 바다의 다른 이름을 밝히는 자리로 두었습니다.</p><p>부활하신 뒤 제자들이 바다에 나가 고기 잡을 때 예수께서 물가에 서셨고, 요한은 그 바다를 “디베랴 바다”라 적었습니다(요 21:1).</p>'},
+  tyre:{b:'④ 두로',t:'두로',r:'마 15:21-28 · 막 7:24-30',h:'<p>예수께서 두로와 시돈 지경으로 가사 한 집에 들어가 아무도 모르게 하시려 하였으나 숨기실 수 없었습니다. 이 지경에서 한 가나안 여인이 와서 자기 딸에게서 귀신이 떠나게 하여 달라 하며 소리 질렀습니다.</p><p>예수께서 먼저 이스라엘의 잃어버린 양에게로 오셨음을 밝히셨으나, 이 여인은 “주여 옳소이다마는 개들도 주인의 상에서 떨어지는 부스러기를 먹나이다”라고 답하였습니다. 예수께서 그 믿음을 크다 하시고 그 시간에 딸이 나았습니다. 두로는 벨렛 사람이 남쪽에서 올라와 세운 해안 성읍입니다.</p><div class="qbox">이에 예수께서 대답하여 이르시되 여자여 네 믿음이 크도다 네 소원대로 되리라 하시니 그 때로부터 그의 딸이 나으니라<cite>마태복음 15:28</cite></div>'},
+  sidon:{b:'④ 시돈',t:'시돈',r:'마 15:21 · 막 7:31',h:'<p>시돈은 두로의 북쪽에 있는 오랜 해안 성읍입니다. 예수께서는 두로 지경을 지나 시돈으로, 다시 데가볼리 지경을 지나 갈릴리 바다로 돌아오셨습니다(막 7:31).</p><p>시돈은 구약에서 이세벨의 고향으로 나오고(왕상 16:31), 엘리야가 시돈의 사렙다 과부를 찾아간 자리이기도 합니다(왕상 17:9). 예수께서는 나사렛 회당에서 사렙다 과부를 언급하시며 이방 가운데서 은혜를 받은 사람을 들어 말씀하셨습니다(눅 4:26).</p><div class="qbox">엘리야를 사르밧 과부에게 보내지 아니하였느니라 하시고<cite>누가복음 4:26</cite></div>'},
+  'caesarea-philippi':{b:'④ 가이사랴 빌립보',t:'가이사랴 빌립보',r:'마 16:13-20 · 막 8:27-30',h:'<p>가이사랴 빌립보는 헤롯 빌립이 세우고 로마 황제 아구스도(카이사르)와 자기 존호를 붙인 도시로, 헤르몬 산 기슭에 있습니다. 예수께서 제자들과 이곳에 이르러 물으셨습니다 — “사람들이 인자를 누구라 하느냐.”</p><p>시몬 베드로가 답하였습니다 — “주는 그리스도시요 살아 계신 하나님의 아들이시니이다.” 예수께서는 이를 “내 아버지께서 하늘에 계신 이 외에 아무도 알려 줄 자가 없다” 하시고, 이 반석 위에 내 교회를 세우리라 말씀하셨습니다. 이 고백 직후에 예수께서 자기 수난을 처음으로 밝히셨습니다.</p><div class="qbox">시몬 베드로가 대답하여 이르되 주는 그리스도시요 살아 계신 하나님의 아들이시니이다<cite>마태복음 16:16</cite></div>'},
+  transfiguration:{b:'④ 변화산',t:'변화산 (높은 산)',r:'마 17:1-9 · 눅 9:28-36',h:'<p>엿새 후(누가는 여드레쯤이라 적습니다) 예수께서 베드로와 야고보와 요한을 데리고 높은 산에 오르셨고, 그 앞에서 변화되셨습니다. 얼굴이 해같이 빛나고 옷이 빛과 같이 희어졌으며, 모세와 엘리야가 나타나 말씀하셨습니다.</p><p>빛난 구름에서 소리가 나서 이르되 “이는 내 사랑하는 아들이요 내 기뻐하는 자니 너희는 그의 말을 들으라” 하였습니다. 세례 때의 소리가 산 위에서 다시 들렸습니다. 이 산의 이름은 복음서가 적지 않으며, 교회가 전하여 오는 자리는 헤르몬 산 곁입니다.</p><div class="qbox">이는 내 사랑하는 아들이요 내 기뻐하는 자니 너희는 그의 말을 들으라 하시는지라<cite>마태복음 17:5</cite></div>'},
+  perea:{b:'⑤ 베레아',t:'베레아 (요단 강 건너편)',r:'요 10:40-42 · 마 19:1',h:'<p>수전절 뒤 예수께서 다시 요단 강 건너편으로 가사 요한이 처음 세례를 주던 곳에 머무셨습니다. 많은 사람이 그에게 나아와 “요한이 행한 표적은 하나도 없었으나 요한이 이 사람을 가리켜 말한 것은 다 참이라” 하며 그를 믿었습니다.</p><p>베레아는 요단 동편에 있던 지방으로, 예수께서 후기에 이곳에 머무시며 가르치셨습니다. 마태는 이 흐름을 “예수께서 이 말씀을 마치시고 갈릴리를 떠나 유대 지경으로 가사”라고 적습니다(마 19:1).</p><div class="qbox">요한이 행한 표적은 하나도 없었으나 요한이 이 사람을 가리켜 말한 것은 다 참이라 하고 거기서 많은 사람이 예수를 믿으니라<cite>요한복음 10:41-42</cite></div>'},
+  jericho:{b:'⑤ 여리고',t:'여리고',r:'눅 19:1-10 · 막 10:46-52',h:'<p>예수께서 예루살렘으로 올라가시는 길에 여리고를 지나셨습니다. 세리장 삭개오는 키가 작아 무화과나무에 올라가 예수를 보려 하였고, 예수께서는 “삭개오야 속히 내려오라 내가 오늘 네 집에 유하여야 하겠다” 하셨습니다.</p><p>같은 길에서 디매오의 아들 바디매오가 “다윗의 자손 예수여 나를 불쌍히 여기소서” 외쳤고, 예수께서 그 눈을 뜨게 하셨습니다(막 10:46-52). 여리고는 예루살렘에서 요단으로 내려가는 길 위의 성읍입니다.</p><div class="qbox">인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라<cite>누가복음 19:10</cite></div>'},
+  bethany:{b:'⑤⑥ 베다니',t:'베다니',r:'요 11:1-44 · 요 12:1-8 · 마 26:6-13',h:'<p>베다니는 예루살렘에서 가까운 마을로, 마르다와 마리아와 나사로의 집이 있었습니다. 예수께서는 나사로가 죽은 지 나흘 만에 이곳에 이르러 무덤 앞에서 “나사로야 나오라” 하시고 그를 살리셨습니다.</p><p>유월절 엿새 전에는 이 집에서 식사가 있었고, 마리아가 값비싼 향유를 예수의 발에 부었습니다. 예수께서는 그 일을 자기 장사를 위하여 한 것이라 하시고 “이 여자가 행한 일도 말하여 전하여지리라” 하셨습니다. 고난주간에 예수께서는 낮에는 성전에서 가르치시고 밤에는 이 마을로 돌아오셨습니다.</p><div class="qbox">예수께서 이르시되 나는 부활이요 생명이니 나를 믿는 자는 죽어도 살겠고<cite>요한복음 11:25</cite></div>'},
+  olivet:{b:'⑥ 감람산',t:'감람산 · 겟세마네',r:'마 26:36-46 · 행 1:9-12',h:'<p>예수께서 최후의 만찬 뒤 제자들과 함께 감람산의 겟세마네라 하는 곳에 이르러 기도하셨습니다. “내 아버지여 만일 할 만하시거든 이 잔을 내게서 지나가게 하옵소서 그러나 나의 원대로 마시옵고 아버지의 원대로 하옵소서” — 이 기도 뒤에 체포되셨습니다.</p><p>부활하신 뒤 사십 일이 지나 예수께서는 제자들을 데리고 이 산에 이르러 하늘로 올려지셨습니다(행 1:9-12). 감람산은 예루살렘 동편, 기드론 곁에 솟은 산입니다.</p><div class="qbox">조금 나아가사 얼굴을 땅에 대시고 엎드려 기도하여 이르시되 내 아버지여 만일 할 만하시거든 이 잔을 내게서 지나가게 하옵소서 그러나 나의 원대로 마시옵고 아버지의 원대로 하옵소서 하시고<cite>마태복음 26:39</cite></div>'},
+  emmaus:{b:'⑥ 엠마오',t:'엠마오',r:'눅 24:13-35',h:'<p>부활하신 날 제자 중 둘이 예루살렘에서 이십오 리쯤 되는 엠마오라 하는 마을로 가고 있었습니다. 예수께서 친히 가까이 오사 함께 가시며, 모세와 모든 선지자의 글로 시작하여 자기에 관한 것을 성경에 다 풀어 주셨습니다.</p><p>저희가 청하여 함께 유할 때 예수께서 떡을 가져 축사하시고 떼어 주시니 그들의 눈이 밝아져 그를 알아보았습니다. 그러자 예수께서는 보이지 아니하셨고, 두 사람은 그 날 밤 예루살렘으로 돌아가 열한 사도에게 이 일을 전하였습니다. 엠마오의 자리는 확정되지 않아 여러 곳이 거론됩니다.</p><div class="qbox">그들의 눈이 밝아져 그인 줄 알아보더니 예수는 그들에게 보이지 아니하시는지라<cite>누가복음 24:31</cite></div>'},
+  caesarea:{b:'총독의 자리',t:'가이사랴 마리티마',r:'행 23:23-35 · 행 25:1-13',h:'<p>가이사랴 마리티마는 헤롯 대왕이 지은 해안 도시로, 유대를 맡은 로마 총독들이 관저를 둔 곳입니다. 빌라도가 예수를 심문한 뒤에도 이 도시에 있었고, 사도행전은 바울이 가이사랴에서 벨릭스와 베스도와 아그립바 앞에서 변론한 일을 적습니다.</p><p>1961년 이 도시의 극장 자리에서 ‘본디오 빌라도, 유대의 장관’이라는 이름이 새겨진 석회암 조각이 발견되어, 복음서가 적은 총독이 성경 밖에서도 확인되었습니다. 이 서고는 이 자리를 예수님의 동선 밖에 두고, 재판과 총독의 자리를 밝히는 표지로 세웠습니다.</p><div class="qbox">가이사랴에 고넬료라 하는 사람이 있으니 이달리야 부대라 하는 군대의 백부장이라<cite>사도행전 10:1</cite></div>'}
+};
+</script>
+
+  <!-- ══════════ 3. ① 탄생 · 애굽 피신 · 세례 · 시험 ══════════ -->
+  <section class="sect" id="stage1">
+    <div class="sechead"><h2><span class="st" style="background:#34597F">①</span>탄생 · 애굽 피신 · 세례 · 시험</h2><span class="tag">BC 6~4 무렵 ~ AD 28/29</span>
+      <p class="lead">공생애의 문이 열리기까지 서른 해가 있습니다. 그 세월은 복음서에서 조용하지만, 그 안에 약속의 성취가 겹겹이 놓여 있습니다 — 베들레헴의 탄생, 성전에서 기다린 두 노인, 애굽으로의 피신, 나사렛에서의 성장, 그리고 요단의 세례와 광야의 시험입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>노정표 — 탄생에서 첫 제자까지</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:3.4em">순서</th><th style="width:11.4em">자리</th><th>사건</th><th style="width:11.4em">본문</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">1</td><td class="nm">베들레헴</td><td>호적을 따라 올라온 요셉과 마리아에게서 예수께서 나시고, 강보에 싸여 구유에 누이셨습니다.</td><td class="ref">눅 2:1-7<br>마 1:18-25</td></tr>
+            <tr><td class="no">2</td><td class="nm">베들레헴 들</td><td>밤에 양을 치던 목자들에게 천사가 구주가 나셨다고 전하고, 허다한 천군이 하나님께 영광을 돌렸습니다.</td><td class="ref">눅 2:8-20</td></tr>
+            <tr><td class="no">3</td><td class="nm">예루살렘 성전</td><td>할례와 정결례를 따라 성전에 올라갔을 때, 시므온이 아기를 안고 메시아를 찬송하고 안나가 그를 알아보았습니다.</td><td class="ref">눅 2:21-38</td></tr>
+            <tr><td class="no">4</td><td class="nm">예루살렘 · 베들레헴</td><td>동방 박사들이 별을 따라 와서 집에서 아기에게 경배하고, 금과 유향과 몰약을 드렸습니다.</td><td class="ref">마 2:1-12</td></tr>
+            <tr class="hl"><td class="no">5</td><td class="nm">애굽</td><td>헤롯이 아기를 찾아 죽이려 하자 요셉이 밤에 아기와 어머니를 데리고 애굽으로 피하였습니다.</td><td class="ref">마 2:13-15</td></tr>
+            <tr><td class="no">6</td><td class="nm">나사렛</td><td>헤롯이 죽은 뒤 돌아오려 하였으나 아켈라오가 유대를 다스림을 듣고 갈릴리로 물러가 나사렛에 살았습니다.</td><td class="ref">마 2:19-23<br>눅 2:39</td></tr>
+            <tr><td class="no">7</td><td class="nm">예루살렘</td><td>열두 살 때 유월절을 따라 올라갔다가 사흘 만에 성전에서 학자들과 문답하시는 것을 찾았습니다.</td><td class="ref">눅 2:41-50</td></tr>
+            <tr><td class="no">8</td><td class="nm">나사렛</td><td>부모와 함께 내려와 순종하시며 자라셨고, 지혜와 키가 자라 하나님과 사람에게 사랑스러워 가셨습니다.</td><td class="ref">눅 2:51-52<br>막 6:3</td></tr>
+            <tr class="hl"><td class="no">9</td><td class="nm">요단 강 건너편 베다니</td><td>세례 요한에게 세례를 받으시고, 성령이 비둘기같이 임하시며 하늘로부터 “내 사랑하는 아들”이라는 소리가 났습니다.</td><td class="ref">마 3:13-17<br>요 1:28</td></tr>
+            <tr><td class="no">10</td><td class="nm">광야</td><td>성령에 이끌리어 사십 일을 지내시며 세 가지 시험을 받으시고, 기록된 말씀으로 이기셨습니다.</td><td class="ref">마 4:1-11<br>눅 4:1-13</td></tr>
+            <tr><td class="no">11</td><td class="nm">베다니 (요단 건너편)</td><td>요한이 예수를 “세상 죄를 지고 가는 하나님의 어린 양”이라 증언하고, 안드레와 요한이 예수를 따랐습니다.</td><td class="ref">요 1:29-42</td></tr>
+            <tr><td class="no">12</td><td class="nm">갈릴리</td><td>빌립과 나다나엘이 부르심을 받고, “나사렛에서 무슨 선한 것이 날 수 있느냐”는 물음에 빌립이 “와서 보라”고 답하였습니다.</td><td class="ref">요 1:43-51</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>연대</b> — 헤롯 대왕의 죽음을 BC 4년으로 잡으면 예수의 탄생은 <b>BC 6~4년 무렵</b>이 됩니다. 세례는 누가복음 3:1이 적은 “디베리우스가 황제가 된 지 열다섯째 해”를 따라 <b>AD 28/29년</b>으로 계산합니다. 복음서가 밝히지 않은 햇수는 “무렵”으로 적었습니다.</p>
+    </div>
+
+    <div class="evgrid">
+      <div class="evcard" style="--c:#34597F">
+        <div class="evhead"><span class="evno">1</span><h3>구유에 누이신 왕</h3><span class="refs">눅 2:1-20</span></div>
+        <div class="evbody">
+          <p>호적은 로마의 명령이었습니다. 그 명령이 요셉과 마리아를 다윗의 동네로 올라가게 하였고, 그 길에서 때가 차매 아기가 나셨습니다. 여관에 있을 곳이 없어 구유가 첫 잠자리가 되었습니다.</p>
+          <p>가장 먼저 소식을 들은 이들은 궁정도 성전도 아닌 밤에 양을 치던 목자들이었습니다. 천사는 “오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니”라고 하였고, 천군은 “지극히 높은 곳에서는 하나님께 영광이요 땅에서는 하나님이 기뻐하신 사람들 중에 평화로다”라고 노래하였습니다.</p>
+          <div class="qbox">이는 너희를 위한 표적이니 너희가 가서 강보에 싸여 구유에 뉘어 있는 아기를 보리라<cite>누가복음 2:12</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#34597F">
+        <div class="evhead"><span class="evno">2</span><h3>성전에서 기다린 두 사람 — 시므온과 안나</h3><span class="refs">눅 2:25-38</span></div>
+        <div class="evbody">
+          <p>예루살렘 성전에는 아기를 기다리는 사람이 둘 있었습니다. 시므온은 “의롭고 경건하여 이스라엘의 위로를 기다리는 자”였고, 성령이 그 위에 계셨습니다. 성령의 지시로 성전에 들어간 그가 아기를 안고 찬송하였습니다 — “주께서 이방을 비추는 빛이요 주의 백성 이스라엘의 영광”(눅 2:32).</p>
+          <p>안나는 결혼한 지 칠 년 만에 과부가 되어 여든네 살이 되도록 <b>성전을 떠나지 아니하고</b> 금식하며 기도하였습니다. 그가 그 시에 나아와 하나님께 감사하고, 예루살렘의 속량을 바라는 모든 사람에게 그 아기를 말하였습니다.</p>
+          <div class="qbox">그가 성전을 떠나지 아니하고 주야로 금식하며 기도함으로 섬기더니<cite>누가복음 2:37</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#34597F">
+        <div class="evhead"><span class="evno">3</span><h3>요단에서 들린 소리</h3><span class="refs">마 3:13-17</span></div>
+        <div class="evbody">
+          <p>세례 요한은 유대 광야에서 “회개하라 천국이 가까이 왔느니라” 외치며 요단 강에서 세례를 주었습니다. 그에게 나아온 이들은 자기 죄를 자복하였습니다. 예수께서도 갈릴리 나사렛을 떠나 이곳으로 오셔서 세례를 받으시려 하였고, 요한은 “내가 너에게 세례를 받아야 할 터인데” 하며 말렸습니다.</p>
+          <p>예수께서는 “이제 허락하라 우리가 이와 같이 하여 모든 의를 이루는 것이 합당하다” 하시고 물에서 올라오셨습니다. 하늘이 열리고 성령이 비둘기같이 내려오셨으며, 하늘로부터 “이는 내 사랑하는 아들이요 내 기뻐하는 자라” 하는 소리가 났습니다.</p>
+          <div class="qbox">예수께서 대답하여 이르시되 이제 허락하라 우리가 이와 같이 하여 모든 의를 이루는 것이 합당하니라 하시니 이에 요한이 허락하는지라<cite>마태복음 3:15</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#34597F">
+        <div class="evhead"><span class="evno">4</span><h3>광야의 세 가지 시험</h3><span class="refs">마 4:1-11 · 눅 4:1-13</span></div>
+        <div class="evbody">
+          <p>세례를 받으신 뒤 예수께서는 성령에게 이끌리어 광야로 가사 사십 일을 금식하시며 시험을 받으셨습니다. 마귀는 첫째로 돌을 떡으로 만들라 하고, 둘째로 성전 꼭대기에서 뛰어내리라 하며, 셋째로 만국과 그 영광을 주겠다 하였습니다.</p>
+          <p>세 번 모두 예수께서는 기록된 말씀으로 답하셨습니다 — “사람이 떡으로만 살 것이 아니요”(신 8:3), “주 너의 하나님을 시험하지 말라”(신 6:16), “주 너의 하나님께 경배하고 다만 그를 섬기라”(신 6:13). 아담이 실패한 자리에서 둘째 아담이 이기셨습니다(롬 5:19).</p>
+          <div class="qbox">이에 예수께서 말씀하시되 사탄아 물러가라 기록되었으되 주 너의 하나님께 경배하고 다만 그를 섬기라 하였느니라<cite>마태복음 4:10</cite></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>이 단계의 지리 — 왜 애굽이고 왜 나사렛인가</h3>
+      <p><b>애굽</b>은 이스라엘이 한때 종 되었던 땅이요, 요셉이 총리가 되었던 땅입니다. 하나님의 아들이 그 땅으로 내려갔다가 다시 불려 나오는 일은 호세아의 말씀을 이루는 사건이었습니다(호 11:1, 마 2:15). 헤롯이 죽은 뒤 요셉이 유대로 가지 않고 갈릴리로 물러간 까닭도 복음서가 밝힙니다 — 아켈라오가 유대를 다스리고 있었기 때문입니다(마 2:22).</p>
+      <p><b>나사렛</b>은 갈릴리의 작은 동네였습니다. 이방인의 갈릴리에 자리를 두신 일은 “그가 나사렛 사람이라 칭함을 받으리라”(마 2:23)는 말씀을 이루는 자리였고, 동시에 “나사렛에서 무슨 선한 것이 날 수 있느냐”(요 1:46)는 물음이 붙는 자리였습니다. 낮아짐의 길은 처음부터 지명으로 드러났습니다.</p>
+      <div class="verse">내 눈이 주의 구원을 보았사오니 이는 만민 앞에 예비하신 것이요 이방을 비추는 빛이요 주의 백성 이스라엘의 영광이니이다 하니<cite>누가복음 2:30-32 — 시므온의 찬송</cite></div>
+    </div>
+
+    <div class="hypo" id="essenes">
+      <div class="hyh"><span class="hk">가설과 반론</span><b>세례 요한과 시므온·안나는 에세네파였는가</b><span class="htag">성경 · 사료 · 가설 구분</span></div>
+      <div class="hyb">
+        <p class="hylead">1947년 사해사본이 발견된 뒤, 유대 광야의 쿰란 공동체와 세례 요한의 사역이 닮았다는 연구가 제기되었습니다. 같은 시기, 같은 지방, 같은 구약의 말씀을 붙들었기 때문입니다. 그러나 닮은 점과 같은 사람이라는 말은 다릅니다. 이 상자에는 무엇이 성경에 있고, 무엇이 사료에 있으며, 어디까지가 가설인지를 나누어 적었습니다.</p>
+        <div class="hygrid">
+          <div class="hybox">
+            <h4>성경 본문 <span class="tagbible">성경</span></h4>
+            <p>복음서는 세례 요한이 아론 계열 제사장 사가랴의 아들이며(눅 1:5), 유대 광야에서 회개를 외치고 요단에서 세례를 주었다고 적습니다(마 3:1-6). 시므온과 안나는 성전에서 메시아를 기다린 경건한 사람들로 나옵니다(눅 2:25-38). <b>성경 어디에도 이들이 에세네파였다는 기록은 없습니다.</b></p>
+          </div>
+          <div class="hybox">
+            <h4>일반 사료 <span class="tagbible">사료</span></h4>
+            <p>요세푸스는 유대의 네 갈래 가운데 하나로 에세네파를 적고(《유대 고대사》 18.1.5), 세례 요한의 사역도 따로 적습니다(《유대 고대사》 18.5.2, 117). <b>그러나 요세푸스도 세례 요한·시므온·안나를 에세네파와 연결하지 않습니다.</b> 랍비 문헌(미슈나·탈무드)에도 그런 기록은 없습니다.</p>
+          </div>
+          <div class="hybox">
+            <h4>학계 가설 <span class="tagview">가설</span></h4>
+            <p>사해사본 발견 이후 ① 유대 광야에 머문 자리 ② 이사야 40:3의 인용(쿰란 공동체 규칙서 1QS 8:12-14도 같은 말씀을 인용합니다) ③ 물로 씻는 예식 ④ 종말론적 메시아 대망 — 이 네 가지가 겹친다는 점에서 접촉과 영향의 가능성을 말하는 연구가 있습니다. 이것은 <b>정황에 근거한 가설</b>이며, 어느 사료도 신원을 밝히지 않습니다.</p>
+          </div>
+          <div class="hybox">
+            <h4>반론 — 결정적 차이 <span class="tagonly">반론</span></h4>
+            <p>에세네파는 예루살렘 성전에 예물은 보내되 자기들의 정결례로 인하여 성전에서 제사를 드리지 않았고(요세푸스 《유대 고대사》 18.1.5), 공동체의 규율 아래 물러나 살았습니다. 반면 세례 요한은 <b>제사장 가문 출신</b>으로 성전 체제 안에서 시작하여, 온 백성에게 공개적으로 회개의 세례를 베풀고 예수를 “하나님의 어린 양”으로 직접 지목하였습니다(요 1:29). 시므온과 안나는 <b>성전을 떠나지 않고</b> 성전 안에서 메시아를 기다린 경건한 남은 자였습니다(눅 2:37). 분리주의 공동체와는 서는 자리가 다릅니다.</p>
+          </div>
+        </div>
+        <div class="tblwrap" style="margin-top:13px">
+          <table class="gt">
+            <caption>에세네파(쿰란 공동체)와 세례 요한 — 무엇이 같고 무엇이 다른가</caption>
+            <thead><tr><th style="width:7.6em">항목</th><th style="width:36%">에세네파 · 쿰란 공동체</th><th>세례 요한 · 성전의 두 노인</th></tr></thead>
+            <tbody>
+              <tr><td class="nm">선 자리</td><td>유대 광야 쿰란에 물러나 공동체를 이루고, 규율에 따라 들어오고 나갔습니다.</td><td>요한은 요단 강 건너편 베다니에서 <b>온 백성 앞에</b> 서서 세례를 주었습니다(요 1:28, 마 3:5-6). 시므온과 안나는 <b>예루살렘 성전 안</b>에 있었습니다.</td></tr>
+              <tr class="hl"><td class="nm">성전 제사</td><td>성전에 예물은 보내되 자기 정결례 때문에 성전 제사에는 참여하지 않았습니다(요세푸스 《유대 고대사》 18.1.5).</td><td>요한은 아론 계열 제사장의 아들로 났고(눅 1:5), 그 사역은 성전 예배를 이어 온 백성 가운데서 시작되었습니다.</td></tr>
+              <tr><td class="nm">물 예식</td><td>공동체의 정결례와 입회 절차로 물을 썼습니다.</td><td>죄를 자복한 이에게 <b>단회의 회개 세례</b>를 베풀었습니다(막 1:4). 되풀이하는 정결례가 아니라 한 번의 회개로 돌이키는 세례였습니다.</td></tr>
+              <tr><td class="nm">메시아 대망</td><td>종말의 때를 기다리며 스승의 의를 말하였습니다.</td><td>요한은 기다림에서 멈추지 않고 <b>예수를 가리켜</b> “보라 세상 죄를 지고 가는 하나님의 어린 양이로다”라 증언하였습니다(요 1:29). 안나는 아기를 알아보고 예루살렘의 속량을 바라는 모든 사람에게 그를 말하였습니다(눅 2:38).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hyfoot"><b>랍비 문헌</b> — 미슈나 《아봇》 1:2에 나오는 ‘의인 시몬(시몬 하차디크)’은 기원전 3세기 무렵의 대제사장으로, 누가복음 2장의 시므온과 다른 사람입니다. 탈무드에도 세례 요한·시므온·안나를 에세네파와 잇는 기록이 없습니다.</p>
+        <p class="hyfoot"><b>요세푸스의 ‘에세네파 시몬’</b> — 《유대 고대사》 17.13.3에는 아켈라오 때 꿈을 풀어 준 ‘에세네파 사람 시몬’이 나옵니다. 일부 학자가 이 이름을 누가복음 2장의 시므온과 연결하는 가설을 제시한 바 있으나, 시몬은 흔한 이름이요 두 사람의 행적이 다르며, 어느 사료도 두 사람을 같은 사람이라 하지 않습니다. 역사적 입증이 없는 가설입니다. 반면 세례 요한은 《유대 고대사》 18.5.2(117)에 별도로 기록되어 있습니다.</p>
+        <p class="hyconv"><b>정리</b> — 광야와 물과 메시아 대망이 겹치는 것은 사실이고, 그 겹침에서 영향의 가능성을 말하는 가설도 있습니다. 그러나 성경과 사료가 말하는 것은 세례 요한이 <b>제사장의 아들</b>이요 <b>온 백성 앞에 선 선지자</b>이며, 시므온과 안나가 <b>성전을 떠나지 않은 경건한 남은 자</b>라는 것입니다. 이 서고는 그 두 자리에 서서 가설을 읽습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. ② 초기 유대 · 사마리아 · 가나 ══════════ -->
+  <section class="sect" id="stage2">
+    <div class="sechead"><h2><span class="st" style="background:#1E7A74">②</span>초기 유대 · 사마리아 · 가나 사역</h2><span class="tag">AD 28/29 ~ 29</span>
+      <p class="lead">세례와 시험 뒤 첫 표적은 갈릴리의 혼인잔치에서 일어났고, 첫 유월절에는 예루살렘 성전에서 일어났습니다. 이 단계에서 예수께서는 유대와 사마리아를 지나며 자신이 누구신지를 처음으로 드러내십니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>노정표 — 요한복음 2~4장의 길</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:3.4em">순서</th><th style="width:11.4em">자리</th><th>사건</th><th style="width:9.6em">본문</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">1</td><td class="nm">갈릴리 가나</td><td>혼인잔치에서 물을 포도주로 변하게 하신 첫 표적. 제자들이 그를 믿었습니다.</td><td class="ref">요 2:1-11</td></tr>
+            <tr><td class="no">2</td><td class="nm">가버나움</td><td>어머니와 형제와 제자들과 함께 잠깐 내려가셨습니다. 이때는 오래 머무시지 않았습니다.</td><td class="ref">요 2:12</td></tr>
+            <tr class="hl"><td class="no">3</td><td class="nm">예루살렘</td><td>유월절에 올라가 성전에서 양과 소와 비둘기를 파는 자들을 내쫓으시고, 성전된 자기 육체를 가리켜 말씀하셨습니다.</td><td class="ref">요 2:13-22</td></tr>
+            <tr><td class="no">4</td><td class="nm">예루살렘</td><td>밤에 찾아온 바리새인 니고데모에게 “사람이 거듭나지 아니하면” 하시며 성령으로 나는 일을 말씀하셨습니다.</td><td class="ref">요 3:1-21</td></tr>
+            <tr><td class="no">5</td><td class="nm">유대 땅</td><td>제자들과 함께 유대 땅에 머무시며 세례를 베푸셨습니다.</td><td class="ref">요 3:22-24</td></tr>
+            <tr><td class="no">6</td><td class="nm">살렘 곁 아이논</td><td>세례 요한이 물이 많은 이곳에서 세례를 주며 “그는 흥하여야 하겠고 나는 쇠하여야 하리라” 증언하였습니다.</td><td class="ref">요 3:23-36</td></tr>
+            <tr class="hl"><td class="no">7</td><td class="nm">사마리아 수가성</td><td>야곱의 우물 곁에서 사마리아 여인에게 생수와 영과 진리의 예배를 말씀하시고, 이틀을 머무시며 많은 사람이 믿었습니다.</td><td class="ref">요 4:1-42</td></tr>
+            <tr><td class="no">8</td><td class="nm">갈릴리</td><td>갈릴리 사람들이 예루살렘에서 하신 일을 보았으므로 그를 영접하였습니다.</td><td class="ref">요 4:43-45</td></tr>
+            <tr><td class="no">9</td><td class="nm">갈릴리 가나</td><td>왕의 신하의 아들이 가버나움에서 병들었을 때 “네 아들이 살았다” 하시고 그 시간에 나았습니다.</td><td class="ref">요 4:46-54</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>복음서의 차이</b> — 공관복음은 갈릴리 사역을 먼저 길게 적고 예루살렘을 마지막에 두나, 요한복음은 이처럼 예루살렘과 유대의 사역을 앞에 둡니다. 두 기록을 겹쳐 놓으면 예수께서 절기를 따라 예루살렘과 갈릴리를 오가신 흐름이 드러납니다.</p>
+    </div>
+
+    <div class="evgrid">
+      <div class="evcard" style="--c:#1E7A74">
+        <div class="evhead"><span class="evno">1</span><h3>물이 변하여 포도주가 되다</h3><span class="refs">요 2:1-11</span></div>
+        <div class="evbody">
+          <p>사흘째 되던 날 갈릴리 가나에 혼례가 있었고, 예수의 어머니와 제자들도 청함을 받았습니다. 포도주가 떨어지자 어머니가 말하였고, 예수께서는 “내 때가 아직 이르지 아니하였나이다” 하시고는 물 항아리 여섯에 물을 채우라 하셨습니다.</p>
+          <p>연회장은 그 물로 변한 포도주를 맛보고 신랑을 불러 좋은 포도주를 나중에 내었다 하였습니다. 이 표적은 잔치의 부족을 채운 기적이면서, 메시아의 때에 넘치는 잔치를 미리 보인 표적이었습니다.</p>
+          <div class="qbox">너희에게 무엇이든지 내가 시키는 대로 하라<cite>요한복음 2:5 — 어머니의 말</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#1E7A74">
+        <div class="evhead"><span class="evno">2</span><h3>첫 유월절의 성전 정화</h3><span class="refs">요 2:13-22</span></div>
+        <div class="evbody">
+          <p>유월절에 예수께서는 예루살렘에 올라가 성전에서 양과 소와 비둘기 파는 자들과 돈 바꾸는 자들의 상을 뒤엎으시고, “내 아버지의 집으로 장사하는 집을 만들지 말라” 하셨습니다.</p>
+          <p>유대인들이 표적을 구할 때 예수께서는 “이 성전을 헐라 사흘 동안에 일으키리라” 하셨습니다. 그들은 사십육 년 동안 지은 성전을 말하였으나, 요한은 이 말씀이 <b>성전된 자기 육체</b>를 가리킨 것이라 밝힙니다. 공관복음에도 마지막 주간의 성전 정화가 있습니다(막 11:15-19). 이 둘을 한 사건으로 보는 견해와 두 사건으로 보는 견해가 있습니다.</p>
+          <div class="qbox">그러나 예수는 성전된 자기 육체를 가리켜 말씀하신 것이라<cite>요한복음 2:21</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#1E7A74">
+        <div class="evhead"><span class="evno">3</span><h3>밤에 찾아온 니고데모</h3><span class="refs">요 3:1-21</span></div>
+        <div class="evbody">
+          <p>바리새인이요 유대인의 관원인 니고데모가 밤에 예수께 와서 “당신이 하나님께로부터 오신 선생인 줄 압니다” 하였습니다. 예수께서는 “사람이 거듭나지 아니하면 하나님의 나라를 볼 수 없느니라” 하시고, 물과 성령으로 나는 일을 말씀하셨습니다.</p>
+          <p>이 대화에서 요한복음의 중심 구절이 나옵니다 — “하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니.” 빛이 세상에 왔으나 사람들이 자기 행위가 악하므로 빛보다 어둠을 사랑하였다는 말씀도 여기 있습니다(요 3:19).</p>
+          <div class="qbox">하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라<cite>요한복음 3:16</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#1E7A74">
+        <div class="evhead"><span class="evno">4</span><h3>야곱의 우물에서 — 영과 진리로</h3><span class="refs">요 4:1-42</span></div>
+        <div class="evbody">
+          <p>예수께서 사마리아를 지나실 때 제자들은 먹을 것을 사러 성에 들어갔고, 예수께서는 야곱의 우물 곁에 앉아 계셨습니다. 한 여인이 물을 길러 오자 “내가 주는 물을 먹는 자는 영원히 목마르지 아니하리니” 하셨습니다.</p>
+          <p>여인이 그리심 산과 예루살렘의 예배를 물었을 때, 예수께서는 참된 예배의 자리를 밝히셨습니다. 여인이 “메시아 곧 그리스도라 하는 이가 오실 줄을 압니다” 하자, 예수께서는 “지금 너와 말하는 자가 그이니라” 하셨습니다. 마을 사람들이 나와 이틀을 청하여 머무시게 하였습니다.</p>
+          <div class="qbox">예수께서 이르시되 내가 그니라 (너와 말하고 있는 자가 그니라)<cite>요한복음 4:26</cite></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>이 단계의 지리 — 예루살렘 · 유대 땅 · 사마리아</h3>
+      <p><b>예루살렘</b>은 절기의 성읍입니다. 유월절이면 온 지방에서 사람들이 올라와 성전에서 제사를 드렸으므로, 예수께서 절기에 맞추어 올라가신 일은 우연한 여행이 아니었습니다. 성전 곁에서 하신 말씀과 표적은 그 절기의 언어로 주어졌습니다.</p>
+      <p><b>유대 땅</b>은 예루살렘과 그 주변의 지방입니다. 요한복음은 예수께서 제자들과 함께 이곳에 머무시며 세례를 베푸셨다고 적습니다(요 3:22). 요한의 세례와 예수의 세례가 한때 겹쳐 있었고, 그 겹침 속에서 “그는 흥하여야 하겠고 나는 쇠하여야 하리라”는 증언이 나왔습니다.</p>
+      <p><b>사마리아</b>는 유대와 갈릴리 사이에 있습니다. 유대인이 사마리아인과 상종하지 않던 시대에, 예수께서는 그 길을 피하지 않고 지나시며 이방과의 경계를 허무는 말씀을 주셨습니다. 수가성은 세겜 곁에 있으며, 그리심 산이 가까이 있습니다.</p>
+      <div class="verse">아버지께 참되게 예배하는 자들은 영과 진리로 예배할 때가 오나니 곧 이 때라 아버지께서는 자기에게 이렇게 예배하는 자들을 찾으시느니라 하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라<cite>요한복음 4:23-24</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. ③ 갈릴리 대사역 ══════════ -->
+  <section class="sect" id="stage3">
+    <div class="sechead"><h2><span class="st" style="background:#2F7A4F">③</span>갈릴리 대사역</h2><span class="tag">AD 29 ~ 30</span>
+      <p class="lead">나사렛에서 배척을 받으신 뒤, 예수께서는 가버나움을 중심으로 갈릴리 온 지방을 다니시며 가르치고 전파하고 병을 고치셨습니다. 부르심과 산상수훈과 기적과 비유가 이 단계에 모여 있습니다. 공생애에서 가장 길고 가장 많은 사건이 담긴 자리입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>노정표 — 갈릴리의 회당과 바다와 산</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:3.4em">순서</th><th style="width:10.6em">자리</th><th>사건</th><th style="width:9.4em">본문</th></tr></thead>
+          <tbody>
+            <tr><td class="no">1</td><td class="nm">나사렛</td><td>안식일에 회당에서 이사야를 읽으시고 “이 말씀이 오늘 너희 귀에 응하였느니라” 하였으나, 동네 사람들이 벼랑으로 몰아갔습니다.</td><td class="ref">눅 4:16-30</td></tr>
+            <tr class="hl"><td class="no">2</td><td class="nm">가버나움</td><td>나사렛을 떠나 이 성에 사시며 “회개하라 천국이 가까이 왔느니라” 전파하기 시작하셨습니다.</td><td class="ref">마 4:13-17</td></tr>
+            <tr><td class="no">3</td><td class="nm">갈릴리 바다</td><td>베드로와 안드레, 야고보와 요한을 부르시고 “사람을 낚는 어부가 되게 하리라” 하셨습니다.</td><td class="ref">마 4:18-22<br>눅 5:1-11</td></tr>
+            <tr><td class="no">4</td><td class="nm">갈릴리 온 지방</td><td>회당에서 가르치시고 천국 복음을 전파하시며 모든 병과 약한 것을 고치셨습니다.</td><td class="ref">마 4:23-25</td></tr>
+            <tr class="hl"><td class="no">5</td><td class="nm">산 위</td><td>산상수훈 — 팔복, 소금과 빛, 주기도문, 염려하지 말라, 반석 위에 지은 집.</td><td class="ref">마 5:1-12<br>마 6:9-13<br>마 7:24-27</td></tr>
+            <tr><td class="no">6</td><td class="nm">가버나움</td><td>지붕을 뜯어 내려온 중풍병자를 보고 “네 죄 사함을 받았느니라” 하시고 일어나 걸으라 하셨습니다.</td><td class="ref">막 2:1-12</td></tr>
+            <tr><td class="no">7</td><td class="nm">갈릴리 바다</td><td>큰 풍랑이 일 때 잠자시던 예수께서 바람과 바다를 꾸짖으시니 큰 잔잔함이 있었습니다.</td><td class="ref">마 8:23-27</td></tr>
+            <tr><td class="no">8</td><td class="nm">나인</td><td>과부의 외아들이 상여로 나올 때 “청년아 일어나라” 하시고 그를 어머니에게 돌려주셨습니다.</td><td class="ref">눅 7:11-17</td></tr>
+            <tr><td class="no">9</td><td class="nm">가버나움</td><td>세관에 앉은 마태를 “나를 따르라” 부르시고, 죄인과 함께 먹으시며 “나는 의인을 부르러 온 것이 아니요 죄인을 부르러 왔노라” 하셨습니다.</td><td class="ref">마 9:9-13</td></tr>
+            <tr class="hl"><td class="no">10</td><td class="nm">산 위</td><td>밤이 새도록 기도하신 뒤 열둘을 세우시고 사도라 칭하셨습니다.</td><td class="ref">눅 6:12-16</td></tr>
+            <tr><td class="no">11</td><td class="nm">갈릴리</td><td>열둘을 보내시며 “너희는 가면서 천국이 가까이 왔다 하라” 하시고 권능을 주셨습니다.</td><td class="ref">마 10:1-16</td></tr>
+            <tr><td class="no">12</td><td class="nm">벳새다 들</td><td>떡 다섯 개와 물고기 두 마리로 오천 명을 먹이시고 열두 바구니가 남았습니다.</td><td class="ref">눅 9:10-17</td></tr>
+            <tr><td class="no">13</td><td class="nm">갈릴리 바다</td><td>밤에 풍랑 가운데 물 위로 걸어오시고, 베드로가 물 위를 걸었다가 믿음이 약하여 빠졌습니다.</td><td class="ref">마 14:22-33</td></tr>
+            <tr><td class="no">14</td><td class="nm">갈릴리 바다 가</td><td>바닷가에서 씨 뿌리는 자의 비유를 말씀하시고, 제자들에게 비유를 푸는 이유를 가르치셨습니다.</td><td class="ref">마 13:1-9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>사역의 무게</b> — 마태복음은 이 단계를 “예수께서 온 갈릴리에 두루 다니사”로 요약합니다(마 4:23). 회당과 바닷가와 산과 들이 모두 가르침의 자리가 되었고, 무리가 사방에서 모였습니다.</p>
+    </div>
+
+    <div class="evgrid">
+      <div class="evcard" style="--c:#2F7A4F">
+        <div class="evhead"><span class="evno">1</span><h3>나사렛 회당의 배척</h3><span class="refs">눅 4:16-30</span></div>
+        <div class="evbody">
+          <p>예수께서 자라신 나사렛에서 안식일에 늘 하시던 대로 회당에 들어가 이사야의 글을 읽으셨습니다 — “주의 성령이 내게 임하셨으니 이는 가난한 자에게 복음을 전하게 하시려고 내게 기름을 부으시고”(눅 4:18). 그리고 앉으사 “이 말씀이 오늘 너희 귀에 응하였느니라” 하셨습니다.</p>
+          <p>사람들이 처음에는 은혜의 말씀에 놀랐으나, 그가 요셉의 아들이라는 이유로 배척하며 그를 벼랑에서 밀어뜨리려 하였습니다. 예수께서는 그 가운데로 지나가셨습니다. 이 배척 뒤에 사역의 중심이 가버나움으로 옮겨 갑니다.</p>
+          <div class="qbox">이 말씀이 오늘 너희 귀에 응하였느니라<cite>누가복음 4:21</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#2F7A4F">
+        <div class="evhead"><span class="evno">2</span><h3>산 위의 가르침 — 팔복에서 반석까지</h3><span class="refs">마 5:1-12 · 마 6:9-13 · 마 7:24-27</span></div>
+        <div class="evbody">
+          <p>무리를 보시고 산에 올라가 앉으셨을 때 제자들이 나아왔고, 예수께서 입을 열어 가르치셨습니다. “심령이 가난한 자는 복이 있나니 천국이 그들의 것임이요”로 시작하여 애통하는 자와 온유한 자와 의에 주리고 목마른 자에게 복이 있다 하셨습니다.</p>
+          <p>이 산상의 가르침에는 주기도문이 있고, “너희는 먼저 그의 나라와 그의 의를 구하라”는 말씀과 “염려하지 말라”는 말씀이 있으며, 듣고 행하는 자를 반석 위에 집을 지은 자에 비하신 비유로 끝납니다.</p>
+          <div class="qbox">그런즉 너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라<cite>마태복음 6:33</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#2F7A4F">
+        <div class="evhead"><span class="evno">3</span><h3>바다 위를 걸으신 밤</h3><span class="refs">마 14:22-33</span></div>
+        <div class="evbody">
+          <p>오천 명을 먹이신 뒤 예수께서는 제자들을 배에 태워 먼저 건너가게 하시고 홀로 기도하러 산에 오르셨습니다. 밤 사경에 바람이 거세어 배가 흔들릴 때, 예수께서 바다 위로 걸어오셨습니다.</p>
+          <p>제자들이 유령이라 하며 두려워하자 “안심하라 내니 두려워하지 말라” 하셨습니다. 베드로가 청하여 물 위를 걸었으나 바람을 보고 무서워 빠지기 시작할 때 “주여 나를 구원하소서” 하였고, 예수께서 곧 손을 내밀어 붙드셨습니다. 배에 오르시매 바람이 그쳤습니다.</p>
+          <div class="qbox">예수께로서 속히 말하여 이르시되 안심하라 내니 두려워하지 말라 하시니라<cite>마태복음 14:27</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#2F7A4F">
+        <div class="evhead"><span class="evno">4</span><h3>떡 다섯 개로 오천 명을</h3><span class="refs">눅 9:10-17 · 요 6:1-15</span></div>
+        <div class="evbody">
+          <p>사도들이 돌아와 한 일을 말하자 예수께서는 그들을 데리고 벳새다라 하는 외딴 곳으로 따로 가셨습니다. 그러나 무리가 길로 따라와 모였고, 날이 저물었을 때 제자들은 무리를 보내자 하였습니다.</p>
+          <p>예수께서는 떡 다섯 개와 물고기 두 마리를 다섯 덩이로 나누어 제자들을 통해 무리에게 주셨습니다. 다 먹고 배부른 뒤에 남은 조각이 열두 바구니였습니다. 요한은 이 일을 두고 예수께서 “나는 생명의 떡이라” 하신 긴 말씀으로 이어 적습니다(요 6:35).</p>
+          <div class="qbox">너희가 먹을 것을 주라<cite>누가복음 9:13</cite></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>이 단계의 지리 — 이방인의 갈릴리, 고기잡이 바다</h3>
+      <p><b>갈릴리</b>는 이방인의 갈릴리라 불렸습니다. 여러 시대에 이방 민족이 들어와 살았고, 예수님 시대에는 헤롯 안티파스가 분봉왕으로 다스렸습니다. 그 땅에 큰 빛이 비치리라 한 이사야의 말씀(사 9:1-2)이 마태에 의해 이 사역의 서두에 놓입니다.</p>
+      <p><b>갈릴리 바다</b>는 민물 호수로, 요한복음은 디베랴 바다라고도 부릅니다(요 6:1). 사방이 산으로 둘러 있어 갑작스런 바람과 풍랑이 잦았습니다. 어부들이 이 바다에서 그물을 치고 배를 저었고, 예수께서는 그들의 배를 가르침의 자리로 삼으셨습니다(눅 5:3).</p>
+      <p><b>가버나움</b>은 바다 북서쪽 기슭의 성읍으로, 큰 길과 세관이 있는 곳이었습니다. 회당이 있었고 베드로의 집이 있었습니다. 예수께서는 이 성을 사역의 근거지로 삼으셨으나, 그 성이 회개하지 않았다 하여 심판의 경고도 하셨습니다(마 11:23).</p>
+      <div class="verse">수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라<cite>마태복음 11:28 — 갈릴리 사역의 초대</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. ④ 북방 · 이방 지역 순회 ══════════ -->
+  <section class="sect" id="stage4">
+    <div class="sechead"><h2><span class="st" style="background:#8A6A2A">④</span>북방 · 이방 지역 순회</h2><span class="tag">AD 29/30 무렵</span>
+      <p class="lead">갈릴리 사역의 한가운데서 예수께서는 발걸음을 북쪽과 동쪽으로 돌리셨습니다. 두로와 시돈, 데가볼리, 가이사랴 빌립보 — 유대의 경계 밖입니다. 이 순회에서 제자들은 예수가 누구신지를 고백하게 되고, 그 고백 직후에 십자가의 길이 처음으로 밝혀집니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>노정표 — 두로에서 변화산까지</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:3.4em">순서</th><th style="width:10.6em">자리</th><th>사건</th><th style="width:9.8em">본문</th></tr></thead>
+          <tbody>
+            <tr><td class="no">1</td><td class="nm">두로 지경</td><td>갈릴리를 떠나 두로와 시돈 지경으로 가사 한 집에 들어가셨습니다.</td><td class="ref">마 15:21<br>막 7:24</td></tr>
+            <tr class="hl"><td class="no">2</td><td class="nm">두로 · 시돈</td><td>가나안 여인이 딸의 치유를 구하였고, 그 믿음을 크다 하시고 딸을 고치셨습니다.</td><td class="ref">마 15:22-28</td></tr>
+            <tr><td class="no">3</td><td class="nm">시돈 → 데가볼리</td><td>두로 지경을 지나 시돈으로, 다시 데가볼리 지경을 지나 갈릴리 바다로 돌아오셨습니다.</td><td class="ref">막 7:31</td></tr>
+            <tr><td class="no">4</td><td class="nm">데가볼리</td><td>귀먹고 어눌한 자의 귀와 혀를 여시고, 무리의 병든 자를 고치셨습니다.</td><td class="ref">막 7:32-37<br>마 15:29-31</td></tr>
+            <tr><td class="no">5</td><td class="nm">갈릴리 바다 가</td><td>사흘 동안 따라온 무리를 위하여 떡 일곱 개와 물고기로 사천 명을 먹이셨습니다.</td><td class="ref">마 15:32-39<br>막 8:1-10</td></tr>
+            <tr><td class="no">6</td><td class="nm">갈릴리 바다</td><td>바리새인과 사두개인의 누룩을 삼가라 하시고, 오천 명의 떡을 기억하라 하셨습니다.</td><td class="ref">마 16:5-12</td></tr>
+            <tr><td class="no">7</td><td class="nm">벳새다</td><td>소경의 눈에 침을 바르시고 두 번에 걸쳐 고치시며 “사람들이 보이나” 물으셨습니다.</td><td class="ref">막 8:22-26</td></tr>
+            <tr class="hl"><td class="no">8</td><td class="nm">가이사랴 빌립보</td><td>“너희는 나를 누구라 하느냐” 물으시자 베드로가 “주는 그리스도시요 살아 계신 하나님의 아들이시니이다” 고백하였습니다.</td><td class="ref">마 16:13-20</td></tr>
+            <tr><td class="no">9</td><td class="nm">가이사랴 빌립보</td><td>이때부터 자기 수난과 죽음과 사흘 만의 부활을 처음으로 밝히셨습니다.</td><td class="ref">마 16:21-28</td></tr>
+            <tr class="hl"><td class="no">10</td><td class="nm">높은 산</td><td>엿새 후 베드로와 야고보와 요한 앞에서 변화되시고, 모세와 엘리야가 나타났습니다.</td><td class="ref">마 17:1-8<br>눅 9:28-36</td></tr>
+            <tr><td class="no">11</td><td class="nm">가버나움</td><td>성전세를 물을 때 “넘어지지 않게 하기 위하여” 바다에서 첫 고기 잡은 은전으로 내라 하셨습니다.</td><td class="ref">마 17:24-27</td></tr>
+            <tr><td class="no">12</td><td class="nm">갈릴리</td><td>“인자가 사람들의 손에 넘겨지리라” 두 번째 수난 예고를 하시고 제자들은 심히 근심하였습니다.</td><td class="ref">마 17:22-23</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>경계 밖으로</b> — 두로·시돈은 이방의 땅이요, 데가볼리는 그리스 문화를 따르던 열 성의 연합이었습니다. 갈릴리에서 배척이 있었던 때가 아니라, 사역이 가장 무르익었던 때에 예수께서 경계 밖으로 나가신 점이 이 단계의 표지입니다.</p>
+    </div>
+
+    <div class="evgrid">
+      <div class="evcard" style="--c:#8A6A2A">
+        <div class="evhead"><span class="evno">1</span><h3>두로의 가나안 여인</h3><span class="refs">마 15:21-28</span></div>
+        <div class="evbody">
+          <p>두로와 시돈 지경에서 한 가나안 여인이 예수께 나아와 “주 다윗의 자손이여 내 딸이 심히 귀신이 들렸나이다” 하며 소리 질렀습니다. 제자들은 그를 보내라 청하였습니다.</p>
+          <p>예수께서는 먼저 자기 백성에게로 오신 사명을 말씀하셨고, 여인은 “주여 옳소이다마는 개들도 주인의 상에서 떨어지는 부스러기를 먹나이다”라고 답하였습니다. 예수께서는 “여자여 네 믿음이 크도다” 하시고 그 시간에 딸을 고치셨습니다. 이방의 경계에서 드러난 믿음이었습니다.</p>
+          <div class="qbox">여자여 네 믿음이 크도다 네 소원대로 되리라 하시니 그 때로부터 그의 딸이 나으니라<cite>마태복음 15:28</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#8A6A2A">
+        <div class="evhead"><span class="evno">2</span><h3>데가볼리에서 열린 귀와 혀</h3><span class="refs">막 7:31-37</span></div>
+        <div class="evbody">
+          <p>두로 지경을 떠나 시돈을 지나 데가볼리 지경으로 돌아오셨을 때, 사람들이 귀먹고 어눌한 자를 예수께 데려와 안수하여 주시기를 구하였습니다.</p>
+          <p>예수께서는 그를 무리에서 따로 데리고 가사 손가락을 그의 양 귀에 넣고 침을 뱉아 그의 혀에 손을 대시고, 하늘을 우러러 탄식하시며 “에바다” 곧 “열리라” 하셨습니다. 그 귀가 열리고 혀의 매인 것이 벗어져 말을 바르게 하였습니다.</p>
+          <div class="qbox">예수께서 탄식하시며 그에게 이르시되 에바다 하시니 이는 열리라 하시는 말씀이라<cite>마가복음 7:34</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#8A6A2A">
+        <div class="evhead"><span class="evno">3</span><h3>가이사랴 빌립보의 고백</h3><span class="refs">마 16:13-20</span></div>
+        <div class="evbody">
+          <p>가이사랴 빌립보에 이르러 예수께서 물으셨습니다 — “사람들이 인자를 누구라 하느냐.” 그들은 “세례 요한, 엘리야, 예레미야”라 하였습니다. 다시 물으시자 시몬 베드로가 대답하였습니다 — “주는 그리스도시요 살아 계신 하나님의 아들이시니이다.”</p>
+          <p>예수께서는 이를 “내 아버지께서 하늘에 계신 이 외에 아무도 알려 줄 자가 없다” 하시고, “이 반석 위에 내 교회를 세우리라” 하셨습니다. 이 고백이 나온 직후부터 예수께서는 죽음과 부활을 밝히기 시작하셨습니다.</p>
+          <div class="qbox">시몬 베드로가 대답하여 이르되 주는 그리스도시요 살아 계신 하나님의 아들이시니이다<cite>마태복음 16:16</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#8A6A2A">
+        <div class="evhead"><span class="evno">4</span><h3>변화산의 영광</h3><span class="refs">마 17:1-9 · 눅 9:28-36</span></div>
+        <div class="evbody">
+          <p>고백으로부터 엿새 후(누가는 여드레쯤이라 적습니다) 예수께서 베드로와 야고보와 요한을 데리고 높은 산에 오르셨습니다. 기도하실 때 그 얼굴이 해같이 빛나고 옷이 빛과 같이 희어졌으며, 모세와 엘리야가 나타나 그가 예루살렘에서 이루실 일을 말하였습니다.</p>
+          <p>베드로가 자리를 만들어 두자 하였을 때, 빛난 구름이 덮고 소리가 났습니다 — “이는 내 사랑하는 아들이요 내 기뻐하는 자니 너희는 그의 말을 들으라.” 산에서 내려오실 때 예수께서는 그 본 것을 인자가 죽은 자 가운데서 살아날 때까지 말하지 말라 하셨습니다.</p>
+          <div class="qbox">말할 때에 홀연히 빛난 구름이 그들을 덮으며 구름 속에서 소리가 나서 이르시되 이는 내 사랑하는 아들이요 내 기뻐하는 자니 너희는 그의 말을 들으라 하시는지라<cite>마태복음 17:5</cite></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>이 단계의 지리 — 경계 밖의 세 지방</h3>
+      <p><b>두로와 시돈</b>은 지중해 연안의 오랜 상업 도시입니다. 두로는 섬과 해안으로 이루어진 성읍이었고, 시돈은 그 북쪽에 있었습니다. 예수께서는 이 지경에서 이방인 여인의 믿음을 크다 하셨고, 시돈의 사렙다를 언급하시며 이방 가운데서 은혜를 받은 사람을 들어 말씀하셨습니다(눅 4:26).</p>
+      <p><b>데가볼리</b>는 “열 성”이라는 뜻으로, 갈릴리 바다 동쪽에 있던 그리스화된 성읍들의 연합입니다. 거라사 지경의 귀신 들린 자가 회복된 뒤 이 지방에서 예수께서 행하신 일을 전파하였고(막 5:20), 예수께서 다시 이 지경에 오셨을 때 사람들이 병든 자를 데려와 고침을 받았습니다(마 15:30).</p>
+      <p><b>가이사랴 빌립보</b>는 헤르몬 산 기슭에 있습니다. 물이 많고 헤르몬의 눈이 녹아 내려오는 곳으로, 사람들이 “이 반석”이라 하신 말씀을 이 지역의 암반과 겹쳐 읽기도 합니다. 그 자리에서 제자들의 고백이 나왔고, 그 고백 위에 교회가 세워진다고 하셨습니다.</p>
+      <div class="verse">이에 예수께서 제자들에게 이르시되 누구든지 나를 따라오려거든 자기를 부인하고 자기 십자가를 지고 나를 따를 것이니라<cite>마태복음 16:24 — 이 지방에서 하신 제자의 길</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. ⑤ 후기 유대 · 베레아 · 여리고 · 베다니 ══════════ -->
+  <section class="sect" id="stage5">
+    <div class="sechead"><h2><span class="st" style="background:#9A5A2E">⑤</span>후기 유대 · 베레아 · 여리고 · 베다니 사역</h2><span class="tag">AD 30 무렵</span>
+      <p class="lead">갈릴리 사역을 마치고 예수께서는 예루살렘을 향하여 올라가기로 결심하셨습니다(눅 9:51). 이 단계는 마지막 유월절 전의 시기로, 절기마다 예루살렘에서 논쟁이 오가고, 요단 건너편 베레아에 머무시며, 여리고와 베다니를 지나 마지막 주간에 들어가십니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>노정표 — 예루살렘과 베레아, 여리고와 베다니</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:3.4em">순서</th><th style="width:10.6em">자리</th><th>사건</th><th style="width:9.8em">본문</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">1</td><td class="nm">갈릴리 → 예루살렘</td><td>예루살렘을 향하여 올라가기로 굳게 결심하시고 사마리아 마을을 지나십니다.</td><td class="ref">눅 9:51-53</td></tr>
+            <tr><td class="no">2</td><td class="nm">예루살렘</td><td>초막절에 올라가 가르치셨고, 사람들 사이에 의견이 갈렸습니다.</td><td class="ref">요 7:2 · 요 7:37-39</td></tr>
+            <tr><td class="no">3</td><td class="nm">예루살렘 성전</td><td>간음한 여인을 데려온 자들 앞에서 “너희 중에 죄 없는 자가 먼저 돌로 치라” 하셨습니다.</td><td class="ref">요 8:1-11</td></tr>
+            <tr><td class="no">4</td><td class="nm">예루살렘</td><td>“나는 세상의 빛이라” 하시고, 날 때부터 소경된 자의 눈을 뜨게 하셨습니다.</td><td class="ref">요 8:12<br>요 9:1-12</td></tr>
+            <tr><td class="no">5</td><td class="nm">예루살렘</td><td>“나는 선한 목자라” 하시고, 양을 위하여 목숨을 버리는 목자를 말씀하셨습니다.</td><td class="ref">요 10:1-21</td></tr>
+            <tr><td class="no">6</td><td class="nm">예루살렘</td><td>수전절에 “나와 아버지는 하나이니라” 하시자 유대인들이 돌을 들었습니다.</td><td class="ref">요 10:22-39</td></tr>
+            <tr class="hl"><td class="no">7</td><td class="nm">베레아</td><td>요단 강 건너편으로 가사 요한이 처음 세례 주던 곳에 머무시니 많은 사람이 믿었습니다.</td><td class="ref">요 10:40-42</td></tr>
+            <tr><td class="no">8</td><td class="nm">베다니</td><td>나사로가 죽은 지 나흘 만에 이르러 무덤에서 그를 살리셨습니다.</td><td class="ref">요 11:1-44</td></tr>
+            <tr><td class="no">9</td><td class="nm">에브라임</td><td>대제사장과 바리새인이 모의하는 것을 아시고 제자들과 함께 가까운 지방으로 물러나셨습니다.</td><td class="ref">요 11:54</td></tr>
+            <tr><td class="no">10</td><td class="nm">유대 지경 · 요단 건너편</td><td>갈릴리를 떠나 유대 지경과 요단 강 건너편으로 가사 다시 무리를 가르치셨습니다.</td><td class="ref">막 10:1</td></tr>
+            <tr><td class="no">11</td><td class="nm">길에서</td><td>부자 청년이 영생을 물었고, 예수께서는 재물에 얽매인 마음을 드러내셨습니다.</td><td class="ref">막 10:17-22</td></tr>
+            <tr><td class="no">12</td><td class="nm">길에서</td><td>열둘을 데리고 예루살렘으로 올라가시며 세 번째 수난 예고를 하셨습니다.</td><td class="ref">막 10:32-34</td></tr>
+            <tr class="hl"><td class="no">13</td><td class="nm">여리고</td><td>바디매오가 “다윗의 자손 예수여 나를 불쌍히 여기소서” 외치고 눈을 떴습니다.</td><td class="ref">막 10:46-52</td></tr>
+            <tr class="hl"><td class="no">14</td><td class="nm">여리고</td><td>세리장 삭개오를 불러 “오늘 네 집에 유하여야 하겠다” 하시고 “잃어버린 자를 찾으려” 오셨다 하셨습니다.</td><td class="ref">눅 19:1-10</td></tr>
+            <tr><td class="no">15</td><td class="nm">베다니</td><td>나사로의 집에서 마리아가 값비싼 향유를 부었고, 예수께서는 장사를 위하여 한 일이라 하셨습니다.</td><td class="ref">요 12:1-8<br>마 26:6-13</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>자리의 순서</b> — 요한복음은 이 시기의 사역을 절기를 따라 예루살렘 중심으로 적고, 누가복음은 예루살렘으로 올라가는 길의 가르침을 길게 적습니다. 두 흐름을 겹쳐 놓았습니다. 에브라임의 자리는 확정되지 않았습니다.</p>
+    </div>
+
+    <div class="evgrid">
+      <div class="evcard" style="--c:#9A5A2E">
+        <div class="evhead"><span class="evno">1</span><h3>절기의 논쟁 — 초막절과 수전절</h3><span class="refs">요 7:2 · 요 7:37-39 · 요 10:22-39</span></div>
+        <div class="evbody">
+          <p>초막절에 예수께서는 성전에서 가르치셨고, “사람이 목마르거든 내게로 와서 마시라” 하셨습니다(요 7:37). 사람들 사이에 의견이 갈려 “그리스도가 갈릴리에서 나오겠느냐” 하는 물음까지 나왔습니다. 아직 때가 이르지 않았으므로 아무도 그를 잡지 못하였습니다.</p>
+          <p>수전절에는 성전의 솔로몬 행각에서 “나와 아버지는 하나이니라” 하셨고, 유대인들이 돌을 들어 치려 하였습니다. 예수께서는 그 손에서 벗어나 요단 강 건너편으로 가셨습니다.</p>
+          <div class="qbox">누구든지 목마르거든 내게로 와서 마시라<cite>요한복음 7:37</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#9A5A2E">
+        <div class="evhead"><span class="evno">2</span><h3>베다니 — 나사로를 살리심</h3><span class="refs">요 11:1-44</span></div>
+        <div class="evbody">
+          <p>나사로가 병들었다는 소식을 들으셨으나 예수께서는 이틀을 더 머무신 뒤 베다니로 가셨습니다. 마르다가 “주께서 여기 계셨더라면 내 오라버니가 죽지 아니하였겠나이다” 하였을 때, 예수께서는 “네 오라비가 다시 살아나리라” 하시고 “나는 부활이요 생명이니” 하셨습니다.</p>
+          <p>무덤 앞에서 예수께서 우시고, 돌을 옮기라 하신 뒤 큰 소리로 “나사로야 나오라” 부르셨습니다. 죽은 지 나흘 된 자가 나왔습니다. 이 일 뒤에 대제사장과 바리새인들이 예수를 죽일 모의를 하였습니다(요 11:53).</p>
+          <div class="qbox">예수께서 이르시되 나는 부활이요 생명이니 나를 믿는 자는 죽어도 살겠고 무릇 살아서 나를 믿는 자는 영원히 죽지 아니하리니 이것을 네가 믿느냐<cite>요한복음 11:25-26</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#9A5A2E">
+        <div class="evhead"><span class="evno">3</span><h3>여리고의 두 사람 — 바디매오와 삭개오</h3><span class="refs">막 10:46-52 · 눅 19:1-10</span></div>
+        <div class="evbody">
+          <p>여리고로 들어가실 때 길가에 앉아 구걸하던 바디매오가 “다윗의 자손 예수여 나를 불쌍히 여기소서” 외쳤습니다. 사람들이 조용하라 하였으나 그는 더 크게 외쳤고, 예수께서는 그를 부르시고 “네 믿음이 너를 구원하였느니라” 하셨습니다.</p>
+          <p>여리고를 지나실 때 세리장 삭개오가 무화과나무에 올라가 예수를 보았습니다. 예수께서는 그의 이름을 부르시고 그 집에 유하셨으며, 삭개오는 재산의 절반을 가난한 자에게 주고 네 배로 갚겠다 하였습니다. 예수께서는 “오늘 구원이 이 집에 이르렀으니” 하셨습니다.</p>
+          <div class="qbox">오늘 구원이 이 집에 이르렀으니 이 사람도 아브라함의 자손임이로다<cite>누가복음 19:9</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#9A5A2E">
+        <div class="evhead"><span class="evno">4</span><h3>부자 청년과 세 번째 수난 예고</h3><span class="refs">막 10:17-31</span></div>
+        <div class="evbody">
+          <p>한 사람이 달려와 “선한 선생님아 내가 무엇을 하여야 영생을 얻으리이까” 물었습니다. 예수께서 계명을 말씀하시고 “네게 있는 것을 다 팔아 가난한 자들에게 주라” 하셨을 때, 그가 많은 재물이 있으므로 근심하며 떠났습니다. 제자들은 “낙타가 바늘귀로 나가는 것이” 어렵다 하신 말씀에 놀랐습니다.</p>
+          <p>그리고 예수께서는 열둘을 데리고 예루살렘으로 올라가시며, 인자가 대제사장들과 서기관들에게 넘겨져 사형 선고를 받고 이방인들에게 넘겨져 능욕과 채찍과 십자가를 지실 것을 세 번째로 밝히셨습니다.</p>
+          <div class="qbox">인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라<cite>마가복음 10:45</cite></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>이 단계의 지리 — 베레아 · 에브라임 · 유대 광야</h3>
+      <p><b>베레아</b>는 요단 강 동편의 지방으로, 헤롯 안티파스가 아니라 빌립의 영지와 이웃한 지역입니다. 예수께서는 수전절 뒤 이곳으로 물러나셨고, 요한복음은 이곳에서 많은 사람이 그를 믿었다고 적습니다(요 10:42). 갈릴리와 유대 사이에서 베레아는 피할 수 있는 자리였습니다.</p>
+      <p><b>에브라임</b>은 예루살렘 북쪽 가까운 지방으로 전하여 오며, 예수께서 죽일 모의를 아시고 제자들과 함께 물러나신 곳입니다(요 11:54).</p>
+      <p><b>여리고와 베다니</b>는 예루살렘으로 올라가는 마지막 길에 있습니다. 여리고는 해발이 낮고 베다니는 감람산 곁에 있어, 같은 길이 내려갔다 올라오는 길이었습니다. 예수께서는 이 길에서 소경과 세리와 과부와 죽은 자의 집을 지나셨습니다.</p>
+      <div class="verse">내가 진실로 진실로 너희에게 이르노니 한 알의 밀이 땅에 떨어져 죽지 아니하면 한 알 그대로 있고 죽으면 많은 열매를 맺느니라<cite>요한복음 12:24 — 이 시기에 하신 말씀</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. ⑥ 고난주간 ══════════ -->
+  <section class="sect" id="stage6">
+    <div class="sechead"><h2><span class="st" style="background:#8E2B3F">⑥</span>고난주간 — 입성에서 승천까지</h2><span class="tag">유월절 · AD 30 또는 33</span>
+      <p class="lead">네 복음서가 가장 자세히 적은 한 주간입니다. 예수께서는 베다니에서 예루살렘으로 들어가셨고, 성전에서 가르치시고 논쟁하셨으며, 마지막 만찬에서 새 언약을 세우시고, 감람산에서 기도하신 뒤 체포되어 십자가에 못 박히시고 사흘 만에 다시 사셨습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>노정표 — 마지막 한 주간</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:8.6em">날 (전승의 배열)</th><th style="width:10.4em">자리</th><th>사건</th><th style="width:10.2em">본문</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">주일</td><td class="nm">베다니 → 벳바게 → 감람산 → 예루살렘</td><td>나귀를 타고 성으로 들어가시니 무리가 “호산나 다윗의 자손이여” 외쳤습니다. 성에 들어가 성전을 둘러보시고 베다니로 돌아가셨습니다.</td><td class="ref">마 21:1-11<br>막 11:1-11</td></tr>
+            <tr><td class="no">월요일</td><td class="nm">벳바게 → 예루살렘 성전</td><td>길가의 무화과나무에서 열매를 찾지 못하시고 저주하셨으며, 성전에서 장사하는 자들을 내쫓으시고 “강도들의 소굴을 만들었도다” 하셨습니다.</td><td class="ref">막 11:12-19</td></tr>
+            <tr><td class="no">화요일</td><td class="nm">예루살렘 성전 · 감람산</td><td>권위 논쟁, 가이사에게 세금, 부활 논쟁, 큰 계명, 서기관과 바리새인에 대한 책망. 감람산에서 마지막 때와 재림을 말씀하셨습니다.</td><td class="ref">마 21:23-27<br>마 24~25장</td></tr>
+            <tr><td class="no">수요일 무렵</td><td class="nm">예루살렘</td><td>가룟 유다가 은 삼십을 받고 예수를 넘겨주기로 약속하였습니다.</td><td class="ref">마 26:14-16</td></tr>
+            <tr class="hl"><td class="no">목요일 저녁<br><span style="font-weight:600">(무교절 첫날)</span></td><td class="nm">예루살렘 다락방</td><td>세족식, 최후의 만찬, 떡과 잔으로 새 언약을 세우심, 가룟 유다의 배반을 밝히심.</td><td class="ref">마 26:17-30<br>요 13:1-30<br>눅 22:19-20</td></tr>
+            <tr><td class="no">그 밤</td><td class="nm">감람산 겟세마네</td><td>“내 아버지여 만일 할 만하시거든 이 잔을 내게서 지나가게 하옵소서” 기도하시고, 유다의 입맞춤으로 체포되셨습니다.</td><td class="ref">마 26:36-56</td></tr>
+            <tr><td class="no">금요일 새벽</td><td class="nm">안나스 · 가야바의 집</td><td>산헤드린의 심문, “네가 그리스도 하나님의 아들이냐” 하는 물음과 신성모독의 정죄, 베드로의 세 번 부인.</td><td class="ref">마 26:57-75<br>요 18:12-27</td></tr>
+            <tr><td class="no">금요일 아침</td><td class="nm">빌라도의 관정 · 헤롯의 자리</td><td>빌라도가 심문하고 헤롯 안티파스에게 보냈으며, 다시 돌아온 예수께 사형을 언도하였습니다. 무리가 “그의 피를 우리와 우리 자손에게 돌릴지어다” 하였습니다.</td><td class="ref">눅 23:1-25<br>마 27:11-26</td></tr>
+            <tr class="hl"><td class="no">금요일 제삼시 ~ 제구시</td><td class="nm">골고다</td><td>십자가에 못 박히시고, 어둠이 온 땅에 임하며, 성소 휘장이 위로부터 아래까지 찢어지고, “다 이루었다” 하시고 영혼이 떠나갔습니다.</td><td class="ref">막 15:25-38<br>요 19:17-30</td></tr>
+            <tr><td class="no">금요일 저녁</td><td class="nm">동산의 새 무덤</td><td>아리마대 요셉이 빌라도에게 시신을 청하여 자기 새 무덤에 장사하고 돌을 굴려 막았습니다.</td><td class="ref">마 27:57-61</td></tr>
+            <tr><td class="no">안식일</td><td class="nm">무덤</td><td>대제사장과 바리새인이 무덤을 지키게 하고 돌에 봉인하였습니다.</td><td class="ref">마 27:62-66</td></tr>
+            <tr class="hl"><td class="no">안식 후 첫날</td><td class="nm">무덤 · 엠마오 · 예루살렘</td><td>무덤이 비었고, 부활하신 예수께서 막달라 마리아와 엠마오의 두 제자와 열 제자에게 나타나셨습니다.</td><td class="ref">마 28:1-10<br>눅 24:1-12<br>요 20:1-18</td></tr>
+            <tr><td class="no">사십 일 뒤</td><td class="nm">감람산</td><td>제자들에게 마지막 분부를 주시고 하늘로 올려지셨으며, 제자들은 예루살렘으로 돌아가 오순절을 기다렸습니다.</td><td class="ref">행 1:1-11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>요일 표기</b> — 복음서는 모든 날의 이름을 적지 않고 “무교절 첫날”(마 26:17), “예비일”(요 19:14) 같은 절기의 표지로 적습니다. 위의 요일은 교회가 전하여 온 배열이며, 표에서 “무렵”이라 적은 자리는 그 배열 안에서도 확정되지 않은 자리입니다.</p>
+    </div>
+
+    <div class="evgrid">
+      <div class="evcard" style="--c:#8E2B3F">
+        <div class="evhead"><span class="evno">1</span><h3>나귀를 타고 들어가신 왕</h3><span class="refs">마 21:1-11</span></div>
+        <div class="evbody">
+          <p>감람산 벳바게에 이르러 예수께서는 제자들을 보내 나귀와 새끼를 끌어오라 하셨습니다. 이는 “내가 네게 임하되 겸손하여 나귀, 곧 멍에 메는 짐승의 새끼를 탔도다” 한 선지자의 말씀을 이루는 일이었습니다(슥 9:9).</p>
+          <p>무리가 자기 옷을 길에 펴고 나뭇가지를 베어 길에 두며 소리 질렀습니다 — “호산나 다윗의 자손이여.” 온 성이 소동하며 누구냐 물었고, 무리는 “갈릴리 나사렛에서 나온 선지자 예수”라 하였습니다.</p>
+          <div class="qbox">호산나 다윗의 자손이여 찬송하리로다 주의 이름으로 오시는 이여<cite>마태복음 21:9</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#8E2B3F">
+        <div class="evhead"><span class="evno">2</span><h3>최후의 만찬과 새 언약</h3><span class="refs">마 26:17-30 · 눅 22:19-20</span></div>
+        <div class="evbody">
+          <p>무교절 첫날 제자들이 유월절을 예비하자, 예수께서는 저녁에 열둘과 함께 앉으셨습니다. 요한복음은 그 자리에서 예수께서 제자들의 발을 씻기신 일을 길게 적습니다(요 13:1-17).</p>
+          <p>떡을 가져 축사하시고 떼어 제자들에게 주시며 “받아 먹으라 이것은 내 몸이니라” 하셨고, 잔을 가져 감사하시고 주시며 “이것은 죄 사함을 얻게 하려고 많은 사람을 위하여 흘리는 바 나의 피 곧 언약의 피니라” 하셨습니다(마 26:26-28).</p>
+          <div class="qbox">저녁 먹은 후에 잔도 그와 같이 하여 이르시되 이 잔은 내 피로 세우는 새 언약이니 곧 너희를 위하여 붓는 것이라<cite>누가복음 22:20</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#8E2B3F">
+        <div class="evhead"><span class="evno">3</span><h3>겟세마네 — 잔을 받으신 밤</h3><span class="refs">마 26:36-56</span></div>
+        <div class="evbody">
+          <p>감람산의 겟세마네에서 예수께서는 베드로와 야고보와 요한을 데리고 기도하러 내려가셨습니다. “내 마음이 심히 고민하여 죽게 되었으니 너희는 여기 머물러 나와 함께 깨어 있으라” 하셨습니다.</p>
+          <p>조금 나아가 얼굴을 땅에 대고 기도하셨습니다 — “내 아버지여 만일 할 만하시거든 이 잔을 내게서 지나가게 하옵소서 그러나 나의 원대로 마시옵고 아버지의 원대로 하옵소서.” 제자들은 졌고, 예수께서는 세 번 기도하셨습니다. 그때 유다가와 그의 입맞춤으로 체포되었습니다.</p>
+          <div class="qbox">조금 나아가사 얼굴을 땅에 대시고 엎드려 기도하여 이르시되 내 아버지여 만일 할 만하시거든 이 잔을 내게서 지나가게 하옵소서 그러나 나의 원대로 마시옵고 아버지의 원대로 하옵소서 하시고<cite>마태복음 26:39</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#8E2B3F">
+        <div class="evhead"><span class="evno">4</span><h3>골고다의 십자가</h3><span class="refs">요 19:17-30 · 막 15:25-38</span></div>
+        <div class="evbody">
+          <p>예수께서는 자기 십자가를 지고 골고다로 나가셨습니다. 그는 십자가 위에서 “아버지 저들을 사하여 주옵소서” 기도하시고, 한 강도에게 “오늘 네가 나와 함께 낙원에 있으리라” 하셨고, 어머니를 제자에게 맡기셨습니다.</p>
+          <p>제육시부터 제구시까지 어둠이 온 땅에 임하였습니다. “엘리 엘리 라마 사박다니” 부르시고, “내가 목마르다” 하시고, “다 이루었다” 하신 뒤 영혼이 떠나갔습니다. 성소의 휘장이 위로부터 아래까지 찢어졌습니다.</p>
+          <div class="qbox">이에 성소 휘장이 위로부터 아래까지 찢어져 둘이 되고 땅이 진동하며 바위가 터지고<cite>마태복음 27:51</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#8E2B3F">
+        <div class="evhead"><span class="evno">5</span><h3>부활 — 무덤이 비었다</h3><span class="refs">마 28:1-10 · 요 20:1-18</span></div>
+        <div class="evbody">
+          <p>안식 후 첫날 새벽에 막달라 마리아와 다른 마리아가 무덤을 보러 갔을 때, 큰 지진이 나고 천사가 돌을 굴려 내려 앉아 있었습니다. 천사가 이르되 “그가 여기 계시지 않고 그가 말씀하시던 대로 살아나셨느니라.”</p>
+          <p>여자들이 무서워하며 달아날 때 예수께서 그들을 만나 “무서워하지 말라” 하시고, 막달라 마리아에게는 이름을 부르셔서 그가 예수를 알아보았습니다. 부활은 한 사람의 주장이 아니라 여러 자리에서 여러 사람이 만난 사건이었습니다(고전 15:5-8).</p>
+          <div class="qbox">천사가 여자들에게 말하여 이르되 너희는 무서워하지 말라 십자가에 못 박히신 예수를 너희가 찾는 줄을 내가 아노라 그가 여기 계시지 않고 그가 말씀하시던 대로 살아나셨느니라 와서 그가 누우셨던 곳을 보라<cite>마태복음 28:5-6</cite></div>
+        </div>
+      </div>
+
+      <div class="evcard" style="--c:#8E2B3F">
+        <div class="evhead"><span class="evno">6</span><h3>승천과 마지막 분부</h3><span class="refs">마 28:16-20 · 행 1:1-11</span></div>
+        <div class="evbody">
+          <p>부활하신 뒤 사십 일 동안 예수께서는 제자들에게 하나님의 나라를 말씀하시고 여러 자리에 나타나셨습니다. 갈릴리의 한 산에서 열한 제자가 그를 보고 경배하였습니다.</p>
+          <p>그리고 감람산에서 “오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라” 하신 뒤, 그들이 보는 앞에서 올려지셨습니다. 그 길이 이 서고의 마지막 자리입니다.</p>
+          <div class="qbox">오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라 하시니라 이 말씀을 마치시고 그들이 보는데 올려져 가시니 구름이 그를 가리어 보이지 않게 하더라<cite>사도행전 1:8-9</cite></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>십자가의 일곱 말씀 — 네 복음서를 모아서</h3>
+      <p>네 복음서는 십자가 위에서 하신 말씀을 각각 다르게 적습니다. 이를 모아 순서를 지으면 아래와 같습니다. 순서는 사건의 흐름을 따라 재구성한 것이며, 복음서마다 적은 대목이 다릅니다.</p>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:4.2em">순서</th><th>말씀</th><th style="width:9.6em">본문</th></tr></thead>
+          <tbody>
+            <tr><td class="no">1</td><td>“아버지 저들을 사하여 주옵소서 자기들이 하는 것을 알지 못함이니이다”</td><td class="ref">눅 23:34</td></tr>
+            <tr><td class="no">2</td><td>“오늘 네가 나와 함께 낙원에 있으리라”</td><td class="ref">눅 23:43</td></tr>
+            <tr><td class="no">3</td><td>“여자여 보소서 아들이니이다” · “보라 네 어머니라”</td><td class="ref">요 19:26-27</td></tr>
+            <tr class="hl"><td class="no">4</td><td>“엘리 엘리 라마 사박다니” — 곧 나의 하나님, 나의 하나님, 어찌하여 나를 버리셨나이까</td><td class="ref">마 27:46</td></tr>
+            <tr><td class="no">5</td><td>“내가 목마르다”</td><td class="ref">요 19:28</td></tr>
+            <tr><td class="no">6</td><td>“다 이루었다”</td><td class="ref">요 19:30</td></tr>
+            <tr><td class="no">7</td><td>“아버지 내 영혼을 아버지 손에 부탁하나이다”</td><td class="ref">눅 23:46</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>네 번째 말씀</b> — 시편 22:1의 인용입니다. 버림받음의 자리에서도 예수께서는 성경을 인용하셨고, 그 시편은 끝에서 하나님의 구원을 노래합니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>부활 후의 만남 — 어디서 누구에게</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:11.4em">만난 사람</th><th style="width:11.4em">자리</th><th>그 자리에서</th><th style="width:9.4em">본문</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">막달라 마리아</td><td>예루살렘 무덤 곁</td><td>이름을 불리어 예수를 알아보고 “선생님” 하였습니다.</td><td class="ref">요 20:11-18</td></tr>
+            <tr><td class="nm">다른 여자들</td><td>무덤에서 돌아가는 길</td><td>“무서워하지 말라 가서 내 형제들에게 갈릴리로 가라 하라” 하셨습니다.</td><td class="ref">마 28:9-10</td></tr>
+            <tr class="hl"><td class="nm">엠마오의 두 제자</td><td>예루살렘에서 이십오 리</td><td>성경을 풀어 주시고 떡을 떼실 때 알아보았습니다.</td><td class="ref">눅 24:13-35</td></tr>
+            <tr><td class="nm">열 제자</td><td>예루살렘 다락방</td><td>“너희에게 평강이 있을지어다” 하시고 손과 옆구리를 보이셨습니다.</td><td class="ref">요 20:19-23</td></tr>
+            <tr><td class="nm">도마</td><td>여드레 뒤 같은 자리</td><td>“네 손을 내밀어 내 옆구리에 넣어 보라 믿음 없는 자가 되지 말고 믿는 자가 되라.”</td><td class="ref">요 20:24-29</td></tr>
+            <tr><td class="nm">일곱 제자</td><td>디베랴 바다</td><td>밤새 고기잡이에 지친 제자들에게 물가에서 조반을 주셨습니다.</td><td class="ref">요 21:1-14</td></tr>
+            <tr><td class="nm">열한 제자</td><td>갈릴리의 한 산</td><td>경배하였고, 예수께서 마지막 분부를 주셨습니다.</td><td class="ref">마 28:16-20</td></tr>
+            <tr><td class="nm">오백여 형제</td><td>한 자리 (자리 미상)</td><td>바울이 전하는 가장 큰 무리의 만남입니다.</td><td class="ref">고전 15:6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verse">예수께서 나아와 말씀하여 이르시되 하늘과 땅의 모든 권세를 내게 주셨으니 그러므로 너희는 가서 모든 민족을 제자로 삼아 아버지와 아들과 성령의 이름으로 세례를 베풀고 내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라 볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라 하시니라<cite>마태복음 28:18-20</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3>고난주간의 시간 — 유대인의 하루와 예비일</h3>
+      <p>유대인의 하루는 해질 때 시작하여 다음 날 해질 때 끝납니다. 그러므로 “무교절 첫날 저녁”(마 26:17)의 만찬은 목요일 저녁에 시작하여 금요일로 이어지는 밤의 자리였습니다. 요한복음이 “예비일”이라 적은 날(요 19:14, 31)은 안식일 전날입니다.</p>
+      <p>십자가의 요일은 금요일로 전하여 옵니다. “제삼시”에 못 박히셨고(막 15:25) “제구시”에 숨을 거두셨으므로(막 15:34-37), 그날 안에 장사가 이루어졌습니다. 사흘 만의 부활은 금요일 저녁에서 주일 새벽까지를 유대인의 셈으로 센 것입니다.</p>
+      <div class="chips"><span>해질 때 시작하는 하루</span><span>무교절 첫날</span><span>예비일 = 안식일 전날</span><span>제삼시 ~ 제구시</span><span>안식 후 첫날</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. 통치자 시점 대조 ══════════ -->
+  <section class="sect" id="cross">
+    <div class="sechead"><h2>공생애를 둘러싼 통치자 — 시점 대조</h2><span class="tag">AD 28/29 ~ 30/33</span>
+      <p class="lead">예수님의 공생애는 로마 황제와 유대 총독과 분봉왕과 대제사장의 재위가 겹치는 짧은 시기에 놓여 있습니다. 이 절은 그 통치자들의 <b>재위와 공생애의 사건이 만나는 시점</b>만 표로 놓습니다. 헤롯 가문의 계보와 영지, 총독의 명단과 사료 대조는 01 <a href="./유대분봉왕헤롯실록.html" target="_blank" rel="noopener noreferrer">유대 분봉왕과 헤롯 가문 실록</a>이 자세히 다룹니다.</p>
+    </div>
+
+    <div class="tblwrap" style="margin-top:14px">
+      <table class="gt">
+        <caption>공생애의 사건과 통치자의 재위 — 만나는 시점</caption>
+        <thead><tr><th style="width:10.6em">통치자</th><th style="width:9.4em">재위</th><th>공생애에서 만나는 자리</th><th style="width:9.8em">본문</th><th style="width:7.4em">확인</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">아구스도 <span class="sm">(옥타비아누스)</span></td><td class="ref">BC 27 – AD 14</td><td>“아구스도가 영을 내려 천하로 다 호적하라” — 예수의 탄생이 이 호적과 함께 놓입니다.</td><td class="ref">눅 2:1</td><td><span class="tagok">사료</span></td></tr>
+          <tr class="hl"><td class="nm">티베리우스</td><td class="ref">AD 14 – 37</td><td>“디베리우스가 황제가 된 지 열다섯째 해” — 세례 요한의 사역과 예수의 세례가 이 해에 놓입니다(AD 28/29).</td><td class="ref">눅 3:1</td><td><span class="tagok">사료</span></td></tr>
+          <tr class="hl"><td class="nm">본디오 빌라도</td><td class="ref">AD 26 – 36</td><td>예수를 심문하고 사형을 언도한 총독. “네가 유대인의 왕이냐” 묻고 “이 사람에게서 죄를 찾지 못하였노라” 하였습니다.</td><td class="ref">눅 23:13-25<br>요 18:28-38</td><td><span class="tagok">사료·비문</span></td></tr>
+          <tr><td class="nm">헤롯 안티파스</td><td class="ref">BC 4 – AD 39</td><td>갈릴리와 베레아의 분봉왕. 갈릴리 사역의 영내였고, 세례 요한을 죽였으며, 빌라도가 예수를 그에게 보냈을 때 심문하였습니다.</td><td class="ref">막 6:17-29<br>눅 23:6-12</td><td><span class="tagok">사료</span></td></tr>
+          <tr><td class="nm">헤롯 빌립</td><td class="ref">BC 4 – AD 34</td><td>이두래와 드라고닛의 분봉왕. 그의 이름을 딴 가이사랴 빌립보에서 베드로가 고백하였습니다.</td><td class="ref">눅 3:1<br>마 16:13</td><td><span class="tagok">사료</span></td></tr>
+          <tr><td class="nm">안나스</td><td class="ref">AD 6 – 15</td><td>폐위된 뒤에도 실권을 가진 대제사장. 예수를 먼저 그에게 끌고 갔습니다.</td><td class="ref">요 18:13<br>눅 3:2</td><td><span class="tagok">사료</span></td></tr>
+          <tr><td class="nm">가야바</td><td class="ref">AD 18 – 36</td><td>“그 해의 대제사장.” 산헤드린에서 예수를 신성모독으로 정죄한 자리입니다.</td><td class="ref">요 18:13<br>마 26:57</td><td><span class="tagok">사료</span></td></tr>
+          <tr><td class="nm">구레뇨</td><td class="ref">AD 6 (수리아 총독)</td><td>“구레뇨가 수리아 총독이 되었을 때에 실시한 첫 번째 호적” — 누가복음의 호적과 헤롯 대왕의 죽음 사이의 연대를 두고 논의가 있습니다.</td><td class="ref">눅 2:2</td><td><span class="tagview">논의</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>확인 표기</b> — <b>사료</b>는 요세푸스·타키투스·수에토니우스와 로마 사료로 재위가 확인되는 경우, <b>비문</b>은 빌라도 비문처럼 유물로 확인되는 경우, <b>논의</b>는 연구자 사이에 연대 계산이 갈리는 경우입니다. 복음서가 직함을 적은 방식(총독·분봉왕·대제사장)은 당시의 호칭을 따른 것이며, 로마의 공식 직함과 낱말이 다를 수 있습니다.</p>
+
+    <div class="panel">
+      <h3>한 시간축에 놓고 보면</h3>
+      <p>세례의 해(AD 28/29)에 티베리우스가 재위 15년째였고, 빌라도는 이미 총독이었으며, 가야바는 대제사장이었고, 갈릴리는 헤롯 안티파스의 영지였습니다. 예수께서 갈릴리에서 가르치실 때 그 땅의 왕은 안티파스였고, 예루살렘에서 심문하실 때 재판장은 빌라도였습니다.</p>
+      <p>그러므로 복음서의 지명은 행정 구역과 겹칩니다. 가버나움은 안티파스의 영지에, 가이사랴 빌립보는 빌립의 영지에, 예루살렘과 유대는 빌라도의 관할에 있었습니다. 예수께서 한 지방에서 다른 지방으로 옮기실 때마다 다스리는 자가 바뀌었고, 마지막 주간에는 두 통치자의 재판정이 나란히 섰습니다 — 빌라도와 헤롯 안티파스입니다(눅 23:6-12).</p>
+      <div class="chips"><span>아구스도 → 티베리우스</span><span>빌라도 AD 26~36</span><span>안티파스 갈릴리</span><span>가야바 대제사장</span><span>01 서고에 계보·영지 상세</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. 성경 밖 사료 검증 ══════════ -->
+  <section class="sect" id="sources">
+    <div class="sechead"><h2>성경 밖 사료 검증</h2><span class="tag">요세푸스 · 타키투스 · 비문</span>
+      <p class="lead">복음서 밖의 문헌은 예수님의 사역을 증명하려고 쓰인 책이 아닙니다. 그 시대의 사람들이 남긴 기록 가운데 예수와 세례 요한과 빌라도가 걸린 대목만 모아, 무엇이 확인되고 무엇이 논의인지를 나누어 적었습니다.</p>
+    </div>
+
+    <div class="xw">
+      <div class="xwh"><span class="xk">성경 밖 증언</span><span class="xtag">1차 사료</span><b>예수와 세례 요한을 말한 사람들</b></div>
+      <div class="xwb">
+        <p class="xwlead">성경은 하나님의 구속사 안에서 이 사건들을 적고, 사료는 제국의 눈으로 같은 시대를 적습니다. 두 기록을 나란히 놓으면, 복음서가 말한 그 시대의 윤곽이 성경 밖에서도 어떻게 비치는지가 보입니다. 다만 사료가 성경을 대신하지 않으며, 사료의 침묵도 사실의 부정이 아닙니다.</p>
+        <div class="tblwrap" style="margin-top:13px">
+          <table class="gt">
+            <thead><tr><th style="width:11.4em">사료 · 대목</th><th style="width:8.6em">기록 연대</th><th>적은 내용</th><th style="width:10.2em">성경의 자리</th><th style="width:8.2em">판정</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td class="nm">요세푸스 《유대 고대사》 18.5.2 (117)</td><td class="ref">AD 93 무렵</td><td>세례 요한을 의로운 사람으로 적고, 그가 유대인에게 덕을 가르치며 세례를 베풀었다 하며, 헤롯 안티파스가 무리의 움직임을 두려워하여 그를 죽였다고 적습니다.</td><td class="ref">눅 3:1-20<br>막 6:17-29</td><td><span class="tagok">함께 말함</span></td></tr>
+              <tr><td class="nm">요세푸스 《유대 고대사》 18.3.3</td><td class="ref">AD 93 무렵</td><td>예수와 그의 형제 야고보, 빌라도의 처형을 적습니다. 이 대목은 전하여 오는 과정에서 그리스도인 필사자의 손이 더해졌다는 논의가 있어, 문구의 범위를 두고 견해가 갈립니다.</td><td class="ref">마 27:1-2<br>갈 1:19</td><td><span class="tagview">논의</span></td></tr>
+              <tr><td class="nm">타키투스 《연대기》 15.44</td><td class="ref">AD 115~120 무렵</td><td>네로가 그리스도인을 박해한 일을 적으며, “그들의 창시자 그리스도는 티베리우스의 치세에 총독 본디오 빌라도에게 사형을 당하였다”고 전합니다.</td><td class="ref">눅 3:1<br>마 27:2</td><td><span class="tagok">함께 말함</span></td></tr>
+              <tr><td class="nm">수에토니우스 《클라우디우스》 25</td><td class="ref">AD 121 무렵</td><td>클라우디우스가 “크레스투스의 선동으로 소요를 일으킨 유대인들을 로마에서 내보냈다”고 적습니다. 크레스투스는 그리스도를 가리키는 로마식 표기로 봅니다.</td><td class="ref">행 18:2</td><td><span class="tagok">함께 말함</span></td></tr>
+              <tr><td class="nm">플리니우스 《서신》 10.96</td><td class="ref">AD 112 무렵</td><td>비두니아의 총독이 트라야누스에게 보낸 편지로, 그리스도인들이 정해진 날 새벽에 모여 그리스도에게 신에게 하듯 노래하였다고 적습니다.</td><td class="ref">행 2:46-47</td><td><span class="tagok">함께 말함</span></td></tr>
+              <tr class="hl"><td class="nm">빌라도 비문</td><td class="ref">1961년 발견<br>(1세기 유물)</td><td>가이사랴 마리티마의 극장 자리에서 ‘본디오 빌라도, 유대의 장관’이라는 이름과 직함이 새겨진 석회암 조각이 발견되었습니다.</td><td class="ref">눅 3:1<br>요 19:16</td><td><span class="tagok">유물</span></td></tr>
+              <tr><td class="nm">탈무드 《산헤드린》 43a</td><td class="ref">5~6세기 편집</td><td>유월절 전날 ‘예슈’가 처형되었다는 전승을 적습니다. 후대에 편집된 랍비 문헌으로, 세부 내용은 복음서와 다릅니다.</td><td class="ref">마 27:45-54</td><td><span class="tagview">논의</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="xwprov"><b>구분</b> — <b>성경</b>은 하나님의 구속사 안에서 이 사건을 증언합니다. <b>사료</b>는 요세푸스·타키투스·수에토니우스·플리니우스와 비문·랍비 문헌이며 모두 성경 밖 자료입니다. <b>견해</b>는 사료의 성격과 신빙성, 문구의 범위를 두고 학계가 나누는 판단입니다.</p>
+        <p class="xwc"><b>섭리</b> — 하나님은 이방 역사가의 기록과 돌에 새긴 이름까지 통하여 그 시대를 남기셨습니다. 사료는 복음을 대신하지 않지만, 복음이 걸어간 자리의 흙을 보여 줍니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 11. 햇수와 연대 ══════════ -->
+  <section class="sect" id="chronology">
+    <div class="sechead"><h2>공생애의 햇수와 연대</h2><span class="tag">1년설 · 3년설 · AD 30 · 33</span>
+      <p class="lead">복음서는 예수님의 사역이 몇 해였는지를 한 줄로 적지 않습니다. 대신 절기와 통치자의 재위라는 표지를 남겼습니다. 그 표지들을 따라 계산한 결과를 견해로 나누어 적습니다. 이 서고는 연도를 단정하지 않고 “무렵”으로 적습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>표지들 — 계산의 출발점</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:11.4em">표지</th><th style="width:10.2em">성경</th><th>계산되는 것</th><th style="width:8.8em">확실성</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">티베리우스 15년</td><td class="ref">눅 3:1</td><td>세례 요한의 사역이 시작된 해. 티베리우스의 즉위를 AD 14년으로 잡으면 <b>AD 28/29년</b>이 됩니다. 공동 통치를 계산하면 1~2년 앞당겨지기도 합니다.</td><td><span class="tagok">본문</span></td></tr>
+            <tr><td class="nm">“삼십 세쯤”</td><td class="ref">눅 3:23</td><td>세례 받으실 때의 나이. 출생 연대를 BC 6~4년으로 잡으면 이 계산과 맞물립니다.</td><td><span class="tagok">본문</span></td></tr>
+            <tr class="hl"><td class="nm">유월절 셋</td><td class="ref">요 2:13<br>요 6:4<br>요 11:55</td><td>요한복음이 센 유월절입니다. 사역의 햇수를 <b>2~3년</b>으로 잡는 근거가 됩니다.</td><td><span class="tagok">본문</span></td></tr>
+            <tr><td class="nm">성전 사십육 년</td><td class="ref">요 2:20</td><td>헤롯의 성전 증축이 시작된 때로부터 사십육 년. 요세푸스가 전하는 착공 연대(BC 20년 무렵)와 맞물립니다.</td><td><span class="tagview">견해</span></td></tr>
+            <tr><td class="nm">빌라도의 재위</td><td class="ref">눅 3:1<br>눅 23:1</td><td>AD 26~36년. 십자가의 해가 이 안에 들어옵니다.</td><td><span class="tagok">사료</span></td></tr>
+            <tr><td class="nm">가야바의 재위</td><td class="ref">요 18:13</td><td>AD 18~36년. 예수의 심문이 이 기간에 있습니다.</td><td><span class="tagok">사료</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>호적의 연대</b> — 누가복음 2:1-2의 호적과 구레뇨의 총독 시기(AD 6년) 사이에는 연구자들이 몇 해의 차이를 두고 논의합니다. 이 서고는 탄생을 <b>BC 6~4년 무렵</b>으로만 적고, 호적의 연대는 <b>논의</b>로 밝혀 둡니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>사역의 햇수 — 1년설과 3년설</h3>
+      <p><b>1년설</b>은 공관복음만을 따라 읽을 때 나오는 이해입니다. 마태·마가·누가는 갈릴리 사역을 한 흐름으로 적고, 예루살렘에 올라가신 마지막 한 주간에 무게를 둡니다. 이렇게 읽으면 사역이 한 해 남짓으로 보입니다.</p>
+      <p><b>3년설</b>은 요한복음이 센 유월절 셋을 따라 읽는 이해입니다. 유월절은 해마다 한 번이므로, 유월절이 세 번 나오면 사역은 두 해를 넘깁니다. 오늘날 많은 연구가 이 이해를 따르며, 이 서고도 <b>세 유월절</b>을 단계 구분의 표지로 삼았습니다.</p>
+      <p>두 이해는 서로를 부정하는 것이 아니라, 어느 복음서의 배열을 기준으로 삼는가의 차이입니다. 이 서고는 요한복음의 절기를 기준으로 여섯 단계를 세우고, 공관복음의 사건을 그 위에 놓았습니다.</p>
+      <div class="verse">예수께서 대답하여 이르시되 너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라 유대인들이 이르되 이 성전은 사십육 년 동안에 지었거늘 네가 삼 일 동안에 일으키겠느냐 하더라 그러나 예수는 성전된 자기 육체를 가리켜 말씀하신 것이라<cite>요한복음 2:19-21 — 첫 유월절에 하신 말씀</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3>십자가의 해 — AD 30년설과 33년설</h3>
+      <p>십자가의 해는 <b>AD 30년</b>과 <b>AD 33년</b> 두 가지로 계산됩니다. 어느 쪽을 택하느냐에 따라 세례의 해와 사역의 햇수가 조금씩 달라집니다. 두 계산 모두 복음서의 표지와 로마 사료의 재위 연대를 함께 놓고 나온 것이며, 어느 한쪽을 확정할 사료는 없습니다.</p>
+      <p>이 서고는 연도를 <b>“AD 30 또는 33”</b>으로 적고, 단계의 시기도 <b>“무렵”</b>으로 두었습니다. 연대의 확정보다 중요한 것은 사건의 차례와 그 사건이 놓인 절기입니다.</p>
+      <div class="chips"><span>세례 AD 28/29</span><span>사역 2~3년</span><span>십자가 AD 30 또는 33</span><span>부활 후 40일</span><span>오순절</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 12. 구속사 ══════════ -->
+  <section class="sect" id="redemption">
+    <div class="sechead"><h2>그 발걸음이 가리킨 구속사</h2><span class="tag">참 성전 · 참 유월절 · 새 언약</span>
+      <p class="lead">예수님의 동선은 지리이면서 동시에 구속사의 지도였습니다. 성전에서 하신 말씀은 성전을 가리켰고, 유월절에 죽으심은 유월절 양을 가리켰으며, 마지막 만찬의 잔은 새 언약을 가리켰습니다. 이 절은 그 세 자리를 성경으로 확인합니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>참 성전 — 헐린 성전, 사흘 만에 일으킨 성전</h3>
+      <p>예수께서 첫 유월절에 성전에서 하신 말씀은 그 자리의 건물을 가리키지 않았습니다. 요한은 “예수는 성전된 자기 육체를 가리켜 말씀하신 것이라”고 밝힙니다(요 2:21). 십자가에서 그 몸이 헐렸고, 사흘 만에 일으켜졌습니다.</p>
+      <p>그러므로 이제 성전은 한 자리에 있지 않습니다. 그리스도 안에서 우리가 그 성전에 나아갑니다 — “우리가 예수의 피를 힘입어 성소에 들어갈 담력을 얻었나니 그 길은 우리를 위하여 휘장 가운데로 열어 놓으신 새로운 살 길이요”(히 10:19-20). 십자가에서 성소의 휘장이 위로부터 아래까지 찢어진 일(마 27:51)이 그 길을 열었습니다.</p>
+      <div class="verse">예수께서 대답하여 이르시되 너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라 유대인들이 이르되 이 성전은 사십육 년 동안에 지었거늘 네가 삼 일 동안에 일으키겠느냐 하더라 그러나 예수는 성전된 자기 육체를 가리켜 말씀하신 것이라<cite>요한복음 2:19-21</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3>참 유월절 — 세상 죄를 지고 가는 하나님의 어린 양</h3>
+      <p>세례 요한은 예수를 처음 가리킬 때 “보라 세상 죄를 지고 가는 하나님의 어린 양이로다” 하였습니다(요 1:29). 그 말은 유월절 어린 양의 언어였습니다. 애굽에서 어린 양의 피를 문설주에 바른 집이 심판을 지나갔던 것처럼, 그 피가 우리를 위한 유월절이 되었습니다.</p>
+      <p>바울은 이 진리를 한 줄로 적습니다 — “우리의 유월절 양 곧 그리스도께서 희생되셨느니라”(고전 5:7). 예수께서는 마지막 만찬에서 “너희가 이 떡을 먹으며 이 잔을 마실 때마다 주의 죽으심을 그가 오실 때까지 전하는 것이니라” 하신 자리에 이 유월절을 세우셨습니다(고전 11:26).</p>
+      <div class="verse">너희는 누룩 없는 자인데 새 덩어리가 되기 위하여 묵은 누룩을 내버리라 우리의 유월절 양 곧 그리스도께서 희생되셨느니라<cite>고린도전서 5:7</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3>새 언약 — 잔에 담긴 약속</h3>
+      <p>예레미야는 하나님이 이스라엘 집과 새 언약을 맺으시리라 하였습니다 — “내가 나의 법을 그들의 속에 두며 그들의 마음에 기록하여 나는 그들의 하나님이 되고 그들은 내 백성이 될 것이라”(렘 31:33). 이 약속이 마지막 만찬의 잔에서 성취되었습니다.</p>
+      <p>“이 잔은 내 피로 세우는 새 언약이니 곧 너희를 위하여 붓는 것이라”(눅 22:20). 새 언약의 중보는 율법의 재확인이 아니라 피로 세운 언약이며, 그 피로 우리의 양심이 깨끗하여져 살아 계신 하나님을 섬기게 되었습니다.</p>
+      <div class="verse">저녁 먹은 후에 잔도 그와 같이 하여 이르시되 이 잔은 내 피로 세우는 새 언약이니 곧 너희를 위하여 붓는 것이라<cite>누가복음 22:20</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3>직설법과 명령법 — 하신 일과 하신 말씀</h3>
+      <p>복음서는 예수께서 <b>이루신 일</b>을 직설법으로 적고, 그 이루신 일에 근거하여 우리에게 <b>하시는 말씀</b>을 명령법으로 적습니다. 두 법은 떨어져 있지 않고 짝을 이룹니다. 그분이 하신 일이 그분이 명하신 일의 근거입니다.</p>
+      <div class="pairgrid">
+        <div class="pair imp"><p class="k">직설법 · 이루신 일</p><p>“다 이루었다” — 십자가에서 모든 것을 이루셨습니다.<br><b>요한복음 19:30</b></p></div>
+        <div class="pair"><p class="k">명령법 · 하시는 말씀</p><p>“너희는 가서 모든 민족을 제자로 삼아” — 이루신 일 때문에 가게 하십니다.<br><b>마태복음 28:19</b></p></div>
+
+        <div class="pair imp"><p class="k">직설법 · 이루신 일</p><p>“내가 너희를 사랑한 것 같이” — 그 사랑이 먼저 있었습니다.<br><b>요한복음 13:34</b></p></div>
+        <div class="pair"><p class="k">명령법 · 하시는 말씀</p><p>“너희도 서로 사랑하라” — 받은 사랑으로 사랑하게 하십니다.<br><b>요한복음 13:34-35</b></p></div>
+
+        <div class="pair imp"><p class="k">직설법 · 이루신 일</p><p>“내 아버지 집에 거할 곳이 많도다” — 자리가 예비되어 있습니다.<br><b>요한복음 14:2</b></p></div>
+        <div class="pair"><p class="k">명령법 · 하시는 말씀</p><p>“너희는 마음에 근심하지 말라” — 예비된 자리 때문에 근심하지 않게 하십니다.<br><b>요한복음 14:1</b></p></div>
+
+        <div class="pair imp"><p class="k">직설법 · 이루신 일</p><p>“내가 세상 끝날까지 너희와 항상 함께 있으리라” — 함께 계심이 약속되었습니다.<br><b>마태복음 28:20</b></p></div>
+        <div class="pair"><p class="k">명령법 · 하시는 말씀</p><p>“내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라” — 함께 계심 때문에 지키게 하십니다.<br><b>마태복음 28:20</b></p></div>
+      </div>
+      <div class="verse">예수께서 신 포도주를 받으신 후에 이르시되 다 이루었다 하시고 머리를 숙이니 영혼이 떠나가시니라<cite>요한복음 19:30</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3>성전과 절기가 가리킨 자리 — 한눈 도표</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:9.4em">구약의 자리</th><th>가리킨 것</th><th style="width:15.4em">그리스도 안에서</th><th style="width:9.8em">본문</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">성막 · 성전</td><td>하나님이 자기 백성 가운데 거하시는 자리</td><td>말씀이 육신이 되어 우리 가운데 거하심 — 성전된 그 몸</td><td class="ref">요 1:14<br>요 2:21</td></tr>
+            <tr class="hl"><td class="nm">유월절 어린 양</td><td>피로 심판을 지나가게 하신 자리</td><td>세상 죄를 지고 가는 하나님의 어린 양</td><td class="ref">요 1:29<br>고전 5:7</td></tr>
+            <tr><td class="nm">대제사장</td><td>백성을 위하여 하나님 앞에 서는 자</td><td>자기를 드려 단번에 이루신 제사장</td><td class="ref">히 9:11-12</td></tr>
+            <tr><td class="nm">새 언약의 약속</td><td>법을 마음에 기록하시는 언약</td><td>피로 세우신 새 언약 — 잔에 담긴 약속</td><td class="ref">렘 31:33<br>눅 22:20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>읽는 법</b> — 구약의 자리는 그리스도를 미리 보인 그림자이며, 그리스도 안에서 몸이 이루어졌습니다(골 2:17). 그러므로 이 도표는 구약을 지나간 것으로 처리하는 표가 아니라, 구약이 가리킨 자리에 그리스도가 오셨음을 보이는 표입니다.</p>
+      <div class="verse">예수께서 나아와 말씀하여 이르시되 하늘과 땅의 모든 권세를 내게 주셨으니 그러므로 너희는 가서 모든 민족을 제자로 삼아 아버지와 아들과 성령의 이름으로 세례를 베풀고 내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라 볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라 하시니라<cite>마태복음 28:18-20 — 승천 직전의 마지막 말씀</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 13. 사용안내 ══════════ -->
+  <section class="sect" id="guide">
+    <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+    <div class="panel">
+      <div class="feats">
+        <div class="feat"><b>☰ 목차</b><span>왼쪽 목차에서 절을 고르면 그 자리로 갑니다. 좁은 화면은 위의 <b>☰ 목차</b>로 엽니다.</span></div>
+        <div class="feat"><b>🗺 노정 지도</b><span>표지를 누르면 그 자리의 사건과 구절이 열립니다. 위의 단계 단추로 한 시기의 동선만 남겨 볼 수 있습니다.</span></div>
+        <div class="feat"><b>＋ − ⟲</b><span>지도를 확대하고 줄이며 처음 크기로 돌립니다. 지도를 끌어 옮길 수 있고, <b>⛶ 크게 보기</b>로 화면 가득 펼칩니다.</span></div>
+        <div class="feat"><b>📖 성경구절</b><span>본문의 구절 표기를 누르면 개역개정 본문이 창에 뜹니다. <b>Esc</b>나 바깥을 누르면 닫힙니다.</span></div>
+        <div class="feat"><b>A− A+</b><span>글자를 키우고 줄입니다. 고른 크기는 다음에 열 때도 남습니다.</span></div>
+        <div class="feat"><b>◐ 다크</b><span>한 번 누르면 어두운 화면, 다시 누르면 밝은 화면입니다.</span></div>
+        <div class="feat"><b>◀ 전 · 후 ▶</b><span>브라우저처럼 앞뒤 화면으로 옮깁니다. <b>UP</b>은 맨 위로 갑니다.</span></div>
+        <div class="feat"><b>✍️ 방명록 · 👁️ 방문 수</b><span>오른쪽 위 <b>글쓰기</b>로 운영자에게 글을 남기실 수 있고, 이 서고를 연 횟수가 배지에 조용히 쌓입니다.</span></div>
+      </div>
+      <p class="note"><b>표기 안내</b> — 성경 인용은 개역개정을 따랐습니다. 본문에서 <b>성경 · 사료 · 견해</b>를 구분해 적었고, 확정되지 않은 연대와 자리는 “무렵”이라 밝혔습니다. 지도는 성경 본문과 전하여 오는 자리를 따라 그린 약도입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 14. 만든 이야기 ══════════ -->
+  <section class="sect" id="story">
+    <div class="sechead"><h2>만든 이야기</h2><span class="tag">만든이</span></div>
+    <div class="panel">
+      <div class="storyhead">
+        <div>
+          <p class="k">만든 이야기</p>
+          <h3>그 발걸음을 시간과 자리에 놓으면</h3>
+        </div>
+        <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+          <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+          <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+          <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+          <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c56612@daum.net</span></div>
+        </div>
+      </div>
+      <div class="storybody">
+        <p>복음서를 읽다 보면 같은 사건이 어느 지방에서 일어났는지가 자주 흐려집니다. 가나가 어디이고, 가이사랴 빌립보가 예루살렘에서 얼마나 떨어졌으며, 두로와 시돈이 어느 쪽에 있는지가 손에 잡히지 않으면, 말씀의 무게도 함께 흐려집니다. 이 서고는 그 자리를 먼저 세우려고 만들었습니다.</p>
+        <p>예수님의 공생애를 <b>여섯 단계</b>로 나누고, 단계마다 노정표를 놓았습니다. 어느 자리에서 무엇을 하셨는지, 그다음 어디로 옮기셨는지를 차례로 적고, 지도에서는 시기별로 동선을 거를 수 있게 하였습니다. 한 시기의 길만 남겨 보면 사역의 흐름이 한눈에 들어옵니다.</p>
+        <p>연대는 단정하지 않았습니다. 복음서가 밝히지 않은 햇수와 연도는 “무렵”으로 적고, AD 30년과 33년처럼 견해가 갈리는 자리는 두 견해를 함께 놓았습니다. 확인되지 않은 것은 확인되지 않았다고 적는 것이 이 서고의 규칙입니다.</p>
+        <p>사해사본 이후 제기된 에세네파 연결 가설도 그 규칙으로 다루었습니다. 성경에 있는 것과 사료에 있는 것, 학계의 가설과 그에 대한 반론을 나누어 적었습니다. 가설은 가설로, 본문은 본문으로 읽어야 말씀이 흔들리지 않습니다.</p>
+        <div class="corecallout">
+          <p class="cct">이 서고의 핵심</p>
+          <h4>지명 하나까지 약속의 자리였습니다</h4>
+          <p>베들레헴도 나사렛도 갈릴리도 골고다도 우연한 자리가 아니었습니다. 그 길을 따라가면, 예수께서 걸으신 모든 자리가 성경을 이루는 자리였음이 드러납니다.</p>
+        </div>
+        <div class="verse">예수께서 이르시되 내가 곧 길이요 진리요 생명이니 나로 말미암지 않고는 아버지께로 올 자가 없느니라<cite>요한복음 14:6</cite></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+</div><!-- /layout -->
+
+<footer class="jh-foot" aria-label="만든이 안내">
+  <div class="wrap">
+    <div class="fbrand">예수 공생애 노정기(路程記)<span>THE MINISTRY OF JESUS</span></div>
+    <div class="fmeta">
+      <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+      <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net
+    </div>
+    <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. 성경 밖 사료는 요세푸스·타키투스·수에토니우스·플리니우스와 비문·랍비 문헌이며, 본문에서 성경·사료·견해를 구분해 밝혔습니다.</p>
+  </div>
+</footer>
+
+<div class="gopair left" id="goSide" role="group" aria-label="목차 안에서 위아래로">
+  <button type="button" class="gobtn up" title="목차 맨 위로" aria-label="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="목차 맨 아래로" aria-label="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div class="gopair" id="goMain" role="group" aria-label="본문 위아래로">
+  <button type="button" class="gobtn up" title="맨 위로" aria-label="맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="맨 아래로" aria-label="맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<!-- 지도 표지 겹창 -->
+<div id="mpop" role="dialog" aria-modal="true" aria-labelledby="mpopTitle" aria-hidden="true">
+  <div class="mpop-veil" data-mpop-close="1"></div>
+  <div class="mpop-scroll"><div class="mpop-box">
+    <button type="button" class="mpop-x" data-mpop-close="1" aria-label="닫기">✕</button>
+    <div class="mpop-top">
+      <span class="badge" id="mpopBadge">표지</span>
+      <div><h3 id="mpopTitle">표지</h3><p class="mref" id="mpopRef"></p></div>
+    </div>
+    <div class="mpop-body" id="mpopBody"></div>
+    <div class="mpop-foot"><button type="button" class="hpguide-ok" data-mpop-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<!-- 홈 화면 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+/* 예수 공생애 노정기 — 화면 도구와 지도 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* 글자 크기 · 밝게/어둡게 */
+  var FS_KEY = 'jesus_fs', TH_KEY = 'jesus_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* 목차 서랍 */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* 이동 */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ↑·↓ 캡슐 */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* 상단 UP · ◀ 전 / 후 ▶ */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* 지금 읽는 자리 표시 */
+  var targets = $$('main section[id], main div.sect[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 지도: 단계 거르기 · 확대 · 끌어 옮기기 · 크게 보기 ── */
+  var mapCard = $('#mapCard'), mapScroll = $('#mapScroll'), mapSvg = $('#jmMap');
+  var zLbl = $('#zLbl'), zVal = 1, ZMIN = 1, ZMAX = 4;
+  function applyZoom() {
+    if (!mapSvg) return;
+    mapSvg.style.width = (zVal * 100).toFixed(0) + '%';
+    if (zLbl) zLbl.textContent = Math.round(zVal * 100) + '%';
+  }
+  function setZoom(v) {
+    zVal = Math.min(ZMAX, Math.max(ZMIN, v));
+    applyZoom();
+  }
+  var zIn = $('#zIn'), zOut = $('#zOut'), zReset = $('#zReset');
+  if (zIn) zIn.addEventListener('click', function () { setZoom(zVal + (zVal < 1.5 ? 0.25 : 0.5)); });
+  if (zOut) zOut.addEventListener('click', function () { setZoom(zVal - (zVal <= 1.5 ? 0.25 : 0.5)); });
+  if (zReset) zReset.addEventListener('click', function () {
+    setZoom(defaultZoom());
+    if (mapScroll) { mapScroll.scrollLeft = 0; mapScroll.scrollTop = 0; }
+  });
+  function defaultZoom() { return window.innerWidth <= 640 ? 2.1 : 1; }
+  setZoom(defaultZoom());
+
+  var soloBtn = $('#soloBtn'), soloClose = $('#soloClose');
+  function setSolo(on) {
+    if (!mapCard) return;
+    mapCard.classList.toggle('solo', on);
+    document.body.classList.toggle('mapsolo', on);
+    if (soloBtn) soloBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (soloClose) soloClose.style.display = on ? 'inline-block' : 'none';
+    if (on && mapScroll) { mapScroll.scrollLeft = 0; mapScroll.scrollTop = 0; }
+  }
+  if (soloBtn) soloBtn.addEventListener('click', function () { setSolo(!mapCard.classList.contains('solo')); });
+  if (soloClose) soloClose.addEventListener('click', function () { setSolo(false); });
+
+  var stageBtns = $$('#mapCard .stages button');
+  stageBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var seg = b.getAttribute('data-seg');
+      stageBtns.forEach(function (x) { x.classList.toggle('on', x === b); });
+      $$('#jmMap [data-seg]').forEach(function (g) {
+        var list = (g.getAttribute('data-seg') || '').split(/\s+/);
+        var on = (seg === 'all') || list.indexOf(seg) >= 0;
+        g.classList.toggle('dim', !on);
+        g.classList.toggle('lit', on);
+      });
+    });
+  });
+
+  /* 끌어서 옮기기 */
+  if (mapScroll) {
+    var dragging = false, sx = 0, sy = 0, sl = 0, stop = 0;
+    mapScroll.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('.pin')) return;
+      dragging = true;
+      sx = e.clientX; sy = e.clientY; sl = mapScroll.scrollLeft; stop = mapScroll.scrollTop;
+      mapScroll.classList.add('dragging');
+    });
+    mapScroll.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      mapScroll.scrollLeft = sl - dx;
+      mapScroll.scrollTop = stop - dy;
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      mapScroll.addEventListener(ev, function () {
+        dragging = false;
+        mapScroll.classList.remove('dragging');
+      });
+    });
+  }
+
+  /* ── 지도 표지 겹창 ── */
+  var mpop = $('#mpop'), mTitle = $('#mpopTitle'), mRef = $('#mpopRef'), mBody = $('#mpopBody'), mBadge = $('#mpopBadge');
+  var MAPDATA = window.JMMAP || {};
+  function openPin(key) {
+    var d = MAPDATA[key];
+    if (!d || !mpop) return;
+    mTitle.textContent = d.t;
+    mRef.textContent = d.r || '';
+    mBadge.textContent = d.b || '표지';
+    mBody.innerHTML = d.h;
+    mpop.classList.add('on');
+    mpop.setAttribute('aria-hidden', 'false');
+    var sc = mpop.querySelector('.mpop-scroll');
+    if (sc) sc.scrollTop = 0;
+    var x = mpop.querySelector('.mpop-x');
+    if (x) x.focus();
+    if (window.KRVPop && window.KRVPop.linkify) { try { window.KRVPop.linkify(mBody); } catch (e) {} }
+  }
+  function closePin() {
+    if (!mpop) return;
+    mpop.classList.remove('on');
+    mpop.setAttribute('aria-hidden', 'true');
+  }
+  $$('#jmMap .pin').forEach(function (g) {
+    g.addEventListener('click', function () { openPin(g.getAttribute('data-key')); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPin(g.getAttribute('data-key')); }
+    });
+  });
+  if (mpop) {
+    $$('[data-mpop-close]', mpop).forEach(function (b) { b.addEventListener('click', closePin); });
+    mpop.addEventListener('click', function (e) {
+      if (window.innerWidth > 1024) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('.mpop-box')) return;
+      closePin();
+    });
+  }
+
+  /* ── 홈 화면 바로가기 안내 ── */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc2 = hpModal.querySelector('.hpguide-scroll');
+    if (sc2) sc2.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (mpop && mpop.classList.contains('on')) { closePin(); return; }
+    if (mapCard && mapCard.classList.contains('solo')) { setSolo(false); return; }
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+</script>
+<script src="./js/krv-pop.js?v=20261207j" defer></script>
+<script src="./js/mokhoe-board.js?v=20261207e" defer></script>
+</body>
+</html>
