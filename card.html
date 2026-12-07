@@ -71,7 +71,7 @@ button{font:inherit; color:inherit; border:0; background:none; cursor:pointer}
   background:radial-gradient(closest-side,#BFE2F5 0%,rgba(191,226,245,0) 72%); opacity:.55; pointer-events:none}
 .hero-in{position:relative; z-index:1; max-width:1050px; margin:0 auto; padding:54px 22px 48px;
   display:grid; grid-template-columns:316px minmax(0,1fr); column-gap:46px; row-gap:0; align-items:start;
-  grid-template-areas:"photo txt" "photo btns" "photo tags"}
+  grid-template-areas:"photo txt" "photo btns"}
 .hero-txt{grid-area:txt; min-width:0}
 .eyebrow{display:inline-flex; align-items:center; gap:9px; margin:0 0 18px;
   font-size:11.5px; font-weight:700; letter-spacing:.22em; color:var(--sky); text-transform:uppercase}
@@ -91,9 +91,6 @@ button{font:inherit; color:inherit; border:0; background:none; cursor:pointer}
 .maplinks a{color:var(--sky); font-weight:700}
 .maplinks a:hover{text-decoration:underline}
 .hero-btns{grid-area:btns; display:flex; gap:10px; flex-wrap:wrap}
-.hero-tags{grid-area:tags; display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:22px}
-.hero-tags .tag{display:inline-block; padding:5px 12px; border-radius:999px; font-size:11.5px; font-weight:700;
-  color:#155E8E; background:rgba(31,134,197,.09); border:1px solid rgba(31,134,197,.20); letter-spacing:-.01em}
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
   height:50px; padding:0 24px; border-radius:14px; font-size:14.5px; font-weight:700;
   letter-spacing:-.01em; transition:transform .16s ease, box-shadow .2s, background .2s;
@@ -342,7 +339,7 @@ img.heb{vertical-align:-.36em; margin:0 .14em}
   .brand-ch{font-size:15px}
   .brand-logo{width:32px}
   .hero-in{padding:20px 16px 24px; column-gap:14px; row-gap:18px;
-    grid-template-columns:47% minmax(0,1fr); grid-template-areas:"photo txt" "btns btns" "tags tags"; align-items:start}
+    grid-template-columns:47% minmax(0,1fr); grid-template-areas:"photo txt" "btns btns"; align-items:start}
   .hero-photo{order:0; max-width:none; width:100%; justify-self:start; align-self:start; margin-top:2px}
   .arch{border-width:4px; border-radius:140px 140px 12px 12px}
   .arch img{aspect-ratio:3/4; object-position:52% 18%}
@@ -356,8 +353,6 @@ img.heb{vertical-align:-.36em; margin:0 .14em}
   .addr{font-size:11.5px; margin-bottom:0; align-items:flex-start}
   .addr svg{margin-top:2px}
   .hero-btns{gap:8px; flex-direction:column; align-items:center; margin-top:2px}
-  .hero-tags{gap:6px; justify-content:center; margin-top:6px}
-  .hero-tags .tag{font-size:10.5px; padding:4px 9px}
   .btn{height:44px; padding:0 16px; font-size:13px; border-radius:12px; width:100%}
   .grid{gap:10px; margin-top:26px}
   .bcard{flex-direction:column; gap:9px; padding:9px; border-radius:15px}
@@ -465,9 +460,6 @@ img.heb{vertical-align:-.36em; margin:0 .14em}
         <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg>
         연락처 저장
       </a>
-    </div>
-    <div class="hero-tags" aria-label="대표 태그">
-      <span class="tag">#대구선교교회</span><span class="tag">#정성헌목사</span><span class="tag">#재건총회</span><span class="tag">#구속사설교</span><span class="tag">#레위기강해</span><span class="tag">#계시언어에나타난복음</span>
     </div>
   </div>
 </section>
