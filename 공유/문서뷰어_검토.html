@@ -1319,6 +1319,14 @@ html[data-theme="dark"] mark.qh-cur{background:#c99400; color:#101418}
 /* ===== 파워포인트 — 파워포인트 프로그램처럼 (왼쪽 슬라이드 목록 + 오른쪽 슬라이드) ===== */
 #docView.ppt-mode #docScroll{overflow:hidden}
 #docView.ppt-mode #docArea{padding:0;height:100%;min-height:0}
+/* PPTX 모드 — 왼쪽에는 「슬라이드 축소판」 한 줄만 남깁니다.
+   앱의 「열린 문서 / 목차」 창은 겹쳐 두 줄이 되므로 감추고,
+   열린 문서는 위 「📂 열린 문서」 단추로 서랍처럼 잠깐 펼칩니다. */
+body.doc-ppt #sidebar{display:none}
+body.doc-ppt.ppt-files #sidebar{display:flex; position:absolute; left:0; top:0; bottom:0; z-index:30; width:var(--side-w); margin-left:0 !important; box-shadow:0 14px 44px rgba(10,20,28,.30)}
+/* 슬라이드 위에 떠서 본문을 가리던 ↑ ↓ 둥근 단추는 PPTX 보기에서 감춥니다 */
+body.doc-ppt #quickNav{display:none !important}
+body.doc-ppt #sidebarScrim{display:none !important}
 .ppt-app{display:flex;height:100%;min-height:0;background:var(--viewer-bg);color:var(--ink)}
 .ppt-rail{flex:0 0 182px;display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--line)}
 .ppt-rail-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 13px 7px;font-size:11px;color:var(--ink-faint);border-bottom:1px solid var(--line-soft)}
@@ -1602,8 +1610,9 @@ html[data-theme="dark"] .ppt-btn.primary{color:#08131c}
           <li>문서마다 보던 스크롤 위치를 기억해, 다시 누르면 그 자리에서 이어집니다.</li>
           <li>전자책(EPUB)·워드·한글·글 문서(MD·TXT)·PDF·파워포인트는 위쪽 <b>📖 한 쪽씩</b> / <b>📜 위아래</b> 단추로 보기 방식을 바꿉니다. <b>한 쪽씩</b>은 화면 크기에 딱 맞춰 쪽을 나누어 좌우로 넘겨 봅니다. 단추에 지금 반대쪽 이름이 적혀 있습니다.</li>
           <li>한 쪽씩 볼 때는 <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b>, 키보드 <kbd>←</kbd> <kbd>→</kbd>, 좌우로 미는 손짓, 화면 왼쪽·오른쪽 가장자리를 눌러도 넘어갑니다. 지금 몇 쪽인지(<b>3 / 7쪽</b>)도 그 옆에 함께 보입니다.</li>
-          <li>오른쪽 아래 <b>↑</b>·<b>↓</b> 단추는 어느 보기에서나 늘 보입니다 — 위아래 보기에서는 맨 위·맨 아래로, 한 쪽씩 보기에서는 첫 쪽·마지막 쪽으로 갑니다.</li>
-          <li>화면 맨 아래 <b>「새 창에서 크게 보기」</b>를 누르면, 위 메뉴도 검색창도 없이 <b>왼쪽에 목차, 오른쪽 아래에 ↑·↓ 단추</b>만 있는 새 창에서 문서를 넓게 봅니다. 목차 항목을 누르면 그 자리로 가고, <kbd>Home</kbd>·<kbd>End</kbd>는 맨 위·맨 아래, <kbd>←</kbd> <kbd>→</kbd>는 한 화면씩( PDF는 한 쪽씩) 넘깁니다. <b>Ctrl＋마우스 휠</b>을 굴리면 브라우저 화면 전체가 아니라 <b>새 창 안의 본문만</b> 커지고 작아지며, 목차와 단추 크기는 그대로입니다.</li>
+          <li>오른쪽 아래 <b>↑</b>·<b>↓</b> 단추는 어느 보기에서나 늘 보입니다 — 위아래 보기에서는 맨 위·맨 아래로, 한 쪽씩 보기에서는 첫 쪽·마지막 쪽으로 갑니다. (파워포인트 보기에서는 슬라이드를 1픽셀도 가리지 않도록 감추고, 위쪽 얇은 줄의 단추로 넘깁니다.)</li>
+          <li>파워포인트를 열면 왼쪽에는 <b>슬라이드 축소판</b>만 나오고, 오른쪽에는 슬라이드가 창에 꽉 차게 놓입니다. 위 얇은 줄의 <b>◀ 3 / 21 ▶</b>·<b>화면에 맞춤</b>·<b>노트</b>·<b>발표 보기</b>로 다룹니다. 열린 문서로 바꾸려면 그 줄의 맨 앞 <b>📂 열린 문서</b>를 누릅니다. 슬라이드를 가리는 떠 있는 단추는 없습니다.</li>
+          <li>화면 맨 아래 <b>「새 창에서 크게 보기」</b>를 누르면, 위 메뉴도 검색창도 없이 <b>왼쪽에 목차, 오른쪽 아래에 ↑·↓ 단추</b>만 있는 새 창에서 문서를 넓게 봅니다. 목차 항목을 누르면 그 자리로 가고, <kbd>Home</kbd>·<kbd>End</kbd>는 맨 위·맨 아래, <kbd>←</kbd> <kbd>→</kbd>는 한 화면씩( PDF는 한 쪽씩) 넘깁니다. <b>Ctrl＋마우스 휠</b>을 굴리면 브라우저 화면 전체가 아니라 <b>새 창 안의 본문만</b> 커지고 작아지며, 목차와 단추 크기는 그대로입니다. 파워포인트는 그 왼쪽 자리에 <b>1번부터 마지막까지 슬라이드 축소판</b>이 나오고, 슬라이드가 창에 꽉 차게 맞춰지며, 넘기는 단추는 슬라이드 바깥 <b>맨 위 얇은 한 줄</b>에 있습니다.</li>
           <li>맨 위 <b>검색창</b>에 숫자를 넣고 엔터하면 그 쪽(전자책은 그 편)으로 갑니다. 낱말을 넣고 엔터하면 문서 안에서 찾아 노랗게 표시하고 <b>1/5</b>처럼 몇 번째인지 보여 줍니다. <b>▲ ▼</b>로 앞뒤 결과를 오가고 <kbd>Ctrl</kbd>+<kbd>F</kbd>로 검색창에 바로 갑니다.</li>
           <li>문서를 열면 왼쪽 창이 <b>📑 목차</b>로 바뀝니다. 전자책은 책의 차례, PDF는 책갈피(없으면 쪽 목차), 워드·한글·글은 제목, 파워포인트는 슬라이드, 엑셀은 시트가 나오고, 항목을 누르면 그 쪽(그 자리)로 바로 갑니다. 목록으로 돌아가려면 <b>📂 열린 문서</b>를 누릅니다.</li>
           <li>최근에 본 문서는 문서 이름 옆 <b>「최근」</b> 박스에 한 줄로 늘어섭니다. 항목이 많아도 줄이 바뀌지 않고 글자가 조금씩 작아집니다.</li><li>휴대폰에서 다른 앱에 갔다 오거나 브라우저가 화면을 새로 열어도 <b>열어 둔 문서가 그대로 남습니다</b> — 이 브라우저 안(IndexedDB)에 파일과 보던 쪽을 담아 두었다가 다시 펼칩니다. 50MB가 넘는 파일은 담지 않고, 위 <b>✕ 닫기</b>를 누르면 담아 둔 것도 함께 지웁니다.</li>
@@ -5527,7 +5536,15 @@ const PaperSound = (function(){
       store.set('jsh_dv_side', '0');
       updateSideButtons();
     });
-    $('#btnSidebarMobile').addEventListener('click', () => el.app.classList.toggle('side-open'));
+    $('#btnSidebarMobile').addEventListener('click', () => {
+      /* PPTX 보기에서는 왼쪽이 슬라이드 축소판 하나뿐 — 폰에서는 이 단추가 열린 문서 서랍을 엽니다 */
+      if(document.body.classList.contains('doc-ppt')){
+        el.app.classList.remove('side-open');
+        document.body.classList.toggle('ppt-files');
+        return;
+      }
+      el.app.classList.toggle('side-open');
+    });
     $('#sidebarScrim').addEventListener('click', () => el.app.classList.remove('side-open'));
 
     $('#btnClearAll').addEventListener('click', () => clearAll());
@@ -6111,6 +6128,7 @@ const PaperSound = (function(){
     if(el.docDirty) el.docDirty.hidden = true;
     el.welcome.hidden = false;
     el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode', 'page-mode', 'ppt-mode');
+    try{ document.body.classList.remove('doc-ppt', 'ppt-files'); }catch(e){}
     try{ document.documentElement.dataset.pagemode = ''; }catch(e){}
     el.docArea.innerHTML = '';
     el.docArea.scrollTop = 0;
@@ -6133,6 +6151,7 @@ const PaperSound = (function(){
 
   async function selectFile(entry, force){
     if(!entry) return;
+    try{ document.body.classList.remove('ppt-files'); }catch(e){}
     if(!force && state.currentId === entry.id && !el.docView.hidden){
       if(el.docView.classList.contains('epub-mode')) return;   /* 책은 지금 보던 자리에 그대로 둡니다 */
       el.docScroll.scrollTop = state.scroll[entry.key] || 0;
@@ -6173,6 +6192,7 @@ const PaperSound = (function(){
     setDocFoot(view.foot || null);
     ensureWideButton(entry);
     if(view.mode) el.docView.classList.add(view.mode + '-mode');
+    try{ document.body.classList.toggle('doc-ppt', view.mode === 'ppt'); }catch(e){}
     el.docView.classList.toggle('page-mode', !!view.pageMode);
     try{ document.documentElement.dataset.pagemode = view.pageMode ? '1' : ''; }catch(e){}
     if(view.meta){
@@ -8327,6 +8347,8 @@ function startTextPager(area, entry){
       '</aside>' +
       '<div class="ppt-main">' +
         '<div class="ppt-tools">' +
+          '<button type="button" class="ppt-btn wide" data-ppt="files" title="열린 문서 목록 펼치기">📂 열린 문서</button>' +
+          '<span class="ppt-sep"></span>' +
           '<div class="ppt-nav">' +
             '<button type="button" class="ppt-btn" data-ppt="prev" title="앞 슬라이드 (←)" aria-label="앞 슬라이드">◀</button>' +
             '<span class="ppt-pos" data-ppt="pos">1 / ' + n + '</span>' +
@@ -8362,6 +8384,27 @@ function startTextPager(area, entry){
     const prevB = foot ? foot.querySelector('[data-ppt="prev"]') : null;
     const nextB = foot ? foot.querySelector('[data-ppt="next"]') : null;
     if(!app || !stage || !frame) return;
+
+    /* 왼쪽 창은 슬라이드 축소판 하나만 — 열린 문서는 「📂 열린 문서」 단추로 서랍처럼 펼칩니다 */
+    const filesBtn = area.querySelector('[data-ppt="files"]');
+    function openFilesDrawer(){
+      try{ setSideTab('files'); }catch(e){}
+      document.body.classList.add('ppt-files');
+    }
+    function closeFilesDrawer(){ document.body.classList.remove('ppt-files'); }
+    if(filesBtn){
+      filesBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        if(document.body.classList.contains('ppt-files')) closeFilesDrawer(); else openFilesDrawer();
+      });
+    }
+    function onDrawerOutside(e){
+      if(!document.body.classList.contains('ppt-files')) return;
+      const t = e.target;
+      if(t && t.closest && (t.closest('#sidebar') || t.closest('[data-ppt="files"]'))) return;
+      closeFilesDrawer();
+    }
+    document.addEventListener('click', onDrawerOutside, true);
 
     const n = data.slides.length;
     const saved = state.pagePos[entry.key] || null;
@@ -8535,6 +8578,7 @@ function startTextPager(area, entry){
     function onKey(e){
       const t = e.target || {};
       if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '') || t.isContentEditable) return;
+      if(e.key === 'Escape' && document.body.classList.contains('ppt-files')){ closeFilesDrawer(); return; }
       if(e.key === 'ArrowDown'){ e.preventDefault(); show(index + 1); return; }
       if(e.key === 'ArrowUp'){ e.preventDefault(); show(index - 1); return; }
       if(e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); show(index + 1); return; }
@@ -8559,6 +8603,8 @@ function startTextPager(area, entry){
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('fullscreenchange', onFsChange);
+      document.removeEventListener('click', onDrawerOutside, true);
+      closeFilesDrawer();
       if(io){ try{ io.disconnect(); }catch(e){} io = null; }
       if(ro){ try{ ro.disconnect(); }catch(e){} ro = null; }
       stage.removeEventListener('touchstart', onTS);
@@ -8576,7 +8622,7 @@ function startTextPager(area, entry){
           level: 1, page: i + 1,
           nav: (function(k){ return function(){ show(k); }; })(i)
         };
-      }), { switchTab: true });
+      }), { switchTab: false });
     }catch(e){}
     markOutlineForPage(index + 1);
   }
@@ -10484,8 +10530,32 @@ function epubStep(delta){
 '/* PDF — 창에 꼭 맞추고, 확대하면 창 안에서 스크롤됩니다 */',
 '.dvp-pdfstage{display:flex; align-items:center; justify-content:center; box-sizing:border-box; padding:10px 10px var(--pdf-reserve); width:max-content; min-width:100%; height:max-content; min-height:100%}',
 '.dvp-cv2{display:block; background:#fff; box-shadow:0 2px 14px rgba(0,0,0,.22)}',
-'.dvp-slidewrap{position:relative; width:100%; height:100%; display:flex; justify-content:center; align-items:flex-start; overflow:auto; padding:12px 16px 84px}',
-'.dvp-slidefit{transition:none; margin:auto}',
+'.dvp-slidewrap{position:relative; width:100%; height:100%; display:flex; justify-content:center; align-items:center; overflow:auto; padding:0; box-sizing:border-box}',
+'.dvp-slidefit{transition:none; margin:auto; flex:0 0 auto}',
+'/* 파워포인트 — 왼쪽은 슬라이드 축소판, 오른쪽은 창에 꽉 차게 맞춘 슬라이드 */',
+'body.slide-mode #dvpBar{display:none}',
+'#dvpSlideBar{flex:0 0 auto; display:flex; align-items:center; gap:6px; padding:5px 10px; min-height:42px; background:var(--panel); border-bottom:1px solid var(--line)}',
+'#dvpSlideBar[hidden]{display:none}',
+'.sbar-btn{height:30px; min-width:32px; padding:0 10px; border:1px solid var(--line); border-radius:8px; background:var(--panel-2); color:var(--ink-soft); font-size:12.5px; font-weight:700; line-height:1; cursor:pointer; white-space:nowrap}',
+'.sbar-btn:hover{color:var(--ink); border-color:var(--accent)}',
+'.sbar-btn:disabled{opacity:.38; cursor:default}',
+'.sbar-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}',
+'html[data-theme="dark"] .sbar-btn.primary{color:#08131c}',
+'#dvpSCount{min-width:72px; text-align:center; font-size:12.5px; font-weight:800; color:var(--ink-soft); font-variant-numeric:tabular-nums}',
+'span.sbar-sep{flex:0 0 auto; width:1px; height:18px; background:var(--line); margin:0 3px}',
+'#dvpSlideBar .sp{flex:1 1 auto; min-width:4px}',
+'#dvpNotes{flex:0 0 auto; max-height:28%; overflow:auto; padding:10px 16px 12px; background:var(--panel); border-top:1px solid var(--line); font-size:12.8px; line-height:1.7; color:var(--ink-soft)}',
+'#dvpNotes[hidden]{display:none}',
+'#dvpNotes .nh{font-size:11px; font-weight:800; color:var(--gold); margin-bottom:4px}',
+'#dvpNotes p{margin:.15em 0}',
+'#dvpToc .dvp-thumb{display:flex; align-items:flex-start; gap:6px; width:100%; padding:4px 6px; border:0; border-radius:8px; background:transparent; text-align:left; cursor:pointer; font:inherit}',
+'#dvpToc .dvp-thumb .no{flex:0 0 17px; padding-top:2px; font-size:10.5px; line-height:1.5; color:var(--ink-faint); text-align:right; font-variant-numeric:tabular-nums}',
+'#dvpToc .dvp-thumb .box{flex:1 1 auto; min-width:0; display:block; background:#fff; border:1px solid var(--line); border-radius:4px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.10)}',
+'#dvpToc .dvp-thumb:hover .box{border-color:var(--accent)}',
+'#dvpToc .dvp-thumb.on .box{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft)}',
+'#dvpToc .dvp-thumb.on .no{color:var(--accent); font-weight:800}',
+'body.is-present #dvpTocPane, body.is-present #dvpSlideBar, body.is-present #dvpNotes, body.is-present #dvpTocBtn{display:none !important}',
+'body.is-present, body.is-present #dvpMain, body.is-present #dvpDoc{background:#000}',
 '.dvp-loading{display:flex; align-items:center; justify-content:center; gap:12px; height:60%; color:var(--ink-soft); font-size:14px}',
 '.dvp-err{max-width:640px; margin:10vh auto 0; padding:24px 26px; border:1px solid var(--line); border-radius:12px; background:var(--panel); font-size:14px; line-height:1.9; color:var(--ink-soft)}',
 '/* 넘겨 둔 글 모드(엑셀·그림) */',
@@ -10538,7 +10608,7 @@ function epubStep(delta){
 '  #dvpDoc.is-scroll{padding:58px 14px 96px}',
 '  #dvpRoot{--pdf-reserve:16px}',
 '  #dvpDoc .pg-stage{padding:56px 12px 80px}',
-'  .dvp-slidewrap{padding:56px 8px 80px}',
+'  .dvp-slidewrap{padding:0}',
 '}'
     ].join('\n');
   }
@@ -10562,12 +10632,21 @@ function epubStep(delta){
     var btnNext = doc.getElementById('dvpNext');
     var pgCount = doc.getElementById('dvpPgCount');
     var zoomEl = doc.getElementById('dvpZoom');
+    var slideBar = doc.getElementById('dvpSlideBar');
+    var sPrev = doc.getElementById('dvpSPrev');
+    var sNext = doc.getElementById('dvpSNext');
+    var sCount = doc.getElementById('dvpSCount');
+    var sFit = doc.getElementById('dvpSFit');
+    var sNotes = doc.getElementById('dvpSNotes');
+    var sShow = doc.getElementById('dvpSShow');
+    var notesEl = doc.getElementById('dvpNotes');
+    var thLabel = doc.getElementById('dvpTHLabel');
 
     var st = {
       mode: 'scroll', outline: [], els: [], active: -2, sound: true, unit: '쪽',
       page: 1, pages: 1, pager: null, olPages: null, olPagesFor: -1,
       pdf: null, pdfPage: 1, pdfToken: 0, ratio: 1.4142, dpr: 1,
-      slides: [], raf: 0, wheelAt: 0, ro: null,
+      slides: [], raf: 0, wheelAt: 0, ro: null, thumbIO: null,
       fs: 1, zoom: 1, imgZoom: 1, zoomAcc: 0, zoomRaf: 0, zoomTimer: 0, holdHint: true,
       reflow: null, pendingZoom: 0, pendingPdf: 0
     };
@@ -10795,10 +10874,10 @@ function epubStep(delta){
     }
 
     function paintActive(i){
-      var btns = tocList.querySelectorAll('.dvp-ol');
+      var btns = tocList.querySelectorAll('.dvp-ol, .dvp-thumb');
       for(var k = 0; k < btns.length; k++) btns[k].classList.toggle('on', Number(btns[k].getAttribute('data-i')) === i);
       if(i < 0) return;
-      var cur = tocList.querySelector('.dvp-ol.on');
+      var cur = tocList.querySelector('.dvp-ol.on, .dvp-thumb.on');
       if(cur && cur.scrollIntoView){ try{ cur.scrollIntoView({ block: 'nearest' }); }catch(e){} }
     }
 
@@ -10845,8 +10924,13 @@ function epubStep(delta){
     }
 
     tocList.addEventListener('click', function(e){
-      var b = e.target && e.target.closest ? e.target.closest('.dvp-ol') : null;
+      var b = e.target && e.target.closest ? e.target.closest('.dvp-ol, .dvp-thumb') : null;
       if(!b) return;
+      if(b.classList.contains('dvp-thumb')){
+        slideShow(Number(b.getAttribute('data-i')) + 1);
+        if(narrow()) closeToc();
+        return;
+      }
       goOutline(Number(b.getAttribute('data-i')));
       if(narrow()) closeToc();
     });
@@ -10886,6 +10970,12 @@ function epubStep(delta){
       if(st.mode === 'scroll'){
         if(btnTop) btnTop.disabled = host.scrollTop <= 2;
         if(btnBot) btnBot.disabled = host.scrollTop + host.clientHeight >= host.scrollHeight - 3;
+      }
+      /* 파워포인트 — 슬라이드 위 얇은 줄에 지금 장·앞뒤 단추 */
+      if(st.mode === 'slides'){
+        if(sCount) sCount.textContent = st.page + ' / ' + st.pages;
+        if(sPrev) sPrev.disabled = st.page <= 1;
+        if(sNext) sNext.disabled = st.page >= st.pages;
       }
     }
 
@@ -10951,6 +11041,20 @@ function epubStep(delta){
     if(btnNext) btnNext.addEventListener('click', function(){ stepPage(1); });
     if(btnTop) btnTop.addEventListener('click', firstThing);
     if(btnBot) btnBot.addEventListener('click', lastThing);
+
+    /* 파워포인트 — 슬라이드 바깥 위쪽 얇은 줄의 단추들 */
+    if(sPrev) sPrev.addEventListener('click', function(){ stepPage(-1); });
+    if(sNext) sNext.addEventListener('click', function(){ stepPage(1); });
+    if(sFit) sFit.addEventListener('click', function(){ st.imgZoom = 1; slideShow(st.page, true); sayZoom('슬라이드를 창에 맞춤'); });
+    if(sNotes) sNotes.addEventListener('click', function(){
+      if(!notesEl) return;
+      notesEl.hidden = !notesEl.hidden;
+      sNotes.classList.toggle('on', !notesEl.hidden);
+      setTimeout(fitSlide, 60);
+    });
+    if(sShow) sShow.addEventListener('click', function(){
+      if(doc.body.classList.contains('is-present')) exitPresent(); else enterPresent();
+    });
 
     /* 화면 왼쪽·오른쪽 가장자리를 눌러도 넘김 */
     host.addEventListener('click', function(e){
@@ -11162,6 +11266,8 @@ function epubStep(delta){
       else if(k === ' '){ e.preventDefault(); stepPage(1); }
       else if(k === 'ArrowDown'){ e.preventDefault(); if(st.mode === 'scroll') host.scrollTop += 90; else stepPage(1); }
       else if(k === 'ArrowUp'){ e.preventDefault(); if(st.mode === 'scroll') host.scrollTop -= 90; else stepPage(-1); }
+      else if(k === 'Escape'){ if(doc.body.classList.contains('is-present')){ e.preventDefault(); exitPresent(); } }
+      else if(k === 'F5'){ if(st.mode === 'slides'){ e.preventDefault(); enterPresent(); } }
     });
 
     /* ---------- 좁은 화면의 목차 여닫기 ---------- */
@@ -11738,19 +11844,62 @@ function epubStep(delta){
       });
     }
 
-    /* ③ 파워포인트 — 슬라이드 한 장씩 */
+    /* ③ 파워포인트 — 왼쪽에 슬라이드 축소판, 오른쪽에 창에 꼭 맞춘 슬라이드 한 장 */
     function renderSlides(p){
       st.mode = 'slides';
       st.unit = '장';
       st.slides = p.slides || [];
       st.ratio = p.ratio || (16 / 9);
       st.pages = st.slides.length || 1;
+      st.imgZoom = 1;
+      doc.body.classList.add('slide-mode');
+      if(slideBar) slideBar.hidden = false;
+      if(thLabel) thLabel.textContent = '슬라이드';
       host.className = '';
       host.innerHTML = '<div class="dvp-slidewrap"><div class="dvp-slidefit" id="dvpSlf"></div></div>';
-      st.outline = p.outline || [];
-      buildToc();
+      st.outline = [];
+      buildSlideRail();
       slideShow(p.startPage || 1, true);
       watchResize(host);
+    }
+
+    /* 왼쪽 — 1번부터 마지막까지 실제 슬라이드 축소판 */
+    function buildSlideRail(){
+      st.els = []; st.olPages = null; st.olPagesFor = -1; st.active = -2;
+      if(countEl) countEl.textContent = st.slides.length ? (st.slides.length + '장') : '';
+      if(!st.slides.length){
+        tocList.innerHTML = '<li class="dvp-empty">이 문서에는 슬라이드가 없습니다.</li>';
+        return;
+      }
+      var html = '';
+      for(var i = 0; i < st.slides.length; i++){
+        html += '<li><button type="button" class="dvp-thumb" data-i="' + i + '" title="' + esc(st.slides[i].title || ('슬라이드 ' + (i + 1))) + '">' +
+          '<span class="no">' + (i + 1) + '</span><span class="box" data-box="' + i + '"></span></button></li>';
+      }
+      tocList.innerHTML = html;
+      tocList.scrollTop = 0;
+      if(st.thumbIO){ try{ st.thumbIO.disconnect(); }catch(e){} st.thumbIO = null; }
+      if(window.IntersectionObserver){
+        st.thumbIO = new IntersectionObserver(function(rows){
+          rows.forEach(function(en){
+            if(!en.isIntersecting) return;
+            var b = en.target.querySelector ? en.target.querySelector('.box') : null;
+            if(b) paintThumb(Number(b.getAttribute('data-box')));
+          });
+        }, { root: tocList, rootMargin: '400px 0px' });
+        var lis = tocList.children;
+        for(var k = 0; k < lis.length; k++){ try{ st.thumbIO.observe(lis[k]); }catch(e){} }
+      } else {
+        for(var j = 0; j < st.slides.length; j++) paintThumb(j);
+      }
+    }
+
+    function paintThumb(i){
+      if(!(i >= 0 && i < st.slides.length)) return;
+      var box = tocList.querySelector('.box[data-box="' + i + '"]');
+      if(!box || box.getAttribute('data-filled') === '1') return;
+      box.innerHTML = st.slides[i].html || '';
+      box.setAttribute('data-filled', '1');
     }
 
     function slideShow(n, silent){
@@ -11760,25 +11909,64 @@ function epubStep(delta){
       st.page = n;
       st.pages = st.slides.length;
       setCounter();
-      syncActive();
+      var fit = doc.getElementById('dvpSlf');
+      if(!fit) return;
+      fit.innerHTML = st.slides[n - 1].html || '';
+      fitSlide();
+      paintThumb(n - 1); paintThumb(n); paintThumb(n - 2);
+      paintActive(n - 1);
+      paintNotes(n);
+      if(moved && !silent) sound.turn();
+    }
+
+    /* 오른쪽 본문 칸에 슬라이드 비율(16:9·4:3)을 지키며 꽉 차게 맞춥니다 */
+    function fitSlide(){
       var wrap = host.querySelector('.dvp-slidewrap');
       var fit = doc.getElementById('dvpSlf');
       if(!wrap || !fit) return;
-      fit.innerHTML = st.slides[n - 1].html || '';
-      var W = Math.max(160, wrap.clientWidth - 32);
-      var Hlimit = Math.max(160, wrap.clientHeight - 96);
-      W = Math.min(W, Hlimit * (st.ratio || (16 / 9)));
+      var pad = 8;
+      var W = Math.max(140, wrap.clientWidth - pad * 2);
+      var H = Math.max(100, wrap.clientHeight - pad * 2);
+      var w = Math.min(W, H * (st.ratio || (16 / 9)));
+      var z = st.imgZoom > 0 ? st.imgZoom : 1;
+      if(z !== 1) w = w * z;
       fit.style.transform = 'none';
-      fit.style.width = W + 'px';
-      var h = Math.max(1, fit.offsetHeight);
-      var H = Math.max(120, wrap.clientHeight - 24);
-      var s = Math.min(1, H / h) * st.imgZoom;
-      if(Math.abs(s - 1) > 0.005){
-        fit.style.transformOrigin = 'top center';
-        fit.style.transform = 'scale(' + s.toFixed(4) + ')';
-      }
-      if(moved && !silent) sound.turn();
+      fit.style.width = Math.max(60, Math.round(w)) + 'px';
     }
+
+    function paintNotes(n){
+      if(!notesEl) return;
+      var t = (st.slides[n - 1] && st.slides[n - 1].notes) || '';
+      notesEl.innerHTML = '<div class="nh">발표자 노트 · ' + n + '장</div>' + (t
+        ? t.split('\n').map(function(line){ return '<p>' + esc(line) + '</p>'; }).join('')
+        : '<p>이 슬라이드에는 발표자 노트가 없습니다.</p>');
+    }
+
+    /* 발표 보기 — 목차와 단추를 걷고 화면 전체를 슬라이드로 */
+    function enterPresent(){
+      doc.body.classList.add('is-present');
+      if(sNotes){ sNotes.classList.remove('on'); }
+      if(notesEl) notesEl.hidden = true;
+      try{
+        if(doc.documentElement.requestFullscreen){
+          var pr = doc.documentElement.requestFullscreen();
+          if(pr && pr.catch) pr.catch(function(){});
+        }
+      }catch(e){}
+      setTimeout(fitSlide, 90);
+    }
+    function exitPresent(){
+      doc.body.classList.remove('is-present');
+      if(doc.fullscreenElement){ try{ doc.exitFullscreen(); }catch(e){} }
+      setTimeout(fitSlide, 90);
+    }
+    function onFsChange(){
+      if(!doc.fullscreenElement && doc.body.classList.contains('is-present')){
+        doc.body.classList.remove('is-present');
+        setTimeout(fitSlide, 90);
+      }
+    }
+    try{ doc.addEventListener('fullscreenchange', onFsChange); }catch(e){}
 
     /* ④ 넘겨 보는 문서 — 엑셀·CSV·그림 */
     function renderScroll(p){
@@ -11900,7 +12088,7 @@ function epubStep(delta){
         '<aside id="dvpTocPane" aria-label="목차">\n' +
           '<div class="dvp-toc-head">\n' +
             '<div class="dvp-docname" id="dvpName">문서</div>\n' +
-            '<div class="dvp-th"><b>목차</b><span class="dvp-count" id="dvpCount"></span>' +
+            '<div class="dvp-th"><b id="dvpTHLabel">목차</b><span class="dvp-count" id="dvpCount"></span>' +
             '<button type="button" id="dvpTocShut" class="dvp-x" aria-label="목차 접기" title="목차 접기 — 본문을 넓게 봅니다 (다시 열려면 왼쪽 위 📑)">«</button>' +
             '<button type="button" id="dvpTocClose" class="dvp-x" aria-label="목차 닫기">✕</button></div>\n' +
           '</div>\n' +
@@ -11910,7 +12098,18 @@ function epubStep(delta){
         '<div id="dvpZoom" aria-live="polite"></div>\n' +
         '<button type="button" id="dvpScrim" hidden aria-label="목차 닫기"></button>\n' +
         '<main id="dvpMain">\n' +
+          '<div id="dvpSlideBar" hidden>' +
+            '<button type="button" id="dvpSPrev" class="sbar-btn" title="앞 슬라이드 (←)" aria-label="앞 슬라이드">◀</button>' +
+            '<span id="dvpSCount">1 / 1</span>' +
+            '<button type="button" id="dvpSNext" class="sbar-btn" title="뒤 슬라이드 (→)" aria-label="뒤 슬라이드">▶</button>' +
+            '<span class="sbar-sep"></span>' +
+            '<button type="button" id="dvpSFit" class="sbar-btn" title="슬라이드를 창에 꼭 맞춥니다">화면 맞춤</button>' +
+            '<span class="sp"></span>' +
+            '<button type="button" id="dvpSNotes" class="sbar-btn" title="발표자 노트 보기">노트</button>' +
+            '<button type="button" id="dvpSShow" class="sbar-btn primary" title="전체 화면으로 발표하기 (Esc 로 나옵니다)">▶ 발표 보기</button>' +
+          '</div>\n' +
           '<div id="dvpDoc"><div class="dvp-loading"><span class="spinner"></span> 문서를 여는 중…</div></div>\n' +
+          '<div id="dvpNotes" hidden></div>\n' +
           '<div id="dvpBar">\n' +
             '<div id="dvpPgBox"><button type="button" id="dvpPrev" title="앞 쪽 (←)" aria-label="앞 쪽">◀</button>' +
             '<span id="dvpPgCount">1 / 1쪽</span>' +
@@ -12066,7 +12265,7 @@ function epubStep(delta){
     } else if(kind === 'pptx'){
       const data = renderPptx(new Uint8Array(await entry.file.arrayBuffer()));
       base.mode = 'slides';
-      base.slides = data.slides.map(function(s, i){ return { html: s.render('w' + i) }; });
+      base.slides = data.slides.map(function(s, i){ return { html: s.render('w' + i), title: s.title || ('슬라이드 ' + (i + 1)), notes: s.notes || '' }; });
       base.ratio = data.ratio;
       base.outline = data.slides.map(function(s, i){
         return { label: (i + 1) + '. ' + (s.title || ('슬라이드 ' + (i + 1))), level: 1, page: i + 1 };
