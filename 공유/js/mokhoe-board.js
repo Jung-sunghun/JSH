@@ -17,6 +17,16 @@
   var API = 'https://script.google.com/macros/s/AKfycbyUwSi-1Ad5aFbvVNaZasCd2YxOBV7PzT87y9aWQjf3y_FilUOvYuPjQQxKD9G4x66_CA/exec';  /* 배포된 Apps Script 웹앱 주소 */
   var READY = API && API.indexOf('http') === 0;
 
+  /* 「글쓰기」 단추 없이 방문만 세는 서고(문서뷰어 같은 도구 화면)
+     — <script ... data-mhb="visit"> 또는 <body data-mhb="visit"> 로 지정한다. */
+  var SELF = document.currentScript;
+  var VISIT_ONLY = !!(SELF && SELF.getAttribute && /(^|\s)visit(\s|$)/.test(SELF.getAttribute('data-mhb') || ''));
+  function visitOnly() {
+    if (VISIT_ONLY) return true;
+    var b = document.body;
+    return !!(b && b.getAttribute && /(^|\s)visit(\s|$)/.test(b.getAttribute('data-mhb') || ''));
+  }
+
   /* ── 작은 도구 ─────────────────────────────────────────────────────── */
   function esc(s) {
     return String(s == null ? '' : s)
@@ -86,6 +96,8 @@
     '공유/윷놀이.html': ['yut', '그늘진 오두막 · 윷놀이'],
     '공유/관제판.html': ['board', '목회서고 작업 관제판'],
     '공유/구약역사서고.html': ['ot-history', '구약역사서고(書庫) 대문'],
+    '공유/신약역사서고.html': ['nt-history', '신약역사서고(書庫) 대문'],
+    '공유/원역사.html': ['primeval', '구약역사 · 원역사'],
     '공유/열두아들지파총람.html': ['twelve', '구약역사 · 열두아들 지파총람'],
     '공유/선지서.html': ['prophet-books', '구약역사 · 선지서서고'],
     '공유/선지자도해.html': ['prophet-map', '구약역사 · 선지자도해'],
@@ -122,31 +134,73 @@
     return VISIT_MAP[dir + '/' + base] || VISIT_MAP[base] || null;
   }
 
-  function markVisit() {
-    var self = visitSelf();
-    if (!self) return;
-    var key = self[0], label = self[1];
-    try {
-      var t = Number(sessionStorage.getItem('mhb_v_' + key)) || 0;
-      if (t && (Date.now() - t) < VISIT_GAP) return;
-      sessionStorage.setItem('mhb_v_' + key, String(Date.now()));
-    } catch (e) {}
-    beacon({ action: 'visit', key: key, label: label });
+  /* ── 서고 방문 수 — 오른쪽 위 배지 ──────────────────────────────────
+     「방문 신호」를 보낼 때 웹앱이 그 서고의 누적 횟수를 함께 돌려준다.
+     (visit_ → {ok, key, count} · 열쇠 없이도 돌아온다. 열쇠가 필요한 것은 전체 목록 visits 뿐)
+     응답을 읽지 않는 no-cors 신호로는 수를 알 수 없으므로, 읽을 수 있는 신호를 쓴다. */
+  function countVisit(key, label) {
+    if (!READY) return Promise.resolve(null);
+    var body = JSON.stringify({ action: 'visit', key: key, label: label });
+    return fetch(API, {
+      method: 'POST', mode: 'cors', redirect: 'follow', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      var d = null;
+      try { d = JSON.parse(t); } catch (e) {}
+      return (d && d.ok) ? (Number(d.count) || 0) : null;
+    }).catch(function () {
+      /* 응답을 못 받아도 방문은 남긴다 — 두 번 세지 않도록 한 번만 */
+      try {
+        var again = fetch(API, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body
+        });
+        if (again && again.catch) again.catch(function () {});
+      } catch (e) {}
+      return null;
+    });
   }
 
-  /* 방문 신호는 응답을 읽지 않고 한 번만 보낸다 — 두 번 세지 않도록 */
-  function beacon(params) {
-    if (!READY) return;
+  /* 마지막으로 확인한 횟수 — 30분 안에 다시 열면 서버에 묻지 않으므로 그 값을 그대로 보인다 */
+  function readCache(k) {
     try {
-      var r = fetch(API, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(params),
-        keepalive: true
-      });
-      if (r && r.catch) r.catch(function () {});
-    } catch (e) {}
+      var s = localStorage.getItem('mhb_c_' + k);
+      if (!s) return null;
+      var o = JSON.parse(s);
+      return (o && o.n != null && !isNaN(Number(o.n))) ? Number(o.n) : null;
+    } catch (e) { return null; }
+  }
+  function writeCache(k, n) {
+    try { localStorage.setItem('mhb_c_' + k, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {}
+  }
+
+  function paintVisit(n) {
+    var el = document.getElementById('mhbVn');
+    if (!el) return;
+    if (n == null || isNaN(Number(n))) { el.textContent = '···'; return; }
+    el.textContent = pad3(n);
+    var box = document.getElementById('mhbVisit');
+    if (box) box.setAttribute('title', '이 서고를 지금까지 ' + Number(n).toLocaleString() + '번 열었습니다');
+  }
+
+  function markVisit() {
+    var self = visitSelf();
+    if (!self) {
+      /* 이 서고가 표에 없으면(예전 주소·임시 주소) 배지를 내린다 */
+      var box = document.getElementById('mhbVisit');
+      if (box) box.style.display = 'none';
+      return;
+    }
+    var key = self[0], label = self[1];
+    var cached = readCache(key);
+    if (cached != null) paintVisit(cached);
+    var t = 0;
+    try { t = Number(sessionStorage.getItem('mhb_v_' + key)) || 0; } catch (e) {}
+    if (t && (Date.now() - t) < VISIT_GAP) return;   /* 30분 안에 다시 열면 한 번으로 센다 */
+    try { sessionStorage.setItem('mhb_v_' + key, String(Date.now())); } catch (e) {}
+    countVisit(key, label).then(function (n) {
+      if (n != null) { paintVisit(n); writeCache(key, n); }
+    });
   }
 
   /* ── 서버 통신 ─────────────────────────────────────────────────────── */
@@ -292,15 +346,23 @@
     'box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(90,60,10,.13);cursor:default;-webkit-user-select:none;user-select:none;white-space:nowrap}',
     '.mhb-slot-i{font-size:1.06em;line-height:1;letter-spacing:0}',
     '.mhb-slot-n{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";letter-spacing:.11em}',
-    /* 오른쪽 위 글쓰기 단추 */
-    '#mhbBtn{position:fixed;top:8px;right:8px;z-index:2147482000;display:flex;flex-direction:column;align-items:center;gap:1px;',
+    /* 오른쪽 위 — 방명록 글쓰기 단추 · 그 옆에 이 서고의 방문 수 배지 */
+    '#mhbBar{position:fixed;top:8px;right:8px;z-index:2147482000;display:flex;align-items:center;gap:7px;margin:0;padding:0}',
+    '#mhbVisit{display:inline-flex;align-items:center;gap:5px;padding:7px 11px 6px;border-radius:999px;',
+    'border:1.5px solid #d9b25f;background:linear-gradient(180deg,#fffaf0,#f4e6c2);color:#7a4b16;',
+    'font-family:"Malgun Gothic",system-ui,-apple-system,sans-serif;font-size:.86em;font-weight:900;line-height:1.15;',
+    'box-shadow:0 2px 8px rgba(60,38,0,.18),inset 0 1px 0 rgba(255,255,255,.85);white-space:nowrap;',
+    'cursor:default;-webkit-user-select:none;user-select:none}',
+    '#mhbVisit .mhb-v-eye{font-size:1.02em;line-height:1;letter-spacing:0;filter:saturate(.9)}',
+    '#mhbVn{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";letter-spacing:.08em}',
+    '#mhbBtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;',
     'margin:0;padding:9px 17px 8px;cursor:pointer;border:2px solid #f6e2ab;border-radius:13px;',
     'background:linear-gradient(180deg,#8a5a1e,#6d4312);color:#fff;font-family:inherit;line-height:1.15;',
     'box-shadow:0 4px 14px rgba(40,22,0,.38),inset 0 1px 0 rgba(255,255,255,.22);text-align:center;-webkit-tap-highlight-color:transparent}',
     '#mhbBtn:hover{background:linear-gradient(180deg,#9c6622,#7a4b16);border-color:#fff0c4}',
     '#mhbBtn .mhb-b1{font-size:1.16em;font-weight:900;letter-spacing:.04em;display:block;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}',
     '#mhbBtn .mhb-b2{font-size:.68em;font-weight:700;letter-spacing:-.01em;opacity:.93;display:block;color:#ffeec4;white-space:nowrap}',
-    '@media (max-width:430px){#mhbBtn{padding:7px 12px 6px;top:6px;right:6px;border-radius:11px}#mhbBtn .mhb-b1{font-size:1.02em}#mhbBtn .mhb-b2{font-size:.62em}}',
+    '@media (max-width:430px){#mhbBar{gap:5px;top:6px;right:6px}#mhbVisit{padding:5px 8px 4px;font-size:.76em}#mhbVn{letter-spacing:.04em}#mhbBtn{padding:7px 12px 6px;border-radius:11px}#mhbBtn .mhb-b1{font-size:1.02em}#mhbBtn .mhb-b2{font-size:.62em}}',
     /* 겹창 판 */
     '.mhb-veil{position:fixed;inset:0;z-index:2147482400;display:flex;align-items:flex-start;justify-content:center;',
     'padding:max(18px,env(safe-area-inset-top,0px)) 12px 24px;overflow-y:auto;background:rgba(18,12,4,.5);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}',
@@ -592,33 +654,43 @@
   }
   var nudgeBusy = false;
   function avoidOverlap() {
-    var btn = document.getElementById('mhbBtn');
-    if (!btn || nudgeBusy) return;
+    var bar = document.getElementById('mhbBar');
+    if (!bar || nudgeBusy) return;
     nudgeBusy = true;
     var tops = [8, 66, 124, 182];
     var i = 0;
     for (; i < tops.length; i++) {
-      btn.style.top = (window.innerWidth <= 430 ? Math.max(6, tops[i] - 2) : tops[i]) + 'px';
-      if (!coversControl(btn)) break;
+      bar.style.top = (window.innerWidth <= 430 ? Math.max(6, tops[i] - 2) : tops[i]) + 'px';
+      if (!coversControl(bar)) break;
     }
-    if (i >= tops.length) btn.style.top = (window.innerWidth <= 430 ? 6 : 8) + 'px';
+    if (i >= tops.length) bar.style.top = (window.innerWidth <= 430 ? 6 : 8) + 'px';
     nudgeBusy = false;
   }
 
   function boot() {
     injectCSS();
-    markVisit();
 
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'mhbBtn';
-    btn.setAttribute('aria-label', '운영자에게 글쓰기');
-    btn.innerHTML = '<span class="mhb-b1">✍️ 글쓰기</span><span class="mhb-b2">운영자만 확인합니다</span>';
-    btn.addEventListener('click', function (e) { e.stopPropagation(); openWrite(); });
-    document.body.appendChild(btn);
+    var bar = document.createElement('div');
+    bar.id = 'mhbBar';
+    bar.innerHTML =
+      '<span id="mhbVisit" title="이 서고를 지금까지 연 횟수">' +
+        '<span class="mhb-v-eye" aria-hidden="true">👁️</span><span id="mhbVn">···</span>' +
+      '</span>';
+    if (!visitOnly()) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'mhbBtn';
+      btn.setAttribute('aria-label', '운영자에게 글쓰기');
+      btn.innerHTML = '<span class="mhb-b1">✍️ 글쓰기</span><span class="mhb-b2">운영자만 확인합니다</span>';
+      btn.addEventListener('click', function (e) { e.stopPropagation(); openWrite(); });
+      bar.appendChild(btn);
+    }
+    document.body.appendChild(bar);
+    markVisit();
     setTimeout(avoidOverlap, 700);
     setTimeout(avoidOverlap, 2200);
     window.addEventListener('resize', function () { setTimeout(avoidOverlap, 300); });
+    if (visitOnly()) return;   /* 방문만 세는 화면 — 글쓰기 단추는 세우지 않는다 */
 
     /* 교리설교 화면이면 🎰 배지 */
     if (document.getElementById('docGrid')) {
