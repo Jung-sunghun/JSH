@@ -6110,7 +6110,7 @@ const PaperSound = (function(){
     el.docView.classList.remove('edit-mode');
     if(el.docDirty) el.docDirty.hidden = true;
     el.welcome.hidden = false;
-    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode', 'page-mode');
+    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode', 'page-mode', 'ppt-mode');
     try{ document.documentElement.dataset.pagemode = ''; }catch(e){}
     el.docArea.innerHTML = '';
     el.docArea.scrollTop = 0;
@@ -6149,7 +6149,7 @@ const PaperSound = (function(){
     el.welcome.hidden = true;
     updateHomeBtn();
     el.docView.hidden = false;
-    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode', 'page-mode');
+    el.docView.classList.remove('pdf-mode', 'image-mode', 'epub-mode', 'page-mode', 'ppt-mode');
     el.docBadge.className = 'badge ' + entry.cls;
     el.docBadge.textContent = entry.label;
     el.docName.textContent = entry.name;
