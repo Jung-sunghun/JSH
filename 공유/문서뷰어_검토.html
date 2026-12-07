@@ -4234,8 +4234,10 @@ PptxPack.prototype._lvlStyle = function(pPr, ctx){
   const aft = spcOf(pKid(pPr, 'spcAft')); if(aft) o.spcAft = aft;
   const lns = spcOf(pKid(pPr, 'lnSpc')); if(lns) o.lnSpc = lns;
   const buNone = pKid(pPr, 'buNone'), buChar = pKid(pPr, 'buChar'), buAuto = pKid(pPr, 'buAutoNum');
+  const buFontEl = pKid(pPr, 'buFont');
+  const buFontName = buFontEl ? (pA(buFontEl, 'typeface') || '') : '';
   if(buNone) o.bullet = { none: true };
-  else if(buChar) o.bullet = { char: pA(buChar, 'char') || '•' };
+  else if(buChar) o.bullet = { char: pA(buChar, 'char') || '•', font: buFontName };
   else if(buAuto) o.bullet = { auto: pA(buAuto, 'type') || 'arabicPeriod', start: pNum(pA(buAuto, 'startAt'), 1) };
   return o;
 };
@@ -4773,7 +4775,10 @@ PptxPack.prototype.paragraphsHtml = function(txBody, ctx, levels, opts){
     /* 글머리 */
     let bullet = null;
     if(pKid(pPr, 'buNone')) bullet = null;
-    else if(pKid(pPr, 'buChar')) bullet = { char: pA(pKid(pPr, 'buChar'), 'char') || '•' };
+    else if(pKid(pPr, 'buChar')){
+      const bf = pKid(pPr, 'buFont');
+      bullet = { char: pA(pKid(pPr, 'buChar'), 'char') || '•', font: bf ? (pA(bf, 'typeface') || '') : '' };
+    }
     else if(pKid(pPr, 'buAutoNum')) bullet = { auto: pA(pKid(pPr, 'buAutoNum'), 'type') || 'arabicPeriod' };
     else if(base.bullet) bullet = base.bullet;
 
@@ -4805,7 +4810,8 @@ PptxPack.prototype.paragraphsHtml = function(txBody, ctx, levels, opts){
         counters[lvl] = (counters[lvl] || (bullet.start ? bullet.start - 1 : 0)) + 1;
         mark = pAutoNum(bullet.auto, counters[lvl]);
       } else mark = bullet.char;
-      buHtml = '<span class="px-bu" style="margin-right:0.35em;font-size:' + pCq((base.sz || 18) * 4 / 3 * fsScale, W) + ';color:' + (base.color || '#000000') + '">' + pEscTxt(mark) + '</span>';
+      buHtml = '<span class="px-bu" style="margin-right:0.35em;font-size:' + pCq((base.sz || 18) * 4 / 3 * fsScale, W) + ';color:' + (base.color || '#000000') +
+        (bullet.font ? ';font-family:' + pEscAttr(pFontStack(bullet.font, bullet.font)) : '') + '">' + pEscTxt(mark) + '</span>';
     }
     const textAlign = { l: 'left', ctr: 'center', r: 'right', just: 'justify' }[algn] || 'left';
     let style = 'text-align:' + textAlign + ';';
