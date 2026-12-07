@@ -4483,6 +4483,9 @@ PptxPack.prototype.renderSp = function(sp, ctx){
       const fr = pKid(styleEl, 'fontRef');
       if(fr) defColor = pColor(fr.firstElementChild, ctx);
     }
+    if(defColor){
+      for(const lv of levels) lv.color = defColor;
+    }
     const nvSpPr = pKid(sp, 'nvSpPr');
     const isTextBox = pA(pKid(nvSpPr, 'cNvSpPr'), 'txBox') === '1';
     const tx = this.textBoxHtml(txBody, r, ctx, levels, { defColor: defColor, defaultAlgn: isTextBox ? 'l' : 'ctr' });
