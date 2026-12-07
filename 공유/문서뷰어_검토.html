@@ -1364,9 +1364,31 @@ html[data-theme="dark"] .ppt-btn.primary{color:#08131c}
 .ppt-notes-empty{color:var(--ink-faint);font-size:12px}
 .ppt-app.ppt-show{position:fixed;inset:0;z-index:9998;background:#000}
 .ppt-app.ppt-show .ppt-rail,.ppt-app.ppt-show .ppt-tools,.ppt-app.ppt-show .ppt-notes{display:none}
-.ppt-app.ppt-show .ppt-stage{padding:0;background:#000;overflow:hidden;align-items:center;justify-content:center}
+.ppt-app.ppt-show .ppt-stage{padding:0;background:#000;overflow:hidden;align-items:center;justify-content:center;touch-action:pan-y}
 .ppt-app.ppt-show .ppt-frame{margin:auto;box-shadow:none;border-radius:0}
 .ppt-app:fullscreen{background:#FFFFFF}
+/* 발표 보기 — 슬라이드를 가리지 않는 반투명 조작 바(3초 뒤 스스로 숨김)와 오른쪽 위 작은 ✕.
+   키보드가 없는 태블릿·폰에서도 화면만 눌러 넘기고 나갈 수 있게 합니다. */
+.ppt-ctl,.ppt-exitx{display:none}
+.ppt-app.ppt-show .ppt-ctl{display:flex;position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:5;
+  align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(8,12,18,.74);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 26px rgba(0,0,0,.42);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
+.ppt-app.ppt-show .ppt-ctl.on{opacity:1;visibility:visible;pointer-events:auto}
+.ppt-app.ppt-show .ppt-cbtn{height:38px;min-width:44px;padding:0 14px;border:1px solid rgba(255,255,255,.32);border-radius:999px;
+  background:rgba(255,255,255,.16);color:#fff;font-size:13.5px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
+.ppt-app.ppt-show .ppt-cbtn:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5)}
+.ppt-app.ppt-show .ppt-cbtn:disabled{opacity:.32;cursor:default}
+.ppt-app.ppt-show .ppt-cbtn.exit{background:rgba(206,64,64,.38);border-color:rgba(255,150,150,.55);color:#fff}
+.ppt-app.ppt-show .ppt-cbtn.exit:hover{background:rgba(206,64,64,.62);border-color:#ff9a9a;color:#fff}
+.ppt-app.ppt-show .ppt-cpos{min-width:74px;text-align:center;color:#fff;font-size:13.5px;font-weight:800;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ppt-app.ppt-show .ppt-csep{flex:0 0 auto;width:1px;height:20px;background:rgba(255,255,255,.24);margin:0 2px}
+.ppt-app.ppt-show .ppt-exitx{display:flex;position:absolute;right:10px;top:10px;z-index:6;width:40px;height:40px;
+  align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:rgba(12,16,22,.34);
+  color:rgba(255,255,255,.8);font-size:17px;line-height:1;cursor:pointer;opacity:.62;
+  transition:opacity .18s ease,background .18s ease,color .18s ease}
+.ppt-app.ppt-show .ppt-exitx:hover,.ppt-app.ppt-show .ppt-exitx:focus-visible{opacity:1;background:rgba(12,16,22,.72);color:#fff}
 
 /* 슬라이드 한 장의 캔버스 — 폭에 대한 비율(cqw)로 모든 좌표·글자를 그립니다 */
 .pptx-slide{position:relative;width:100%;overflow:hidden;container-type:inline-size;background:#fff;color:#000;
@@ -1633,7 +1655,7 @@ html[data-theme="dark"] .ppt-btn.primary{color:#08131c}
           <li><b>한글(HWPX)</b> — 문단과 표를 살려 보여 드립니다. <b>한글(HWP)</b>은 글자를 추출해 보여 드립니다.</li>
           <li><b>워드(DOCX)</b> — 제목·굵게·기울임·목록·표를 살려 보여 드립니다.</li>
           <li><b>엑셀(XLSX·CSV)</b> — 시트 탭을 눌러 바꾸며 표로 봅니다. CSV는 글자 인코딩을 알아서 맞춥니다.</li>
-          <li><b>파워포인트(PPTX)</b> — 파워포인트 프로그램처럼 엽니다. 왼쪽에 1장부터 마지막 장까지 슬라이드 그림 목록이 서 있고, 오른쪽에 그림·도형·표·차트·글자를 슬라이드에 담긴 그대로 보여 드립니다. 목록을 누르면 그 장으로 바로 가고, <b>← → ↑ ↓</b>·<b>스페이스</b>로 넘기며, <b>▶ 발표 보기</b>(<kbd>F5</kbd>)를 누르면 화면 가득 크게 봅니다.</li>
+          <li><b>파워포인트(PPTX)</b> — 파워포인트 프로그램처럼 엽니다. 왼쪽에 1장부터 마지막 장까지 슬라이드 그림 목록이 서 있고, 오른쪽에 그림·도형·표·차트·글자를 슬라이드에 담긴 그대로 보여 드립니다. 목록을 누르면 그 장으로 바로 가고, <b>← → ↑ ↓</b>·<b>스페이스</b>로 넘기며, <b>▶ 발표 보기</b>(<kbd>F5</kbd>)를 누르면 화면 가득 크게 봅니다. 발표 보기에서는 <b>화면 오른쪽을 누르면 다음, 왼쪽을 누르면 이전, 가운데를 누르면 아래 조작 바</b>가 나타나고, <b>좌우로 밀어도</b> 넘어갑니다(손가락이 없어도 됩니다). 빠져나오려면 <b>오른쪽 위 ✕</b>나 조작 바의 <b>✕ 발표 끝내기</b>(또는 <kbd>Esc</kbd>)를 누릅니다. 키보드가 없는 태블릿·폰에서도 화면만 눌러 넘기고 나올 수 있습니다.</li>
           <li><b>글(MD·TXT)</b> — 제목·목록·표·인용을 살려 읽기 좋게 보여 드립니다.</li>
           <li><b>그림</b> — 마우스 휠로 확대하고 끌어서 옮겨 봅니다.</li>
           <li><b>EPUB(전자책)</b> — EPUB 2.0과 3.0을 모두 엽니다. 표지·차례·삽화·표와 히브리어·헬라어가 책에 담긴 그대로 나옵니다. <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b>나 위 <b>☰ 차례</b>, 편 고르기로 원하는 편에 바로 갑니다.</li>
@@ -9227,6 +9249,15 @@ function startTextPager(area, entry){
         '<div class="ppt-stage" data-ppt="stage"><div class="ppt-frame" data-ppt="frame"></div></div>' +
         '<div class="ppt-notes" data-ppt="notes" hidden></div>' +
       '</div>' +
+      /* 발표 보기에서만 보이는 조작 바와 오른쪽 위 ✕ — 슬라이드 위에 떠 있다가 스스로 숨습니다 */
+      '<div class="ppt-ctl" data-ppt="ctl" aria-hidden="true">' +
+        '<button type="button" class="ppt-cbtn" data-ppt="ctlprev" title="앞 슬라이드 (←)" aria-label="앞 슬라이드">◀</button>' +
+        '<span class="ppt-cpos" data-ppt="ctlpos">1 / ' + n + '</span>' +
+        '<button type="button" class="ppt-cbtn" data-ppt="ctlnext" title="뒤 슬라이드 (→)" aria-label="뒤 슬라이드">▶</button>' +
+        '<span class="ppt-csep"></span>' +
+        '<button type="button" class="ppt-cbtn exit" data-ppt="exit" title="발표 보기 끝내기 (Esc)">✕ 발표 끝내기</button>' +
+      '</div>' +
+      '<button type="button" class="ppt-exitx" data-ppt="exitx" title="발표 보기 끝내기 (Esc)" aria-label="발표 보기 끝내기">✕</button>' +
     '</div>';
   }
 
@@ -9238,6 +9269,10 @@ function startTextPager(area, entry){
     const notesBox = area.querySelector('[data-ppt="notes"]');
     const posEl = area.querySelector('[data-ppt="pos"]');
     const zoomLabel = area.querySelector('[data-ppt="zoomlabel"]');
+    const ctlBar = area.querySelector('[data-ppt="ctl"]');
+    const ctlPos = area.querySelector('[data-ppt="ctlpos"]');
+    const ctlPrev = area.querySelector('[data-ppt="ctlprev"]');
+    const ctlNext = area.querySelector('[data-ppt="ctlnext"]');
     const foot = document.querySelector('#docFoot');
     const countEl = foot ? foot.querySelector('[data-ppt="count"]') : null;
     const prevB = foot ? foot.querySelector('[data-ppt="prev"]') : null;
@@ -9318,8 +9353,11 @@ function startTextPager(area, entry){
       layout();
       if(posEl) posEl.textContent = (i + 1) + ' / ' + n;
       if(countEl) countEl.textContent = (i + 1) + ' / ' + n + '장';
+      if(ctlPos) ctlPos.textContent = (i + 1) + ' / ' + n;
       if(prevB) prevB.disabled = i <= 0;
       if(nextB) nextB.disabled = i >= n - 1;
+      if(ctlPrev) ctlPrev.disabled = i <= 0;
+      if(ctlNext) ctlNext.disabled = i >= n - 1;
       paintThumb(i);
       paintThumb(i + 1);
       paintThumb(i - 1);
@@ -9380,17 +9418,23 @@ function startTextPager(area, entry){
       setTimeout(layout, 60);
     });
     on('show', function(){ enterShow(); });
+    on('ctlprev', function(){ show(index - 1); showCtl(3000); });
+    on('ctlnext', function(){ show(index + 1); showCtl(3000); });
+    on('exit', function(){ exitShow(); });
+    on('exitx', function(){ exitShow(); });
 
     if(prevB) prevB.addEventListener('click', function(){ show(index - 1); });
     if(nextB) nextB.addEventListener('click', function(){ show(index + 1); });
 
-    /* 손가락으로 좌우 넘기기 */
+    /* 손가락으로 좌우 넘기기 (평상 보기 — 발표 보기는 아래 발표 보기 전용 동작이 맡습니다) */
     let tsX = 0, tsY = 0, tsAt = 0, tracking = false;
     function onTS(e){
+      if(showMode) return;
       if(!e.touches || !e.touches[0]) return;
       tsX = e.touches[0].clientX; tsY = e.touches[0].clientY; tsAt = Date.now(); tracking = true;
     }
     function onTE(e){
+      if(showMode) return;
       if(!tracking) return;
       tracking = false;
       const t = e.changedTouches && e.changedTouches[0];
@@ -9401,6 +9445,83 @@ function startTextPager(area, entry){
     }
     stage.addEventListener('touchstart', onTS, { passive: true });
     stage.addEventListener('touchend', onTE, { passive: true });
+
+    /* ---------- 발표 보기 조작 — 태블릿·폰에서도 화면만 눌러 넘기고 나갑니다 ----------
+       바는 들어갈 때·가운데를 누를 때·마우스를 움직일 때 3초만 보였다가 스스로 숨습니다. */
+    let ctlTimer = 0, lastMoveAt = 0;
+    function showCtl(ms){
+      if(!ctlBar || !showMode) return;
+      ctlBar.classList.add('on');
+      ctlBar.setAttribute('aria-hidden', 'false');
+      clearTimeout(ctlTimer);
+      ctlTimer = setTimeout(function(){ hideCtl(); }, ms || 3000);
+    }
+    function hideCtl(){
+      clearTimeout(ctlTimer);
+      ctlTimer = 0;
+      if(!ctlBar) return;
+      ctlBar.classList.remove('on');
+      ctlBar.setAttribute('aria-hidden', 'true');
+    }
+    function toggleCtl(){
+      /* 마우스를 움직여 막 켜진 것과 같은 순간(0.6초 안)의 누름은 끄지 않고 보여 주기만 합니다.
+         손가락(태블릿·폰)은 마우스 움직임이 없어 그대로 켜고 끕니다. */
+      const on = ctlBar && ctlBar.classList.contains('on');
+      if(on && Date.now() - lastMoveAt > 600) hideCtl(); else showCtl(3000);
+    }
+    /* 누른 자리로 — 왼쪽 35% 이전 · 가운데 30% 조작 바 · 오른쪽 35% 다음 */
+    function tapAt(clientX){
+      const r = app.getBoundingClientRect();
+      if(!r.width) return;
+      const x = (clientX - r.left) / r.width;
+      if(x >= 0.65) show(index + 1);
+      else if(x <= 0.35) show(index - 1);
+      else toggleCtl();
+    }
+
+    /* 발표 보기의 손가락 — 좌우로 40px 넘게 밀면 넘기고, 살짝 틱하면 그 자리 규칙대로 */
+    let pvX = 0, pvY = 0, pvAt = 0, pvTrack = false, pvHandled = false, pvClear = 0, lastTouchAt = 0;
+    function onPvStart(e){
+      if(!showMode || !e.touches || !e.touches[0]) return;
+      lastTouchAt = Date.now();
+      pvX = e.touches[0].clientX; pvY = e.touches[0].clientY; pvAt = Date.now();
+      pvTrack = true; pvHandled = false;
+    }
+    function onPvEnd(e){
+      if(!showMode || !pvTrack) return;
+      pvTrack = false;
+      lastTouchAt = Date.now();
+      const t = e.changedTouches && e.changedTouches[0];
+      if(!t) return;
+      if(t.target && t.target.closest && t.target.closest('.ppt-ctl, .ppt-exitx, .ppt-tools, .ppt-rail, .ppt-notes')) return;
+      /* 손가락을 떼면 브라우저가 한 번 더 보내는 click 은 건너뜀 */
+      pvHandled = true;
+      clearTimeout(pvClear);
+      pvClear = setTimeout(function(){ pvHandled = false; }, 700);
+      if(Date.now() - pvAt > 1400) return;
+      const dx = t.clientX - pvX, dy = t.clientY - pvY;
+      if(Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2){
+        show(index + (dx < 0 ? 1 : -1));
+        return;
+      }
+      if(Math.abs(dx) < 14 && Math.abs(dy) < 14) tapAt(t.clientX);
+    }
+    app.addEventListener('touchstart', onPvStart, { passive: true });
+    app.addEventListener('touchend', onPvEnd, { passive: true });
+    app.addEventListener('click', function(e){
+      if(!showMode) return;
+      const t = e.target;
+      /* 조작 바·오른쪽 위 ✕, 그리고 보통 보기의 단추줄(발표 보기를 켜는 누름)은 넘김으로 치지 않습니다 */
+      if(t && t.closest && t.closest('.ppt-ctl, .ppt-exitx, .ppt-tools, .ppt-rail, .ppt-notes')) return;
+      if(pvHandled){ pvHandled = false; clearTimeout(pvClear); return; }
+      tapAt(e.clientX);
+    });
+    app.addEventListener('mousemove', function(e){
+      if(!showMode) return;
+      /* 손가락으로 친 뒤 브라우저가 대신 보내는 마우스 움직임은 무시 — 탭할 때마다 바가 켜지지 않게 */
+      if((e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) || Date.now() - lastTouchAt < 900) return;
+      lastMoveAt = Date.now(); showCtl(3000);
+    });
 
     /* 전체 화면 발표 */
     function enterShow(){
@@ -9414,10 +9535,12 @@ function startTextPager(area, entry){
           }catch(e){}
         }
       }
-      setTimeout(function(){ layout(); show(index, true); }, 80);
+      setTimeout(function(){ layout(); show(index, true); showCtl(3000); }, 80);
     }
     function exitShow(){
       showMode = false;
+      pvTrack = false;
+      hideCtl();
       app.classList.remove('ppt-show');
       if(document.fullscreenElement){
         try{ document.exitFullscreen(); }catch(e){}
@@ -9427,6 +9550,7 @@ function startTextPager(area, entry){
     function onFsChange(){
       if(!document.fullscreenElement && showMode){
         showMode = false;
+        hideCtl();
         app.classList.remove('ppt-show');
         setTimeout(layout, 80);
       }
@@ -9468,6 +9592,10 @@ function startTextPager(area, entry){
       if(ro){ try{ ro.disconnect(); }catch(e){} ro = null; }
       stage.removeEventListener('touchstart', onTS);
       stage.removeEventListener('touchend', onTE);
+      app.removeEventListener('touchstart', onPvStart);
+      app.removeEventListener('touchend', onPvEnd);
+      clearTimeout(ctlTimer);
+      clearTimeout(pvClear);
       if(showMode && document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
     });
 
@@ -11415,6 +11543,21 @@ function epubStep(delta){
 '#dvpToc .dvp-thumb.on .no{color:var(--accent); font-weight:800}',
 'body.is-present #dvpTocPane, body.is-present #dvpSlideBar, body.is-present #dvpNotes, body.is-present #dvpTocBtn{display:none !important}',
 'body.is-present, body.is-present #dvpMain, body.is-present #dvpDoc{background:#000}',
+'/* 발표 보기 — 자기 스스로 숨는 반툭명 조작 바와 오른쪽 위 작은 ✕ (태블릿·폰) */',
+'body.is-present #dvpDoc{touch-action:pan-y}',
+'#dvpPresent{display:none}',
+'#dvpPVX{display:none}',
+'body.is-present #dvpPresent{display:flex; position:absolute; left:50%; bottom:20px; transform:translateX(-50%); z-index:80; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(8,12,18,.74); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:0 8px 26px rgba(0,0,0,.42); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s ease, visibility .2s ease}',
+'body.is-present #dvpPresent.on{opacity:1; visibility:visible; pointer-events:auto}',
+'#dvpPresent .pv-b{height:38px; min-width:44px; padding:0 14px; border:1px solid rgba(255,255,255,.32); border-radius:999px; background:rgba(255,255,255,.16); color:#fff; font-size:13.5px; font-weight:700; line-height:1; cursor:pointer; white-space:nowrap}',
+'#dvpPresent .pv-b:hover{background:rgba(255,255,255,.22); border-color:rgba(255,255,255,.5)}',
+'#dvpPresent .pv-b:disabled{opacity:.32; cursor:default}',
+'#dvpPresent .pv-b.exit{background:rgba(206,64,64,.38); border-color:rgba(255,150,150,.55); color:#fff}',
+'#dvpPresent .pv-b.exit:hover{background:rgba(206,64,64,.62); border-color:#ff9a9a; color:#fff}',
+'#dvpPVCnt{min-width:74px; text-align:center; color:#fff; font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.02em}',
+'#dvpPresent .pv-sep{flex:0 0 auto; width:1px; height:20px; background:rgba(255,255,255,.24); margin:0 2px}',
+'body.is-present #dvpPVX{display:flex; position:absolute; right:10px; top:10px; z-index:81; width:40px; height:40px; align-items:center; justify-content:center; padding:0; border:0; border-radius:50%; background:rgba(12,16,22,.34); color:rgba(255,255,255,.8); font-size:17px; line-height:1; cursor:pointer; opacity:.62; transition:opacity .18s ease, background .18s ease, color .18s ease}',
+'body.is-present #dvpPVX:hover, body.is-present #dvpPVX:focus-visible{opacity:1; background:rgba(12,16,22,.72); color:#fff}',
 '/* 축소판을 접어도 연기 단추가 슬라이드나 슬라이드 위 줄을 가리지 않게 — 그 줄 안으로 넣습니다 */',
 'body.slide-mode.toc-shut #dvpSlideBar{padding-left:58px}',
 'body.slide-mode.toc-shut #dvpTocBtn{top:7px; left:12px; width:30px; height:30px; font-size:13px}',
@@ -11506,6 +11649,12 @@ function epubStep(delta){
     var sShow = doc.getElementById('dvpSShow');
     var notesEl = doc.getElementById('dvpNotes');
     var thLabel = doc.getElementById('dvpTHLabel');
+    var pvBar = doc.getElementById('dvpPresent');
+    var pvPrev = doc.getElementById('dvpPVPrev');
+    var pvNext = doc.getElementById('dvpPVNext');
+    var pvCnt = doc.getElementById('dvpPVCnt');
+    var pvExit = doc.getElementById('dvpPVExit');
+    var pvX = doc.getElementById('dvpPVX');
 
     var st = {
       mode: 'scroll', outline: [], els: [], active: -2, sound: true, unit: '쪽',
@@ -11921,9 +12070,9 @@ function epubStep(delta){
       if(doc.body.classList.contains('is-present')) exitPresent(); else enterPresent();
     });
 
-    /* 화면 왼쪽·오른쪽 가장자리를 눌러도 넘김 */
+    /* 화면 왼쪽·오른쪽 가장자리를 눌러도 넘김 (발표 보기는 위 발표 보기 전용 동작이 맡습니다) */
     host.addEventListener('click', function(e){
-      if(st.mode === 'scroll') return;
+      if(st.mode === 'scroll' || presenting()) return;
       var t = e.target;
       if(t && t.closest && (t.closest('a') || t.closest('button'))) return;
       var r = host.getBoundingClientRect();
@@ -11936,10 +12085,12 @@ function epubStep(delta){
     /* 좌우로 밀어 넘기기 */
     var tsX = 0, tsY = 0, tsAt = 0, tracking = false;
     host.addEventListener('touchstart', function(e){
+      if(presenting()) return;
       if(!e.touches || !e.touches[0]) return;
       tsX = e.touches[0].clientX; tsY = e.touches[0].clientY; tsAt = Date.now(); tracking = true;
     }, { passive: true });
     host.addEventListener('touchend', function(e){
+      if(presenting()) return;
       if(!tracking) return;
       tracking = false;
       if(st.mode === 'scroll') return;
@@ -12778,6 +12929,9 @@ function epubStep(delta){
       if(!fit) return;
       fit.innerHTML = st.slides[n - 1].html || '';
       fitSlide();
+      if(pvCnt) pvCnt.textContent = n + ' / ' + st.slides.length;
+      if(pvPrev) pvPrev.disabled = n <= 1;
+      if(pvNext) pvNext.disabled = n >= st.slides.length;
       paintThumb(n - 1); paintThumb(n); paintThumb(n - 2);
       paintActive(n - 1);
       paintNotes(n);
@@ -12807,6 +12961,75 @@ function epubStep(delta){
         : '<p>이 슬라이드에는 발표자 노트가 없습니다.</p>');
     }
 
+    /* 발표 보기 조작 — 태블릿·폰에서도 화면만 눌러 넘기고 나갑니다.
+       바는 들어갈 때·가운데를 누를 때·마우스를 움직일 때 3초만 보이다 스스로 숨습니다. */
+    var pvTimer = 0, pvClr = 0, pvMoveAt = 0, pvTouchAt = 0;
+    var pvSX = 0, pvSY = 0, pvST = 0, pvTrk = false, pvDone = false;
+    function presenting(){ return doc.body.classList.contains('is-present'); }
+    function showPv(ms){
+      if(!pvBar || !presenting()) return;
+      pvBar.classList.add('on');
+      pvBar.setAttribute('aria-hidden', 'false');
+      clearTimeout(pvTimer);
+      pvTimer = setTimeout(hidePv, ms || 3000);
+    }
+    function hidePv(){
+      clearTimeout(pvTimer);
+      pvTimer = 0;
+      if(!pvBar) return;
+      pvBar.classList.remove('on');
+      pvBar.setAttribute('aria-hidden', 'true');
+    }
+    function togglePv(){
+      /* 마우스를 움직여 막 켜진 것과 같은 순간의 누름은 끄지 않고 보여 주기만 합니다 */
+      var on = pvBar && pvBar.classList.contains('on');
+      if(on && Date.now() - pvMoveAt > 600) hidePv(); else showPv(3000);
+    }
+    /* 누른 자리로 — 왼쪽 35% 이전 · 가운데 30% 조작 바 · 오른쪽 35% 다음 */
+    function presentTap(clientX){
+      var r = host.getBoundingClientRect();
+      if(!r.width) return;
+      var x = (clientX - r.left) / r.width;
+      if(x >= 0.65) stepPage(1);
+      else if(x <= 0.35) stepPage(-1);
+      else togglePv();
+    }
+    host.addEventListener('touchstart', function(e){
+      if(!presenting() || !e.touches || !e.touches[0]) return;
+      pvTouchAt = Date.now();
+      pvSX = e.touches[0].clientX; pvSY = e.touches[0].clientY; pvST = Date.now();
+      pvTrk = true; pvDone = false;
+    }, { passive: true });
+    host.addEventListener('touchend', function(e){
+      if(!presenting() || !pvTrk) return;
+      pvTrk = false;
+      pvTouchAt = Date.now();
+      var t = e.changedTouches && e.changedTouches[0];
+      if(!t) return;
+      /* 손가락을 떼면 브라우저가 한 번 더 보내는 click 은 건너뜀 */
+      pvDone = true;
+      clearTimeout(pvClr);
+      pvClr = setTimeout(function(){ pvDone = false; }, 700);
+      if(Date.now() - pvST > 1400) return;
+      var dx = t.clientX - pvSX, dy = t.clientY - pvSY;
+      if(Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2){ stepPage(dx < 0 ? 1 : -1); return; }
+      if(Math.abs(dx) < 14 && Math.abs(dy) < 14) presentTap(t.clientX);
+    }, { passive: true });
+    host.addEventListener('click', function(e){
+      if(!presenting()) return;
+      if(pvDone){ pvDone = false; clearTimeout(pvClr); return; }
+      presentTap(e.clientX);
+    });
+    host.addEventListener('mousemove', function(e){
+      if(!presenting()) return;
+      if((e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) || Date.now() - pvTouchAt < 900) return;
+      pvMoveAt = Date.now(); showPv(3000);
+    });
+    if(pvPrev) pvPrev.addEventListener('click', function(){ stepPage(-1); showPv(3000); });
+    if(pvNext) pvNext.addEventListener('click', function(){ stepPage(1); showPv(3000); });
+    if(pvExit) pvExit.addEventListener('click', function(){ exitPresent(); });
+    if(pvX) pvX.addEventListener('click', function(){ exitPresent(); });
+
     /* 발표 보기 — 목차와 단추를 걷고 화면 전체를 슬라이드로 */
     function enterPresent(){
       doc.body.classList.add('is-present');
@@ -12818,15 +13041,18 @@ function epubStep(delta){
           if(pr && pr.catch) pr.catch(function(){});
         }
       }catch(e){}
-      setTimeout(fitSlide, 90);
+      setTimeout(function(){ fitSlide(); showPv(3000); }, 90);
     }
     function exitPresent(){
+      hidePv();
+      pvTrk = false;
       doc.body.classList.remove('is-present');
       if(doc.fullscreenElement){ try{ doc.exitFullscreen(); }catch(e){} }
       setTimeout(fitSlide, 90);
     }
     function onFsChange(){
       if(!doc.fullscreenElement && doc.body.classList.contains('is-present')){
+        hidePv();
         doc.body.classList.remove('is-present');
         setTimeout(fitSlide, 90);
       }
@@ -12975,6 +13201,15 @@ function epubStep(delta){
           '</div>\n' +
           '<div id="dvpDoc"><div class="dvp-loading"><span class="spinner"></span> 문서를 여는 중…</div></div>\n' +
           '<div id="dvpNotes" hidden></div>\n' +
+          /* 발표 보기에서만 보이는 조작 바와 오른쪽 위 ✕ — 슬라이드 위에 떠 있다가 스스로 숨습니다 */
+          '<div id="dvpPresent" aria-hidden="true">' +
+            '<button type="button" id="dvpPVPrev" class="pv-b" title="앞 슬라이드 (←)" aria-label="앞 슬라이드">◀</button>' +
+            '<span id="dvpPVCnt">1 / 1</span>' +
+            '<button type="button" id="dvpPVNext" class="pv-b" title="뒤 슬라이드 (→)" aria-label="뒤 슬라이드">▶</button>' +
+            '<span class="pv-sep"></span>' +
+            '<button type="button" id="dvpPVExit" class="pv-b exit" title="발표 보기 끝내기 (Esc)">✕ 발표 끝내기</button>' +
+          '</div>' +
+          '<button type="button" id="dvpPVX" title="발표 보기 끝내기 (Esc)" aria-label="발표 보기 끝내기">✕</button>\n' +
           '<div id="dvpBar">\n' +
             '<div id="dvpPgBox"><button type="button" id="dvpPrev" title="앞 쪽 (←)" aria-label="앞 쪽">◀</button>' +
             '<span id="dvpPgCount">1 / 1쪽</span>' +
