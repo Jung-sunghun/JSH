@@ -10556,6 +10556,9 @@ function epubStep(delta){
 '#dvpToc .dvp-thumb.on .no{color:var(--accent); font-weight:800}',
 'body.is-present #dvpTocPane, body.is-present #dvpSlideBar, body.is-present #dvpNotes, body.is-present #dvpTocBtn{display:none !important}',
 'body.is-present, body.is-present #dvpMain, body.is-present #dvpDoc{background:#000}',
+'/* 축소판을 접어도 연기 단추가 슬라이드나 슬라이드 위 줄을 가리지 않게 — 그 줄 안으로 넣습니다 */',
+'body.slide-mode.toc-shut #dvpSlideBar{padding-left:58px}',
+'body.slide-mode.toc-shut #dvpTocBtn{top:7px; left:12px; width:30px; height:30px; font-size:13px}',
 '.dvp-loading{display:flex; align-items:center; justify-content:center; gap:12px; height:60%; color:var(--ink-soft); font-size:14px}',
 '.dvp-err{max-width:640px; margin:10vh auto 0; padding:24px 26px; border:1px solid var(--line); border-radius:12px; background:var(--panel); font-size:14px; line-height:1.9; color:var(--ink-soft)}',
 '/* 넘겨 둔 글 모드(엑셀·그림) */',
@@ -10609,6 +10612,9 @@ function epubStep(delta){
 '  #dvpRoot{--pdf-reserve:16px}',
 '  #dvpDoc .pg-stage{padding:56px 12px 80px}',
 '  .dvp-slidewrap{padding:0}',
+'  /* 폰에서는 왼쪽 목차가 서랍입니다 — 연기 단추도 슬라이드 위 줄 안에 둡니다 */',
+'  body.slide-mode #dvpSlideBar{padding-left:58px}',
+'  body.slide-mode #dvpTocBtn{top:7px; left:12px; width:30px; height:30px; font-size:13px}',
 '}'
     ].join('\n');
   }
