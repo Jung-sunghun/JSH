@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>예루살렘 멸망실록 · THE FALL OF JERUSALEM · AD 66–73</title>
+<meta name="description" content="주후 66~70년 제1차 유대-로마 전쟁과 73년 마사다까지 — 감람산 예언(마 24·막 13·눅 21)과 실제 역사의 대조, 성전 파괴와 기물 약탈, 펠라 피신 전승, 얌니아 회의, 요세푸스·티투스 개선문 사료 대조. 정성헌 목사, 대구선교교회.">
+<style>
+
+:root{
+  --fs:17px;
+  --bg:#F7F3EE; --bg2:#EFE7DC; --card:#FFFCF7; --ink:#221D1B; --muted:#6B5D57;
+  --line:#E2D8CB; --line2:#EDE6DA;
+  --wine:#7A2E1E; --wine-d:#4A160D; --wine-2:#9B4429; --wine-l:#FBEDE6;
+  --navy:#26415E; --navy-d:#172937; --navy-l:#E8EEF6;
+  --gold:#B07A26; --gold-d:#84580F; --gold-l:#FBF3DE;
+  --terra:#A24A2C; --terra-d:#7E371E; --terra-l:#FAEAE1;
+  --olive:#55643A; --olive-d:#3D4927; --olive-l:#EEF1E3;
+  --teal:#2C6A63; --teal-d:#1C4A45; --teal-l:#E6F1EF;
+  --plum:#5A3B6E; --plum-d:#402852; --plum-l:#F1EAF5;
+  --rose:#9C3B54; --rose-l:#FAE9EE;
+  --done:#1D6B3F; --done-l:#E9F5EE;
+  --shadow:0 10px 26px rgba(30,24,18,.09);
+  --shadow-big:0 18px 44px rgba(30,24,18,.18);
+}
+html[data-theme="dark"]{
+  --bg:#12100D; --bg2:#1C1815; --card:#1D1916; --ink:#EFE8DE; --muted:#BCAAA0;
+  --line:#3A2F28; --line2:#2C2420;
+  --wine:#EBAA8C; --wine-d:#F4C4AB; --wine-2:#DE9470; --wine-l:#2A1913;
+  --navy:#A9C0E2; --navy-d:#C8D8EF; --navy-l:#151D29;
+  --gold:#E0B45E; --gold-d:#EFCB86; --gold-l:#2A2313;
+  --terra:#E79C7A; --terra-d:#F3B79B; --terra-l:#2B1B13;
+  --olive:#B4C68F; --olive-d:#CBD9AD; --olive-l:#1B2015;
+  --teal:#7AC7BC; --teal-d:#9CD8CF; --teal-l:#122220;
+  --plum:#C3A6DA; --plum-d:#D8C3E9; --plum-l:#1F1729;
+  --rose:#E79CAF; --rose-l:#291720;
+  --done:#7FD3A0; --done-l:#12251A;
+  --shadow:0 10px 26px rgba(0,0,0,.44);
+  --shadow-big:0 18px 44px rgba(0,0,0,.58);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--wine-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--wine-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+html[data-theme="dark"] #hpguideBar{background:#3A1220;border-bottom-color:rgba(255,255,255,.16)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 288px;width:288px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 170px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#3B1912 0%,#4A160D 52%,#7A2E1E 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.66em;letter-spacing:.1em;color:#F0C79A;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#E6D8CE}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--wine);color:var(--wine)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--gold-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--wine-l);color:var(--wine-d)}
+.tocgroup a.on{background:var(--wine-l);color:var(--wine-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.7em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--wine-d)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 196px 8px 12px;background:rgba(250,246,238,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(18,16,15,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--wine);color:var(--wine)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--wine-l);color:var(--wine-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#2A1D06!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#FFF9EC!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:42px 0 36px;
+  background:radial-gradient(120% 140% at 8% 0%,#8A3A22 0%,#4A160D 48%,#22100B 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,137,43,.32),rgba(184,137,43,0) 68%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .backlink{display:inline-block;margin-bottom:12px;font-size:.76em;font-weight:800;color:#F0C79A;
+  border:1px solid rgba(240,207,160,.5);border-radius:999px;padding:3px 12px}
+.hero .backlink:hover{background:rgba(240,207,160,.16)}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.22em;font-weight:800;color:#F0C79A}
+.hero h1{margin-top:10px;font-size:2.05em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.58em;font-weight:700;letter-spacing:0;color:#F4D8B6;margin-left:3px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#E8D3C8}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#F2E3DB}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.16em;line-height:1.2;font-weight:800;color:#F5D9B4;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#EBD6CC;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--wine)}
+.axis:nth-child(2){border-top-color:var(--gold)}
+.axis:nth-child(3){border-top-color:var(--teal)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--wine);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #E7D4A4;border-radius:999px;padding:3px 11px}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel>h3{font-size:.99em;font-weight:800;color:var(--wine-d);letter-spacing:-.01em}
+.panel>h3+p{margin-top:8px}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);
+  background:var(--gold-l);border-radius:0 10px 10px 0;font-size:.92em;line-height:1.85}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+
+/* ── 표 ─────────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:660px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  border-bottom:1.5px solid var(--line);position:sticky;top:0}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--wine);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--wine)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td .sm{display:block;font-size:.86em;color:var(--muted);font-weight:600}
+table.gt tr.hl td{background:var(--gold-l)}
+.tagok,.tagbible,.tagonly,.tagview{display:inline-block;font-size:.72em;font-weight:800;border-radius:999px;
+  padding:1px 8px;white-space:nowrap;border:1px solid transparent}
+.tagok{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
+.tagbible{background:var(--wine-l);color:var(--wine);border-color:#E6C2CC}
+.tagonly{background:var(--gold-l);color:var(--gold-d);border-color:#E7D4A4}
+.tagview{background:var(--navy-l);color:var(--navy);border-color:#C6D3E6}
+html[data-theme="dark"] .tagok{border-color:#2C5540}
+html[data-theme="dark"] .tagbible{border-color:#5A2C38}
+html[data-theme="dark"] .tagonly{border-color:#574922}
+html[data-theme="dark"] .tagview{border-color:#31415A}
+
+/* ── 여는 관문 (강조 박스) ───────────────────────────────── */
+.pgate{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#FBF2EC;background:linear-gradient(152deg,#2B0F0A 0%,#4A160D 46%,#8A3A22 100%);
+  border:1px solid #C07A34;box-shadow:var(--shadow-big)}
+.pgate::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,180,94,.30),rgba(224,180,94,0) 68%)}
+.pgate::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#BE8A1C,#F0CD88,#BE8A1C)}
+.pgate>*{position:relative;z-index:2}
+.pgate .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F0C79A;
+  border:1px solid rgba(240,205,136,.5);border-radius:999px;padding:2px 12px}
+.pgate h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF6E4}
+.pgate p{margin-top:11px;font-size:.92em;line-height:1.92;color:#F6E7DE}
+.pgate p b{color:#FFE9BE}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,136,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(240,205,136,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#FFE9BE}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#F4E6DE}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(15,3,8,.38);border:1px solid rgba(240,205,136,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#FDF6F5}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F0C79A}
+.pgate .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(240,205,136,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#FFE9BE}
+.pgate .krv-l{color:#F0C79A;border-bottom-color:rgba(247,206,134,.55)}
+.pgate .krv-l:hover{color:#FFE9BE;background:rgba(240,205,136,.16)}
+@media(max-width:640px){.pgate{padding:20px 16px 18px;border-radius:16px}.pgate h2{font-size:1.2em}.pgate .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}}
+
+/* ── 성경 밖 사료 상자 ──────────────────────────────────── */
+.xw{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.xwh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#3B1912 0%,#7A2E1E 100%);color:#fff}
+.xwh .xk{font-size:.66em;letter-spacing:.18em;font-weight:800;color:#F0C79A}
+.xwh b{font-size:.95em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.xwh .xtag{font-size:.68em;font-weight:800;color:#2A1E05;background:#F0C79A;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.xwb{padding:15px 18px 17px}
+.xwlead{font-size:.88em;line-height:1.85;color:var(--ink)}
+.xwsrcs{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:13px}
+.xwsrc{border:1px solid var(--line2);border-left:4px solid var(--xc,var(--gold));border-radius:11px;padding:11px 13px;background:var(--bg)}
+.xwsrc.full{grid-column:1/-1}
+.xwsrc h4{font-size:.87em;font-weight:800;color:var(--wine-d);display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.xwsrc h4 .yr{font-size:.72em;font-weight:800;color:var(--gold-d);background:var(--gold-l);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.xwsrc p{margin-top:6px;font-size:.8em;line-height:1.75;color:var(--muted)}
+.xwsrc p b{color:var(--ink)}
+.xwq{margin-top:13px;padding:11px 14px;border-left:4px solid var(--gold);background:var(--gold-l);border-radius:0 11px 11px 0;font-size:.85em;line-height:1.8}
+.xwq cite{display:block;margin-top:5px;font-style:normal;font-size:.78em;font-weight:800;color:var(--gold-d)}
+.xwprov{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.76em;line-height:1.75;color:var(--muted)}
+.xwprov b{color:var(--ink)}
+.xwc{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--wine-l);font-size:.85em;line-height:1.8}
+.xwc b{color:var(--wine-d)}
+@media (max-width:760px){.xwsrcs{grid-template-columns:1fr}.xwh{padding:11px 14px}.xwh .xtag{margin-left:0}.xwb{padding:13px 14px 15px}}
+
+/* ── 인물 카드 ──────────────────────────────────────────── */
+.pcard{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow)}
+.phead{position:relative;padding:20px 22px 18px;color:#fff;
+  background:linear-gradient(150deg,var(--pc,#7A2E1E) 0%,var(--pcd,#4A160D) 100%)}
+.phead .pk{font-size:.7em;letter-spacing:.16em;font-weight:800;color:rgba(255,255,255,.82)}
+.phead h3{margin-top:5px;font-size:1.34em;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.phead h3 .lat{display:block;margin-top:3px;font-size:.52em;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.75)}
+.phead .psub{margin-top:7px;font-size:.86em;font-weight:700;color:rgba(255,255,255,.92);line-height:1.6}
+.pmeta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 22px;background:var(--bg2);
+  border-bottom:1px solid var(--line)}
+.pmeta div{min-width:0}
+.pmeta b{display:block;font-size:.68em;letter-spacing:.06em;font-weight:800;color:var(--muted)}
+.pmeta span{display:block;margin-top:2px;font-size:.86em;font-weight:800;line-height:1.5}
+.pbody{padding:18px 22px 20px;font-size:.93em;line-height:1.9}
+.pbody p+p{margin-top:11px}
+.pbody b{font-weight:800}
+.pbody h4{margin-top:16px;font-size:.93em;font-weight:800;color:var(--wine-d)}
+.pbody h4:first-child{margin-top:0}
+.pbody ul{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.pbody ul li{position:relative;padding-left:16px;font-size:.9em;line-height:1.72}
+.pbody ul li::before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.pbody .src{margin-top:14px;padding:11px 14px;border-radius:11px;background:var(--bg);border:1px dashed var(--line);
+  font-size:.82em;line-height:1.75;color:var(--muted)}
+.pbody .src b{color:var(--ink)}
+.pbody .fate{margin-top:14px;padding:11px 14px;border-left:4px solid var(--gold);background:var(--gold-l);
+  border-radius:0 10px 10px 0;font-size:.86em;line-height:1.78}
+@media (max-width:760px){.pmeta{grid-template-columns:repeat(2,1fr)}.phead{padding:16px 16px 15px}.pbody{padding:15px 16px 18px}}
+
+/* ── 가계도 ─────────────────────────────────────────────── */
+.treecard{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.treebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--bg2);
+  font-size:.78em;color:var(--muted)}
+.treebar b{color:var(--ink);font-weight:800}
+.treebar .sw{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.treebar .sw i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.treescroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 6px 14px}
+.treesvg{display:block;width:100%;min-width:920px;height:auto}
+.treesvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.treesvg .bx{fill:#FFF9F1;stroke:#C9B18A;stroke-width:1.4;rx:11}
+.treesvg .bx.hl{fill:#FBF2DA;stroke:#B8892B;stroke-width:2}
+.treesvg .nm{font-size:14px;font-weight:800;fill:#251A1C}
+.treesvg .sm{font-size:11.5px;font-weight:600;fill:#6C5A54}
+.treesvg .sm2{font-size:11px;font-weight:700;fill:#8A6414}
+.treesvg .ln{fill:none;stroke:#B08A6E;stroke-width:1.6}
+.treesvg .ln.dash{stroke-dasharray:5 4;stroke:#B8892B}
+.treesvg .cap{font-size:12px;font-weight:800;fill:#8A6414;letter-spacing:.04em}
+html[data-theme="dark"] .treesvg .bx{fill:#241E1A;stroke:#4E4238}
+html[data-theme="dark"] .treesvg .nm{fill:#F1EAE1}
+html[data-theme="dark"] .treesvg .sm{fill:#BDAFA2}
+html[data-theme="dark"] .treesvg .ln{stroke:#7A5F4A}
+html[data-theme="dark"] .treesvg .cap{fill:#E0B45E}
+
+/* ── 칩·목록 ────────────────────────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:.74em;font-weight:800;border-radius:8px;padding:2px 9px;background:var(--bg);
+  border:1px solid var(--line);color:var(--muted)}
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pair{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--bg)}
+.pair .k{font-size:.7em;letter-spacing:.1em;font-weight:800;color:var(--gold-d)}
+.pair p{margin-top:5px;font-size:.88em;line-height:1.8}
+.pair p b{color:var(--wine-d)}
+.pair.imp{background:var(--wine-l);border-color:#E6C2CC}
+@media (max-width:760px){.pairgrid{grid-template-columns:1fr}}
+
+/* ── 꼬리 ───────────────────────────────────────────────── */
+.jh-foot{margin-top:48px;background:#2B1209;color:#F0E1D8;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#0B0807}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.72em;letter-spacing:.1em;color:#F0D196;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#EBCFC4}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#DCC6BC;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #E4CB98;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(140,97,19,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+@media (min-width:1025px){ #goSide{display:none} }
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #E4CB98}
+.gopair .gobtn:hover{background:#F5E6C8}
+html[data-theme="dark"] .gopair{background:#2A2313;border-color:#4A3A22}
+html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(20,6,12,.66)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--wine);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--wine-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--wine);background:var(--wine);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 함께 갖춘 것 · 만든 이야기 ─────────────────────────── */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feat{background:var(--bg);border:1px solid var(--line2);border-radius:13px;padding:13px 14px}
+.feat b{display:block;font-size:.86em;font-weight:800;line-height:1.35}
+.feat span{display:block;margin-top:4px;font-size:.78em;color:var(--muted);line-height:1.65}
+html[data-theme="dark"] .feat{background:#171310}
+.storyhead{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.storyhead>div:first-child{flex:1 1 300px;min-width:0}
+.storyhead .k{font-size:.74em;letter-spacing:.14em;font-weight:800;color:var(--gold-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:236px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:2.9em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.storybody b{font-weight:800}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #E8D3A4;border-radius:14px;padding:16px 18px}
+html[data-theme="dark"] .corecallout{border-color:#4A3D22}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.78}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:176px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(20,6,12,.3);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(20,6,12,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  .topbar{padding-right:118px;gap:5px}
+  .topbar button{font-size:.78em;padding:.36em .62em}
+}
+@media (max-width:640px){
+  .wrap{padding:0 15px}
+  .hero{padding:28px 0 26px}
+  .hero h1{font-size:1.5em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat b{font-size:1.04em}
+  .panel{padding:16px 14px}
+  .sechead h2{font-size:1.1em}
+  #goMain{right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  aside.side,.gopair,svg .dim{transition:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar{display:none!important}
+  main{padding:0}
+  .tblwrap,.treescroll{overflow:visible}
+}
+
+/* ── 탭 ─────────────────────────────────────────────────── */
+.tabrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;border-bottom:2px solid var(--line);padding-bottom:0}
+.tabbtn{position:relative;font-size:.86em;font-weight:800;padding:.55em 1.05em;cursor:pointer;
+  border:1px solid var(--line);border-bottom:0;border-radius:11px 11px 0 0;background:var(--bg);color:var(--muted)}
+.tabbtn:hover{border-color:var(--wine);color:var(--wine)}
+.tabbtn[aria-selected="true"]{background:var(--card);color:var(--wine-d);border-color:var(--line);
+  box-shadow:0 -2px 0 var(--gold) inset}
+.tabbtn .tn{display:inline-block;margin-right:5px;font-size:.86em;color:var(--gold-d)}
+.tabpane{display:none;margin-top:14px}
+.tabpane.on{display:block}
+.tabnote{margin-top:10px;font-size:.8em;color:var(--muted);line-height:1.75}
+
+/* ── 거르개 줄 ─────────────────────────────────────────── */
+.hgbar{position:sticky;top:52px;z-index:45;margin-top:16px;padding:10px 12px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+html.drawer-open .hgbar{z-index:20}
+.tbrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tbrow+.tbrow{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2)}
+.tblab{flex:none;min-width:4.4em;font-size:.72em;font-weight:900;letter-spacing:.04em;color:var(--muted)}
+.fbtn{font-size:.78em;font-weight:800;padding:.38em .72em;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap}
+.fbtn:hover{border-color:var(--wine)}
+.fbtn.on{background:var(--wine);border-color:var(--wine-d);color:#fff}
+#qBox{flex:1 1 210px;min-width:150px;font-family:inherit;font-size:.84em;padding:.42em .7em;
+  border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#qBox:focus{outline:2px solid var(--gold);outline-offset:1px}
+#qCount{flex:none;margin-left:auto;font-size:.78em;font-weight:900;color:var(--wine-d)}
+#qReset{font-size:.74em;font-weight:800;padding:.34em .62em;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.qempty{display:none;margin-top:12px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;
+  background:var(--bg);font-size:.86em;color:var(--muted);text-align:center}
+/* 성경구절 표기 — 색을 물려받아 어두운 상자에서도 대비가 서게 */
+a.krv-l{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(128,128,128,.7)}
+.hero a.krv-l,.pgate a.krv-l,.xwh a.krv-l,.phead a.krv-l,.jh-foot a.krv-l{color:inherit}
+table.gt tbody tr.hide{display:none}
+.gcard.empty{display:none}
+.hlcol-1 td:nth-child(1),.hlcol-2 td:nth-child(2),.hlcol-3 td:nth-child(3),.hlcol-4 td:nth-child(4),.hlcol-5 td:nth-child(5),
+.hlcol-1 th:nth-child(1),.hlcol-2 th:nth-child(2),.hlcol-3 th:nth-child(3),.hlcol-4 th:nth-child(4),.hlcol-5 th:nth-child(5){background:var(--gold-l);font-weight:800}
+@media (max-width:760px){ .hgbar{position:static} #qCount{margin-left:0} }
+</style>
+</head>
+<body>
+<a class="sr" href="#gate">본문으로</a>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>예루살렘 멸망실록</b>
+    <span>THE FALL OF JERUSALEM · AD 66–73</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">예루살렘 멸망실록</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a class="tj" href="#gate"><span class="no">⚑</span><span>여는 관문 — 성전 시대의 종결</span></a>
+      <a href="#temple"><span class="no">1</span><span>성전, 그 마지막 날들</span></a>
+      <a href="#predict"><span class="no">2</span><span>감람산의 예언 셋</span></a>
+      <a href="#war"><span class="no">3</span><span>전쟁의 발단 — AD 66</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>전쟁의 흐름</h3>
+      <a href="#flow"><span class="no">4</span><span>갈릴리에서 예루살렘으로</span></a>
+      <a href="#siege"><span class="no">5</span><span>포위와 성전 파괴</span></a>
+      <a href="#vessels"><span class="no">6</span><span>성전 기물과 개선문</span></a>
+      <a href="#masada"><span class="no">7</span><span>마사다, 마지막 성</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>흩어진 뒤</h3>
+      <a href="#pella"><span class="no">8</span><span>펠라 피신 — 전승</span></a>
+      <a href="#diaspora"><span class="no">9</span><span>디아스포라와 얌니아</span></a>
+      <a href="#sources"><span class="no">10</span><span>사료가 말하는 것</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>구속사의 눈으로</h3>
+      <a href="#redemption"><span class="no">11</span><span>성전의 종결과 참 성전</span></a>
+      <a href="#pair"><span class="no">12</span><span>직설법과 명령법의 짝</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">13</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">14</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+  <div class="sidefoot">예루살렘 멸망실록(滅亡實錄)<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="backlink" href="./신약역사서고.html">← 신약역사서고(書庫) 대문으로</a>
+    <span class="kick">THE FALL OF JERUSALEM · THE FIRST JEWISH–ROMAN WAR</span>
+    <h1>예루살렘 멸망실록<span class="hanja">(滅亡實錄)</span></h1>
+    <p class="sub">감람산에서 하신 말씀과, 오십 년 뒤 그 성에 일어난 일</p>
+    <p class="lede">예수께서 성전에서 나오시며 하신 말씀이 있습니다 — “돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라”(마 24:2). 그 말씀을 들은 제자들은 그 자리에서 세 가지를 물었고, 주님은 감람산에서 답하셨습니다. 사십 년 뒤 <b>주후 70년</b>, 로마의 군단이 그 성을 에워쌌고 성전은 불탔습니다. 이 서고는 <b>그 예언</b>과 <b>그 성취</b>를 나란히 놓고, 요세푸스가 남긴 《유대 전쟁사》와 티투스 개선문의 부조로 그 자리를 비춥니다. 그리고 그 종결이 무엇을 열었는지를, 참 성전이신 그리스도께서 세우신 새 예배에서 봅니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>AD 66</b><span>전쟁의 시작</span></div>
+      <div class="stat"><b>AD 70</b><span>성전의 마지막</span></div>
+      <div class="stat"><b>AD 73</b><span>마사다의 함락</span></div>
+      <div class="stat"><b>46년</b><span>헤롯 성전의 공역</span></div>
+      <div class="stat"><b>3 복음서</b><span>같은 예언, 세 기록</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="axes">
+    <div class="axis"><b>預言 예언</b><h3>주님이 무엇이라 하셨는가</h3><p>마태복음 24장, 마가복음 13장, 누가복음 21장이 같은 강화를 세 각도로 전합니다. 세 기록을 나란히 놓아, 무엇이 반복되어 강조되었고 무엇이 한 복음서에만 남았는지를 봅니다.</p></div>
+    <div class="axis"><b>戰史 전사</b><h3>그때 무슨 일이 있었는가</h3><p>주후 66년의 발단에서 73년 마사다까지, 일곱 해의 전쟁을 연표로 세웁니다. 유대 내부의 분열, 시리아 총독의 패퇴, 베스파시아누스와 티투스의 진군을 사료의 순서대로 놓습니다.</p></div>
+    <div class="axis"><b>史料 사료</b><h3>무엇으로 확인되는가</h3><p>요세푸스의 두 책, 타키투스와 카시우스 디오, 그리고 로마 포로 로마노에 선 티투스 개선문. 성경이 예고한 것과 사료가 기록한 것을 구분하고, 교회가 전하여 오는 전승은 전승이라 밝힙니다.</p></div>
+  </div>
+
+  <!-- ══════════ 여는 관문 ══════════ -->
+  <section class="sect" id="gate">
+    <div class="pgate">
+      <p class="kb-kick">⚑ 이 서고의 관문 — 성전 시대의 종결</p>
+      <h2>돌 하나도 남지 않으리라 하신 그 말씀대로,<br>참 성전이신 그리스도께서 남으셨습니다</h2>
+      <p>예루살렘 성전은 이스라엘의 예배가 서 있던 자리였습니다. 솔로몬이 봉헌한 성전, 바벨론에 불탄 성전, 귀환한 백성이 다시 세운 성전, 헤롯이 사십육 년에 걸쳐 넓히고 높인 성전 — 그 자리에는 대대로 제사가 이어졌습니다. 그러나 그 성전은 <b>장차 오실 참 성전의 그림자</b>였습니다. 예수께서 “너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라”(요 2:19) 하셨을 때, 요한은 그 말씀이 <b>성전된 자기 육체</b>를 가리킨 것이라 밝혀 두었습니다(요 2:21).</p>
+      <p>그러므로 이 서고가 다루는 사건은 한 도시의 몰락이 아니라 <b>한 시대의 종결</b>입니다. 그림자가 걷히고 실체가 드러난 자리입니다. 성전의 휘장이 위에서 아래까지 찢어진 그날(마 27:51)부터 새 예배의 길이 열렸고, 돌로 지은 성전이 무너진 그날, 교회는 성전 아닌 자리에서도 참 예배를 드린다는 것이 온 세상 앞에 드러났습니다.</p>
+      <div class="kbsteps">
+        <div class="kbstep"><span class="n">1</span><b>영광과 그림자 — 성전의 자리</b><p>성전은 하나님의 이름을 두신 곳이었습니다. 그러나 그 건물은 언약을 배반한 백성과 함께 심판 아래 있었고, 예수께서는 그 성전을 “내 아버지의 집”이라 부르시면서도 “너희 집이 황폐하여 버려진 바 되리라”(마 23:38) 하셨습니다.</p></div>
+        <div class="kbstep"><span class="n">2</span><b>예언의 자리 — 감람산</b><p>제자들이 성전의 돌을 가리켜 자랑할 때, 주님은 그 돌들이 흩어질 날을 말씀하셨습니다. 그리고 감람산에 앉아, 그 일이 오기 전에 무엇이 있고 그날에 어떻게 할지를 명하셨습니다.</p></div>
+        <div class="kbstep"><span class="n">3</span><b>종결이 여는 자리 — 참 성전</b><p>성전이 서 있던 자리에 이제 금과 돌이 남지 않았습니다. 그러나 어린 양이 성전이신 그 성(계 21:22), 곧 그리스도 안에서 우리는 담대히 하나님께 나아갑니다.</p></div>
+      </div>
+      <div class="kbverses">
+        <div class="kbv"><p>“대답하여 이르시되 너희가 이 모든 것을 보지 못하느냐 내가 진실로 너희에게 이르노니 돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라”</p><cite>마태복음 24:2 — 이 서고가 서는 자리</cite></div>
+        <div class="kbv"><p>“예수께서 대답하여 이르시되 너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라”</p><cite>요한복음 2:19 — 성전을 가리킨 말씀</cite></div>
+        <div class="kbv"><p>“성 안에서 내가 성전을 보지 못하였으니 이는 주 하나님 곧 전능하신 이와 및 어린 양이 그 성전이심이라”</p><cite>요한계시록 21:22 — 종결이 가리킨 자리</cite></div>
+      </div>
+      <p class="kbsig">돌은 무너졌으나 말씀은 서 있습니다. 성전이 사라진 자리에서, 참 성전이신 그리스도께서 자기 백성을 모으십니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>한눈에 — 주후 66년에서 73년까지</h3>
+      <p>전쟁의 뼈대를 먼저 세워 둡니다. 아래 표의 연대는 요세푸스 《유대 전쟁사》의 순서를 따랐고, 해가 확정되지 않은 자리는 “무렵”이라 적었습니다.</p>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:6.6em">연대</th><th style="width:12.6em">자리</th><th>일어난 일</th><th style="width:9.6em">자료의 성격</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">AD 66</td><td>예루살렘</td><td>총독 게시우스 플로루스가 성전 금고에서 은을 가져가자 소요가 일고, 제사장 가문과 백성 사이의 다툼이 반란으로 번집니다.</td><td class="ref">요세푸스</td></tr>
+            <tr><td class="no">AD 66 가을</td><td>베트 호론 길</td><td>시리아 총독 케스티우스 갈루스가 예루살렘을 치러 왔다가 물러나고, 퇴각하는 길에서 큰 손실을 입습니다.</td><td class="ref">요세푸스</td></tr>
+            <tr><td class="no">AD 67</td><td>갈릴리 · 요타파타</td><td>베스파시아누스가 갈릴리에 들어와 요타파타를 함락하고, 그곳의 지휘자 요세푸스가 항복합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr><td class="no">AD 68</td><td>유대 · 사마리아</td><td>로마 군이 유대와 사마리아의 저항 거점을 차례로 정리합니다. 네로 황제의 죽음으로 진군이 잠시 멈춥니다.</td><td class="ref">요세푸스 · 타키투스</td></tr>
+            <tr><td class="no">AD 69</td><td>로마 · 유대</td><td>황제 자리를 둘러싼 내전이 이어지고, 유대에 주둔한 군대가 베스파시아누스를 황제로 추대합니다.</td><td class="ref">타키투스</td></tr>
+            <tr class="hl"><td class="no">AD 70 봄</td><td>예루살렘 성벽</td><td>티투스가 군대를 이끌고 예루살렘에 이르러 성을 에워쌉니다. 성 안에서는 분파끼리 다투고 있었습니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="hl"><td class="no">AD 70 여름</td><td>성전</td><td>성전 뜰과 성소가 불에 타고, 성전은 무너집니다. 유대 전승은 그날을 아브 월 아홉째 날로 전합니다.</td><td class="ref">요세푸스 · 전승</td></tr>
+            <tr><td class="no">AD 70 가을</td><td>예루살렘 윗성</td><td>남은 성채가 함락되고 성 전체가 로마의 손에 들어갑니다.</td><td class="ref">요세푸스</td></tr>
+            <tr><td class="no">AD 71</td><td>로마</td><td>티투스가 전리품과 포로를 앞세워 개선식을 올립니다. 성전의 기물이 로마 거리에 전시됩니다.</td><td class="ref">요세푸스 · 개선문</td></tr>
+            <tr class="hl"><td class="no">AD 73 무렵</td><td>마사다</td><td>마지막 남은 요새 마사다가 로마 군에 함락됩니다. 유대 전쟁이 막을 내립니다.</td><td class="ref">요세푸스</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>표기</b> — <b>성경</b>은 이 전쟁을 예고한 말씀(마 24·막 13·눅 21)이며, <b>사료</b>는 요세푸스와 타키투스의 기록입니다. 성전이 불탄 날짜를 아브 월 아홉째 날로 전하는 것은 유대 전승이며, 요세푸스의 서술과 함께 읽습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 1. 성전, 그 마지막 날들 ══════════ -->
+  <section class="sect" id="temple">
+    <div class="sechead"><h2>성전, 그 마지막 날들</h2><span class="tag">BC 20 무렵 – AD 70</span>
+      <p class="lead">예수님이 서 계시던 성전은 솔로몬의 성전이 아니었습니다. 바벨론에 무너진 자리에 다시 선 성전을 헤롯 대왕이 넓히고 높인 건물이었습니다. 그 건물이 얼마나 컸고, 얼마나 오래 서 있었으며, 어떻게 끝났는지를 먼저 봅니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>네 번 세워진 그 자리</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:9.6em">성전</th><th style="width:9.4em">때</th><th>세운 이와 그 자리</th><th style="width:11.4em">끝난 일</th></tr></thead>
+          <tbody>
+            <tr><td class="no">솔로몬의 성전</td><td class="ref">BC 960년 무렵</td><td>다윗의 아들 솔로몬이 모리아 산에 세웠습니다(왕상 6장). 언약궤가 그 지성소에 놓였습니다.</td><td class="ref">BC 586년 바벨론에 불탐</td></tr>
+            <tr><td class="no">스룹바벨의 성전</td><td class="ref">BC 516년 봉헌</td><td>바벨론에서 돌아온 백성이 학개와 스가랴의 예언으로 다시 세웠습니다(스 6:15). 이전 영광보다 큰 나중 영광을 약속받은 집입니다(학 2:9).</td><td class="ref">헤롯의 증축으로 이어짐</td></tr>
+            <tr class="hl"><td class="no">헤롯의 성전</td><td class="ref">BC 20년 무렵 착공</td><td>헤롯 대왕이 성전 뜰을 넓히고 건물을 높였습니다. 요세푸스는 착공을 그의 재위 열여덟째 해로 적습니다. 예수께서 서 계시던 성전이 이 건물입니다.</td><td class="ref">AD 70년 로마 군에 불탐</td></tr>
+            <tr><td class="no">참 성전</td><td class="ref">—</td><td>예수께서 “너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라” 하신 그 몸입니다(요 2:19-21). 부활로 세워졌습니다.</td><td class="ref">영원히 서 있음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>구분</b> — 앞의 세 성전은 <b>역사</b>이며, 넷째는 <b>성경의 증언</b>입니다. 헤롯 성전의 착공 연대는 요세푸스의 기록을 따른 것이고, 연구자 사이에 한두 해의 차이를 두는 계산이 있습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>“사십육 년 동안 지었는데” — 그 규모</h3>
+      <p>요한복음 2장 20절에서 유대인들이 예수께 이렇게 말합니다 — “이 성전은 사십육 년 동안에 지었거늘 네가 삼 일 동안에 일으키겠느냐.” 그 말은 예수께서 성전을 헐라 하신 말씀에 대한 반응이었습니다. 사십육 년은 헤롯의 착공에서 그때까지의 공역을 가리킵니다. 요세푸스는 이 공역이 헤롯의 시대에 대부분 마무리되고, 뒤에 아그립바 2세 때에 마지막 정리가 있었다고 적습니다.</p>
+      <p>요세푸스가 전하는 규모는 이렇습니다. 성전이 선 성산 위의 뜰은 사방으로 넓은 석축으로 둘러싸였고, 그 둘레는 큰 돌로 쌓였습니다. 로마의 역사가 타키투스도 《역사》에서 예루살렘 성전의 견고함과 그 성의 지형을 적었습니다. 예수님의 제자들이 “성전 건물들”을 가리켜 자랑한 것은(마 24:1) 이런 건물을 두고 한 말이었습니다.</p>
+      <div class="verse">예수께서 성전에서 나와서 가실 때에 제자들이 성전 건물들을 가리켜 보이려고 나아오니 대답하여 이르시되 너희가 이 모든 것을 보지 못하느냐 내가 진실로 너희에게 이르노니 돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라<cite>마태복음 24:1-2</cite></div>
+      <p class="note"><b>사료</b> — 성전의 규모와 공역에 관한 서술은 요세푸스 《유대 고대사》 15권과 《유대 전쟁사》 5권에 있습니다. 수치와 세부는 사료마다 조금씩 다르므로, 이 서고는 사료가 전하는 바를 그대로 적고 계산을 앞세우지 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>성전이 서 있던 동안에도 — 그 집의 주인</h3>
+      <p>성전은 화려했으나 그 집을 지키시는 이는 하나님이셨습니다. 예수께서 성전을 정결하게 하실 때(마 21:12-13) 인용하신 말씀은 이사야 56장 7절, “내 집은 만민이 기도하는 집이라”였습니다. 그 집이 만민의 집이 되기를 기다리시는 동안, 그 집에 들어온 이들은 장사와 환전으로 그 자리를 채웠습니다. 성전의 마지막 날들은 그렇게 시작되었습니다.</p>
+      <p>그래서 예수께서 성전을 두고 하신 마지막 말씀은 심판의 말씀이었습니다 — “보라 너희 집이 황폐하여 버려진 바 되리라”(마 23:38). 그 말씀 뒤에 이어진 것이 감람산의 예언입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 감람산의 예언 셋 ══════════ -->
+  <section class="sect" id="predict">
+    <div class="sechead"><h2>감람산의 예언 셋</h2><span class="tag">마 24 · 막 13 · 눅 21</span>
+      <p class="lead">같은 강화를 세 복음서가 전합니다. 마태와 마가는 거의 같은 순서로, 누가는 그 가운데 예루살렘을 에워싸는 군대를 더 분명히 적습니다. 세 기록을 탭으로 나누어 놓았습니다. 같은 말씀이 어떻게 세 각도로 남았는지 보십시오.</p>
+    </div>
+
+    <div class="tabrow" role="tablist" aria-label="감람산 예언 세 기록">
+      <button type="button" class="tabbtn" role="tab" id="tb-mt" aria-controls="tp-mt" aria-selected="true" data-tab="mt"><span class="tn">①</span>마태복음 24장</button>
+      <button type="button" class="tabbtn" role="tab" id="tb-mk" aria-controls="tp-mk" aria-selected="false" data-tab="mk"><span class="tn">②</span>마가복음 13장</button>
+      <button type="button" class="tabbtn" role="tab" id="tb-lk" aria-controls="tp-lk" aria-selected="false" data-tab="lk"><span class="tn">③</span>누가복음 21장</button>
+    </div>
+
+    <div class="panel tabpane on" id="tp-mt" role="tabpanel" aria-labelledby="tb-mt">
+      <h3>마태복음 24장 — 성전의 돌에서 인자의 오심까지</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:7.4em">절</th><th>말씀</th><th style="width:11.6em">이루어진 자리</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">24:2</td><td>“돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라”</td><td class="ref">AD 70 성전 파괴</td></tr>
+            <tr><td class="no">24:6-7</td><td>“난리와 난리 소문을 듣겠으나 … 민족이 민족을, 나라가 나라를 대적하여 일어나겠고”</td><td class="ref">AD 66–70 전쟁</td></tr>
+            <tr class="hl"><td class="no">24:15</td><td>“멸망의 가증한 것이 거룩한 곳에 선 것을 보거든”</td><td class="ref">성전에 선 로마의 군기</td></tr>
+            <tr><td class="no">24:16</td><td>“그 때에 유대에 있는 자들은 산으로 도망할지어다”</td><td class="ref">산지로 피한 이들</td></tr>
+            <tr><td class="no">24:20</td><td>“너희가 도망하는 일이 겨울에나 안식일에 되지 않도록 기도하라”</td><td class="ref">포위의 때</td></tr>
+            <tr><td class="no">24:21</td><td>“그 때에 큰 환난이 있겠음이라”</td><td class="ref">포위 중의 참상</td></tr>
+            <tr><td class="no">24:22</td><td>“택하신 자들을 위하여 그 날들을 감하시리라”</td><td class="ref">성의 함락</td></tr>
+            <tr><td class="no">24:29-30</td><td>“그 날 환난 후에 … 인자가 구름을 타고 … 오는 것을 보리라”</td><td class="ref">재림의 날</td></tr>
+            <tr><td class="no">24:42</td><td>“그러므로 깨어 있으라”</td><td class="ref">교회가 지킬 자리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tabnote">마태는 이 강화에서 <b>성전의 심판</b>과 <b>세상 끝의 재림</b>을 겹쳐 전합니다. 그래서 앞의 몇 절은 그 세대에, 뒤의 몇 절은 마지막 날에 놓입니다.</p>
+    </div>
+
+    <div class="panel tabpane" id="tp-mk" role="tabpanel" aria-labelledby="tb-mk">
+      <h3>마가복음 13장 — 읽는 자는 깨달을진저</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:7.4em">절</th><th>말씀</th><th style="width:11.6em">이루어진 자리</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">13:2</td><td>“네가 이 큰 건물들을 보느냐 돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라”</td><td class="ref">AD 70 성전 파괴</td></tr>
+            <tr><td class="no">13:7-8</td><td>“난리와 난리 소문을 듣거든 두려워하지 말라”</td><td class="ref">전쟁의 소문</td></tr>
+            <tr class="hl"><td class="no">13:14</td><td>“멸망의 가증한 것이 서지 못할 곳에 선 것을 보거든 (읽는 자는 깨달을진저) 그 때에 유대에 있는 자들은 산으로 도망할지어다”</td><td class="ref">성전에 선 군기</td></tr>
+            <tr><td class="no">13:18</td><td>“이 일이 겨울에 일어나지 않도록 기도하라”</td><td class="ref">포위의 때</td></tr>
+            <tr><td class="no">13:20</td><td>“주께서 그 날들을 감하셨느니라”</td><td class="ref">성의 함락</td></tr>
+            <tr><td class="no">13:26</td><td>“그 때에 그들이 인자가 구름을 타고 … 오는 것을 보리라”</td><td class="ref">재림의 날</td></tr>
+            <tr><td class="no">13:33</td><td>“깨어 있으라 그 때가 언제인지 알지 못함이니라”</td><td class="ref">교회가 지킬 자리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tabnote">마가의 기록은 요세푸스의 전사와 사건의 순서가 놀랍도록 맞물립니다. 성전에 선 군기, 산으로의 도망, 겨울의 형편 — 그 세 가지가 사료에도 그대로 나옵니다.</p>
+    </div>
+
+    <div class="panel tabpane" id="tp-lk" role="tabpanel" aria-labelledby="tb-lk">
+      <h3>누가복음 21장 — 에워싸는 군대를 보거든</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:7.4em">절</th><th>말씀</th><th style="width:11.6em">이루어진 자리</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">21:20</td><td>“예루살렘이 군대들에게 에워싸이는 것을 보거든 그 멸망이 가까운 줄을 알라”</td><td class="ref">AD 70 포위</td></tr>
+            <tr class="hl"><td class="no">21:21</td><td>“유대에 있는 자들은 산으로 도망갈 것이며 성내에 있는 자들은 나갈 것이며 촌에 있는 자들은 그리로 들어가지 말지어다”</td><td class="ref">성 밖으로 나간 이들</td></tr>
+            <tr><td class="no">21:22</td><td>“이 날들은 기록된 모든 것을 이루는 징벌의 날이니라”</td><td class="ref">심판의 성취</td></tr>
+            <tr><td class="no">21:23</td><td>“아이 밴 자들과 젖먹이는 자들에게 화가 있으리니”</td><td class="ref">포위 중의 참상</td></tr>
+            <tr><td class="no">21:24</td><td>“그들이 칼날에 죽임을 당하며 모든 이방에 사로잡혀 가겠고”</td><td class="ref">포로와 흩어짐</td></tr>
+            <tr><td class="no">21:24</td><td>“예루살렘은 이방인의 때가 차기까지 이방인들에게 밟히리라”</td><td class="ref">이방인의 때</td></tr>
+            <tr><td class="no">21:28</td><td>“너희 속량이 가까웠느니라”</td><td class="ref">교회가 바라볼 자리</td></tr>
+            <tr><td class="no">21:36</td><td>“항상 기도하며 깨어 있으라”</td><td class="ref">교회가 지킬 자리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tabnote">누가는 포위의 형편을 가장 구체적으로 적습니다. 그리고 같은 강화의 앞자리(눅 19:43-44)에서 예수께서 예루살렘을 보시며 우신 장면을 함께 남겼습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>같은 예언, 세 기록 — 무엇이 겹치고 무엇이 남았나</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:12.4em">예언의 자리</th><th style="width:5.4em">마 24</th><th style="width:5.4em">막 13</th><th style="width:5.4em">눅 21</th><th>한 줄 요약</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="nm">성전의 돌</td><td class="ref">1-2</td><td class="ref">1-2</td><td class="ref">5-6</td><td>돌 하나도 남지 않으리라</td></tr>
+            <tr><td class="nm">난리와 소문</td><td class="ref">6-7</td><td class="ref">7-8</td><td class="ref">9-10</td><td>민족이 민족을 대적하리라</td></tr>
+            <tr><td class="nm">박해와 증언</td><td class="ref">9-14</td><td class="ref">9-13</td><td class="ref">12-19</td><td>관원 앞에 서리라</td></tr>
+            <tr class="hl"><td class="nm">멸망의 가증한 것</td><td class="ref">15</td><td class="ref">14</td><td class="ref">20</td><td>거룩한 곳에 선 것을 보거든</td></tr>
+            <tr class="hl"><td class="nm">산으로 도망</td><td class="ref">16-18</td><td class="ref">14-16</td><td class="ref">21</td><td>성 밖으로 나가라</td></tr>
+            <tr><td class="nm">겨울 · 안식일</td><td class="ref">20</td><td class="ref">18</td><td class="ref">—</td><td>도망의 때를 위하여 기도하라</td></tr>
+            <tr><td class="nm">큰 환난</td><td class="ref">21-22</td><td class="ref">19-20</td><td class="ref">23-24</td><td>그 날들을 감하시리라</td></tr>
+            <tr><td class="nm">거짓 그리스도</td><td class="ref">23-26</td><td class="ref">21-23</td><td class="ref">8</td><td>미혹되지 말라</td></tr>
+            <tr><td class="nm">인자의 오심</td><td class="ref">29-31</td><td class="ref">24-27</td><td class="ref">25-28</td><td>구름을 타고 오시리라</td></tr>
+            <tr><td class="nm">깨어 있으라</td><td class="ref">42-44</td><td class="ref">33-37</td><td class="ref">34-36</td><td>생각하지 않은 때에 오시리라</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>구분</b> — 오른쪽 끝 칸의 요약은 세 기록을 견주어 이 서고가 적은 것이고, 표의 절 표시는 각 복음서 본문을 따른 것입니다. “겨울·안식일”의 자리는 누가가 따로 적지 않고, 대신 포위의 형편을 길게 적습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 전쟁의 발단 ══════════ -->
+  <section class="sect" id="war">
+    <div class="sechead"><h2>전쟁의 발단 — AD 66</h2><span class="tag">66년 봄 – 가을</span>
+      <p class="lead">전쟁은 한 번의 사건으로 시작되지 않았습니다. 오랜 세금과 총독의 횡포, 제사장 가문과 백성 사이의 틈, 그리고 로마에 대한 두 갈래의 마음이 겹쳐 터졌습니다. 요세푸스는 그 첫 불씨를 총독 플로루스의 성전 금고 횡령으로 적습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>불씨가 된 세 가지</h3>
+      <p><b>첫째, 총독의 횡포입니다.</b> 요세푸스에 따르면 게시우스 플로루스 총독은 성전 금고에서 은 열일곱 달란트를 가져갔고, 그 일에 항의하는 시민들을 거리에서 처벌했습니다. 성전 금고는 하나님께 드린 예물이 놓인 자리였으므로, 그 횡령은 민족 전체의 자존을 건 문제가 되었습니다.</p>
+      <p><b>둘째, 성 안의 분열입니다.</b> 대제사장 가문과 제사장들, 그리고 바리새파와 사두개파, 열심당과 시카리 사이의 긴장이 있었습니다. 아그립바 2세가 성 밖에서 백성을 설득하려 했으나, 그 연설은 성벽 위에서 돌아오는 소리에 묻혔습니다.</p>
+      <p><b>셋째, 제국의 형편입니다.</b> 로마는 네로의 시대였고, 동방의 변경에서는 파르티아가 늘 신경 쓰이는 이웃이었습니다. 유대의 반란은 제국 전체의 문제로 받아들여졌습니다.</p>
+      <div class="verse">난리와 난리 소문을 듣겠으나 너희는 삼가 두려워하지 말라 이런 일이 있어야 하되 아직 끝은 아니니라 민족이 민족을, 나라가 나라를 대적하여 일어나겠고 곳곳에 기근과 지진이 있으리니<cite>마태복음 24:6-7</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3>66년 — 사건의 순서</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:7.4em">때</th><th>일어난 일</th><th style="width:9.4em">자료</th></tr></thead>
+          <tbody>
+            <tr><td class="no">66년 봄</td><td>플로루스가 성전 금고의 은을 가져가고, 항의하는 이들을 거리에서 처벌합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr><td class="no">66년 봄</td><td>성 안에서 제사장 가문과 백성 사이의 다툼이 무력 충돌로 번집니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="hl"><td class="no">66년 여름</td><td>제사장들이 로마 황제를 위한 제사를 드리지 않기로 하면서, 반란의 뜻이 공적으로 드러납니다.</td><td class="ref">요세푸스</td></tr>
+            <tr><td class="no">66년 여름</td><td>예루살렘에 있던 로마 수비대가 성 안에서 포위되어 항복하고, 그 뒤 무리에게 죽임을 당합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="hl"><td class="no">66년 가을</td><td>시리아 총독 케스티우스 갈루스가 군대를 이끌고 예루살렘을 치러 왔다가 물러납니다. 퇴각하는 길에서 큰 손실을 입습니다.</td><td class="ref">요세푸스</td></tr>
+            <tr><td class="no">66년 겨울</td><td>유대의 지휘자들이 성 안에서 임명되고, 갈릴리와 각 지방에 방비가 세워집니다. 갈릴리의 지휘자는 요세푸스였습니다.</td><td class="ref">요세푸스</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>사료</b> — 위의 순서와 세부는 요세푸스 《유대 전쟁사》 2권을 따른 것입니다. 요세푸스는 이 전쟁에 유대 지휘자의 한 사람으로 참전하였다가 로마에 항복한 사람이므로, 그의 기록은 사건의 뼈대를 전하는 동시에 자기 처지를 변호하는 문장을 함께 지닙니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>갈루스의 퇴각 — 예언이 가리킨 자리</h3>
+      <p>66년 가을의 일은 전쟁의 흐름을 바꾸었습니다. 케스티우스 갈루스는 예루살렘 성벽 가까이까지 이르렀으나 성을 함락하지 못하고 물러났고, 그 퇴각길에서 유대인들의 공격을 받아 큰 손실을 입었습니다. 요세푸스는 이 패배로 유대인들의 마음이 높아졌다고 적습니다.</p>
+      <p>누가복음이 전하는 예수님의 말씀은 이 자리와 겹쳐 읽힙니다 — “예루살렘이 군대들에게 에워싸이는 것을 보거든 그 멸망이 가까운 줄을 알라”(눅 21:20). 성이 에워싸인 것을 보고 <b>알라</b>고 하셨고, <b>도망하라</b>고 명하셨습니다. 이 예언은 성이 완전히 둘러싸이기 전에 성 밖으로 나갈 수 있는 틈이 있었던 그때를 향해 열려 있습니다.</p>
+      <div class="verse">그 때에 유대에 있는 자들은 산으로 도망갈 것이며 성내에 있는 자들은 나갈 것이며 촌에 있는 자들은 그리로 들어가지 말지어다 이 날들은 기록된 모든 것을 이루는 징벌의 날이니라<cite>누가복음 21:21-22</cite></div>
+    </div>
+  </section>
+  <!-- ══════════ 4. 갈릴리에서 예루살렘으로 ══════════ -->
+  <section class="sect" id="flow">
+    <div class="sechead"><h2>갈릴리에서 예루살렘으로</h2><span class="tag">AD 66 – 73</span>
+      <p class="lead">일곱 해의 전쟁을 한 표에 세웠습니다. 아래 거르개로 갈래를 골라 보시고, 지명이나 해로 찾으실 수 있습니다. 표의 순서와 세부는 요세푸스 《유대 전쟁사》를 따랐습니다.</p>
+    </div>
+
+    <div class="hgbar" id="qBar" role="group" aria-label="전쟁 연표 거르개">
+      <div class="tbrow">
+        <span class="tblab">갈래</span>
+        <button type="button" class="fbtn on" data-facet="cat" data-val="all">전체</button>
+        <button type="button" class="fbtn" data-facet="cat" data-val="1">① 발단</button>
+        <button type="button" class="fbtn" data-facet="cat" data-val="2">② 로마의 진군</button>
+        <button type="button" class="fbtn" data-facet="cat" data-val="3">③ 황제의 교체</button>
+        <button type="button" class="fbtn" data-facet="cat" data-val="4">④ 예루살렘 포위</button>
+        <button type="button" class="fbtn" data-facet="cat" data-val="5">⑤ 성전의 마지막</button>
+        <button type="button" class="fbtn" data-facet="cat" data-val="6">⑥ 마사다</button>
+        <button type="button" class="fbtn" data-facet="cat" data-val="7">⑦ 교회의 자리</button>
+      </div>
+      <div class="tbrow">
+        <span class="tblab">찾기</span>
+        <input id="qBox" type="search" placeholder="해·지명·사람으로 찾기 (예: 70, 갈릴리, 티투스)" aria-label="전쟁 연표 안에서 찾기">
+        <button type="button" id="qReset">거르기 지움</button>
+        <span id="qCount">0 / 0</span>
+      </div>
+    </div>
+    <div class="qempty" id="qEmpty">고른 조건에 맞는 줄이 여기에 나옵니다. 거르기를 지우고 다시 찾아보세요.</div>
+
+    <div class="panel gcard">
+      <h3>제1차 유대-로마 전쟁 연표</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:7.6em">때</th><th style="width:10.4em">자리</th><th>일어난 일</th><th style="width:9.4em">자료</th></tr></thead>
+          <tbody>
+            <tr class="qrow" data-cat="1"><td class="no">66년 봄</td><td>예루살렘</td><td>플로루스 총독이 성전 금고의 은을 가져가고, 항의하는 시민을 거리에서 처벌합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="1"><td class="no">66년 여름</td><td>예루살렘 성전</td><td>제사장들이 로마 황제를 위한 제사를 드리지 않기로 합니다. 반란의 뜻이 공적으로 드러납니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="1"><td class="no">66년 여름</td><td>예루살렘</td><td>성 안에 있던 로마 수비대가 포위되어 항복하고, 뒤에 무리에게 죽임을 당합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="1"><td class="no">66년 가을</td><td>베트 호론 길</td><td>케스티우스 갈루스가 예루살렘을 치러 왔다가 물러나고, 퇴각길에서 큰 손실을 입습니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="1"><td class="no">66년 겨울</td><td>갈릴리 · 유대</td><td>유대 지휘자들이 세워지고 지방의 방비가 정비됩니다. 갈릴리의 지휘자는 요세푸스입니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="2"><td class="no">67년 봄</td><td>프톨레마이스</td><td>베스파시아누스가 시리아에서 군대를 이끌고 유대에 들어옵니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="2"><td class="no">67년</td><td>요타파타</td><td>갈릴리의 요새 요타파타가 오십여 일의 공방 끝에 함락됩니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="2"><td class="no">67년</td><td>요타파타</td><td>지휘자 요세푸스가 굴에서 항복하고 로마 진영으로 옵니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="2"><td class="no">67년 가을</td><td>가말라</td><td>요단 동편의 요새 가말라가 함락됩니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="2"><td class="no">68년</td><td>유대 · 사마리아</td><td>로마 군이 유대와 사마리아의 거점을 차례로 정리합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="3"><td class="no">68년 6월</td><td>로마</td><td>네로 황제가 죽고, 유대에 있던 로마 군의 진군이 멈춥니다.</td><td class="ref">타키투스</td></tr>
+            <tr class="qrow" data-cat="3"><td class="no">69년</td><td>로마</td><td>갈바 · 오토 · 비텔리우스가 차례로 황제 자리에 오르고 물러납니다.</td><td class="ref">타키투스</td></tr>
+            <tr class="qrow" data-cat="3"><td class="no">69년 여름</td><td>가이사랴</td><td>유대에 주둔한 군대가 베스파시아누스를 황제로 추대합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="4"><td class="no">70년 봄</td><td>예루살렘 성벽</td><td>티투스가 군대를 이끌고 예루살렘에 이르러 성을 에워쌉니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="4"><td class="no">70년</td><td>예루살렘 북쪽 성벽</td><td>로마 군이 토둔과 공성추로 성벽을 무너뜨리고 성 안으로 들어옵니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="4"><td class="no">70년</td><td>성 안</td><td>성 안의 분파들이 서로 다투는 가운데 기근이 깊어집니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="4"><td class="no">70년</td><td>안토니아 요새</td><td>성전 북쪽의 안토니아 요새가 함락되고, 성전 뜰로 통하는 길이 열립니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="5"><td class="no">70년</td><td>성전 뜰</td><td>성전 뜰에서 방벽을 두고 공방이 이어지고, 로마의 군기가 뜰 안에 세워집니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="5"><td class="no">70년 여름</td><td>성전 성소</td><td>성전에 불이 나 건물이 타 무너집니다. 유대 전승은 그날을 아브 월 아홉째 날로 전합니다.</td><td class="ref">요세푸스 · 전승</td></tr>
+            <tr class="qrow" data-cat="4"><td class="no">70년 가을</td><td>예루살렘 윗성</td><td>남은 성채가 함락되고 성 전체가 로마의 손에 들어갑니다. 성은 파괴됩니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="5"><td class="no">71년</td><td>로마</td><td>티투스가 전리품과 포로를 앞세워 개선식을 올립니다. 성전의 기물이 거리에 전시됩니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="6"><td class="no">72년 무렵</td><td>마사다</td><td>로마의 실바 총독이 마사다를 에워싸고 공략을 시작합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="6"><td class="no">73년 무렵</td><td>마사다</td><td>경사로가 완성되고 요새가 함락됩니다. 유대 전쟁이 막을 내립니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="qrow" data-cat="7"><td class="no">66–70년</td><td>펠라</td><td>예루살렘 교회가 전쟁 전에 요단 건너편 펠라로 옮겨 갔다는 전승이 전하여 옵니다.</td><td class="ref">전승</td></tr>
+            <tr class="qrow" data-cat="7"><td class="no">90년 무렵</td><td>얌니아</td><td>성전을 잃은 유대교가 회당과 율법을 중심으로 다시 서고, 정경을 두고 논의가 이어집니다.</td><td class="ref">전승 · 견해</td></tr>
+            <tr class="qrow" data-cat="7"><td class="no">1세기 말</td><td>소아시아</td><td>복음이 유대 밖 열방의 도시로 이어지고, 일곱 교회가 세워집니다.</td><td class="ref">계 1–3장</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>구분</b> — <b>요세푸스</b>는 이 전쟁에 참전하였다가 로마로 간 사람의 기록이고, <b>타키투스</b>는 로마의 역사가가 제국의 눈으로 적은 기록입니다. <b>전승</b>은 교회와 유대교가 뒤에 전하여 온 것이며, <b>견해</b>는 연구자들이 지금도 나누는 판단입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>전쟁의 결이 달라진 세 고비</h3>
+      <div class="pairgrid">
+        <div class="pair"><p class="k">첫 고비 · 66년 가을</p><p><b>갈루스의 퇴각.</b> 로마의 첫 진압 시도가 물러갔습니다. 이 일로 유대 안에서는 “로마도 무섭지 않다”는 마음이 퍼졌고, 전쟁을 말리던 목소리가 힘을 잃었습니다.</p></div>
+        <div class="pair"><p class="k">둘째 고비 · 68–69년</p><p><b>황제의 죽음.</b> 네로가 죽고 로마가 내전에 들어가면서 유대 전선이 잠시 멈췄습니다. 그 틈에 성 안에서는 분파끼리의 다툼이 더 깊어졌습니다.</p></div>
+        <div class="pair imp"><p class="k">셋째 고비 · 70년</p><p><b>티투스의 포위.</b> 제국의 전력이 다시 한 방향으로 모였습니다. 성은 사방에서 막혔고, 성 안의 식량은 성 안의 다툼으로 먼저 바닥났습니다.</p></div>
+        <div class="pair imp"><p class="k">그 가운데 · 교회</p><p><b>흩어진 자들.</b> 사도행전 8장 1절의 흩어짐이 이미 있었습니다. 예루살렘에 남은 교회는 성이 막히기 전에 성 밖으로 나갈 수 있는 자리에 서 있었습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. 포위와 성전 파괴 ══════════ -->
+  <section class="sect" id="siege">
+    <div class="sechead"><h2>포위와 성전 파괴</h2><span class="tag">AD 70</span>
+      <p class="lead">요세푸스가 전하는 포위의 기록은 성경의 예언과 낱말 하나까지 맞물리지는 않지만, 그 형편은 놀랍도록 겹칩니다. 성벽이 막히고, 성 안에서 다툼이 그치지 않고, 기근이 깊어지고, 성전에 불이 붙습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>성벽 밖에서 — 티투스의 군대</h3>
+      <p>요세푸스에 따르면 티투스의 군대는 여러 군단과 보조군으로 이루어졌습니다. 성은 세 겹의 성벽과 성전을 둘러싼 별도의 성벽으로 지켜졌으므로, 로마 군은 성을 한 번에 밀어 넣을 수 없었습니다. 그래서 성벽 가까이에 흙을 쌓아 올리는 토둔을 만들고, 공성추로 벽을 두드렸습니다.</p>
+      <p>그리고 성 안에서는 로마 군보다 먼저 <b>자기들끼리의 전투</b>가 벌어지고 있었습니다. 요세푸스는 성 안의 세 무리가 서로 성전과 성의 요충지를 빼앗으려 다투었다고 적습니다. 성 밖의 적과 성 안의 분열이 겹친 자리에서, 예수께서 하신 “너희 집이 황폐하여 버려진 바 되리라”(마 23:38)는 말씀이 그대로 드러났습니다.</p>
+      <div class="verse">날이 이를지라 네 원수들이 토둔을 쌓고 너를 둘러 사면으로 가두고 또 너와 및 그 가운데 있는 네 자식들을 땅에 메어치며 돌 하나도 돌 위에 남기지 아니하리니 이는 네가 보살핌 받는 날을 알지 못함을 인함이니라<cite>누가복음 19:43-44 — 예루살렘을 보시며 우신 뒤의 말씀</cite></div>
+      <p class="note"><b>사료</b> — 포위의 경위와 성벽의 구조는 요세푸스 《유대 전쟁사》 5권에 있습니다. 군단의 수와 병력의 규모는 사료마다 계산이 다르므로, 이 서고는 규모의 수치를 앞세우지 않고 사건의 순서를 따릅니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>성 안에서 — 기근과 분열</h3>
+      <p>포위가 길어지자 성 안의 형편은 무너졌습니다. 요세푸스는 성 안에서 식량을 감추고 서로 빼앗는 일이 벌어졌으며, 기근으로 죽은 이들의 수가 성을 메웠다고 적습니다. 그가 전하는 한 장면 — 성 안의 한 여인이 아이를 두고 한 일 — 은 사료에 적힌 참상 가운데 가장 무거운 대목입니다.</p>
+      <p>예수께서 감람산에서 하신 말씀은 이 형편을 앞서 가리켰습니다 — “그 날에는 아이 밴 자들과 젖먹이는 자들에게 화가 있으리니”(눅 21:23). 그리고 그 말씀 바로 뒤에 “이 날들은 기록된 모든 것을 이루는 징벌의 날이니라”(눅 21:22) 하셨습니다. 이 심판은 우연한 전쟁의 결과가 아니라, 언약을 배반한 성에 대한 하나님의 징계였습니다.</p>
+      <div class="verse">그 날에는 아이 밴 자들과 젖먹이는 자들에게 화가 있으리니 이는 땅에 큰 환난과 이 백성에게 진노가 있겠음이로다 그들이 칼날에 죽임을 당하며 모든 이방에 사로잡혀 가겠고 예루살렘은 이방인의 때가 차기까지 이방인들에게 밟히리라<cite>누가복음 21:23-24</cite></div>
+      <p class="note"><b>전승과 사료</b> — 위에 적은 참상은 <b>요세푸스가 전하는 기록</b>입니다. 성전이 불탄 날을 아브 월 아홉째 날로 지키는 것은 <b>유대 전승</b>이며, 같은 달에 첫 성전과 둘째 성전이 무너졌다고 전하여 옵니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>성전에 불이 붙던 날</h3>
+      <p>로마 군이 성전 뜰까지 밀고 들어왔을 때, 티투스가 성전 건물을 살리려 했는지 아니면 처음부터 불사를 뜻했는지는 사료 안에서도 겹칩니다. 요세푸스는 티투스가 성전을 보존하려 하였으나 병사들의 불길이 번졌다고 적습니다. 이 서술에는 자기 처지를 변호하려는 결이 함께 있으므로, 연구자들은 그대로 받아들이기보다 사료의 성격을 헤아려 읽습니다.</p>
+      <p>어느 쪽이든 결과는 같았습니다. 성전은 탔고, 그 자리에 제사는 다시 서지 않았습니다. 예수께서 “돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라” 하신 말씀이 그대로 이루어졌습니다. 사도행전은 이미 그 성전을 두고 “이 나사렛 예수가 이 곳을 헐고”(행 6:14)라는 고발이 있었다고 전합니다. 그 고발이 예언의 자리였고, 주후 70년이 그 성취의 자리였습니다.</p>
+      <div class="verse">예수께서 이르시되 네가 이 큰 건물들을 보느냐 돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라 하시니라<cite>마가복음 13:2</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3>예언과 성취 — 낱말을 나란히</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:11.4em">예언</th><th style="width:10.4em">본문</th><th>이루어진 자리</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="nm">성전의 돌</td><td class="ref">마 24:2</td><td>성전이 불타 무너지고, 성은 파괴되었습니다. 티투스 개선문 부조에는 성전에서 가져간 기물을 든 병사들이 새겨져 있습니다.</td></tr>
+            <tr class="hl"><td class="nm">멸망의 가증한 것</td><td class="ref">마 24:15</td><td>성전 뜰에 로마의 군기가 세워지고, 제사가 끊겼습니다. 다니엘 11장 31절의 “멸망하게 하는 가증한 것”이 다시 이루어진 자리입니다.</td></tr>
+            <tr><td class="nm">군대에게 에워싸임</td><td class="ref">눅 21:20</td><td>티투스의 군대가 사방에서 성을 막았습니다.</td></tr>
+            <tr><td class="nm">산으로 도망</td><td class="ref">마 24:16</td><td>성 밖으로 나간 이들이 산지와 요단 동편으로 피하였습니다. 교회의 피신은 전승으로 전하여 옵니다.</td></tr>
+            <tr><td class="nm">큰 환난</td><td class="ref">마 24:21</td><td>포위 중 기근과 전투로 성 안에 큰 참상이 있었습니다.</td></tr>
+            <tr><td class="nm">이방에 사로잡힘</td><td class="ref">눅 21:24</td><td>포로들이 로마와 각지로 끌려갔습니다. 유대인 공동체가 열방 가운데 흩어졌습니다.</td></tr>
+            <tr><td class="nm">이방인의 때</td><td class="ref">눅 21:24</td><td>예루살렘이 이방인의 손 아래 들어갔습니다. 복음은 그 사이 열방으로 이어졌습니다.</td></tr>
+            <tr><td class="nm">너희 집이 황폐</td><td class="ref">마 23:38</td><td>성과 성전이 황폐하게 되었습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>구분</b> — 왼쪽 두 칸은 <b>성경</b>, 오른쪽 칸은 <b>사료가 전하는 역사</b>입니다. 성취를 적은 문장은 요세푸스의 기록과 고고학적 흔적을 따랐고, 교회의 피신은 <b>전승</b>이라 밝혔습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. 성전 기물과 개선문 ══════════ -->
+  <section class="sect" id="vessels">
+    <div class="sechead"><h2>성전 기물과 개선문</h2><span class="tag">AD 71 · 81년 무렵</span>
+      <p class="lead">성전이 무너진 뒤, 그 안에 있던 것들은 로마로 갔습니다. 금 등잔대와 금 식탁, 나팔과 휘장이 개선식의 행렬에 놓였고, 그 모습이 돌에 새겨져 오늘까지 남았습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>로마로 간 것들</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:10.6em">기물</th><th>성전에서의 자리</th><th style="width:12.4em">뒤의 기록</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="nm">금 등잔대</td><td>성소에 있던 일곱 등잔대입니다. 성소의 빛을 지키던 기물입니다.</td><td class="ref">개선문 부조 · 요세푸스</td></tr>
+            <tr><td class="nm">금 식탁</td><td>진설병을 놓던 상입니다. 성소의 떡이 놓이던 자리입니다.</td><td class="ref">개선문 부조 · 요세푸스</td></tr>
+            <tr><td class="nm">나팔</td><td>제사장이 부는 은나팔입니다. 절기와 제사의 신호였습니다.</td><td class="ref">개선문 부조</td></tr>
+            <tr><td class="nm">휘장</td><td>성소와 지성소를 가르던 휘장입니다. 대제사장만이 지나던 자리였습니다.</td><td class="ref">요세푸스</td></tr>
+            <tr><td class="nm">대제사장의 옷</td><td>대제사장이 입던 예복과 흉패입니다.</td><td class="ref">요세푸스</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>사료</b> — 개선식의 행렬과 전리품의 목록은 요세푸스 《유대 전쟁사》 7권에 있습니다. 개선문 부조에 새겨진 메노라의 모습은 그 행렬을 돌로 옮긴 것입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>티투스 개선문 — 돌에 새겨진 증언</h3>
+      <p>로마의 포로 로마노 입구에 선 티투스 개선문은 도미티아누스의 시대인 <b>주후 81년 무렵</b>에 세워진 것으로 전하여 옵니다. 문 안쪽 두 부조 가운데 한쪽에는 성전에서 가져간 금 등잔대와 식탁을 어깨에 멘 병사들이 새겨져 있습니다. 이 부조는 성전의 기물이 실제로 로마로 옮겨졌다는 것을 성경 밖에서 보여 주는 유물입니다.</p>
+      <p>기물의 뒤의 행방은 기록과 전승이 갈립니다. 요세푸스는 그 기물들이 로마의 평화의 신전에 보관되었다고 적습니다. 뒤에 로마가 여러 차례 약탈을 겪으면서 기물의 자취가 끊겼고, 오늘 어디에 있는지는 확정되지 않았습니다. 다만 그 등잔대의 모양은 유대인의 상징으로 남아 오늘에 이릅니다.</p>
+      <div class="verse">대답하여 이르시되 너희가 이 모든 것을 보지 못하느냐 내가 진실로 너희에게 이르노니 돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라<cite>마태복음 24:2</cite></div>
+      <p class="note"><b>구분</b> — <b>유물</b>은 개선문 부조이고, <b>사료</b>는 요세푸스의 기록입니다. 기물의 현재 소재는 <b>확정되지 않았으므로</b> “확정되지 않았다”고 적습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>성전이 무너진 뒤의 예배 — 무엇이 남았나</h3>
+      <p>성전이 무너지자 유대교의 예배는 회당과 율법을 중심으로 다시 짜였습니다. 제사는 그쳤고, 기도와 율법 낭독과 절기의 기억이 그 자리를 이었습니다. 그런데 교회는 그보다 앞서 다른 자리에 서 있었습니다. 성전이 서 있던 동안에도 예수께서는 “영과 진리로 예배할 때가 오나니 곧 이 때라”(요 4:23) 하셨고, 히브리서는 성소에 들어갈 담력을 우리에게 열어 두었다고 전합니다.</p>
+      <div class="verse">그러므로 형제들아 우리가 예수의 피를 힘입어 성소에 들어갈 담력을 얻었나니 그 길은 우리를 위하여 휘장 가운데로 열어 놓으신 새로운 살 길이요 휘장은 곧 그의 육체니라<cite>히브리서 10:19-20</cite></div>
+      <p>그러므로 성전의 종결은 예배의 종결이 아니라 <b>그림자의 종결</b>이었습니다. 그림자가 걷힌 자리에 실체가 서 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 마사다, 마지막 성 ══════════ -->
+  <section class="sect" id="masada">
+    <div class="sechead"><h2>마사다, 마지막 성</h2><span class="tag">AD 73 무렵</span>
+      <p class="lead">예루살렘이 무너진 뒤에도 요새 몇 곳이 남아 있었습니다. 그 가운데 마지막까지 버틴 곳이 사해 서쪽 절벽 위의 마사다였습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>절벽 위의 요새</h3>
+      <p>마사다는 사해 서쪽, 높이 솟은 절벽 위에 있습니다. 헤롯 대왕이 이 자리를 요새로 다듬어 궁전과 저수조와 성벽을 두었다고 요세푸스가 전합니다. 물을 저장할 수 있는 구조가 있었기에 사방이 막혀도 오래 버틸 수 있는 자리였습니다.</p>
+      <p>주후 66년 전쟁이 시작되자 유대인들이 이 요새를 점령하였고, 예루살렘이 함락된 뒤에도 남은 이들이 그곳에 모였습니다. 로마의 실바 총독이 군대를 이끌고 와서, 절벽 서쪽에 흙과 돌로 경사로를 쌓아 올렸습니다. 그 경사로가 완성되어 공성추가 벽에 닿았을 때, 요새는 끝에 이르렀습니다.</p>
+      <div class="tblwrap" style="margin-top:14px">
+        <table class="gt">
+          <thead><tr><th style="width:8.6em">때</th><th>일어난 일</th><th style="width:9.4em">자료</th></tr></thead>
+          <tbody>
+            <tr><td class="no">BC 30년대</td><td>헤롯이 마사다를 요새로 다듬고 궁전과 저수 시설을 둡니다.</td><td class="ref">요세푸스 · 발굴</td></tr>
+            <tr><td class="no">AD 66</td><td>전쟁이 시작되면서 유대인들이 마사다를 점령합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr><td class="no">AD 70</td><td>예루살렘이 함락된 뒤 남은 이들이 마사다에 모입니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="hl"><td class="no">AD 72 무렵</td><td>실바 총독이 마사다를 에워싸고 경사로를 쌓기 시작합니다.</td><td class="ref">요세푸스</td></tr>
+            <tr class="hl"><td class="no">AD 73 무렵</td><td>경사로가 완성되고 요새가 함락됩니다. 유대 전쟁이 막을 내립니다.</td><td class="ref">요세푸스</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>연대</b> — 마사다의 함락 연대는 요세푸스의 기록을 계산한 것으로, 주후 73년 또는 74년으로 보는 계산이 있습니다. 그래서 이 서고는 “73년 무렵”이라 적습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>요세푸스가 전하는 마지막 밤</h3>
+      <p>요세푸스는 요새가 함락되기 전날 밤, 그 안에 있던 이들이 스스로 목숨을 끊었다고 전합니다. 그의 기록에 따르면 그 수는 남자와 여자와 아이를 합하여 구백예순 명이었습니다. 이 이야기는 오랫동안 유대인의 마지막 항전으로 기억되었습니다.</p>
+      <p>이 대목은 <b>사료가 전하는 이야기</b>이며, 그 역사성을 두고 연구자들은 서로 다른 판단을 내놓습니다. 1960년대에 마사다에서 발굴이 이루어지면서 요새의 구조와 물 저장 시설, 두루마리 단편, 이름이 적힌 조각들이 나왔습니다. 이 유물들은 요새의 생김새와 그 시대의 형편을 보여 주지만, 마지막 밤의 이야기 전체를 그대로 증명하지는 않습니다. 그러므로 이 서고는 그 이야기를 <b>전승과 사료의 자리</b>에 두고, 발굴이 확인해 준 것은 따로 적습니다.</p>
+      <div class="verse">그들이 칼날에 죽임을 당하며 모든 이방에 사로잡혀 가겠고 예루살렘은 이방인의 때가 차기까지 이방인들에게 밟히리라<cite>누가복음 21:24</cite></div>
+      <p class="note"><b>구분</b> — <b>사료</b>는 요세푸스의 기록이고, <b>유물</b>은 발굴에서 나온 요새의 구조와 조각들입니다. 마지막 밤의 이야기를 그대로 역사로 확정하는 계산에는 <b>견해</b>가 갈립니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. 펠라 피신 — 전승 ══════════ -->
+  <section class="sect" id="pella">
+    <div class="sechead"><h2>펠라 피신 — 전승</h2><span class="tag">66년 무렵 · 전승</span>
+      <p class="lead">예루살렘 교회가 성이 막히기 전에 성 밖으로 나갔다는 이야기가 교회에 오래 전하여 옵니다. 이 대목은 성경 본문이 아니라 교회가 전하여 온 기록이므로, 그 성격을 밝혀 두고 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>전승의 문장</h3>
+      <p>4세기의 교회사가 유세비우스는 《교회사》에서, 예루살렘 교회의 사람들이 전쟁 전에 계시로 지시를 받아 요단 건너편의 펠라라는 도시로 옮겨 갔다고 적습니다. 이 기록은 그가 그 앞세대의 전승을 받아 적은 것이며, 성경의 본문과 같은 자리에 놓을 수는 없습니다.</p>
+      <p>펠라는 요단 강 동편, 데카폴리스 지방의 도시였습니다. 예루살렘에서 요단을 건너 북동쪽으로 가는 길에 있는 자리입니다. 이 전승이 가리키는 방향은 감람산에서 하신 말씀과 같은 방향을 향합니다 — 성 안에 머물지 말고 산으로, 성 밖으로 나가라는 명령입니다.</p>
+      <div class="verse">그 때에 유대에 있는 자들은 산으로 도망할지어다 지붕 위에 있는 자는 집 안에 있는 물건을 가지러 내려 가지 말며 밭에 있는 자는 겉옷을 가지러 뒤로 돌이키지 말지어다<cite>마태복음 24:16-18</cite></div>
+      <p class="note"><b>성격</b> — 펠라 피신은 <b>전승</b>입니다. 성경은 예루살렘 교회의 피신을 기록하지 않고, 유세비우스가 4세기에 그 전승을 적었습니다. 이 전승의 신빙성을 두고 연구자들은 <b>견해</b>를 달리합니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>그 명령이 오늘 우리에게 남기는 것</h3>
+      <p>펠라의 전승이 주는 교훈은 “어디로 피했는가”가 아니라 “누구의 말씀을 들었는가”입니다. 주님은 그날에 무엇을 할지를 미리 명하셨습니다. 그리고 그 명령에는 반드시 그 명령을 들을 사람이 있었습니다.</p>
+      <p>그러므로 이 대목은 성도에게 이렇게 이어집니다 — 심판의 날을 앞두고 성도가 할 일은 세상의 성벽을 붙드는 것이 아니라, 주님의 말씀을 붙드는 것입니다. 성전의 돌이 무너져도 주님의 말씀은 무너지지 않습니다.</p>
+      <div class="verse">천지는 없어질지언정 내 말은 없어지지 아니하리라<cite>마태복음 24:35</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 9. 디아스포라와 얌니아 ══════════ -->
+  <section class="sect" id="diaspora">
+    <div class="sechead"><h2>디아스포라와 얌니아</h2><span class="tag">70년 이후</span>
+      <p class="lead">성이 무너진 뒤 백성은 흩어졌습니다. 흩어진 자리에서 유대교는 회당과 율법을 중심으로 다시 섰습니다. 그 재편의 자리에 얌니아라는 이름이 놓입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>흩어진 백성</h3>
+      <p>요세푸스는 포위 기간에 사로잡힌 이들의 수를 적어 두었습니다. 그 수치는 사료가 전하는 것이며, 연구자들은 그 규모를 그대로 받아들이기보다 사료의 성격을 헤아려 읽습니다. 분명한 것은 이 전쟁 뒤에 유대인 공동체가 로마 제국의 여러 도시와 동방 각지에 더 넓게 흩어졌다는 사실입니다.</p>
+      <p>그때부터 유대인의 삶은 성전의 제사가 아니라 회당의 기도와 율법 낭독으로 이어졌습니다. 절기의 기억과 안식일의 관습이 공동체를 묶는 끈이 되었습니다.</p>
+      <div class="tblwrap" style="margin-top:14px">
+        <table class="gt">
+          <thead><tr><th style="width:10.6em">자리</th><th>70년 이후의 형편</th><th style="width:9.4em">자료의 성격</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">로마</td><td>포로와 이주민이 모여 살았고, 초기 교회가 이 도시에서 자랐습니다.</td><td class="ref">사료 · 교회사</td></tr>
+            <tr><td class="nm">알렉산드리아</td><td>헬라어를 쓰는 큰 유대인 공동체가 있었습니다. 70년 전부터 있던 자리입니다.</td><td class="ref">사료</td></tr>
+            <tr><td class="nm">소아시아</td><td>에베소·서머나 등 여러 도시에 회당이 있었고, 복음이 그 회당에서 시작되었습니다(행 19:8).</td><td class="ref">성경 · 사료</td></tr>
+            <tr><td class="nm">얌니아</td><td>성전을 잃은 유대교가 율법 연구와 회당 예배의 중심을 다시 세운 자리로 전하여 옵니다.</td><td class="ref">전승</td></tr>
+            <tr><td class="nm">메소보다미아 · 동방</td><td>바벨론 지역의 유대인 공동체가 이어졌고, 뒤에 탈무드의 중심이 되었습니다.</td><td class="ref">사료</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>구분</b> — 위의 형편은 사료와 교회사가 전하는 것이고, 얌니아의 재편은 <b>전승</b>의 자리에 놓입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>얌니아 — 무엇이 있었고 무엇이 논의인가</h3>
+      <p>얌니아(야브네)는 예루살렘 서쪽, 지중해 가까운 평지의 도시입니다. 성전이 무너진 뒤 이 자리에서 율법을 연구하는 학교가 서고, 유대교의 여러 논의가 이어졌다고 전하여 옵니다. 요한네 벤 자카이라는 랍비가 성 밖으로 나가 로마의 허락을 받아 이 학교를 세웠다는 이야기가 탈무드에 전합니다.</p>
+      <p>이 자리에서 정경을 확정하였다는 이야기도 전하여 옵니다. 다만 그 회의의 성격과 범위를 두고는 오늘 연구자들의 <b>견해</b>가 갈립니다. 정경의 목록이 한자리에서 확정되었다고 보는 견해가 있는가 하면, 그 논의가 여러 세대에 걸쳐 이어졌다고 보는 견해도 있습니다. 이 서고는 그 사실을 <b>전승과 견해의 자리</b>에 두고, 성경 66권의 권위가 회의의 결정에서 온 것이 아님을 함께 적습니다.</p>
+      <div class="verse">모든 성경은 하나님의 감동으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니<cite>디모데후서 3:16</cite></div>
+      <p class="note"><b>개혁주의의 자리</b> — 성경의 권위는 사람의 회의나 결정이 아니라 하나님의 감동에서 옵니다. 얌니아의 논의는 성경이 어떻게 보존되고 받아들여졌는지를 보여 주는 역사의 자리이며, 그 권위의 근거는 아닙니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>갈라진 두 길 — 회당과 교회</h3>
+      <p>70년 이후 유대교와 교회는 서로 다른 길로 갔습니다. 회당은 율법과 회당 예배로, 교회는 사도들이 전한 복음으로 섰습니다. 그 사이에 긴장이 깊어졌고, 회당의 기도에 기독교인을 가리키는 저주의 문장이 더해졌다는 이야기도 전하여 옵니다. 이 대목 역시 <b>전승과 견해</b>의 자리에 놓입니다.</p>
+      <p>그러나 복음은 그 갈림길에서 멈추지 않았습니다. 예루살렘이 무너진 뒤에도 사도들이 전한 복음은 열방의 도시로 이어졌고, 이방인 가운데서 교회가 자랐습니다. “이방인의 충만한 수가 들어오기까지”(롬 11:25)라는 사도의 말씀대로, 그 흩어짐의 자리에서 복음은 더 넓게 퍼졌습니다.</p>
+      <div class="verse">오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라 하시니라<cite>사도행전 1:8</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. 사료가 말하는 것 ══════════ -->
+  <section class="sect" id="sources">
+    <div class="sechead"><h2>사료가 말하는 것</h2><span class="tag">1–4세기</span>
+      <p class="lead">이 사건을 남긴 기록들을 한자리에 놓습니다. 어느 기록이 성경 밖의 1차 사료인지, 어느 것이 뒤에 정리된 것인지, 어디에 판단이 섞여 있는지를 구분해 적습니다.</p>
+    </div>
+
+    <div class="xw">
+      <div class="xwh"><span class="xk">성경 밖 증언</span><span class="xtag">1차 사료 · 전승</span><b>예루살렘의 마지막을 기록한 사람들</b></div>
+      <div class="xwb">
+        <p class="xwlead">복음서는 이 전쟁을 <b>예고</b>하고, 사료는 그 전쟁을 <b>기록</b>합니다. 두 종류의 글이 서로 다른 자리에서 같은 사건을 비춥니다.</p>
+        <div class="xwsrcs">
+          <div class="xwsrc" style="--xc:#7A2E1E">
+            <h4>요세푸스 《유대 전쟁사》 <span class="yr">AD 75년 무렵</span></h4>
+            <p>일곱 권으로 된 이 책은 전쟁의 발단에서 마사다까지를 적습니다. 요세푸스는 갈릴리의 지휘자로 참전하였다가 로마에 항복한 사람으로서, 로마의 후원 아래 이 책을 썼습니다.</p>
+            <p><b>성격</b> — 사건의 뼈대를 가장 자세히 전하는 사료입니다. 동시에 자기 처지를 변호하는 문장이 섞여 있으므로, 사실과 판단을 나누어 읽습니다.</p>
+          </div>
+          <div class="xwsrc" style="--xc:#A24A2C">
+            <h4>요세푸스 《유대 고대사》 <span class="yr">AD 93년 무렵</span></h4>
+            <p>스무 권으로 된 유대 민족의 역사입니다. 성전의 구조와 헤롯의 공역, 총독들의 행적, 그리고 예수와 세례 요한, 야고보를 언급한 대목이 이 책에 있습니다.</p>
+            <p><b>성격</b> — 전쟁의 배경을 넓게 비추는 사료입니다. 예수를 언급한 대목은 뒤에 손질되었다는 논의가 있어, 그 부분은 따로 표시해 읽습니다.</p>
+          </div>
+          <div class="xwsrc" style="--xc:#26415E">
+            <h4>타키투스 《역사》 · 카시우스 디오 《로마사》 <span class="yr">AD 100~110 · 3세기 초</span></h4>
+            <p>타키투스는 로마의 역사가로서 유대 전쟁의 경위와 예루살렘의 지형을 적었습니다. 오늘 전하는 부분은 일부이며, 그 가운데 전쟁의 대의를 다룬 대목이 남아 있습니다. 카시우스 디오는 뒤에 로마의 눈으로 그 전쟁을 정리했습니다.</p>
+            <p><b>성격</b> — 제국의 시각에서 적은 사료입니다. 유대인에 대한 평가는 당시 로마의 정서를 반영합니다.</p>
+          </div>
+          <div class="xwsrc" style="--xc:#84580F">
+            <h4>티투스 개선문 <span class="yr">AD 81년 무렵</span></h4>
+            <p>로마 포로 로마노에 선 개선문의 부조에 성전의 기물을 든 병사들이 새겨져 있습니다. 성전 파괴 뒤 로마가 무엇을 가져갔는지를 돌로 보여 주는 유물입니다.</p>
+            <p><b>성격</b> — <b>유물</b>입니다. 문에 새겨진 글과 부조의 그림이 함께 남아 있습니다.</p>
+          </div>
+          <div class="xwsrc" style="--xc:#2C6A63">
+            <h4>유세비우스 《교회사》 <span class="yr">4세기 초</span></h4>
+            <p>예루살렘 교회가 전쟁 전에 펠라로 옮겨 갔다는 전승을 적습니다. 교회가 어떻게 그 자리를 지났는지를 보여 주는 가장 이른 기록입니다.</p>
+            <p><b>성격</b> — 그 앞세대의 <b>전승</b>을 정리한 기록입니다. 성경 본문과 같은 자리에 놓지 않습니다.</p>
+          </div>
+          <div class="xwsrc" style="--xc:#5A3B6E">
+            <h4>랍비 문헌 · 탈무드 <span class="yr">2~5세기</span></h4>
+            <p>성전이 무너진 뒤의 유대교를 전합니다. 얌니아의 학교, 요한네 벤 자카이의 이야기, 성전의 마지막을 애도하는 문장들이 이 문헌에 담겼습니다.</p>
+            <p><b>성격</b> — <b>전승</b>과 후대의 해석이 함께 담긴 문헌입니다. 사건의 날짜와 세부는 사료와 견주어 읽습니다.</p>
+          </div>
+        </div>
+        <p class="xwprov"><b>구분</b> — <b>성경</b>은 이 전쟁을 예고한 예언이며(마 24·막 13·눅 21), <b>사료</b>는 요세푸스·타키투스·카시우스 디오이고, <b>유물</b>은 티투스 개선문과 발굴의 흔적입니다. <b>전승</b>은 유세비우스와 랍비 문헌이 전하는 교회·유대교의 기억이고, <b>견해</b>는 사료의 성격과 수치를 두고 연구자들이 나누는 판단입니다.</p>
+        <p class="xwc"><b>섭리</b> — 하나님은 이방 제국의 군대를 통해서도 언약을 배반한 성을 심판하시고, 그 심판의 한가운데서 자기 백성을 지키셨습니다. 로마의 군기와 불과 개선문은 하나님의 말씀이 이긴 자리에 남은 흔적입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 11. 성전의 종결과 참 성전 ══════════ -->
+  <section class="sect" id="redemption">
+    <div class="sechead"><h2>성전의 종결과 참 성전</h2><span class="tag">구속사의 눈으로</span>
+      <p class="lead">성전이 무너진 것은 예배가 끝난 것이 아니라 그림자가 걷힌 것입니다. 성경은 그 실체를 처음부터 가리키고 있었습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>그림자에서 실체로</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:10.6em">그림자</th><th>실체</th><th style="width:9.4em">본문</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">성전 건물</td><td>말씀이 육신이 되신 그 몸이 성전이 되셨습니다.</td><td class="ref">요 1:14 · 요 2:21</td></tr>
+            <tr><td class="nm">성소와 휘장</td><td>그리스도의 육체를 지나 하나님께 나아가는 새 살 길이 열렸습니다.</td><td class="ref">히 10:19-20</td></tr>
+            <tr><td class="nm">제사와 예물</td><td>그리스도께서 한 영원한 제사를 드리고 하나님 우편에 앉으셨습니다.</td><td class="ref">히 10:12</td></tr>
+            <tr><td class="nm">제사장</td><td>성도가 산 돌로 세워진 신령한 집이 되어 신령한 제사를 드립니다.</td><td class="ref">벧전 2:5</td></tr>
+            <tr><td class="nm">성전의 뜰</td><td>교회가 성령 안에서 하나님이 거하실 처소로 지어져 갑니다.</td><td class="ref">엡 2:20-22</td></tr>
+            <tr><td class="nm">예루살렘의 성전</td><td>마지막 성에는 성전이 따로 서 있지 않고, 어린 양이 친히 성전이십니다.</td><td class="ref">계 21:22</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>구분</b> — 왼쪽 칸은 구약의 <b>그림자</b>(히 8:5, 골 2:17), 오른쪽 칸은 신약이 밝힌 <b>실체</b>입니다. 이 표의 요약은 이 서고가 구속사의 눈으로 정리한 것입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>그날이 확인해 준 세 가지</h3>
+      <p><b>첫째, 예수님의 말씀은 그대로 이루어집니다.</b> 성전의 돌, 성을 에워싸는 군대, 성 안의 참상 — 감람산에서 하신 말씀이 사십 년 뒤에 그대로 드러났습니다. 그분의 예언은 빗나가지 않았습니다.</p>
+      <p><b>둘째, 심판과 구원은 한 분의 손에 있습니다.</b> 성의 심판을 아시는 그 주님이 동시에 “끝까지 견디는 자는 구원을 얻으리라”(마 24:13) 하셨습니다. 성도가 붙들 것은 성벽이 아니라 그 말씀입니다.</p>
+      <p><b>셋째, 예배는 자리를 옮겼습니다.</b> 성전이 무너진 뒤에도 교회는 예배를 이어 갔습니다. 그 예배의 자리는 돌로 지은 집이 아니라 그리스도 안에 있습니다. “영과 진리로 예배할 때가 오나니 곧 이 때라”(요 4:23).</p>
+      <div class="verse">너희는 사도들과 선지자들의 터 위에 세우심을 입은 자라 그리스도 예수께서 친히 모퉁잇돌이 되셨느니라 그의 안에서 건물마다 서로 연결하여 주 안에서 성전이 되어 가고 너희도 성령 안에서 하나님이 거하실 처소가 되기 위하여 그리스도 예수 안에서 함께 지어져 가느니라<cite>에베소서 2:20-22</cite></div>
+    </div>
+
+    <div class="panel">
+      <h3>무너진 성 위에 서 있는 교회</h3>
+      <p>주후 70년 이후 교회는 성전이 다시 서기를 기다리지 않았습니다. 이미 참 성전이 오셨고, 이미 휘장이 찢어졌기 때문입니다. 그래서 사도 요한은 마지막 성의 모습을 보며 이렇게 적었습니다 — “성 안에서 내가 성전을 보지 못하였으니 이는 주 하나님 곧 전능하신 이와 및 어린 양이 그 성전이심이라”(계 21:22).</p>
+      <p>이 서고가 돌아보는 마지막 자리는 무너진 돌더미가 아니라 <b>서 있는 성전</b>입니다. 그 성전은 그리스도이시고, 그 안에 우리가 산 돌로 세워졌습니다.</p>
+      <div class="verse">너희도 산 돌 같이 신령한 집으로 세워지고 예수 그리스도로 말미암아 하나님이 기쁘게 받으실 신령한 제사를 드릴 거룩한 제사장이 될지니라<cite>베드로전서 2:5</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 12. 직설법과 명령법의 짝 ══════════ -->
+  <section class="sect" id="pair">
+    <div class="sechead"><h2>직설법과 명령법의 짝</h2><span class="tag">선언과 명령</span>
+      <p class="lead">감람산의 강화는 선언에서 멈추지 않습니다. 무엇이 일어나리라는 <b>직설법</b>과, 그렇다면 너희는 이렇게 하라는 <b>명령법</b>이 나란히 붙어 있습니다. 그 짝을 지우면 말씀이 반쪽이 됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>선언 → 명령, 붙어 있는 다섯 짝</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:5.4em">짝</th><th>직설법 — 무엇이 이루어지는가</th><th>명령법 — 너희는 무엇을 하는가</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">1</td><td>“돌 하나도 돌 위에 남지 않고 다 무너뜨려지리라”(마 24:2)</td><td>“그 때에 유대에 있는 자들은 산으로 도망할지어다”(마 24:16)</td></tr>
+            <tr class="hl"><td class="no">2</td><td>“예루살렘이 군대들에게 에워싸이는 것을 보거든 그 멸망이 가까운 줄을 알라”(눅 21:20)</td><td>“성내에 있는 자들은 나갈 것이며 촌에 있는 자들은 그리로 들어가지 말지어다”(눅 21:21)</td></tr>
+            <tr><td class="no">3</td><td>“택하신 자들을 위하여 그 날들을 감하시리라”(마 24:22)</td><td>“그러므로 깨어 있으라 어느 날에 너희 주가 임할는지 너희가 알지 못함이니라”(마 24:42)</td></tr>
+            <tr><td class="no">4</td><td>“너희 속량이 가까웠느니라”(눅 21:28)</td><td>“항상 기도하며 깨어 있으라”(눅 21:36)</td></tr>
+            <tr><td class="no">5</td><td>“보라 너희 집이 황폐하여 버려진 바 되리라”(마 23:38)</td><td>“너희가 도망하는 일이 겨울에나 안식일에 되지 않도록 기도하라”(마 24:20)</td></tr>
+            <tr class="hl"><td class="no">6</td><td>“만물의 마지막이 가까이 왔으니”(벧전 4:7)</td><td>“그러므로 너희는 정신을 차리고 근신하여 기도하라”(벧전 4:7)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>읽는 법</b> — 왼쪽의 선언을 읽고 오른쪽의 명령을 함께 읽습니다. 선언은 우리의 형편을 알려 주고, 명령은 그 형편 가운데서 우리가 설 자리를 정해 줍니다. 여섯째 짝은 같은 절 안에서 선언과 명령이 붙어 있는 자리입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h3>그 짝이 오늘 우리에게 하는 일</h3>
+      <p>“깨어 있으라”는 명령은 두려움으로 우리를 몰아가지 않습니다. 그 명령은 <b>이미 이루어질 것을 아는 사람</b>에게 주어진 명령입니다. 성전의 돌이 무너지는 것을 미리 아신 주님이, 그 날을 지나 살아남을 사람에게 무엇을 할지 가르쳐 주신 것입니다.</p>
+      <p>그래서 이 서고의 마지막 자리는 이렇게 정리됩니다 — <b>심판은 확실하니, 성도는 깨어 기도하며 주님의 말씀을 붙드십시오.</b> 그 말씀은 천지가 없어져도 없어지지 않습니다.</p>
+      <div class="verse">만물의 마지막이 가까이 왔으니 그러므로 너희는 정신을 차리고 근신하여 기도하라<cite>베드로전서 4:7</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 13. 사용안내 ══════════ -->
+  <section class="sect" id="guide">
+    <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+    <div class="panel">
+      <div class="feats">
+        <div class="feat"><b>☰ 목차</b><span>왼쪽 목차에서 절을 고르면 그 자리로 갑니다. 좁은 화면은 위의 <b>☰ 목차</b>로 엽니다.</span></div>
+        <div class="feat"><b>📖 성경구절</b><span>본문의 구절 표기를 누르면 개역개정 본문이 창에 뜹니다. <b>Esc</b>나 바깥을 누르면 닫힙니다.</span></div>
+        <div class="feat"><b>🔎 거르개와 찾기</b><span>전쟁 연표 위의 갈래 단추로 줄을 골라 보고, 찾기 칸에 해·지명·사람을 넣어 찾습니다.</span></div>
+        <div class="feat"><b>📑 탭</b><span>감람산 예언은 세 복음서를 탭으로 나누었습니다. 탭을 눌러 마 24·막 13·눅 21을 견주십시오.</span></div>
+        <div class="feat"><b>A− A+</b><span>글자를 키우고 줄입니다. 고른 크기는 다음에 열 때도 남습니다.</span></div>
+        <div class="feat"><b>◐ 다크</b><span>한 번 누르면 어두운 화면, 다시 누르면 밝은 화면입니다.</span></div>
+        <div class="feat"><b>◀ 전 · 후 ▶</b><span>브라우저처럼 앞뒤 화면으로 옮깁니다. <b>UP</b>은 맨 위로 갑니다.</span></div>
+        <div class="feat"><b>✍️ 방명록</b><span>오른쪽 위 <b>글쓰기</b>로 운영자에게 글을 남기실 수 있습니다.</span></div>
+      </div>
+      <p class="note"><b>표기 안내</b> — 성경 인용은 개역개정을 따랐습니다. 본문에서 <b>성경 · 사료 · 유물 · 전승 · 견해</b>를 구분해 적었고, 확정되지 않은 연대는 “무렵”이라 밝혔습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 14. 만든 이야기 ══════════ -->
+  <section class="sect" id="story">
+    <div class="sechead"><h2>만든 이야기</h2><span class="tag">만든이</span></div>
+    <div class="panel">
+      <div class="storyhead">
+        <div>
+          <p class="k">만든 이야기</p>
+          <h3>감람산에서 하신 말씀을 그 성의 자리에서 읽기 위하여</h3>
+        </div>
+        <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+          <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+          <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+          <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+          <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c56612@daum.net</span></div>
+        </div>
+      </div>
+      <div class="storybody">
+        <p>마태복음 24장을 읽다 보면 사건이 두 겹으로 겹쳐 있습니다. 성전의 돌이 무너지는 날과 인자가 구름을 타고 오시는 날이 한 강화 안에 나란히 있습니다. 처음 이 본문을 펼치면 어디까지가 그 세대의 일이고 어디부터가 마지막 날의 일인지가 잘 잡히지 않습니다.</p>
+        <p>그래서 이 서고는 <b>그때 실제로 일어난 일</b>을 먼저 세워 두려고 만들었습니다. 주후 66년에서 73년까지의 전쟁을 사료의 순서대로 놓고, 그 위에 감람산의 말씀을 얹었습니다. 그러면 예수께서 무엇을 가리켜 말씀하셨는지가 훨씬 또렷해집니다.</p>
+        <p>사료를 다루면서 가장 조심한 것은 <b>구분</b>입니다. 요세푸스의 기록은 자세하지만 그 사람의 처지가 문장에 배어 있습니다. 성전이 불탄 경위에 대한 그의 서술에는 자기를 변호하려는 결이 있습니다. 유세비우스의 펠라 이야기는 성경 본문이 아니라 교회가 전하여 온 전승입니다. 그래서 그 자리마다 무엇이 사료이고 무엇이 전승이며 어디에 견해가 갈리는지를 적어 두었습니다.</p>
+        <p>그리고 이 서고의 마지막 자리는 무너진 성이 아니라 <b>서 있는 성전</b>입니다. 성전이 무너진 그날, 그림자가 걷히고 실체가 드러났습니다. 그 실체는 어린 양이 친히 성전이 되신 그 자리입니다.</p>
+        <div class="corecallout">
+          <p class="cct">이 서고의 핵심</p>
+          <h4>돌은 무너졌으나 말씀은 섰습니다</h4>
+          <p>예수께서 하신 말씀은 한 글자도 땅에 떨어지지 않았습니다. 성전의 돌이 무너진 자리에서, 성도는 그 말씀을 붙드는 사람으로 서 있습니다.</p>
+        </div>
+        <div class="verse">천지는 없어질지언정 내 말은 없어지지 아니하리라<cite>마태복음 24:35</cite></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+</div><!-- /layout -->
+
+<footer class="jh-foot" aria-label="만든이 안내">
+  <div class="wrap">
+    <div class="fbrand">예루살렘 멸망실록(滅亡實錄)<span>THE FALL OF JERUSALEM · AD 66–73</span></div>
+    <div class="fmeta">
+      <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+      <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net
+    </div>
+    <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. 성경 밖 사료는 요세푸스·타키투스·카시우스 디오와 티투스 개선문이며, 본문에서 성경·사료·유물·전승·견해를 구분해 밝혔습니다.</p>
+  </div>
+</footer>
+<div class="gopair left" id="goSide" role="group" aria-label="목차 안에서 위아래로">
+  <button type="button" class="gobtn up" title="목차 맨 위로" aria-label="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="목차 맨 아래로" aria-label="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div class="gopair" id="goMain" role="group" aria-label="본문 위아래로">
+  <button type="button" class="gobtn up" title="맨 위로" aria-label="맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="맨 아래로" aria-label="맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<!-- 홈 화면 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+/* 예루살렘 멸망실록 — 화면 도구 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* 글자 크기 · 밝게/어둡게 */
+  var FS_KEY = 'nt10_fs', TH_KEY = 'nt10_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* 목차 서랍 */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* 이동 */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ↑·↓ 캡슐 */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* 상단 UP · ◀ 전 / 후 ▶ */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* 지금 읽는 자리 표시 */
+  var targets = $$('main section[id], main div.sect[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* 홈 화면 바로가기 안내 */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc = hpModal.querySelector('.hpguide-scroll');
+    if (sc) sc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+</script>
+<script>
+/* ── 탭 · 거르개 동작 ─────────────────────────────────── */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* 탭 */
+  var tabBtns = $$('.tabbtn[data-tab]');
+  if (tabBtns.length) {
+    tabBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-tab');
+        tabBtns.forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+        $$('.tabpane').forEach(function (p) {
+          p.classList.toggle('on', p.id === 'tp-' + key);
+        });
+      });
+    });
+  }
+
+  /* 거르개 · 찾기 */
+  var rows = $$('.qrow');
+  if (rows.length) {
+    var TOTAL = rows.length;
+    var qEl = $('#qBox'), cntEl = $('#qCount'), emptyEl = $('#qEmpty');
+    var state = {};
+    function tokens(r, facet) {
+      return ' ' + (r.getAttribute('data-' + facet) || '') + ' ';
+    }
+    function apply() {
+      var q = (qEl && qEl.value || '').trim().toLowerCase();
+      var n = 0;
+      rows.forEach(function (r) {
+        var ok = true;
+        for (var f in state) {
+          var v = state[f];
+          if (v === 'all') continue;
+          if (tokens(r, f).indexOf(' ' + v + ' ') < 0) { ok = false; break; }
+        }
+        if (ok && q) ok = (r.textContent || '').toLowerCase().indexOf(q) >= 0;
+        r.classList.toggle('hide', !ok);
+        if (ok) n++;
+      });
+      if (cntEl) cntEl.textContent = n + ' / ' + TOTAL;
+      if (emptyEl) emptyEl.style.display = n ? 'none' : 'block';
+      $$('.gcard').forEach(function (card) {
+        var all = card.querySelectorAll('.qrow').length;
+        var vis = card.querySelectorAll('.qrow:not(.hide)').length;
+        var tb = card.querySelector('.tblwrap');
+        if (tb) tb.style.display = vis ? '' : 'none';
+        card.classList.toggle('empty', all > 0 && vis === 0);
+      });
+    }
+    $$('.fbtn[data-facet]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-facet');
+        state[f] = b.getAttribute('data-val');
+        $$('.fbtn[data-facet="' + f + '"]').forEach(function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        apply();
+      });
+    });
+    $$('.fbtn[data-hl]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = b.getAttribute('data-hl');
+        var on = b.classList.toggle('on');
+        $$('table.gt').forEach(function (t) { t.classList.toggle('hlcol-' + n, on); });
+      });
+    });
+    if (qEl) qEl.addEventListener('input', apply);
+    var rs = $('#qReset');
+    if (rs) rs.addEventListener('click', function () {
+      state = {};
+      $$('.fbtn[data-facet]').forEach(function (x) {
+        x.classList.toggle('on', x.getAttribute('data-val') === 'all');
+      });
+      if (qEl) qEl.value = '';
+      apply();
+    });
+    apply();
+  }
+})();
+</script>
+<script src="./js/krv-pop.js?v=20261207z" defer></script>
+<script src="./js/mokhoe-board.js?v=20261207z" defer></script>
+</body>
+</html>

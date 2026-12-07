@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>서신서 현장 배경실록(現場背景實錄) · 신약역사서고(書庫)</title>
+<meta name="description" content="신약 서신 21권(바울 13·일반 8)의 쓴 곳·쓴 때·받는 이·당면한 위기와 직설법·명령법 짝, 원어 핵심어 — 로마서에서 유다서까지. 그때의 황제와 도시의 형편, 성경 밖 사료와 전승·논의를 구분해 적은 서고. 정성헌 목사, 대구선교교회.">
+<style>
+
+
+:root{
+  --fs:17px;
+  --bg:#F7F3E8; --bg2:#EFE7D5; --card:#FFFDF6; --ink:#1B2A33; --muted:#5C6B72;
+  --line:#DED3BC; --line2:#EDE5D3;
+  --deep:#0F3B4C; --deep-d:#0A2B39; --deep-2:#17566D; --deep-l:#E7F0F3;
+  --emerald:#1B6B57; --emerald-d:#12503F; --emerald-l:#E7F2EE;
+  --gold:#B4873A; --gold-d:#8A6420; --gold-l:#FBF2DC;
+  --terra:#A2542F; --terra-d:#7E3F21; --terra-l:#FAEAE1;
+  --crimson:#8E2B3F; --crimson-d:#6E1D2E; --crimson-l:#F8E7EB;
+  --olive:#5A6A3B; --olive-l:#EEF1E3;
+  --done:#1D6B3F; --done-l:#E9F5EE;
+  --shadow:0 10px 26px rgba(28,44,52,.10);
+  --shadow-big:0 18px 44px rgba(28,44,52,.18);
+}
+html[data-theme="dark"]{
+  --bg:#0E1418; --bg2:#161F24; --card:#172026; --ink:#EAF0F0; --muted:#A9B8B8;
+  --line:#2A383D; --line2:#212C31;
+  --deep:#8FC3D8; --deep-d:#B4D9E8; --deep-2:#A6D0E0; --deep-l:#12222A;
+  --emerald:#79C6AE; --emerald-d:#9CD9C4; --emerald-l:#11241F;
+  --gold:#E0B45E; --gold-d:#EFCB86; --gold-l:#2A2313;
+  --terra:#E79C7A; --terra-d:#F3B79B; --terra-l:#2B1B13;
+  --crimson:#E79BAE; --crimson-d:#F2BDCB; --crimson-l:#2A1519;
+  --olive:#B4C68F; --olive-l:#1B2015;
+  --done:#7FD3A0; --done-l:#12251A;
+  --shadow:0 10px 26px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.56);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--deep-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--deep-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+html[data-theme="dark"] #hpguideBar{background:#0B2A34;border-bottom-color:rgba(255,255,255,.16)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 288px;width:288px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 170px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#08222C 0%,#0A2B39 52%,#0F3B4C 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.66em;letter-spacing:.1em;color:#EBD3A2;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#CFE0E4}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--deep);color:var(--deep)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--gold-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--deep-l);color:var(--deep-d)}
+.tocgroup a.on{background:var(--deep-l);color:var(--deep-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.7em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a .no.s1{color:#34597F}.tocgroup a .no.s2{color:#1E7A74}.tocgroup a .no.s3{color:#2F7A4F}
+.tocgroup a .no.s4{color:#8A6A2A}.tocgroup a .no.s5{color:#9A5A2E}.tocgroup a .no.s6{color:#8E2B3F}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--deep-d)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 236px 8px 12px;background:rgba(247,243,232,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(14,20,24,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--deep);color:var(--deep)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--deep-l);color:var(--deep-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#2A1D06!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#FFF9EC!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:42px 0 36px;
+  background:radial-gradient(120% 140% at 8% 0%,#17566D 0%,#0A2B39 48%,#06202A 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,135,58,.30),rgba(180,135,58,0) 68%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .backlink{display:inline-block;margin-bottom:12px;font-size:.76em;font-weight:800;color:#EBD3A2;
+  border:1px solid rgba(235,211,162,.5);border-radius:999px;padding:3px 12px}
+.hero .backlink:hover{background:rgba(235,211,162,.16)}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.22em;font-weight:800;color:#EBD3A2}
+.hero h1{margin-top:10px;font-size:2.05em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.58em;font-weight:700;letter-spacing:0;color:#EBD9B0;margin-left:3px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#CFE3E7}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#E7F0F2}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.12em;line-height:1.2;font-weight:800;color:#F2DEAE;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#CFE3E7;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--deep)}
+.axis:nth-child(2){border-top-color:var(--gold)}
+.axis:nth-child(3){border-top-color:var(--emerald)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--deep);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead h2 .st{font-size:.62em;font-weight:900;letter-spacing:.02em;border-radius:6px;padding:2px 8px;color:#fff}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #E7D4A4;border-radius:999px;padding:3px 11px}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel>h3{font-size:.99em;font-weight:800;color:var(--deep-d);letter-spacing:-.01em}
+.panel>h3+p{margin-top:8px}
+.panel p+p{margin-top:10px}
+.panel b{font-weight:800}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);
+  background:var(--gold-l);border-radius:0 10px 10px 0;font-size:.92em;line-height:1.85}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+
+/* ── 표 ─────────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:660px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  border-bottom:1.5px solid var(--line);position:sticky;top:0}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--deep);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--deep)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td .sm{display:block;font-size:.86em;color:var(--muted);font-weight:600}
+table.gt tr.hl td{background:var(--gold-l)}
+.tagok,.tagbible,.tagonly,.tagview{display:inline-block;font-size:.72em;font-weight:800;border-radius:999px;
+  padding:1px 8px;white-space:nowrap;border:1px solid transparent}
+.tagok{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
+.tagbible{background:var(--deep-l);color:var(--deep);border-color:#C2D8DE}
+.tagonly{background:var(--gold-l);color:var(--gold-d);border-color:#E7D4A4}
+.tagview{background:var(--olive-l);color:var(--olive);border-color:#D5DCC2}
+html[data-theme="dark"] .tagok{border-color:#2C5540}
+html[data-theme="dark"] .tagbible{border-color:#2C4A55}
+html[data-theme="dark"] .tagonly{border-color:#574922}
+html[data-theme="dark"] .tagview{border-color:#3A4228}
+
+/* ── 여는 관문 (강조 박스) ───────────────────────────────── */
+.pgate{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#F3FAFB;background:linear-gradient(152deg,#05202A 0%,#0A2B39 46%,#17566D 100%);
+  border:1px solid #C79A38;box-shadow:var(--shadow-big)}
+.pgate::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,180,94,.28),rgba(224,180,94,0) 68%)}
+.pgate::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#BE8A1C,#F0CD88,#BE8A1C)}
+.pgate>*{position:relative;z-index:2}
+.pgate .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F2CE8C;
+  border:1px solid rgba(240,205,136,.5);border-radius:999px;padding:2px 12px}
+.pgate h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF6E4}
+.pgate p{margin-top:11px;font-size:.92em;line-height:1.92;color:#DEEBEE}
+.pgate p b{color:#FFE9BE}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,136,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(240,205,136,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#FFE9BE}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#E4F0F2}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(3,16,22,.42);border:1px solid rgba(240,205,136,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#F7FCFD}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F2CE8C}
+.pgate .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(240,205,136,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#FFE9BE}
+.pgate .krv-l{color:#F7CE86;border-bottom-color:rgba(247,206,134,.55)}
+.pgate .krv-l:hover{color:#FFE9BE;background:rgba(240,205,136,.16)}
+@media(max-width:640px){.pgate{padding:20px 16px 18px;border-radius:16px}.pgate h2{font-size:1.2em}.pgate .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}}
+
+/* ── 성경 밖 사료 상자 ──────────────────────────────────── */
+.xw{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.xwh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#08222C 0%,#0F3B4C 100%);color:#fff}
+.xwh .xk{font-size:.66em;letter-spacing:.18em;font-weight:800;color:#F3D68C}
+.xwh b{font-size:.95em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.xwh .xtag{font-size:.68em;font-weight:800;color:#2A1E05;background:#F3D68C;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.xwb{padding:15px 18px 17px}
+.xwlead{font-size:.88em;line-height:1.85;color:var(--ink)}
+.xwsrcs{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:13px}
+.xwsrc{border:1px solid var(--line2);border-left:4px solid var(--xc,var(--gold));border-radius:11px;padding:11px 13px;background:var(--bg)}
+.xwsrc.full{grid-column:1/-1}
+.xwsrc h4{font-size:.87em;font-weight:800;color:var(--deep-d);display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.xwsrc h4 .yr{font-size:.72em;font-weight:800;color:var(--gold-d);background:var(--gold-l);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.xwsrc p{margin-top:6px;font-size:.8em;line-height:1.75;color:var(--muted)}
+.xwsrc p b{color:var(--ink)}
+.xwq{margin-top:13px;padding:11px 14px;border-left:4px solid var(--gold);background:var(--gold-l);border-radius:0 11px 11px 0;font-size:.85em;line-height:1.8}
+.xwq cite{display:block;margin-top:5px;font-style:normal;font-size:.78em;font-weight:800;color:var(--gold-d)}
+.xwprov{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.76em;line-height:1.75;color:var(--muted)}
+.xwprov b{color:var(--ink)}
+.xwc{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--deep-l);font-size:.85em;line-height:1.8}
+.xwc b{color:var(--deep-d)}
+@media (max-width:760px){.xwsrcs{grid-template-columns:1fr}.xwh{padding:11px 14px}.xwh .xtag{margin-left:0}.xwb{padding:13px 14px 15px}}
+
+/* ── 가설과 반론 상자 ─────────────────────────────────── */
+.hypo{margin-top:18px;border:1.5px solid #D9C9A6;border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.hyh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#3A2A10 0%,#6A4E1E 100%);color:#fff}
+.hyh .hk{font-size:.66em;letter-spacing:.18em;font-weight:800;color:#F3D68C}
+.hyh b{font-size:.95em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.hyh .htag{font-size:.66em;font-weight:800;color:#2A1E05;background:#F3D68C;border-radius:999px;padding:2px 10px;white-space:nowrap;margin-left:auto}
+.hyb{padding:15px 18px 17px}
+.hylead{font-size:.88em;line-height:1.85;color:var(--ink)}
+.hygrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+.hybox{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.hybox:nth-child(1){border-left:4px solid #34597F}
+.hybox:nth-child(2){border-left:4px solid #1E7A74}
+.hybox:nth-child(3){border-left:4px solid #B4873A}
+.hybox:nth-child(4){border-left:4px solid #A2542F}
+.hybox h4{font-size:.88em;font-weight:800;color:var(--deep-d);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.hybox p{margin-top:6px;font-size:.82em;line-height:1.78;color:var(--ink)}
+.hybox p b{font-weight:800;color:var(--deep-d)}
+.hyfoot{margin-top:11px;font-size:.8em;line-height:1.78;color:var(--muted);padding-top:9px;border-top:1px dashed var(--line)}
+.hyfoot b{color:var(--ink)}
+.hyconv{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--gold-l);font-size:.85em;line-height:1.8}
+.hyconv b{color:var(--gold-d)}
+@media (max-width:760px){.hygrid{grid-template-columns:1fr}.hyh{padding:11px 14px}.hyh .htag{margin-left:0}.hyb{padding:13px 14px 15px}}
+
+/* ── 지도 ───────────────────────────────────────────────── */
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  margin-top:16px;overflow:hidden}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;
+  border-bottom:1px solid var(--line);background:var(--bg2)}
+.stages{display:flex;flex-wrap:wrap;gap:5px}
+.stages button{font-size:.78em;font-weight:800;padding:.42em .72em;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.stages button:hover{border-color:var(--deep)}
+.stages button.on{background:var(--deep);border-color:var(--deep-d);color:#fff}
+.stages button .k{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:.02em}
+.zoombox{margin-left:auto;display:flex;align-items:center;gap:4px}
+.zoombox button{font-size:.8em;font-weight:800;min-width:32px;height:32px;padding:0 9px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
+.zoombox button:hover{border-color:var(--deep);color:var(--deep)}
+#zLbl{font-size:.76em;font-weight:800;color:var(--muted);min-width:3.4em;text-align:center}
+#soloClose{display:none;background:#dc2626;border-color:#b91c1c;color:#fff}
+#soloClose:hover{background:#b91c1c;color:#fff}
+.mapscroll{overflow:auto;max-height:76vh;background:#F4EAD2;cursor:grab;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mapscroll.dragging{cursor:grabbing}
+.mapscroll svg{display:block;width:100%;height:auto}
+.mapcard.solo{position:fixed;inset:0;z-index:900;margin:0;border-radius:0;display:flex;flex-direction:column}
+.mapcard.solo .mapscroll{flex:1 1 auto;max-height:none}
+.mapfoot{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 14px;font-size:.79em;color:var(--muted);
+  border-top:1px solid var(--line);background:var(--card);line-height:1.65}
+.mapfoot .lgt{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.mapfoot .lgt i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px}
+.mapfoot .lgt i.dash{border-top-style:dashed}
+.mapfoot .tip{margin-left:auto;font-weight:800;color:var(--terra-d)}
+body.mapsolo{overflow:hidden}
+
+/* 지도 SVG 내부 */
+.mapsvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.mapsvg .sea{fill:#CBE0E4}
+.mapsvg .sea2{fill:#B3D2D8}
+.mapsvg .land{fill:#F6EEDA}
+.mapsvg .desert{fill:#EDDDB8}
+.mapsvg .coast{fill:none;stroke:#8FB0B8;stroke-width:1.8}
+.mapsvg .river{fill:none;stroke:#8FBDC7;stroke-width:4.5;stroke-linecap:round}
+.mapsvg .lake{fill:#A9CDD6;stroke:#7FA9B4;stroke-width:1.4}
+.mapsvg .ridge{fill:none;stroke:#C6AC7C;stroke-width:1.4;stroke-linecap:round}
+.mapsvg .route{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;opacity:.92}
+.mapsvg .route.thin{stroke-width:2.2}
+.mapsvg .route.dash{stroke-dasharray:8 6}
+.mapsvg .lbl{font-weight:700;fill:#22323A;paint-order:stroke;stroke:#F7F0DE;stroke-width:3.4;stroke-linejoin:round}
+.mapsvg .lbl.city{font-size:13px}
+.mapsvg .lbl.big{font-size:15px;font-weight:800}
+.mapsvg .lbl.region{font-size:11.5px;fill:#8E7B52;letter-spacing:.16em;font-weight:800;stroke-width:3}
+.mapsvg .lbl.water{font-size:13px;fill:#3D7783;font-style:italic;font-weight:800;letter-spacing:.04em;stroke:#CBE0E4}
+.mapsvg .lbl.tiny{font-size:11px;fill:#4A5A62}
+.mapsvg .pin{cursor:pointer}
+.mapsvg .pin .pt{fill:var(--pc,#0F3B4C);stroke:#FFFDF6;stroke-width:2.2}
+.mapsvg .pin .pn{font-size:11px;font-weight:900;fill:#FFFDF6;text-anchor:middle;dominant-baseline:central}
+.mapsvg .pin .halo{fill:var(--pc,#0F3B4C);opacity:0;transition:opacity .12s}
+.mapsvg .pin.s1{--pc:#34597F}
+.mapsvg .pin.s2{--pc:#1E7A74}
+.mapsvg .pin.s3{--pc:#2F7A4F}
+.mapsvg .pin.s4{--pc:#8A6A2A}
+.mapsvg .pin.s5{--pc:#9A5A2E}
+.mapsvg .pin.s6{--pc:#8E2B3F}
+.mapsvg .pin.x{--pc:#5C6B72}
+.mapsvg .route.s1{stroke:#34597F}
+.mapsvg .route.s2{stroke:#1E7A74}
+.mapsvg .route.s3{stroke:#2F7A4F}
+.mapsvg .route.s4{stroke:#8A6A2A}
+.mapsvg .route.s5{stroke:#9A5A2E}
+.mapsvg .route.s6{stroke:#8E2B3F}
+.mapsvg .pin:hover .halo,.mapsvg .pin:focus .halo{opacity:.5}
+.mapsvg .pin:hover .pt,.mapsvg .pin:focus .pt{stroke-width:2.8}
+.mapsvg .pin:focus{outline:none}
+svg .dim{opacity:.13;transition:opacity .18s}
+.mapsvg .route.dim,.mapsvg .pin.dim,.mapsvg .lbl.dim,.mapsvg .rg.dim,.mapsvg text.dim{opacity:.12 !important}
+.mapsvg .route,.mapsvg .pin,.mapsvg .lbl,.mapsvg text{transition:opacity .18s}
+svg .lit{opacity:1}
+
+/* 지도 표지 겹창 */
+#mpop{display:none;position:fixed;inset:0;z-index:2147481500}
+#mpop.on{display:block}
+.mpop-veil{position:absolute;inset:0;background:rgba(6,26,34,.62)}
+.mpop-scroll{position:absolute;inset:0;overflow-y:auto;padding:26px 14px;display:flex;justify-content:center;align-items:flex-start}
+.mpop-box{position:relative;width:100%;max-width:680px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:0 0 18px;box-shadow:0 24px 60px rgba(0,0,0,.38);overflow:hidden}
+.mpop-top{display:flex;align-items:flex-start;gap:10px;padding:16px 56px 12px 20px;background:var(--deep-l);
+  border-bottom:1px solid var(--line)}
+.mpop-top .badge{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--deep);border-radius:7px;padding:3px 8px;margin-top:3px}
+.mpop-top h3{font-size:1.14em;font-weight:800;letter-spacing:-.02em;color:var(--deep-d);line-height:1.35}
+.mpop-top .mref{margin-top:3px;font-size:.8em;font-weight:800;color:var(--terra-d)}
+.mpop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#dc2626;
+  border:1px solid #b91c1c;color:#fff;font-size:1.05em;font-weight:800;line-height:1;cursor:pointer}
+.mpop-x:hover{background:#b91c1c}
+.mpop-body{padding:14px 20px 0;font-size:.9em;line-height:1.85}
+.mpop-body p+p{margin-top:9px}
+.mpop-body .qbox{margin-top:10px;padding:10px 13px;border-left:3px solid var(--gold);background:var(--gold-l);
+  border-radius:0 9px 9px 0;font-size:.86em;line-height:1.82}
+.mpop-body .qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.mpop-foot{display:flex;justify-content:flex-end;padding:14px 20px 0}
+
+/* ── 사건 카드 ───────────────────────────────────────────── */
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.evcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#0F3B4C);
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px}
+.evhead{display:flex;align-items:flex-start;gap:9px}
+.evno{flex:none;font-size:.72em;font-weight:900;letter-spacing:.03em;color:#fff;background:var(--c,#0F3B4C);
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.evhead h3{font-size:1.02em;font-weight:800;letter-spacing:-.02em;color:var(--c,#0F3B4C);line-height:1.4}
+.evhead .refs{margin-left:auto;flex:none;font-size:.74em;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.evbody{margin-top:9px;font-size:.88em;line-height:1.8}
+.evbody p+p{margin-top:8px}
+.evrow{display:grid;grid-template-columns:5.2em 1fr;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.evrow dt{font-size:.78em;font-weight:800;color:var(--c,#0F3B4C);letter-spacing:.02em;padding-top:.18em}
+.evrow dd{font-size:.86em;line-height:1.78}
+.qbox{margin-top:9px;padding:10px 13px;border-left:3px solid var(--c,#0F3B4C);
+  background:var(--bg);border-radius:0 9px 9px 0;font-size:.85em;line-height:1.82}
+.qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--c,#0F3B4C)}
+
+/* ── 시간 띠 ────────────────────────────────────────────── */
+.tlcard{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.tlbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);
+  background:var(--bg2);font-size:.78em;color:var(--muted)}
+.tlbar b{color:var(--ink);font-weight:800}
+.tlbar .sw{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.tlbar .sw i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tlscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 6px 14px}
+.tlsvg{display:block;width:100%;min-width:860px;height:auto}
+.tlsvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.tlsvg .band{fill:#FFFDF6;stroke:#DED3BC;stroke-width:1.2}
+.tlsvg .yr{font-size:12px;font-weight:800;fill:#8A6420;letter-spacing:.04em}
+.tlsvg .seg{stroke:#FFFDF6;stroke-width:2}
+.tlsvg .nm{font-size:13px;font-weight:800;fill:#1B2A33}
+.tlsvg .sm{font-size:11px;font-weight:600;fill:#5C6B72}
+.tlsvg .ln{stroke:#C9B78E;stroke-width:1.4}
+html[data-theme="dark"] .tlsvg .band{fill:#172026;stroke:#2A383D}
+html[data-theme="dark"] .tlsvg .nm{fill:#EAF0F0}
+html[data-theme="dark"] .tlsvg .sm{fill:#A9B8B8}
+html[data-theme="dark"] .tlsvg .ln{stroke:#5A4A32}
+html[data-theme="dark"] .tlsvg .yr{fill:#EFCB86}
+@media (max-width:760px){.evgrid{grid-template-columns:1fr}}
+
+/* ── 짝 도표(직설법·명령법) ─────────────────────────────── */
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pair{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--bg)}
+.pair .k{font-size:.7em;letter-spacing:.1em;font-weight:800;color:var(--gold-d)}
+.pair p{margin-top:5px;font-size:.88em;line-height:1.8}
+.pair p b{color:var(--deep-d)}
+.pair.imp{background:var(--emerald-l);border-color:#C6DCD2}
+.pair.imp p b{color:var(--emerald-d)}
+@media (max-width:760px){.pairgrid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:.74em;font-weight:800;border-radius:8px;padding:2px 9px;background:var(--bg);
+  border:1px solid var(--line);color:var(--muted)}
+
+/* ── 꼬리 ───────────────────────────────────────────────── */
+.jh-foot{margin-top:48px;background:#06202A;color:#D9E9EC;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#080D10}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.72em;letter-spacing:.1em;color:#F0D196;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#C6DDE2}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#B7CDD2;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #E4CB98;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(140,97,19,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+@media (min-width:1025px){ #goSide{display:none} }
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #E4CB98}
+.gopair .gobtn:hover{background:#F5E6C8}
+html[data-theme="dark"] .gopair{background:#2A2313;border-color:#4A3A22}
+html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(4,18,24,.68)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--deep);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--deep-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--deep);background:var(--deep);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 함께 갖춘 것 · 만든 이야기 ─────────────────────────── */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feat{background:var(--bg);border:1px solid var(--line2);border-radius:13px;padding:13px 14px}
+.feat b{display:block;font-size:.86em;font-weight:800;line-height:1.35}
+.feat span{display:block;margin-top:4px;font-size:.78em;color:var(--muted);line-height:1.65}
+html[data-theme="dark"] .feat{background:#131B20}
+.storyhead{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.storyhead>div:first-child{flex:1 1 300px;min-width:0}
+.storyhead .k{font-size:.74em;letter-spacing:.14em;font-weight:800;color:var(--gold-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:236px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:2.9em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.storybody b{font-weight:800}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #E8D3A4;border-radius:14px;padding:16px 18px}
+html[data-theme="dark"] .corecallout{border-color:#4A3D22}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.78}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:200px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(8,24,30,.3);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(8,24,30,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .mapscroll{max-height:64vh}
+}
+@media (max-width:700px){
+  .topbar{padding-right:150px;gap:5px}
+  .topbar button{font-size:.78em;padding:.36em .62em}
+}
+@media (max-width:640px){
+  .wrap{padding:0 15px}
+  .hero{padding:28px 0 26px}
+  .hero h1{font-size:1.5em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat b{font-size:1.02em}
+  .panel{padding:16px 14px}
+  .sechead h2{font-size:1.1em}
+  .evcard{padding:14px 14px 15px}
+  .evhead{flex-wrap:wrap}
+  .evhead .refs{margin-left:0;width:100%;padding-top:0}
+  .evrow{grid-template-columns:1fr;gap:3px}
+  .evrow dt{padding-top:0}
+  .mapbar{padding:8px 8px}
+  .stages button{font-size:.72em;padding:.38em .58em}
+  .zoombox{margin-left:0;width:100%;justify-content:flex-end}
+  .mapfoot{font-size:.74em}
+  .mapfoot .tip{margin-left:0}
+  .mpop-top{padding:14px 50px 10px 15px}
+  .mpop-body{padding:12px 15px 0}
+  .makerbox{width:100%}
+  #goMain{right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  aside.side,.gopair,svg .dim{transition:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar,.mapbar{display:none!important}
+  main{padding:0}
+  .tblwrap,.tlscroll{overflow:visible}
+  .mapscroll{max-height:none;overflow:visible}
+}
+
+/* ── 이 서고의 배색 (Coolors) ─────────────────────────────── */
+:root{
+  --bg:#F7F4E9; --bg2:#EBE7D6; --card:#FFFEF8; --ink:#20241A; --muted:#5E6250;
+  --line:#DAD5C0; --line2:#E9E5D3;
+  --deep:#7A5E1B; --deep-d:#54400C; --deep-2:#98782C; --deep-l:#F3EEDC;
+  --emerald:#1F6B52; --emerald-d:#154B39; --emerald-l:#E8F2ED;
+  --gold:#A8792B; --gold-d:#7E5A18; --gold-l:#FAF2DC;
+  --terra:#A2542F; --terra-d:#7E3F21; --terra-l:#FAEAE1;
+  --crimson:#8E2B3F; --crimson-d:#6E1D2E; --crimson-l:#F8E7EB;
+  --olive:#55643A; --olive-l:#EEF1E3;
+  --done:#1D6B3F; --done-l:#E9F5EE;
+  --shadow:0 10px 26px rgba(26,32,26,.10);
+  --shadow-big:0 18px 44px rgba(26,32,26,.18);
+}
+html[data-theme="dark"]{
+  --bg:#101413; --bg2:#181E1D; --card:#1A211F; --ink:#ECF1EF; --muted:#A7B5B2;
+  --line:#2C3735; --line2:#232C2A;
+  --deep:#D9C27E; --deep-d:#EAD79F; --deep-2:#C9B268; --deep-l:#1F1B0E;
+  --emerald:#7BC6A8; --emerald-d:#9BD8BE; --emerald-l:#10231C;
+  --gold:#E6C078; --gold-d:#F1D69B; --gold-l:#2A2314;
+  --terra:#E79C7A; --terra-d:#F3B79B; --terra-l:#2A1B13;
+  --crimson:#E79BAE; --crimson-d:#F2BDCB; --crimson-l:#2A1519;
+  --olive:#B4C68F; --olive-l:#1B2015;
+  --done:#7FD3A0; --done-l:#12251A;
+  --shadow:0 10px 26px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.56);
+}
+.hero{background:radial-gradient(120% 140% at 8% 0%,#8E6C20 0%,#5C440F 48%,#2A1F08 100%)}
+.hero::after{background:radial-gradient(circle,rgba(168,121,43,.30),rgba(168,121,43,0) 68%)}
+#hpguideBar{background:#5C440F}
+html[data-theme="dark"] #hpguideBar{background:#2A1F08}
+.side .brandbox{background:linear-gradient(158deg,#2A1F08 0%,#5C440F 52%,#8E6C20 100%)}
+.jh-foot{background:#2A1F08}
+html[data-theme="dark"] .jh-foot{background:#080C0B}
+.pgate{background:linear-gradient(152deg,#2A1F08 0%,#5C440F 46%,#8E6C20 100%)}
+.xwh{background:linear-gradient(120deg,#5C440F 0%,#8E6C20 100%)}
+.hyh{background:linear-gradient(120deg,#3A2A10 0%,#6A4E1E 100%)}
+
+/* ── 거르개 (공통) ────────────────────────────────────────── */
+.fbar{position:sticky;top:52px;z-index:45;margin-top:16px;padding:10px 12px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+html.drawer-open .fbar{z-index:20}
+.frow.hide{display:none}
+.fcard.empty{display:none}
+#fQ{flex:1 1 200px;min-width:140px;font-family:inherit;font-size:.84em;padding:.42em .7em;
+  border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#fQ:focus{outline:2px solid var(--gold);outline-offset:1px}
+#fCount{flex:none;margin-left:auto;font-size:.78em;font-weight:900;color:var(--deep)}
+#fReset{font-size:.74em;font-weight:800;padding:.34em .62em;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.fempty{display:none;margin-top:12px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;
+  background:var(--bg);font-size:.86em;color:var(--muted);text-align:center}
+.fbar .tbrow+.tbrow{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2)}
+.fbar .tblab{flex:none;min-width:4.2em;font-size:.72em;font-weight:900;letter-spacing:.04em;color:var(--muted)}
+.fbar .fbtn,.fbar .gbtn{font-size:.78em;font-weight:800;padding:.38em .72em;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap}
+.fbar .fbtn:hover,.fbar .gbtn:hover{border-color:var(--deep)}
+.fbar .fbtn.on{background:var(--deep);border-color:var(--deep-d);color:#fff}
+.fbar .gbtn.on{background:var(--emerald);border-color:var(--emerald-d);color:#fff}
+table.hg thead th{position:sticky;top:0;z-index:2}
+@media (max-width:760px){.fbar{position:static}table.hg thead th{position:static}}
+@media print{.fbar{position:static;display:none}}
+
+/* ══ 06 서신서 현장 배경실록 — 이 서고만의 규격 ══════════════════ */
+/* 편지 카드 */
+.eplist{margin-top:14px;display:flex;flex-direction:column;gap:13px}
+.epc{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ec,var(--deep));
+  border-radius:14px;padding:15px 17px 16px;box-shadow:var(--shadow)}
+.epc.hide{display:none}
+.epch{display:flex;gap:12px;align-items:flex-start}
+.epc .en{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.1em;height:2.1em;
+  border-radius:10px;background:var(--ec,var(--deep));color:#fff;font-size:.8em;font-weight:900;letter-spacing:.02em}
+html[data-theme="dark"] .epc .en{color:#141208}
+.ept{flex:1 1 auto;min-width:0}
+.ept h3{font-size:1.04em;font-weight:800;letter-spacing:-.02em;color:var(--ec,var(--deep-d));display:flex;
+  flex-wrap:wrap;gap:8px;align-items:baseline}
+.ept h3 em{font-style:normal;font-size:.74em;font-weight:700;color:var(--muted);letter-spacing:0}
+.epm{margin-top:5px;display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;font-size:.76em;font-weight:700;color:var(--muted)}
+.epm .cat{font-weight:900;border-radius:999px;padding:1px 9px;border:1px solid currentColor}
+.c-major{--ec:#8C4A2B}.c-prison{--ec:#42597C}.c-pastoral{--ec:#4F6B3A}
+.c-general{--ec:#6E3B5E}.c-early{--ec:#2F6B66}
+html[data-theme="dark"] .c-major{--ec:#E7A57E}html[data-theme="dark"] .c-prison{--ec:#A9C2EA}
+html[data-theme="dark"] .c-pastoral{--ec:#B7CB92}html[data-theme="dark"] .c-general{--ec:#DDA8C8}
+html[data-theme="dark"] .c-early{--ec:#8FD3C7}
+.epc{--ec:#7A5E1B}
+.epc[data-cat="major"]{--ec:#8C4A2B}.epc[data-cat="prison"]{--ec:#42597C}
+.epc[data-cat="pastoral"]{--ec:#4F6B3A}.epc[data-cat="general"]{--ec:#6E3B5E}
+.epc[data-cat="early"]{--ec:#2F6B66}
+html[data-theme="dark"] .epc[data-cat="major"]{--ec:#E7A57E}
+html[data-theme="dark"] .epc[data-cat="prison"]{--ec:#A9C2EA}
+html[data-theme="dark"] .epc[data-cat="pastoral"]{--ec:#B7CB92}
+html[data-theme="dark"] .epc[data-cat="general"]{--ec:#DDA8C8}
+html[data-theme="dark"] .epc[data-cat="early"]{--ec:#8FD3C7}
+.epctx{margin-top:9px;font-size:.88em;line-height:1.8}
+.epcri{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);
+  font-size:.86em;line-height:1.78}
+.epcri b{font-size:.8em;letter-spacing:.06em;color:var(--terra-d)}
+.epcri p{margin-top:3px}
+.epc .pairgrid{margin-top:10px}
+.epc .pair{padding:11px 13px}
+.epc .pair p{font-size:.85em}
+.epc .pair cite{display:block;margin-top:5px;font-style:normal;font-size:.82em;font-weight:800;color:var(--gold-d)}
+.epc .pair.imp cite{color:var(--emerald-d)}
+.pair .pq{font-size:.85em}
+.epw{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line2);display:flex;flex-wrap:wrap;gap:6px 14px;
+  align-items:baseline;font-size:.8em;color:var(--muted)}
+.epw b{font-size:.92em;letter-spacing:.06em;color:var(--deep)}
+.epw span{white-space:nowrap}
+.epw i{font-style:normal;font-weight:700;color:var(--ink)}
+.epw u{text-decoration:none;font-weight:700;color:var(--terra-d)}
+@media (max-width:640px){
+  .epc{padding:13px 13px 14px}
+  .epc .pairgrid{grid-template-columns:1fr}
+  .epw span{white-space:normal}
+}
+/* 도시 카드 */
+.cities{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.city{border:1px solid var(--line);border-left:4px solid var(--cc,var(--deep));border-radius:12px;
+  background:var(--bg);padding:12px 14px}
+.city h4{font-size:.92em;font-weight:800;color:var(--cc,var(--deep-d));display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.city h4 span{font-size:.76em;font-weight:700;color:var(--muted)}
+.city p{margin-top:6px;font-size:.84em;line-height:1.76}
+@media (max-width:760px){.cities{grid-template-columns:1fr}}
+/* 논의 상자가 홀수로 남으면 한 줄을 다 쓴다 */
+.hygrid .hybox:last-child:nth-child(odd){grid-column:1/-1}
+table.gt td.who{font-size:.9em}
+/* 넷으로 나눈 배경 */
+.fours{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.fours>div{border:1px solid var(--line2);border-radius:11px;background:var(--bg);padding:11px 13px}
+.fours b{font-size:.88em;font-weight:800;color:var(--deep-d)}
+.fours p{margin-top:5px;font-size:.84em;line-height:1.75}
+.pair p.pq{font-style:normal;color:var(--muted)}
+@media (max-width:760px){.fours{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<a class="sr" href="#gate">본문으로</a>
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내"><button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button></div>
+<div class="layout">
+
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>서신서 현장 배경실록</b>
+    <span>SETTING OF THE EPISTLES · ROMANS TO JUDE</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">서신서 현장 배경실록</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a href="#gate" class="tj"><span class="no">⚑</span><span>여는 관문 — 편지가 된 복음</span></a>
+      <a href="#overview"><span class="no">1</span><span>연대순으로 보는 21권</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>현장</h3>
+      <a href="#epistles"><span class="no">2</span><span>서신 21권 대장 — 거르개와 찾기</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>배경</h3>
+      <a href="#world"><span class="no">3</span><span>그때의 로마와 황제</span></a>
+      <a href="#cities"><span class="no">4</span><span>도시의 형편</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>기록의 결</h3>
+      <a href="#sources"><span class="no">5</span><span>사료 · 전승 · 논의</span></a>
+      <a href="#redemption"><span class="no">6</span><span>구속사 — 약속에서 성취로</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">7</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">8</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+  <div class="sidefoot">서신서 현장 배경실록<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="backlink" href="./신약역사서고.html">← 신약역사서고(書庫) 대문으로</a>
+    <span class="kick">SETTING OF THE EPISTLES · ROMANS TO JUDE · PLACE, TIME AND CRISIS</span>
+    <h1>서신서 현장 배경실록<span class="hanja">(現場背景實錄)</span></h1>
+    <p class="sub">서신이 쓰인 자리 — 쓴 곳 · 쓴 때 · 그때의 위기</p>
+    <p class="lede">신약의 서신 21권(바울의 편지 13권과 일반 서신 8권)이 어디에서, 언제, 어떤 형편 가운데 쓰였는지를 한 권씩 세웁니다. 편지마다 <b>쓴 곳과 쓴 때, 받는 이, 당면한 위기</b>를 적고, 그 위에 그 편지의 <b>직설법(하나님이 하신 일)</b>과 <b>명령법(그 은혜 안에서 살라는 부르심)</b>을 나란히 놓았습니다. 원어 핵심어는 그 편지의 배경을 이해하는 데 필요한 만큼만 실었습니다. 이 자리는 배경을 맡고, 장절 주해는 성경주석서고가 맡습니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>21</b><span>서신 — 롬~유</span></div>
+      <div class="stat"><b>13</b><span>바울의 편지</span></div>
+      <div class="stat"><b>8</b><span>일반 서신</span></div>
+      <div class="stat"><b>5</b><span>갈래 — 대서신·옥중·목회·일반·초기</span></div>
+      <div class="stat"><b>61</b><span>원어 핵심어</span></div>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+
+<div class="axes">
+  <div class="axis"><b>現場 현장의 글</b><h3>교회의 형편에서 나왔습니다</h3><p>서신은 사색의 글이 아니라 현장의 글입니다. 분열이 생겼고, 다른 복음이 들어왔고, 박해가 왔고, 거짓 교사가 가만히 들어왔습니다. 그 자리에서 사도가 편지를 썼습니다.</p></div>
+  <div class="axis"><b>中心 한 중심</b><h3>모든 편지가 그리스도를 가리킵니다</h3><p>율법주의도, 이단도, 분열도 결국 한 물음으로 모입니다 — 그리스도가 충분하신가. 서신은 그 답을 편지의 형식으로 남긴 성경입니다.</p></div>
+  <div class="axis"><b>命令 은혜가 먼저</b><h3>지시한 뒤에 명합니다</h3><p>서신의 권면은 늘 하나님이 하신 일 뒤에 옵니다. “그러므로”로 시작하는 명령은 은혜 위에 서 있습니다. 이것이 서신의 문법입니다.</p></div>
+</div>
+
+<section class="sect" id="gate">
+  <div class="pgate">
+    <p class="kb-kick">⚑ 이 서고의 관문 — 상황 속에서 쓰였고, 성경으로 남았습니다</p>
+    <h2>그때 그 교회의 형편 위에<br>하나님의 말씀이 서 있습니다</h2>
+    <p>바울의 편지들은 대개 다툼과 물음에서 시작합니다. 고린도에서는 “나는 바울에게, 나는 아볼로에게”라며 교회가 갈렸고(고전 1:12), 갈라디아에는 다른 복음이 들어왔고(갈 1:6), 데살로니가에는 박해가 있었고(살전 2:14), 어떤 교회에는 경건하지 않은 자들이 가만히 들어왔습니다(유 1:4). 사도는 그 자리에서 편지를 썼습니다.</p>
+    <p>그러나 그 편지들이 오늘 우리의 성경이 된 것은 그 안에 담긴 것이 한 시대의 조언이 아니라 <b>성도에게 단번에 주신 믿음의 도</b>(유 1:3)였기 때문입니다. 사도는 자기 생각을 적은 것이 아니라 그리스도의 사도로 명하였습니다(갈 1:1 · 살전 2:13). 그러므로 서신을 읽을 때는 두 자리를 함께 보아야 합니다 — <b>그때 그 교회의 형편</b>과, <b>그 형편을 다루시는 하나님의 말씀</b>입니다.</p>
+    <div class="kbsteps">
+      <div class="kbstep"><span class="n">1</span><b>편지는 그 자리에서 쓰였습니다</b><p>서신에는 받는 이의 이름과 도시가 적혀 있고, 때로는 “내가 너희에게 쓴 편지를 라오디게아 교회에도 읽히고”(골 4:16) 같은 지시까지 남아 있습니다. 실제로 전달된 편지였습니다.</p></div>
+      <div class="kbstep"><span class="n">2</span><b>그러나 그 말씀은 자리를 넘습니다</b><p>한 교회의 다툼을 다루는 문장이 오늘 우리를 세웁니다. “무엇이든지 전에 기록한 바는 우리의 교훈을 위하여 기록된 것이니”(롬 15:4) — 교회는 처음부터 이 편지들을 그렇게 읽었습니다.</p></div>
+      <div class="kbstep"><span class="n">3</span><b>모든 편지가 한 분을 가리킵니다</b><p>율법의 자리에서도, 이단의 자리에서도, 박해의 자리에서도 사도는 같은 곳으로 돌아갑니다 — 그리스도 안에 모든 충만이 있다는 것(골 1:18-19).</p></div>
+    </div>
+    <div class="kbverses">
+      <div class="kbv"><p>“내가 복음을 부끄러워하지 아니하노니 이 복음은 모든 믿는 자에게 구원을 주시는 하나님의 능력이 됨이라”</p><cite>로마서 1:16</cite></div>
+      <div class="kbv"><p>“모든 성경은 하나님의 감동으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니”</p><cite>디모데후서 3:16</cite></div>
+      <div class="kbv"><p>“하나님의 말씀은 살아 있고 활력이 있어 좌우에 날선 어떤 검보다도 예리하여”</p><cite>히브리서 4:12</cite></div>
+    </div>
+    <p class="kbsig">갈라디아의 회당에서 로마의 옥에 이르기까지 편지의 자리는 달랐으나, 그 편지들이 가리킨 분은 한 분이었습니다.</p>
+  </div>
+</section>
+
+<section class="sect" id="overview">
+  <div class="sechead"><h2>연대순으로 보는 21권</h2><span class="tag">AD 45 무렵 ~ 95 무렵</span>
+    <p class="lead">서신을 쓴 때의 순서로 놓았습니다. 성경은 편지마다 쓴 해를 적지 않으므로, 아래 연대는 편지 안의 단서(인사·동역자·사건)와 성경 밖 사료로 되짚은 것이며 모두 <b>“무렵”</b>입니다. 갈래와 자세한 형편은 다음 자리의 카드에 있습니다.</p>
+  </div>
+  <div class="tblwrap">
+    <table class="gt">
+      <thead><tr><th style="width:7.4em">연대 (무렵)</th><th style="width:9.4em">서신</th><th style="width:10.6em">쓴 곳</th><th style="width:11.4em">받는 이</th><th>그때의 형편</th></tr></thead>
+      <tbody>
+        <tr><td class="ref">AD 45~49</td><td class="nm">야고보서</td><td>예루살렘</td><td class="who">흩어진 열두 지파</td><td>시험과 차별, 행함 없는 믿음</td></tr>
+        <tr><td class="ref">AD 48~49</td><td class="nm">갈라디아서</td><td>안디옥 또는 에베소</td><td class="who">갈라디아의 교회들</td><td>할례와 율법의 요구</td></tr>
+        <tr><td class="ref">AD 50~51</td><td class="nm">데살로니가전서</td><td>고린도</td><td class="who">데살로니가 교회</td><td>박해와 죽은 자의 부활</td></tr>
+        <tr><td class="ref">AD 51~52</td><td class="nm">데살로니가후서</td><td>고린도</td><td class="who">데살로니가 교회</td><td>주의 날에 대한 미혹과 무질서</td></tr>
+        <tr><td class="ref">AD 54~55</td><td class="nm">고린도전서</td><td>에베소</td><td class="who">고린도 교회</td><td>분열 · 음행 · 부활 부정</td></tr>
+        <tr><td class="ref">AD 55~56</td><td class="nm">고린도후서</td><td>마게도냐</td><td class="who">고린도 교회</td><td>거짓 사도와 사도권 의심</td></tr>
+        <tr><td class="ref">AD 57</td><td class="nm">로마서</td><td>고린도</td><td class="who">로마의 성도들</td><td>유대인과 이방인의 긴장</td></tr>
+        <tr><td class="ref">AD 60~62</td><td class="nm">에베소서</td><td>로마 (옥중)</td><td class="who">에베소의 성도들</td><td>한 몸 된 교회와 섞인 사상</td></tr>
+        <tr><td class="ref">AD 60~62</td><td class="nm">골로새서</td><td>로마 (옥중)</td><td class="who">골로새 교회</td><td>철학 · 천사 숭배 · 금욕</td></tr>
+        <tr><td class="ref">AD 60~62</td><td class="nm">빌레몬서</td><td>로마 (옥중)</td><td class="who">빌레몬과 그 집 교회</td><td>오네시모의 신분과 용서</td></tr>
+        <tr><td class="ref">AD 61~62</td><td class="nm">빌립보서</td><td>로마 (옥중)</td><td class="who">빌립보 교회</td><td>박해와 두 여인의 다툼</td></tr>
+        <tr><td class="ref">AD 60~64</td><td class="nm">베드로전서</td><td>로마 (바벨론)</td><td class="who">소아시아의 나그네들</td><td>고난과 비방</td></tr>
+        <tr><td class="ref">AD 62~64</td><td class="nm">디모데전서</td><td>마게도냐</td><td class="who">디모데 (에베소)</td><td>다른 교훈과 예배의 질서</td></tr>
+        <tr><td class="ref">AD 62~64</td><td class="nm">디도서</td><td>니고폴리스 무렵</td><td class="who">디도 (그레데)</td><td>장로의 세움과 거짓 교사</td></tr>
+        <tr><td class="ref">AD 64~67</td><td class="nm">디모데후서</td><td>로마 (옥중)</td><td class="who">디모데 (에베소)</td><td>박해와 배교</td></tr>
+        <tr><td class="ref">AD 64~68</td><td class="nm">히브리서</td><td>쓴 곳 미상</td><td class="who">유대인 그리스도인들</td><td>그리스도의 충분하심</td></tr>
+        <tr><td class="ref">AD 64~68</td><td class="nm">베드로후서</td><td>로마</td><td class="who">같은 성도들</td><td>강림 부정과 방종</td></tr>
+        <tr><td class="ref">AD 65~80</td><td class="nm">유다서</td><td>쓴 곳 미상</td><td class="who">부르심을 받은 자들</td><td>가만히 들어온 자들</td></tr>
+        <tr><td class="ref">AD 85~90</td><td class="nm">요한일서</td><td>에베소</td><td class="who">소아시아의 교회들</td><td>적그리스도와 분열</td></tr>
+        <tr><td class="ref">AD 85~95</td><td class="nm">요한이서</td><td>에베소</td><td class="who">택하심을 받은 부녀와 자녀</td><td>미혹하는 자들</td></tr>
+        <tr><td class="ref">AD 85~95</td><td class="nm">요한삼서</td><td>에베소</td><td class="who">가이오</td><td>디오트레베스와 손님 접대</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>연대의 기준</b> — 2차 여정의 고린도에서 바울이 총독 갈리오 앞에 섰고(행 18:12), 갈리오의 재임은 델포이 명문으로 <b>AD 51~52년 무렵</b>으로 확인됩니다. 클라우디우스의 유대인 추방령은 AD 49년 무렵(수에토니우스), 로마의 큰 불과 그 뒤의 박해는 AD 64년(타키투스), 예루살렘의 멸망은 AD 70년(요세푸스)입니다. 이 네 자리를 기준으로 앞뒤를 되짚었고, 편지의 순서가 드러나도록 놓았습니다. 히브리서·야고보서·목회서신·요한 서신의 연대는 견해가 크게 갈리므로, 갈리는 자리는 아래 ‘사료 · 전승 · 논의’에 함께 적었습니다.</p>
+</section>
+
+<section class="sect" id="epistles">
+  <div class="sechead"><h2>서신 21권 대장 — 거르개와 찾기</h2><span class="tag">21권 · 갈래 5 · 원어 핵심어 61</span>
+    <p class="lead">성경의 차례대로 21권을 세웠습니다. 위의 갈래 단추로 한 무리만 남기고, 위기 단추를 겹쳐 눌러 그 형편을 함께 겪은 편지만 모아 볼 수 있습니다. 책 이름이나 도시(예: 고린도, 에베소), 낱말(예: 할례, 부활)로도 찾습니다.</p>
+  </div>
+
+  <div class="fbar" id="fBar" role="group" aria-label="서신 거르개">
+    <div class="tbrow">
+      <span class="tblab">갈래</span>
+      <button type="button" class="fbtn on" data-facet="cat" data-val="all">전체</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="major">대서신</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="prison">옥중서신</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="pastoral">목회서신</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="general">일반서신</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="early">초기 서신</button>
+    </div>
+    <div class="tbrow">
+      <span class="tblab">위기</span>
+      <button type="button" class="gbtn" data-facet="cri" data-val="law" aria-pressed="false">율법주의</button>
+      <button type="button" class="gbtn" data-facet="cri" data-val="heresy" aria-pressed="false">이단 · 섞인 가르침</button>
+      <button type="button" class="gbtn" data-facet="cri" data-val="persec" aria-pressed="false">박해</button>
+      <button type="button" class="gbtn" data-facet="cri" data-val="split" aria-pressed="false">분열</button>
+      <button type="button" class="gbtn" data-facet="cri" data-val="eschat" aria-pressed="false">종말 · 재림</button>
+      <button type="button" class="gbtn" data-facet="cri" data-val="order" aria-pressed="false">교회 질서</button>
+      <button type="button" class="gbtn" data-facet="cri" data-val="moral" aria-pressed="false">도덕 · 방종</button>
+    </div>
+    <div class="tbrow">
+      <input id="fQ" type="search" placeholder="책 이름·도시·낱말로 찾기 (예: 골로새, 부활, 할례)" aria-label="서신 대장 안에서 찾기">
+      <button type="button" id="fReset">거르기 지움</button>
+      <span id="fCount">21 / 21</span>
+    </div>
+  </div>
+  <div class="fempty" id="fEmpty">고른 조건에 맞는 서신이 없습니다. 거르기를 지우고 다시 찾아보세요.</div>
+
+  <div class="eplist">
+<article class="frow epc" data-cat="major" data-cri="law split">
+  <div class="epch"><span class="en">01</span>
+    <div class="ept"><h3>로마서 <em>Πρὸς Ῥωμαίους</em></h3>
+      <p class="epm"><span class="cat c-major">대서신</span><span>쓴 곳 · 고린도</span><span>AD 57 무렵</span><span>받는 이 · 로마의 성도들</span></p>
+    </div></div>
+  <p class="epctx">바울이 3차 여정을 마치고 예루살렘으로 올라가기 전, 고린도에서 오래 머물며 쓴 편지입니다. 그가 아직 가 보지 못한 로마 교회에 자기 복음을 처음부터 차례로 풀어 놓았습니다 — 죄와 의, 믿음과 율법, 이스라엘과 이방, 그리고 새 삶.</p>
+  <div class="epcri"><b>당면한 위기</b><p>유대인 그리스도인과 이방인 그리스도인이 한 교회 안에서 서로를 어떻게 받아야 하는가가 걸려 있었습니다. 바울은 율법과 은혜, 이스라엘과 열방을 성경으로 풀어 그 둘을 한 몸으로 세웁니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“복음에는 하나님의 의가 나타나서 믿음으로 믿음에 이르게 하나니 기록된 바 오직 의인은 믿음으로 말미암아 살리라 함과 같으니라”</p><cite>롬 1:17</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“그러므로 형제들아 내가 하나님의 모든 자비하심으로 너희를 권하노니 너희 몸을 하나님이 기뻐하시는 거룩한 산 제물로 드리라 이는 너희가 드릴 영적 예배니라”</p><cite>롬 12:1</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>δικαιοσύνη</i> <u>dikaiosynē</u> — 의 <span class="sm">(롬 1:17)</span></span> <span><i>πίστις</i> <u>pistis</u> — 믿음 <span class="sm">(롬 1:17)</span></span> <span><i>υἱοθεσία</i> <u>huiothesia</u> — 양자의 명분 <span class="sm">(롬 8:15)</span></span></div>
+</article>
+<article class="frow epc" data-cat="major" data-cri="split moral order">
+  <div class="epch"><span class="en">02</span>
+    <div class="ept"><h3>고린도전서 <em>Πρὸς Κορινθίους Α΄</em></h3>
+      <p class="epm"><span class="cat c-major">대서신</span><span>쓴 곳 · 에베소</span><span>AD 54~55 무렵</span><span>받는 이 · 고린도 교회</span></p>
+    </div></div>
+  <p class="epctx">바울이 에베소에서 오래 머물던 때, 고린도에서 온 소식과 물음이 닿았습니다. 당파가 갈렸고 음행이 있었고, 우상제물과 결혼과 부활과 은사를 두고 묻는 편지가 왔습니다. 바울은 그 물음 하나하나에 답하며 편지를 썼습니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>“나는 바울에게, 나는 아볼로에게”라며 갈라진 교회, 그리고 부활을 부정하는 자들의 주장이 교회를 흔들었습니다. 바울은 십자가와 부활이라는 한 자리로 모든 물음을 다시 세웁니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“내가 받은 것을 먼저 너희에게 전하였노니 이는 성경대로 그리스도께서 우리 죄를 위하여 죽으시고 장사 지낸 바 되셨다가 성경대로 사흘 만에 다시 살아나사”</p><cite>고전 15:3-4</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“그런즉 너희가 먹든지 마시든지 무엇을 하든지 다 하나님의 영광을 위하여 하라”</p><cite>고전 10:31</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ἀνάστασις</i> <u>anastasis</u> — 부활 <span class="sm">(고전 15:12)</span></span> <span><i>σῶμα</i> <u>sōma</u> — 몸 <span class="sm">(고전 15:44)</span></span> <span><i>ἀγάπη</i> <u>agapē</u> — 사랑 <span class="sm">(고전 13:13)</span></span></div>
+</article>
+<article class="frow epc" data-cat="major" data-cri="split false persec">
+  <div class="epch"><span class="en">03</span>
+    <div class="ept"><h3>고린도후서 <em>Πρὸς Κορινθίους Β΄</em></h3>
+      <p class="epm"><span class="cat c-major">대서신</span><span>쓴 곳 · 마게도냐</span><span>AD 55~56 무렵</span><span>받는 이 · 고린도 교회</span></p>
+    </div></div>
+  <p class="epctx">고린도에서의 오해와 상처를 지나, 바울이 마게도냐에서 다시 쓴 편지입니다. 그는 자기 사도권을 변론하면서도 그 변론의 중심에 위로와 화해를 두었습니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>고린도에 들어온 자들이 바울의 사도권과 그의 약함을 흠잡았습니다. 바울은 자기 약함 가운데 나타난 그리스도의 능력을 자랑하는 길로 답합니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“하나님이 죄를 알지도 못하신 이를 우리를 대신하여 죄로 삼으신 것은 우리로 하여금 그 안에서 하나님의 의가 되게 하려 하심이라”</p><cite>고후 5:21</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“그러므로 우리가 그리스도를 대신하여 사신이 되어 하나님이 우리를 통하여 너희를 권면하시는 것 같이 그리스도를 대신하여 간청하노니 너희는 하나님과 화목하라”</p><cite>고후 5:20</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>καταλλαγή</i> <u>katallagē</u> — 화목 <span class="sm">(고후 5:18)</span></span> <span><i>παράκλησις</i> <u>paraklēsis</u> — 위로 <span class="sm">(고후 1:3-4)</span></span> <span><i>ἀρραβών</i> <u>arrabōn</u> — 보증 <span class="sm">(고후 1:22)</span></span></div>
+</article>
+<article class="frow epc" data-cat="major" data-cri="law split">
+  <div class="epch"><span class="en">04</span>
+    <div class="ept"><h3>갈라디아서 <em>Πρὸς Γαλάτας</em></h3>
+      <p class="epm"><span class="cat c-major">대서신</span><span>쓴 곳 · 안디옥 또는 에베소</span><span>AD 48~49 무렵</span><span>받는 이 · 갈라디아의 교회들</span><span>쓴 곳은 견해를 함께 적었습니다</span></p>
+    </div></div>
+  <p class="epctx">바울이 1차 여정에서 세운 교회들에 다른 복음이 들어왔습니다. 할례를 받고 율법을 지켜야 구원이 온전해진다고 가르치는 자들 앞에서, 바울은 자기 사도권과 복음의 하나 됨을 함께 세웁니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>율법의 행위를 복음에 더하려는 가르침 — 바울은 그것을 다른 복음이라 부르고, 아브라함에게 주신 약속이 그리스도 안에서 성취되었음을 논증합니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“사람이 의롭게 되는 것은 율법의 행위로 말미암음이 아니요 오직 예수 그리스도를 믿음으로 말미암는 줄 알므로 우리도 그리스도 예수를 믿나니 이는 우리가 율법의 행위로써가 아니고 그리스도를 믿음으로써 의롭다 함을 얻으려 함이라”</p><cite>갈 2:16</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“그리스도께서 우리를 자유롭게 하려고 자유를 주셨으니 그러므로 굳건하게 서서 다시는 종의 멍에를 메지 말라”</p><cite>갈 5:1</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ἐλευθερία</i> <u>eleutheria</u> — 자유 <span class="sm">(갈 5:1)</span></span> <span><i>νόμος</i> <u>nomos</u> — 율법 <span class="sm">(갈 3:17)</span></span> <span><i>σπέρμα</i> <u>sperma</u> — 씨 <span class="sm">(갈 3:16)</span></span></div>
+</article>
+<article class="frow epc" data-cat="prison" data-cri="heresy split">
+  <div class="epch"><span class="en">05</span>
+    <div class="ept"><h3>에베소서 <em>Πρὸς Ἐφεσίους</em></h3>
+      <p class="epm"><span class="cat c-prison">옥중서신</span><span>쓴 곳 · 로마 (옥중)</span><span>AD 60~62 무렵</span><span>받는 이 · 에베소의 성도들</span></p>
+    </div></div>
+  <p class="epctx">바울이 로마의 옥에서 쓴 편지로, 유대인과 이방인이 한 몸이 된 교회를 큰 시야로 펼칩니다 — 하나님의 경륜, 그리스도 안의 통일, 그리고 새 사람의 삶.</p>
+  <div class="epcri"><b>당면한 위기</b><p>이방인 그리스도인들이 유대인 형제와 한 몸인지를 의심받던 자리, 그리고 철학과 세속 사상이 교회로 스며들던 형편. 바울은 교회를 그리스도의 몸과 머리로 세웁니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 이것은 너희에게서 난 것이 아니요 하나님의 선물이라”</p><cite>엡 2:8</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“그리스도께서 너희를 사랑하신 것 같이 너희도 사랑 가운데서 행하라 그는 우리를 위하여 자신을 버리사 향기로운 제물과 희생제물로 하나님께 드리셨느니라”</p><cite>엡 5:2</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>μυστήριον</i> <u>mystērion</u> — 비밀 <span class="sm">(엡 1:9)</span></span> <span><i>οἰκονομία</i> <u>oikonomia</u> — 경륜 <span class="sm">(엡 1:10)</span></span> <span><i>κεφαλή</i> <u>kephalē</u> — 머리 <span class="sm">(엡 1:22)</span></span></div>
+</article>
+<article class="frow epc" data-cat="prison" data-cri="persec split">
+  <div class="epch"><span class="en">06</span>
+    <div class="ept"><h3>빌립보서 <em>Πρὸς Φιλιππησίους</em></h3>
+      <p class="epm"><span class="cat c-prison">옥중서신</span><span>쓴 곳 · 로마 (옥중)</span><span>AD 61~62 무렵</span><span>받는 이 · 빌립보 교회</span></p>
+    </div></div>
+  <p class="epctx">빌립보 교회가 보낸 헌금과 소식을 에바브로디도를 통해 받고, 바울이 옥에서 답한 편지입니다. 기쁨이라는 낱말이 옥중에서 거듭 나옵니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>박해 가운데 있는 교회와, 두 여인의 다툼으로 드러난 분열이 함께 있었습니다. 바울은 그리스도께서 자기를 낮추신 자리를 본으로 세웁니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“사람의 모양으로 나타나사 자기를 낮추시고 죽기까지 복종하셨으니 곧 십자가에 죽으심이라”</p><cite>빌 2:8</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“그러므로 나의 사랑하는 자들아 너희가 나 있을 때뿐 아니라 더욱 지금 나 없을 때에도 항상 복종하여 두렵고 떨림으로 너희 구원을 이루라”</p><cite>빌 2:12</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ταπεινοφροσύνη</i> <u>tapeinophrosynē</u> — 겸손 <span class="sm">(빌 2:3)</span></span> <span><i>φρονέω</i> <u>phroneō</u> — 생각하다 <span class="sm">(빌 2:5)</span></span> <span><i>χαρά</i> <u>chara</u> — 기쁨 <span class="sm">(빌 4:4)</span></span></div>
+</article>
+<article class="frow epc" data-cat="prison" data-cri="heresy">
+  <div class="epch"><span class="en">07</span>
+    <div class="ept"><h3>골로새서 <em>Πρὸς Κολοσσαεῖς</em></h3>
+      <p class="epm"><span class="cat c-prison">옥중서신</span><span>쓴 곳 · 로마 (옥중)</span><span>AD 60~62 무렵</span><span>받는 이 · 골로새 교회</span></p>
+    </div></div>
+  <p class="epctx">바울이 직접 가 보지 못한 골로새 교회에, 옥에서 에바브라의 소식을 듣고 쓴 편지입니다. 작은 성의 교회에 들어온 섞인 가르침 앞에서 그리스도의 충만을 세웁니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>철학과 헛된 속임수, 천사 숭배, 절기와 금욕을 앞세운 가르침이 그리스도를 넘어서려 하였습니다. 바울은 그리스도 안에 신성의 모든 충만이 있다는 한 문장으로 답합니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“그 안에는 신성의 모든 충만이 육체로 거하시고”</p><cite>골 2:9</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“그러므로 너희가 그리스도와 함께 다시 살리심을 받았으면 위의 것을 찾으라 거기는 그리스도께서 하나님 우편에 앉아 계시느니라”</p><cite>골 3:1</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>πλήρωμα</i> <u>plērōma</u> — 충만 <span class="sm">(골 1:19)</span></span> <span><i>φιλοσοφία</i> <u>philosophia</u> — 철학 <span class="sm">(골 2:8)</span></span> <span><i>κεφαλή</i> <u>kephalē</u> — 머리 <span class="sm">(골 1:18)</span></span></div>
+</article>
+<article class="frow epc" data-cat="early" data-cri="persec eschat moral">
+  <div class="epch"><span class="en">08</span>
+    <div class="ept"><h3>데살로니가전서 <em>Πρὸς Θεσσαλονικεῖς Α΄</em></h3>
+      <p class="epm"><span class="cat c-early">초기 서신</span><span>쓴 곳 · 고린도</span><span>AD 50~51 무렵</span><span>받는 이 · 데살로니가 교회</span></p>
+    </div></div>
+  <p class="epctx">바울이 데살로니가를 급히 떠난 뒤, 디모데가 전한 소식을 듣고 고린도에서 쓴 첫 편지입니다. 신앙이 자라는 교회에 위로와 권면을 보냅니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>박해가 이어지는 가운데, 죽은 성도들이 주의 강림에 어떻게 참여하는가를 두고 슬퍼하는 이들이 있었습니다. 바울은 부활의 순서를 적어 소망을 세웁니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“주께서 호령과 천사장의 소리와 하나님의 나팔 소리로 친히 하늘로부터 강림하시리니 그리스도 안에서 죽은 자들이 먼저 일어나고”</p><cite>살전 4:16</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“그러므로 피차 권면하고 서로 덕을 세우기를 너희가 하는 것 같이 하라”</p><cite>살전 5:11</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>παρουσία</i> <u>parousia</u> — 강림 <span class="sm">(살전 4:15)</span></span> <span><i>ἁγιασμός</i> <u>hagiasmos</u> — 거룩함 <span class="sm">(살전 4:3)</span></span> <span><i>ἐλπίς</i> <u>elpis</u> — 소망 <span class="sm">(살전 1:3)</span></span></div>
+</article>
+<article class="frow epc" data-cat="early" data-cri="eschat order">
+  <div class="epch"><span class="en">09</span>
+    <div class="ept"><h3>데살로니가후서 <em>Πρὸς Θεσσαλονικεῖς Β΄</em></h3>
+      <p class="epm"><span class="cat c-early">초기 서신</span><span>쓴 곳 · 고린도</span><span>AD 51~52 무렵</span><span>받는 이 · 데살로니가 교회</span></p>
+    </div></div>
+  <p class="epctx">전서를 보낸 지 오래지 않아 다시 쓴 편지입니다. 주의 날이 이미 이르렀다는 소문이 교회를 흔들었습니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>주의 날에 대한 미혹과, 그 미혹을 핑계로 일을 쉬는 무질서가 교회에 생겼습니다. 바울은 종말의 순서를 밝히고, 자기 손으로 일한 본을 다시 세웁니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“주께서 사랑하시는 형제들아 우리가 항상 너희에 관하여 마땅히 하나님께 감사할 것은 하나님이 처음부터 너희를 택하사 성령의 거룩하게 하심과 진리를 믿음으로 구원을 받게 하심이니”</p><cite>살후 2:13</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“형제들아 우리 주 예수 그리스도의 이름으로 너희를 명하노니 게으르게 행하고 우리에게서 받은 전통대로 행하지 아니하는 모든 형제에게서 떠나라”</p><cite>살후 3:6</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ἀποκάλυψις</i> <u>apokalypsis</u> — 나타나심 <span class="sm">(살후 1:7)</span></span> <span><i>ἀνομία</i> <u>anomia</u> — 불법 <span class="sm">(살후 2:7)</span></span> <span><i>παράδοσις</i> <u>paradosis</u> — 전통 <span class="sm">(살후 3:6)</span></span></div>
+</article>
+<article class="frow epc" data-cat="pastoral" data-cri="heresy order">
+  <div class="epch"><span class="en">10</span>
+    <div class="ept"><h3>디모데전서 <em>Πρὸς Τιμόθεον Α΄</em></h3>
+      <p class="epm"><span class="cat c-pastoral">목회서신</span><span>쓴 곳 · 마게도냐</span><span>AD 62~64 무렵</span><span>받는 이 · 디모데 (에베소)</span></p>
+    </div></div>
+  <p class="epctx">바울이 마게도냐로 가는 길에서, 에베소에 머무는 디모데에게 쓴 편지로 전해집니다. 교회의 질서와 바른 교훈이 어떻게 교회에 남는지를 적었습니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>다른 교훈을 가르치며 율법 논쟁과 헛된 이야기에 빠지는 자들이 있었고, 예배의 질서와 감독과 집사의 자격을 어떻게 세울 것인가가 걸려 있었습니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“하나님은 한 분이시요 또 하나님과 사람 사이에 중보자도 한 분이시니 곧 사람이신 그리스도 예수라”</p><cite>딤전 2:5</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“네가 네 자신과 가르침을 살펴 이 일을 계속하라 이것을 행함으로 네 자신과 네게 듣는 자를 구원하리라”</p><cite>딤전 4:16</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ὑγιαίνουσα διδασκαλία</i> <u>hygainousa didaskalia</u> — 바른 교훈 <span class="sm">(딤전 1:10)</span></span> <span><i>εὐσέβεια</i> <u>eusebeia</u> — 경건 <span class="sm">(딤전 6:6)</span></span> <span><i>πρεσβύτερος</i> <u>presbyteros</u> — 장로 <span class="sm">(딤전 5:17)</span></span></div>
+</article>
+<article class="frow epc" data-cat="pastoral" data-cri="heresy persec">
+  <div class="epch"><span class="en">11</span>
+    <div class="ept"><h3>디모데후서 <em>Πρὸς Τιμόθεον Β΄</em></h3>
+      <p class="epm"><span class="cat c-pastoral">목회서신</span><span>쓴 곳 · 로마 (옥중)</span><span>AD 64~67 무렵</span><span>받는 이 · 디모데 (에베소)</span></p>
+    </div></div>
+  <p class="epctx">바울이 로마의 감옥에서, 마지막을 내다보며 사랑하는 아들 디모데에게 쓴 편지로 전해집니다. 첫 감금과 달리 이번에는 곁에 있는 이들이 적었습니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>박해로 많은 이가 떠나고 거짓 교훈이 퍼지던 때였습니다. 바울은 복음을 부끄러워하지 말고 맡은 바를 마치라고 명합니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“하나님이 우리를 구원하사 거룩하신 소명으로 부르심은 우리의 행위대로 하심이 아니요 오직 자기의 뜻과 영원 전부터 그리스도 예수 안에서 우리에게 주신 은혜대로 하심이라”</p><cite>딤후 1:9</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“너는 말씀을 전파하라 때를 얻든지 못 얻든지 항상 힘쓰라 범사에 오래 참음과 가르침으로 경책하며 경계하며 권하라”</p><cite>딤후 4:2</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>θεόπνευστος</i> <u>theopneustos</u> — 하나님의 감동 <span class="sm">(딤후 3:16)</span></span> <span><i>ἐπιφάνεια</i> <u>epiphaneia</u> — 나타나심 <span class="sm">(딤후 1:10)</span></span> <span><i>παραθήκη</i> <u>parathēkē</u> — 부탁한 것 <span class="sm">(딤후 1:12)</span></span></div>
+</article>
+<article class="frow epc" data-cat="pastoral" data-cri="heresy order">
+  <div class="epch"><span class="en">12</span>
+    <div class="ept"><h3>디도서 <em>Πρὸς Τίτον</em></h3>
+      <p class="epm"><span class="cat c-pastoral">목회서신</span><span>쓴 곳 · 니고폴리스 무렵</span><span>AD 62~64 무렵</span><span>받는 이 · 디도 (그레데)</span><span>쓴 곳은 견해를 함께 적었습니다</span></p>
+    </div></div>
+  <p class="epctx">바울이 그레데에 남겨 둔 디도에게 쓴 편지입니다. 여러 성에 장로를 세우고 바른 교훈으로 교회를 세우도록 맡깁니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>그레데의 교회가 아직 질서를 갖추지 못하였고, 유대적 신화와 사람의 명령을 가르치는 자들이 집을 온통 뒤엎고 있었습니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“모든 사람에게 구원을 주시는 하나님의 은혜가 나타나”</p><cite>딛 2:11</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“우리를 양육하시되 경건하지 않은 것과 이 세상 정욕을 다 버리고 신중함과 의로움과 경건함으로 이 세상에 살고”</p><cite>딛 2:12</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ἐλπίς</i> <u>elpis</u> — 소망 <span class="sm">(딛 1:2)</span></span> <span><i>σωτήριος</i> <u>sōtērios</u> — 구원을 주시는 <span class="sm">(딛 2:11)</span></span> <span><i>καλὰ ἔργα</i> <u>kala erga</u> — 선한 일 <span class="sm">(딛 3:8)</span></span></div>
+</article>
+<article class="frow epc" data-cat="prison" data-cri="order">
+  <div class="epch"><span class="en">13</span>
+    <div class="ept"><h3>빌레몬서 <em>Πρὸς Φιλήμονα</em></h3>
+      <p class="epm"><span class="cat c-prison">옥중서신</span><span>쓴 곳 · 로마 (옥중)</span><span>AD 60~62 무렵</span><span>받는 이 · 빌레몬과 그 집 교회</span></p>
+    </div></div>
+  <p class="epctx">도망한 노예 오네시모가 옥중의 바울을 만나 믿음에 들어왔습니다. 바울은 그를 주인 빌레몬에게 돌려보내며, 종이 아니라 사랑받는 형제로 받으라고 부탁합니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>오네시모의 신분과 빌레몬의 권리 사이에서, 복음이 사람 사이의 관계를 어떻게 바꾸는가가 걸려 있었습니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“이후로는 종과 같이 대하지 아니하고 종 이상으로 곧 사랑 받는 형제로 둘 자라 내게 특별히 그러하거든 하물며 육신과 주 안에서 상관된 네게랴”</p><cite>몬 1:16</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“그러므로 네가 나를 동역자로 알진대 그를 영접하기를 내게 하듯 하고”</p><cite>몬 1:17</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ἀδελφός</i> <u>adelphos</u> — 형제 <span class="sm">(몬 1:16)</span></span> <span><i>δοῦλος</i> <u>doulos</u> — 종 <span class="sm">(몬 1:16)</span></span></div>
+</article>
+<article class="frow epc" data-cat="general" data-cri="persec heresy">
+  <div class="epch"><span class="en">14</span>
+    <div class="ept"><h3>히브리서 <em>Πρὸς Ἑβραίους</em></h3>
+      <p class="epm"><span class="cat c-general">일반서신</span><span>쓴 곳 · 쓴 곳 미상</span><span>AD 64~68 무렵</span><span>받는 이 · 유대인 그리스도인들</span><span>쓴 곳은 견해를 함께 적었습니다</span></p>
+    </div></div>
+  <p class="epctx">편지의 형식을 띤 설교로, 교회는 오래 바울의 편지로 읽어 왔습니다. 유대인 그리스도인들에게 그리스도께서 모든 제사와 제사장보다 뛰어나심을 펼칩니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>박해로 낙심하고 옛 제사와 성전의 자리로 돌아가려는 마음이 있었습니다. 히브리서는 더 좋은 언약과 더 좋은 제사를 세워 그 마음을 붙듭니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“이는 하나님의 영광의 광채시요 그 본체의 형상이시라 그의 능력의 말씀으로 만물을 붙드시며 죄를 정결하게 하는 일을 하시고 높은 곳에 계신 지극히 크신 이의 우편에 앉으셨느니라”</p><cite>히 1:3</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“이러므로 우리에게 구름 같이 둘러싼 허다한 증인들이 있으니 모든 무거운 것과 얽매이기 쉬운 죄를 벗어 버리고 인내로써 우리 앞에 당한 경주를 하며”</p><cite>히 12:1</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>κρείττων</i> <u>kreittōn</u> — 더 좋은 <span class="sm">(히 8:6)</span></span> <span><i>ἀρχιερεύς</i> <u>archiereus</u> — 대제사장 <span class="sm">(히 4:14)</span></span> <span><i>ὑπόστασις</i> <u>hypostasis</u> — 실상 <span class="sm">(히 11:1)</span></span></div>
+</article>
+<article class="frow epc" data-cat="general" data-cri="moral split">
+  <div class="epch"><span class="en">15</span>
+    <div class="ept"><h3>야고보서 <em>Ἰακώβου</em></h3>
+      <p class="epm"><span class="cat c-general">일반서신</span><span>쓴 곳 · 예루살렘</span><span>AD 45~49 무렵</span><span>받는 이 · 흩어진 열두 지파</span></p>
+    </div></div>
+  <p class="epctx">예루살렘의 지도자 야고보가 흩어진 열두 지파에게 보낸 편지로 전해집니다. 믿음이 삶에서 어떻게 드러나는가를 낱낱이 적었습니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>시험과 가난, 그리고 사람을 차별하는 자리가 교회 안에 있었습니다. 듣기만 하고 행하지 않는 신앙이 자리 잡던 때였습니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“온갖 좋은 은사와 온전한 선물이 다 위로부터 빛들의 아버지께로부터 내려오나니 그는 변함도 없으시고 회전하는 그림자도 없으시니라”</p><cite>약 1:17</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“너희는 말씀을 행하는 자가 되고 듣기만 하여 자신을 속이는 자가 되지 말라”</p><cite>약 1:22</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ἔργον</i> <u>ergon</u> — 행위 <span class="sm">(약 2:17)</span></span> <span><i>ὑπομονή</i> <u>hypomonē</u> — 인내 <span class="sm">(약 1:3)</span></span> <span><i>σοφία</i> <u>sophia</u> — 지혜 <span class="sm">(약 1:5)</span></span></div>
+</article>
+<article class="frow epc" data-cat="general" data-cri="persec">
+  <div class="epch"><span class="en">16</span>
+    <div class="ept"><h3>베드로전서 <em>Πέτρου Α΄</em></h3>
+      <p class="epm"><span class="cat c-general">일반서신</span><span>쓴 곳 · 로마 (바벨론)</span><span>AD 60~64 무렵</span><span>받는 이 · 소아시아의 나그네들</span></p>
+    </div></div>
+  <p class="epctx">로마에서, 편지는 그곳을 바벨론이라 부릅니다, 소아시아의 흩어진 성도들에게 보낸 편지입니다. 고난 가운데 있는 나그네들에게 산 소망을 붙듭니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>그리스도인이라는 이유로 오는 비방과 고난이 있었습니다. 베드로는 그 고난을 그리스도의 고난과 이어 읽고, 거룩한 삶으로 답하라고 권합니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“친히 나무에 달려 그 몸으로 우리 죄를 담당하셨으니 이는 우리로 죄에 대하여 죽고 의에 대하여 살게 하려 하심이라 그가 채찍에 맞음으로 너희는 나음을 얻었나니”</p><cite>벧전 2:24</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“오직 너희를 부르신 거룩한 이처럼 너희도 모든 행실에 거룩한 자가 되라”</p><cite>벧전 1:15</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ἀναγεννάω</i> <u>anagennaō</u> — 거듭나게 하심 <span class="sm">(벧전 1:3)</span></span> <span><i>κλῆρος</i> <u>klēros</u> — 기업 <span class="sm">(벧전 5:3)</span></span> <span><i>πάσχω</i> <u>paschō</u> — 고난받다 <span class="sm">(벧전 2:21)</span></span></div>
+</article>
+<article class="frow epc" data-cat="general" data-cri="heresy eschat">
+  <div class="epch"><span class="en">17</span>
+    <div class="ept"><h3>베드로후서 <em>Πέτρου Β΄</em></h3>
+      <p class="epm"><span class="cat c-general">일반서신</span><span>쓴 곳 · 로마</span><span>AD 64~68 무렵</span><span>받는 이 · 같은 성도들</span></p>
+    </div></div>
+  <p class="epctx">첫 편지 뒤에 같은 성도들에게 쓴 편지로 전해집니다. 거짓 교사들이 교회에 들어와 주의 강림을 부정하던 때였습니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>주의 강림이 더디다는 조롱과, 그 조롱을 따라 사는 방종이 퍼졌습니다. 베드로는 자기가 본 산 위의 영광과 약속의 확실함을 증언합니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“주의 약속은 어떤 이들이 더디다고 생각하는 것 같이 더딘 것이 아니라 오직 주께서는 너희를 대하여 오래 참으사 아무도 멸망하지 아니하고 다 회개하기에 이르기를 원하시느니라”</p><cite>벧후 3:9</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“오직 우리 주 곧 구주 예수 그리스도의 은혜와 그를 아는 지식에서 자라 가라”</p><cite>벧후 3:18</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ἐπάγγελμα</i> <u>epangelma</u> — 약속 <span class="sm">(벧후 1:4)</span></span> <span><i>ἐπιφάνεια</i> <u>epiphaneia</u> — 나타나심 <span class="sm">(벧후 3:12)</span></span> <span><i>γνῶσις</i> <u>gnōsis</u> — 지식 <span class="sm">(벧후 3:18)</span></span></div>
+</article>
+<article class="frow epc" data-cat="general" data-cri="heresy split">
+  <div class="epch"><span class="en">18</span>
+    <div class="ept"><h3>요한일서 <em>Ἰωάννου Α΄</em></h3>
+      <p class="epm"><span class="cat c-general">일반서신</span><span>쓴 곳 · 에베소</span><span>AD 85~90 무렵</span><span>받는 이 · 소아시아의 교회들</span></p>
+    </div></div>
+  <p class="epctx">사도 요한이 에베소에서 오래 살며 쓴 편지로 전해집니다. 예수께서 육체로 오신 것을 부정하는 자들이 교회에서 나가고 남은 성도들이 흔들리던 때였습니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>예수를 그리스도로 고백하지 않는 가르침과 그로 말미암은 분열이 있었습니다. 요한은 사귐과 사랑과 확신으로 답합니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“하나님의 사랑이 우리에게 이렇게 나타난 바 되었으니 하나님이 자기의 독생자를 세상에 보내심은 그로 말미암아 우리를 살리려 하심이라”</p><cite>요일 4:9</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“자녀들아 우리가 말과 혀로만 사랑하지 말고 행함과 진실함으로 하자”</p><cite>요일 3:18</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>κοινωνία</i> <u>koinōnia</u> — 사귐 <span class="sm">(요일 1:3)</span></span> <span><i>μένω</i> <u>menō</u> — 거하다 <span class="sm">(요일 2:27)</span></span> <span><i>ἀντίχριστος</i> <u>antichristos</u> — 적그리스도 <span class="sm">(요일 2:18)</span></span></div>
+</article>
+<article class="frow epc" data-cat="general" data-cri="heresy">
+  <div class="epch"><span class="en">19</span>
+    <div class="ept"><h3>요한이서 <em>Ἰωάννου Β΄</em></h3>
+      <p class="epm"><span class="cat c-general">일반서신</span><span>쓴 곳 · 에베소</span><span>AD 85~95 무렵</span><span>받는 이 · 택하심을 받은 부녀와 자녀</span></p>
+    </div></div>
+  <p class="epctx">택하심을 받은 부녀와 그의 자녀에게 보낸 짧은 편지입니다. 이 표현을 한 교회와 그 성도로 보는 견해가 있습니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>예수 그리스도께서 육체로 오심을 부정하는 미혹하는 자들이 여러 곳에 나왔습니다. 요한은 그들을 받지 말라고 적습니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“미혹하는 자가 세상에 많이 나왔나니 이는 예수 그리스도께서 육체로 오심을 부인하는 자라 이런 자가 미혹하는 자요 적그리스도니”</p><cite>요이 1:7</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“부녀여, 내가 이제는 네게 구하노니 서로 사랑하자 이는 새 계명같이 네게 쓰는 것이 아니요 처음부터 우리가 가진 것이라 또 사랑은 이것이니 우리가 그 계명을 따라 행하는 것이요 계명은 이것이니 너희가 처음부터 들은 바와 같이 그 가운데서 행하라 하심이라”</p><cite>요이 1:5-6</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>πλάνος</i> <u>planos</u> — 미혹하는 자 <span class="sm">(요이 1:7)</span></span> <span><i>ἀλήθεια</i> <u>alētheia</u> — 진리 <span class="sm">(요이 1:7)</span></span> <span><i>ἀγάπη</i> <u>agapē</u> — 사랑 <span class="sm">(요이 1:6)</span></span></div>
+</article>
+<article class="frow epc" data-cat="general" data-cri="split order">
+  <div class="epch"><span class="en">20</span>
+    <div class="ept"><h3>요한삼서 <em>Ἰωάννου Γ΄</em></h3>
+      <p class="epm"><span class="cat c-general">일반서신</span><span>쓴 곳 · 에베소</span><span>AD 85~95 무렵</span><span>받는 이 · 가이오</span></p>
+    </div></div>
+  <p class="epctx">가이오라는 성도에게 보낸 짧은 편지입니다. 손님으로 온 형제들을 받아들인 가이오와, 그들을 받지 않고 교회에서 내보내는 디오트레베스가 대조됩니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>교회 안에서 자기를 높이며 형제를 내보내는 자의 문제가 있었습니다. 요한은 선을 본받으라고 적습니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“선을 행하는 자는 하나님께 속하고 악을 행하는 자는 하나님을 뵈옵지 못하였느니라”</p><cite>요삼 1:11</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“사랑하는 자여 악한 것을 본받지 말고 선한 것을 본받으라”</p><cite>요삼 1:11</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>ἀλήθεια</i> <u>alētheia</u> — 진리 <span class="sm">(요삼 1:3)</span></span> <span><i>ἀγαθοποιέω</i> <u>agathopoieō</u> — 선을 행하다 <span class="sm">(요삼 1:11)</span></span></div>
+</article>
+<article class="frow epc" data-cat="general" data-cri="heresy moral">
+  <div class="epch"><span class="en">21</span>
+    <div class="ept"><h3>유다서 <em>Ἰούδα</em></h3>
+      <p class="epm"><span class="cat c-general">일반서신</span><span>쓴 곳 · 쓴 곳 미상</span><span>AD 65~80 무렵</span><span>받는 이 · 부르심을 받은 자들</span><span>쓴 곳은 견해를 함께 적었습니다</span></p>
+    </div></div>
+  <p class="epctx">예수의 형제 유다가 부르심을 받은 자들에게 보낸 짧은 편지입니다. 단번에 주신 믿음의 도를 위하여 힘써 싸우라고 권합니다.</p>
+  <div class="epcri"><b>당면한 위기</b><p>경건하지 않은 자들이 가만히 들어와 은혜를 방종으로 바꾸고 주권을 부인하던 때였습니다. 유다는 성도에게 맡겨진 믿음을 지키라고 명합니다.</p></div>
+  <div class="pairgrid">
+    <div class="pair"><div class="k">직설법 — 하나님이 하신 일</div><p>“사랑하는 자들아 우리가 일반으로 받은 구원에 관하여 내가 너희에게 편지하려는 생각이 간절하던 차에 성도에게 단번에 주신 믿음의 도를 위하여 힘써 싸우라는 편지로 너희를 권하여야 할 필요를 느꼈노니”</p><cite>유 1:3</cite></div>
+    <div class="pair imp"><div class="k">명령법 — 그러므로 우리가</div><p>“사랑하는 자들아 너희는 너희의 지극히 거룩한 믿음 위에 자신을 세우며 성령으로 기도하며”</p><cite>유 1:20</cite></div>
+  </div>
+  <div class="epw"><b>원어 핵심어</b><span><i>πίστις</i> <u>pistis</u> — 믿음 <span class="sm">(유 1:3)</span></span> <span><i>τηρέω</i> <u>tēreō</u> — 지키다 <span class="sm">(유 1:24)</span></span> <span><i>σωτηρία</i> <u>sōtēria</u> — 구원 <span class="sm">(유 1:3)</span></span></div>
+</article>
+  </div>
+  <p class="note"><b>갈래의 수</b> — 대서신은 로마서·고린도전서·고린도후서·갈라디아서(4), 옥중서신은 에베소서·빌립보서·골로새서·빌레몬서(4), 목회서신은 디모데전서·디모데후서·디도서(3), 초기 서신은 데살로니가전서·데살로니가후서(2), 일반서신은 히브리서·야고보서·베드로전서·베드로후서·요한일서·요한이서·요한삼서·유다서(8)입니다. 히브리서는 바울의 이름을 걸지 않은 채 전해 오므로 일반서신의 자리에 두었습니다.</p>
+</section>
+
+<section class="sect" id="world">
+  <div class="sechead"><h2>그때의 로마와 황제</h2><span class="tag">아우구스투스 ~ 도미티아누스</span>
+    <p class="lead">서신의 연대를 잡으려면 그때 제국에서 무슨 일이 있었는지를 함께 보아야 합니다. 아래 표의 황제 재위 기간은 사료로 확정된 것이고, 성경의 사건과 맞물리는 자리는 따로 표시하였습니다.</p>
+  </div>
+  <div class="tblwrap">
+    <table class="gt">
+      <thead><tr><th style="width:9.6em">황제</th><th style="width:8.4em">재위</th><th>그때의 제국과 교회</th></tr></thead>
+      <tbody>
+        <tr><td class="nm">아우구스투스</td><td class="ref">BC 27~AD 14</td><td>제국의 틀을 세운 황제. 그의 명령으로 호적이 시행되었다는 누가의 기록(눅 2:1)은 이 시대를 배경으로 합니다.</td></tr>
+        <tr><td class="nm">티베리우스</td><td class="ref">AD 14~37</td><td>주님의 공생애와 십자가의 시대. 누가는 세례 요한의 때를 “디베료 황제가 위에 있은 지 열다섯째 해”로 적었고(눅 3:1), 본디오 빌라도가 유대 총독으로 있던 때였습니다.</td></tr>
+        <tr><td class="nm">칼리굴라</td><td class="ref">AD 37~41</td><td>아그립바 1세에게 유대의 왕권을 주었고, 자기 신상을 성전에 세우려 한 일로 유대에 긴장이 일었습니다.</td></tr>
+        <tr class="hl"><td class="nm">클라우디우스</td><td class="ref">AD 41~54</td><td>AD 49년 무렵 유대인 추방령(수에토니우스). 아굴라와 브리스길라가 이 일로 고린도에 왔습니다(행 18:2). 아그립바 1세의 죽음(AD 44)도 이때이며, 데살로니가전·후서와 갈라디아서가 이 시대에 놓입니다.</td></tr>
+        <tr class="hl"><td class="nm">네로</td><td class="ref">AD 54~68</td><td>AD 64년 로마의 큰 불 뒤에 그리스도인들이 처형되었습니다(타키투스). 베드로와 바울이 이 박해에서 순교하였다는 전승이 전해집니다. 고린도전·후서와 로마서, 옥중서신, 베드로전·후서, 디모데후서가 이 시대에 놓입니다.</td></tr>
+        <tr><td class="nm">갈바 · 오토 · 비텔리우스</td><td class="ref">AD 68~69</td><td>제국이 흔들린 한 해 남짓. 이듬해 예루살렘을 향한 로마의 진군이 시작됩니다.</td></tr>
+        <tr class="hl"><td class="nm">베스파시아누스</td><td class="ref">AD 69~79</td><td>AD 70년 예루살렘과 성전이 무너졌습니다(요세푸스). 히브리서가 성전의 제사를 지나 그리스도의 제사를 말하는 자리와 이 사건의 때가 겹칩니다.</td></tr>
+        <tr><td class="nm">티투스</td><td class="ref">AD 79~81</td><td>예루살렘 공격을 지휘한 장수가 황제가 되었습니다. 유대 그리스도인들이 성전 없는 시대에 서게 됩니다.</td></tr>
+        <tr><td class="nm">도미티아누스</td><td class="ref">AD 81~96</td><td>황제 숭배가 강화된 시기입니다. 요한 서신과 요한계시록의 자리를 이 시대에 두는 견해가 많으며, 계시록은 07·08 서고가 맡습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="xw">
+    <div class="xwh"><span class="xk">BACKGROUND</span><b>편지는 어떻게 쓰이고 전해졌는가</b><span class="xtag">배경</span></div>
+    <div class="xwb">
+      <p class="xwlead">신약의 서신은 1세기의 실제 편지 형식을 따릅니다. 그 형식을 알면 편지의 뼈대가 눈에 들어옵니다.</p>
+      <div class="fours">
+        <div><b>① 발신자와 수신자</b><p>“예수 그리스도의 종 바울은 … 로마에 있는 하나님의 사랑을 받은 바 모든 성도에게”(롬 1:1 · 1:7)처럼 이름을 먼저 적습니다. 고대 편지의 관례입니다.</p></div>
+        <div><b>② 인사와 감사</b><p>“은혜와 평강이 … 있기를 원하노라”로 시작하고, 대개 받는 이의 형편을 두고 하나님께 감사하는 대목이 이어집니다.</p></div>
+        <div><b>③ 대필과 친필</b><p>바울은 대개 다른 이의 손으로 받아썼습니다 — “나 더디오도 주 안에서 너희에게 문안하노라 나는 이 편지를 기록하는 자니”(롬 16:22). 끝에는 친필로 인사하였습니다(갈 6:11 · 살후 3:17).</p></div>
+        <div><b>④ 전달과 낭독</b><p>편지는 동역자가 들고 갔습니다 — “내가 겐그레아 교회의 일꾼인 우리 자매 뵈뵈를 너희에게로 추천하노니”(롬 16:1-2). 회중 앞에서 낭독되었고(살전 5:27), 회람되었습니다(골 4:16).</p></div>
+      </div>
+      <p class="xwprov"><b>자료의 성격</b> — 위의 형식은 1세기 편지들의 일반적 관례이며, 신약의 서신은 그 관례를 따르면서도 감사·권면·문안을 복음의 틀 안에 놓는다는 점에서 구별됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="cities">
+  <div class="sechead"><h2>도시의 형편</h2><span class="tag">편지가 도착한 자리</span>
+    <p class="lead">같은 복음이 도시마다 다른 물음을 만났습니다. 그 도시의 형편을 알면 편지의 권면이 왜 그 자리에 놓였는지가 보입니다. 아래는 성경 본문과 성경 밖 지리·역사 자료를 함께 놓은 것입니다.</p>
+  </div>
+  <div class="cities">
+    <div class="city" style="--cc:#8C4A2B"><h4>로마 <span>제국의 수도</span></h4><p>인구가 백만에 이르렀다고 보는 견해가 있는 큰 도시입니다. 유대인 회당이 여럿 있었고, 로마서 16장은 한 도시 안의 여러 모임에 문안합니다. 클라우디우스의 추방령으로 흩겼던 이들이 다시 모여 교회를 이루었습니다(행 18:2 계열). 아피아 가도가 로마로 들어가는 큰 길이었습니다(행 28:15).</p></div>
+    <div class="city" style="--cc:#8C4A2B"><h4>고린도 <span>두 항구의 무역 도시</span></h4><p>레카이온과 겐그레아 두 항구를 둔 도시로, BC 44년 로마의 식민시로 다시 세워졌습니다. 부와 지혜를 자랑하는 분위기(고전 1:22)와 함께, 성도끼리 법정에 다투는 일(고전 6:1-8), 우상제물 문제가 편지의 자리였습니다.</p></div>
+    <div class="city" style="--cc:#42597C"><h4>에베소 <span>아시아 속주의 큰 성</span></h4><p>아데미 신전으로 이름난 도시이며, 바울은 두란노 서원에서 날마다 강론하였습니다(행 19:9). 마술을 하던 이들이 책을 모아 불사른 자리이기도 합니다(행 19:19). 디모데전서와 요한 서신의 자리입니다.</p></div>
+    <div class="city" style="--cc:#2F6B66"><h4>빌립보 <span>로마의 식민시</span></h4><p>로마 시민권을 자랑하던 식민시로, 시민권이 문제가 된 사건이 사도행전에 남아 있습니다(행 16:21 · 16:37-38). 자색 옷감 장수 루디아와 간수의 집이 이 도시에서 교회가 되었습니다.</p></div>
+    <div class="city" style="--cc:#2F6B66"><h4>데살로니가 <span>마게도냐의 중심</span></h4><p>에그나티아 가도와 항구를 낀 마게도냐의 중심 도시입니다. 회당에서 전한 복음을 유대인과 경건한 헬라인이 받았고(행 17:4), 그 뒤 소동이 일어나 바울이 떠나야 했습니다.</p></div>
+    <div class="city" style="--cc:#6E3B5E"><h4>골로새 <span>리쿠스 골짜기의 작은 성</span></h4><p>라오디게아와 히에라폴리스 곁에 있는 작은 성입니다. 바울이 세운 교회가 아니라 에바브라가 전한 교회였습니다(골 1:7). 여러 사상이 오가는 길목이라 섞인 가르침이 들어오기 쉬운 자리였습니다.</p></div>
+    <div class="city" style="--cc:#8C4A2B"><h4>갈라디아 <span>남부와 북부의 견해</span></h4><p>1차 여정의 비시디아 안디옥·이고니온·루스드라·더베가 있는 남부와, 민족 이름으로 부르는 북부 갈라디아가 있습니다. 어느 쪽을 수신지로 보는가에 따라 편지의 연대와 자리가 달라집니다.</p></div>
+    <div class="city" style="--cc:#4F6B3A"><h4>그레데 <span>긴 섬</span></h4><p>지중해 남쪽의 긴 섬으로, 여러 성이 흩어져 있었습니다. 디도는 이 섬의 교회에 장로를 세우도록 맡았고(딛 1:5), 편지는 “그레데 사람은 항상 거짓말쟁이”라는 당시 시인의 말까지 인용합니다(딛 1:12).</p></div>
+  </div>
+</section>
+
+<section class="sect" id="sources">
+  <div class="sechead"><h2>사료 · 전승 · 논의</h2><span class="tag">무엇이 확인되고 무엇이 견해인가</span>
+    <p class="lead">서신의 배경에는 성경 밖의 기록이 닿는 자리가 있습니다. 이 서고는 <b>성경의 기록</b>, <b>성경 밖 사료의 확인</b>, <b>교회의 전승</b>, <b>학계의 견해</b>를 서로 다른 자리에 둡니다.</p>
+  </div>
+
+  <div class="xw">
+    <div class="xwh"><span class="xk">SOURCES</span><b>성경 밖 사료가 비추는 자리</b><span class="xtag">사료</span></div>
+    <div class="xwb">
+      <p class="xwlead">아래 기록들은 그리스도인이 쓴 것이 아니며, 사도행전이나 서신의 문장을 인용하지 않습니다. 그러나 같은 시대의 같은 자리를 비추어, 서신의 연대와 형편을 잡는 근거가 됩니다.</p>
+      <div class="xwsrcs">
+        <div class="xwsrc" style="--xc:#8C4A2B"><h4>타키투스 《연대기》 15.44 <span class="yr">AD 64 무렵</span></h4><p>로마의 큰 불 뒤에 네로가 그리스도인들을 처형한 일을 적습니다. “크리스투스”라는 이름과, 그가 본디오 빌라도 때 처형되었다는 사실, 그리고 이들이 로마에서 이미 큰 무리를 이루고 있었다는 대목이 남아 있습니다.</p></div>
+        <div class="xwsrc" style="--xc:#42597C"><h4>수에토니우스 《클라우디우스》 25 <span class="yr">AD 49 무렵</span></h4><p>“크레스투스의 선동으로 유대인들이 계속 소요를 일으키므로 그들을 로마에서 추방하였다”는 기록입니다. 사도행전 18:2가 아굴라와 브리스길라가 이 일로 고린도에 왔다고 적으므로, 두 기록이 같은 자리에서 만납니다.</p></div>
+        <div class="xwsrc" style="--xc:#4F6B3A"><h4>플리니우스 · 트라야누스 서신 10.96-97 <span class="yr">AD 112 무렵</span></h4><p>비티니아 총독 플리니우스가 황제에게 그리스도인을 어떻게 다룰지 묻고 답을 받은 서신입니다. 이들이 “그리스도에게 노래를 불렀다”는 진술이 남아 있어, 1세기 말~2세기 초 교회의 예배와 박해의 형편을 보여 줍니다.</p></div>
+        <div class="xwsrc" style="--xc:#6E3B5E"><h4>클레멘스 《고린도인들에게》 5장 <span class="yr">AD 96 무렵</span></h4><p>로마의 클레멘스가 베드로와 바울의 순교를 전합니다. 성경 밖 기록이지만 1세기 말 로마 교회의 기억을 보여 주는 자료입니다.</p></div>
+        <div class="xwsrc" style="--xc:#2F6B66"><h4>델포이의 갈리오 명문 <span class="yr">AD 51~52</span></h4><p>클라우디우스의 칙령 조각에 “갈리오가 총독이던 때”라는 구절이 있습니다. 사도행전 18:12과 만나 2차 여정의 해를 잡는 근거가 되고, 그 뒤의 서신 연대가 여기서부터 계산됩니다.</p></div>
+        <div class="xwsrc" style="--xc:#7A5E1B"><h4>고린도의 에라스투스 명문 <span class="yr">AD 1세기</span></h4><p>“에라스투스가 안찰관으로서 자기 비용으로 이 포장을 깔았다”는 돌조각입니다. 로마서 16:23이 바울의 동역자 에라스투스를 “성의 재무관”이라 적습니다. 고린도의 이 에라스투스를 그와 같은 사람으로 보는 견해가 많습니다.</p></div>
+      </div>
+      <p class="xwq">우리가 알거니와 하나님을 사랑하는 자 곧 그의 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라<cite>로마서 8:28 — 사료가 아니라 신앙의 자리</cite></p>
+      <p class="xwprov"><b>자료의 성격</b> — 위의 사료는 서신의 권위와 같은 자리에 놓이지 않습니다. 이 서고는 이 사료를 <b>때와 자리의 확인</b>에만 쓰고, 교리와 신앙의 근거는 성경 본문에 둡니다.</p>
+    </div>
+  </div>
+
+  <div class="xw">
+    <div class="xwh"><span class="xk">TRADITION</span><b>교회가 전하여 오는 것</b><span class="xtag">전승</span></div>
+    <div class="xwb">
+      <p class="xwlead">서신 가운데 몇 권은 저자와 수신지가 본문에 이름으로 적히지 않은 채 전해 옵니다. 교회는 오래 그것을 읽어 왔고, 그 읽음이 전승으로 남았습니다.</p>
+      <div class="xwsrcs">
+        <div class="xwsrc" style="--xc:#8C4A2B"><h4>히브리서의 저자 <span class="yr">전승</span></h4><p>동방 교회는 오래 바울의 편지로 읽었고, 서방 교회에서는 저자를 두고 의견이 갈렸습니다. 오리겐의 “누가 이 편지를 썼는지는 하나님만 아신다”는 말이 에우세비우스 《교회사》에 전해집니다. 편지의 중심은 저자 문제가 아니라 그리스도의 뛰어나심입니다.</p></div>
+        <div class="xwsrc" style="--xc:#42597C"><h4>야고보서의 저자 <span class="yr">전승</span></h4><p>예루살렘 교회를 이끌던 주의 형제 야고보(갈 1:19 · 행 15:13)로 보는 것이 오래된 이해입니다. 편지는 저자를 “하나님과 주 예수 그리스도의 종 야고보”(약 1:1)로만 적습니다.</p></div>
+        <div class="xwsrc" style="--xc:#6E3B5E"><h4>요한 서신의 저자 <span class="yr">전승</span></h4><p>사도 요한이 에베소에서 오래 살며 요한복음·서신·계시록을 남겼다는 전승이 전해집니다. 요한일서는 저자의 이름을 적지 않고 “태초부터 있는 생명의 말씀”(요일 1:1)으로 시작합니다.</p></div>
+        <div class="xwsrc" style="--xc:#4F6B3A"><h4>바울의 마지막 <span class="yr">전승</span></h4><p>사도행전은 바울이 로마의 셋집에서 이 년을 지내며 증언한 자리에서 닫히고, 디모데후서는 “내가 관제와 같이 부어졌고”(딤후 4:6 계열)라며 마지막을 내다봅니다. 그 뒤의 일은 교회가 로마에서의 순교로 전해 옵니다.</p></div>
+      </div>
+      <p class="xwprov"><b>구분</b> — 위의 넷은 본문이 확정하지 않는 자리입니다. 교회의 기억으로 소중히 전하되, 성경의 권위와 같은 자리에 두지 않습니다.</p>
+    </div>
+  </div>
+
+  <div class="hypo">
+    <div class="hyh"><span class="hk">QUAESTIO</span><b>지금도 논의가 있는 자리</b><span class="htag">논의</span></div>
+    <div class="hyb">
+      <p class="hylead">서신의 쓴 곳과 쓴 때에는 확정되지 않은 물음이 있습니다. 이 서고는 그것을 단정하지 않고, 무엇이 본문이고 무엇이 견해인지를 나누어 적습니다.</p>
+      <div class="hygrid">
+        <div class="hybox"><h4>갈라디아서의 수신지</h4><p>1차 여정의 남부 갈라디아(비시디아 안디옥·이고니온·루스드라·더베)로 보는 견해와 북부 갈라디아로 보는 견해가 있습니다. 이에 따라 편지의 연대도 48~49년 무렵과 50년대 중반으로 갈립니다.</p></div>
+        <div class="hybox"><h4>목회서신의 연대</h4><p>바울의 로마 첫 감금 뒤 풀려나 다시 선교하다가 쓴 것으로 보아 62~64년 무렵에 두는 견해와, 1세기 말의 형편을 반영한다고 보는 견해가 있습니다. 이 서고는 두 자리를 함께 적었습니다.</p></div>
+        <div class="hybox"><h4>에베소서의 수신지</h4><p>“에베소에 있는 성도들에게”라는 표현이 초기 사본 가운데 일부에만 있는 점을 두고, 여러 교회가 함께 읽은 회람 서신으로 보는 견해가 있습니다. 수신지는 달라도 편지의 내용과 권위는 같습니다.</p></div>
+        <div class="hybox"><h4>베드로전서의 ‘바벨론’</h4><p>편지 끝의 “바벨론에 있는 택하심을 함께 받은 교회”(벧전 5:13)를 로마를 가리키는 이름으로 보는 이해가 오래되었습니다. 실제 동방의 바벨론으로 보는 견해도 있습니다.</p></div>
+        <div class="hybox"><h4>히브리서 · 야고보서 · 요한 서신의 연대</h4><p>히브리서는 성전이 서 있던 60년대 후반으로 보는 견해와 80~90년대로 보는 견해가 있습니다. 야고보서는 40년대 후반으로 보는 견해와 50년대 후반~60년대로 보는 견해가 있고, 요한 서신은 60~70년대로 보는 견해와 90년대 무렵으로 보는 견해가 있습니다. 이 서고는 각각 64~68년 · 45~49년 · 85~95년 무렵으로 적었습니다.</p></div>
+      </div>
+      <p class="hyfoot"><b>이 서고의 규칙</b> — 본문, 사료의 확인, 교회의 전승, 학계의 견해를 서로 다른 자리에 두고 적습니다. 견해는 견해로, 본문은 본문으로 읽습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="redemption">
+  <div class="sechead"><h2>구속사 — 약속에서 성취로</h2><span class="tag">아브라함의 언약 · 새 언약 · 한 몸</span>
+    <p class="lead">서신은 새 교리를 만든 글이 아니라, 이미 주신 약속이 그리스도 안에서 이루어진 것을 교회에 풀어 준 글입니다. 그래서 편지마다 같은 언약의 자리로 돌아갑니다.</p>
+  </div>
+
+  <div class="panel">
+    <h3>한 줄기 언약 — 창세기에서 로마서까지</h3>
+    <p>바울은 로마서에서 아브라함의 믿음을 펴고(롬 4:3), 갈라디아서에서는 그에게 주신 “네 자손”이 여럿이 아니라 한 사람 곧 그리스도라고 밝힙니다(갈 3:16). 히브리서는 예레미야의 새 언약이 그리스도 안에서 세워졌다고 선포합니다(히 8:6-13). 서신서는 이 한 줄기 위에 서 있습니다.</p>
+    <div class="tblwrap"><table class="gt">
+      <thead><tr><th style="width:9.4em">언약의 자리</th><th>약속과 성취</th><th style="width:9.6em">본문</th></tr></thead>
+      <tbody>
+        <tr><td class="nm">아브라함에게</td><td>“아브라함이 하나님을 믿으매 이것을 그에게 의로 정하셨다”(창 15:6) — 믿음으로 의롭다 하심의 뿌리</td><td class="ref">롬 4:3 · 갈 3:6-7</td></tr>
+        <tr><td class="nm">모세의 율법</td><td>율법으로는 의롭다 함이 오지 않고, 율법이 죄를 깨닫게 한 뒤에 하나님의 의가 나타남</td><td class="ref">롬 3:20-26</td></tr>
+        <tr><td class="nm">다윗에게</td><td>“그의 아들에 관하여 말하면 육신으로는 다윗의 혈통에서 나셨고 성결의 영으로는 부활하심으로 인하여 능력으로 하나님의 아들로 인정되셨으니”</td><td class="ref">롬 1:3-4</td></tr>
+        <tr class="hl"><td class="nm">새 언약</td><td>“저가 새 언약의 중보자”(히 9:15 계열) — 예레미야의 약속이 그리스도의 피로 세워짐</td><td class="ref">히 8:6-13</td></tr>
+        <tr><td class="nm">한 몸</td><td>“둘로 하나를 만드사 원수 된 것을 자기 육체로 폐하시고” — 유대와 이방이 한 새 사람</td><td class="ref">엡 2:14-16</td></tr>
+        <tr><td class="nm">만물의 통일</td><td>“하늘에 있는 것이나 땅에 있는 것이 다 그리스도 안에서 통일되게 하려 하심”</td><td class="ref">엡 1:9-10</td></tr>
+        <tr><td class="nm">새 창조</td><td>“그런즉 누구든지 그리스도 안에 있으면 새로운 피조물이라”</td><td class="ref">고후 5:17</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="panel">
+    <h3>직설법과 명령법 — 은혜가 먼저입니다</h3>
+    <p>서신의 권면은 늘 “그러므로”로 시작합니다. 하나님이 하신 일을 먼저 말하고(직설법), 그 은혜 안에서 살라고 명합니다(명령법). 이 순서가 뒤집히면 복음이 율법이 되고, 순서가 지켜지면 명령이 은혜의 열매가 됩니다. 편지마다 이 짝이 카드에 들어 있고, 여기에는 네 자리를 더 놓았습니다.</p>
+    <div class="pairgrid">
+      <div class="pair"><div class="k">직설법 — 구원을 주시는 은혜</div><p>“모든 사람에게 구원을 주시는 하나님의 은혜가 나타나”<br><b>디도서 2:11</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 그 은혜로 사는 삶</div><p>“우리를 양육하시되 경건하지 않은 것과 이 세상 정욕을 다 버리고 신중함과 의로움과 경건함으로 이 세상에 살고”<br><b>디도서 2:12</b></p></div>
+      <div class="pair"><div class="k">직설법 — 단번에 주신 믿음</div><p>“성도에게 단번에 주신 믿음의 도를 위하여 힘써 싸우라는 편지로”<br><b>유다서 1:3</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 그 믿음 위에 서라</div><p>“너희는 너희의 지극히 거룩한 믿음 위에 자신을 세우며 성령으로 기도하며”<br><b>유다서 1:20</b></p></div>
+      <div class="pair"><div class="k">직설법 — 먼저 사랑하신 하나님</div><p>“우리가 하나님을 사랑한 것이 아니요 하나님이 우리를 사랑하사 우리 죄를 속하기 위하여 화목 제물로 그 아들을 보내셨음이라”<br><b>요한일서 4:10</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 그 사랑을 행함으로</div><p>“자녀들아 우리가 말과 혀로만 사랑하지 말고 행함과 진실함으로 하자”<br><b>요한일서 3:18</b></p></div>
+      <div class="pair"><div class="k">직설법 — 오래 참으시는 주님</div><p>“주께서는 너희를 대하여 오래 참으사 아무도 멸망하지 아니하고 다 회개하기에 이르기를 원하시느니라”<br><b>베드로후서 3:9</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 은혜와 지식에서 자라라</div><p>“오직 우리 주 곧 구주 예수 그리스도의 은혜와 그를 아는 지식에서 자라 가라”<br><b>베드로후서 3:18</b></p></div>
+    </div>
+    <div class="corecallout">
+      <p class="cct">이 서고의 핵심</p>
+      <h4>편지의 주제는 교회가 아니라 그리스도입니다</h4>
+      <p>분열을 다루는 편지도, 이단을 다루는 편지도, 박해를 다루는 편지도 그 답을 교회의 제도나 사람의 지혜에서 찾지 않습니다. 모두 같은 곳으로 돌아갑니다 — 그리스도 안에 모든 충만이 있고, 그분이 교회의 머리이시며, 그분의 은혜가 먼저 왔다는 것. 그래서 서신의 권면은 언제나 은혜 뒤에 섭니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="guide">
+  <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+  <div class="panel">
+    <div class="feats">
+      <div class="feat"><b>☰ 목차</b><span>왼쪽 목차에서 자리를 고르면 그곳으로 갑니다. 좁은 화면은 위의 <b>☰ 목차</b>로 엽니다.</span></div>
+      <div class="feat"><b>▦ 갈래</b><span>대서신·옥중서신·목회서신·일반서신·초기 서신 가운데 한 무리만 남깁니다.</span></div>
+      <div class="feat"><b>⚑ 위기</b><span>율법주의·이단·박해·분열·종말·질서·방종 단추를 겹쳐 눌러, 그 형편을 함께 겪은 편지만 모아 봅니다.</span></div>
+      <div class="feat"><b>🔍 찾기</b><span>책 이름이나 도시(예: 고린도, 골로새), 낱말(예: 할례, 부활)로 찾습니다. 맞는 카드만 남습니다.</span></div>
+      <div class="feat"><b>📖 성경구절</b><span>굵게 밑줄 그어진 구절 표기를 누르면 개역개정 본문이 창에 뜹니다. Esc나 바깥을 누르면 닫힙니다.</span></div>
+      <div class="feat"><b>◐ 다크 · A− A+</b><span>어두운 화면과 글자 크기를 바꿉니다. 고른 값은 다음에 열 때도 남습니다.</span></div>
+      <div class="feat"><b>◀ 전 · 후 ▶</b><span>브라우저처럼 앞뒤 화면으로 옮깁니다. <b>UP</b>은 맨 위로 갑니다.</span></div>
+      <div class="feat"><b>✍️ 방명록 · 👁️ 방문 수</b><span>오른쪽 위 <b>글쓰기</b>로 운영자에게 글을 남기실 수 있고, 이 서고를 연 횟수가 배지에 조용히 쌓입니다.</span></div>
+    </div>
+    <p class="note"><b>표기 안내</b> — 성경 인용은 개역개정을 따랐습니다. 연대는 모두 “무렵”이며, 쓴 곳이나 저자가 확정되지 않은 자리는 견해를 함께 적었습니다. 성경 밖 사료는 요약하여 적었고 원문 인용이 아닙니다.</p>
+  </div>
+</section>
+
+<section class="sect" id="story">
+  <div class="sechead"><h2>만든 이야기</h2><span class="tag">만든이</span></div>
+  <div class="panel">
+    <div class="storyhead">
+      <div>
+        <p class="k">만든 이야기</p>
+        <h3>편지의 자리를 먼저 세우면</h3>
+      </div>
+      <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+        <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+        <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+        <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+        <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c56612@daum.net</span></div>
+      </div>
+    </div>
+    <div class="storybody">
+      <p>서신서를 강해하다 보면 본문보다 배경에서 더 오래 걸리는 자리가 있습니다. 바울이 이 편지를 어디서 썼는지, 이 교회가 어떤 형편이었는지, 그때 황제가 누구였는지 — 그 자리가 서지 않으면 편지의 권면이 허공에 뜹니다.</p>
+      <p>그래서 21권을 성경의 차례대로 세우고, 권마다 <b>쓴 곳과 쓴 때, 받는 이, 당면한 위기</b>를 먼저 적었습니다. 그리고 그 위에 그 편지의 직설법과 명령법을 나란히 놓았습니다. 배경을 읽고 나서 본문을 읽으면, “그러므로”가 무엇을 가리키는지가 보입니다.</p>
+      <p>연대는 모두 “무렵”으로 적었습니다. 확정되는 자리는 성경 밖 사료가 비추는 몇 곳뿐입니다 — 갈리오 명문, 클라우디우스의 추방령, 로마의 불, 예루살렘의 멸망. 그 넷을 기준으로 되짚고, 견해가 갈리는 자리는 카드에 그 차이를 함께 남겼습니다. 원어 핵심어도 배경을 이해하는 데 필요한 만큼만 실었습니다.</p>
+      <p>이 자리는 배경을 맡습니다. 장절을 풀어 주해하는 일은 <a href="./성경주석.html">성경주석서고</a>가 맡고, 편지가 놓인 길은 <a href="./바울선교노정기.html">05 바울 선교 노정기</a>가, 교회가 시작된 자리는 <a href="./예루살렘교회행전.html">04 예루살렘 교회 행전</a>이 맡습니다.</p>
+      <div class="corecallout">
+        <p class="cct">이 서고의 핵심</p>
+        <h4>편지는 상황의 글이지만, 그 말씀은 상황을 넘습니다</h4>
+        <p>고린도의 분열도, 갈라디아의 율법주의도, 빌립보의 박해도 지나갔습니다. 그러나 그 자리에서 쓰인 문장은 오늘 우리를 세웁니다. “무엇이든지 전에 기록한 바는 우리의 교훈을 위하여 기록된 것이니 우리로 하여금 인내로 또는 성경의 위로로 소망을 가지게 함이니라.”</p>
+      </div>
+      <div class="verse">무엇이든지 전에 기록한 바는 우리의 교훈을 위하여 기록된 것이니 우리로 하여금 인내로 또는 성경의 위로로 소망을 가지게 함이니라<cite>로마서 15:4</cite></div>
+    </div>
+  </div>
+</section>
+</div></main></div><!-- /layout -->
+<footer class="jh-foot" aria-label="만든이 안내">
+  <div class="wrap">
+    <div class="fbrand">서신서 현장 배경실록<span>SETTING OF THE EPISTLES · ROMANS TO JUDE</span></div>
+    <div class="fmeta">
+      <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+      <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net
+    </div>
+    <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</p>
+  </div>
+</footer>
+
+<div class="gopair left" id="goSide" role="group" aria-label="목차 안에서 위아래로">
+  <button type="button" class="gobtn up" title="목차 맨 위로" aria-label="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="목차 맨 아래로" aria-label="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div class="gopair" id="goMain" role="group" aria-label="본문 위아래로">
+  <button type="button" class="gobtn up" title="맨 위로" aria-label="맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="맨 아래로" aria-label="맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div id="drawerFade"></div>
+
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* 글자 크기 · 밝게/어둡게 */
+  var FS_KEY = 'nt06_fs', TH_KEY = 'nt06_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* 목차 서랍 */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* 이동 */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ↑·↓ 캡슐 */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* 상단 UP · ◀ 전 / 후 ▶ */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* 지금 읽는 자리 표시 */
+  var targets = $$('main section[id], main div.sect[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 거르개 (공통) ─────────────────────────────────────── */
+  function initFilter(o) {
+    var bar = $(o.bar); if (!bar) return;
+    var rows = $$(o.rows || '.frow');
+    var qEl = $(o.q || '#fQ'), cntEl = $(o.count || '#fCount');
+    var single = {}, multi = {};
+    var TOTAL = rows.length;
+    function apply() {
+      var q = (qEl && qEl.value || '').trim().toLowerCase();
+      var n = 0;
+      rows.forEach(function (r) {
+        var ok = true, f, i;
+        for (f in single) {
+          if (single[f] === 'all') continue;
+          var rv = (r.getAttribute('data-' + f) || '').split(/\s+/);
+          if (rv.indexOf(single[f]) < 0) { ok = false; break; }
+        }
+        if (ok) {
+          for (f in multi) {
+            var keys = Object.keys(multi[f]);
+            if (!keys.length) continue;
+            var rv2 = (r.getAttribute('data-' + f) || '').split(/\s+/);
+            for (i = 0; i < keys.length; i++) {
+              if (rv2.indexOf(keys[i]) < 0) { ok = false; break; }
+            }
+            if (!ok) break;
+          }
+        }
+        if (ok && q) ok = (r.textContent || '').toLowerCase().indexOf(q) >= 0;
+        r.classList.toggle('hide', !ok);
+        if (ok) n++;
+      });
+      if (cntEl) cntEl.textContent = n + ' / ' + TOTAL;
+      $$('.fcard').forEach(function (card) {
+        if (card.classList.contains('frow')) return;
+        var all = card.querySelectorAll('.frow').length;
+        if (!all) return;
+        var vis = card.querySelectorAll('.frow:not(.hide)').length;
+        card.classList.toggle('empty', vis === 0);
+        var tb = card.querySelector('.tblwrap');
+        if (tb) tb.style.display = vis ? '' : 'none';
+      });
+      var empty = $(o.empty || '#fEmpty');
+      if (empty) empty.style.display = n ? 'none' : 'block';
+    }
+    $$('[data-facet]', bar).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-facet'), v = b.getAttribute('data-val');
+        if (b.classList.contains('gbtn')) {
+          multi[f] = multi[f] || {};
+          if (multi[f][v]) { delete multi[f][v]; b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }
+          else { multi[f][v] = 1; b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+        } else {
+          single[f] = v;
+          $$('[data-facet="' + f + '"]', bar).forEach(function (x) { x.classList.toggle('on', x === b); });
+        }
+        apply();
+      });
+    });
+    if (qEl) qEl.addEventListener('input', apply);
+    var rs = $(o.reset || '#fReset');
+    if (rs) rs.addEventListener('click', function () {
+      single = {}; multi = {};
+      $$('[data-facet]', bar).forEach(function (x) {
+        var f = x.getAttribute('data-facet'), v = x.getAttribute('data-val');
+        if (x.classList.contains('gbtn')) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }
+        else { x.classList.toggle('on', v === 'all'); }
+      });
+      if (qEl) qEl.value = '';
+      apply();
+    });
+    apply();
+  }
+  window.__initFilter = initFilter;
+
+  /* 홈 화면 바로가기 안내 */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc2 = hpModal.querySelector('.hpguide-scroll');
+    if (sc2) sc2.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hpModal && hpModal.classList.contains('on')) { hpCloseFn(); e.stopPropagation(); } }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (html.classList.contains('drawer-open')) { closeDrawer(); return; }
+    if (window.__ntClose) window.__ntClose();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+})();
+
+
+(function(){
+  'use strict';
+  if (window.__initFilter) window.__initFilter({bar:'#fBar', rows:'.frow', count:'#fCount', q:'#fQ', reset:'#fReset', empty:'#fEmpty'});
+})();
+
+</script>
+<script src="./js/krv-pop.js?v=20261207z" defer></script>
+<script src="./js/mokhoe-board.js?v=20261207z" defer></script>
+</body>
+</html>

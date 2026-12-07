@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>로마 제국과 박해사(迫害史) · Rome and the Persecutions</title>
+<meta name="description" content="아우구스투스에서 콘스탄티누스 밀라노 칙령(313년)까지 로마 황제 연표와 열 번의 박해 — 타키투스·수에토니우스·소 플리니우스(비티니아 서한) 1차 사료 원문 대조, 카타콤·초대교회 순교자(폴리캅·이그나티우스·유스티누스)와 변증, 세기 필터·검색. 정성헌 목사, 대구선교교회.">
+<style>
+:root{
+  --fs:17px;
+  --bg:#FAF6EE; --bg2:#F2E8D7; --card:#FFFDF7; --ink:#251A1C; --muted:#6C5A54;
+  --line:#E4D7C0; --line2:#EFE6D4;
+  --wine:#6E1D33; --wine-d:#4C1122; --wine-2:#8E2B4A; --wine-l:#F8E9ED;
+  --navy:#1E3557; --navy-d:#132339; --navy-l:#E8EEF7;
+  --gold:#B8892B; --gold-d:#8A6414; --gold-l:#FBF2DA;
+  --terra:#A24A2C; --terra-d:#7E371E; --terra-l:#FAEAE1;
+  --olive:#55643A; --olive-d:#3D4927; --olive-l:#EEF1E3;
+  --teal:#1F6B66; --teal-d:#154B48; --teal-l:#E6F2F0;
+  --plum:#5A3B6E; --plum-d:#402852; --plum-l:#F1EAF5;
+  --rose:#9C3B54; --rose-l:#FAE9EE;
+  --done:#1D6B3F; --done-l:#E9F5EE;
+  --shadow:0 10px 26px rgba(60,30,20,.09);
+  --shadow-big:0 18px 44px rgba(60,30,20,.18);
+}
+html[data-theme="dark"]{
+  --bg:#12100F; --bg2:#1C1815; --card:#1D1917; --ink:#EFE8DE; --muted:#B9A89C;
+  --line:#382F29; --line2:#2B2420;
+  --wine:#E79BAE; --wine-d:#F2BDCB; --wine-2:#D9829B; --wine-l:#2A1519;
+  --navy:#A9C0E2; --navy-d:#C8D8EF; --navy-l:#151D29;
+  --gold:#E0B45E; --gold-d:#EFCB86; --gold-l:#2A2313;
+  --terra:#E79C7A; --terra-d:#F3B79B; --terra-l:#2B1B13;
+  --olive:#B4C68F; --olive-d:#CBD9AD; --olive-l:#1B2015;
+  --teal:#79C6BE; --teal-d:#9CD8D1; --teal-l:#12211F;
+  --plum:#C3A6DA; --plum-d:#D8C3E9; --plum-l:#1F1729;
+  --rose:#E79CAF; --rose-l:#291720;
+  --done:#7FD3A0; --done-l:#12251A;
+  --shadow:0 10px 26px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.56);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--wine-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--wine-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+html[data-theme="dark"] #hpguideBar{background:#3A1220;border-bottom-color:rgba(255,255,255,.16)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 288px;width:288px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 170px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#3A0E1D 0%,#4C1122 52%,#6E1D33 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.66em;letter-spacing:.1em;color:#F0CFA0;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#E7D6CE}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--wine);color:var(--wine)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--gold-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--wine-l);color:var(--wine-d)}
+.tocgroup a.on{background:var(--wine-l);color:var(--wine-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.7em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--wine-d)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 196px 8px 12px;background:rgba(250,246,238,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(18,16,15,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--wine);color:var(--wine)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--wine-l);color:var(--wine-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#2A1D06!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#FFF9EC!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:42px 0 36px;
+  background:radial-gradient(120% 140% at 8% 0%,#7A2340 0%,#4C1122 48%,#2A0D18 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(184,137,43,.32),rgba(184,137,43,0) 68%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .backlink{display:inline-block;margin-bottom:12px;font-size:.76em;font-weight:800;color:#F0CFA0;
+  border:1px solid rgba(240,207,160,.5);border-radius:999px;padding:3px 12px}
+.hero .backlink:hover{background:rgba(240,207,160,.16)}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.22em;font-weight:800;color:#F0CFA0}
+.hero h1{margin-top:10px;font-size:2.05em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.58em;font-weight:700;letter-spacing:0;color:#F2DDB4;margin-left:3px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#E8CFD3}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#F2E1E4}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.16em;line-height:1.2;font-weight:800;color:#F5DDB4;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#EBD4D8;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--wine)}
+.axis:nth-child(2){border-top-color:var(--gold)}
+.axis:nth-child(3){border-top-color:var(--teal)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--wine);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #E7D4A4;border-radius:999px;padding:3px 11px}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel>h3{font-size:.99em;font-weight:800;color:var(--wine-d);letter-spacing:-.01em}
+.panel>h3+p{margin-top:8px}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);
+  background:var(--gold-l);border-radius:0 10px 10px 0;font-size:.92em;line-height:1.85}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+
+/* ── 표 ─────────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:660px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  border-bottom:1.5px solid var(--line);position:sticky;top:0}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--wine);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--wine)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td .sm{display:block;font-size:.86em;color:var(--muted);font-weight:600}
+table.gt tr.hl td{background:var(--gold-l)}
+.tagok,.tagbible,.tagonly,.tagview{display:inline-block;font-size:.72em;font-weight:800;border-radius:999px;
+  padding:1px 8px;white-space:nowrap;border:1px solid transparent}
+.tagok{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
+.tagbible{background:var(--wine-l);color:var(--wine);border-color:#E6C2CC}
+.tagonly{background:var(--gold-l);color:var(--gold-d);border-color:#E7D4A4}
+.tagview{background:var(--navy-l);color:var(--navy);border-color:#C6D3E6}
+html[data-theme="dark"] .tagok{border-color:#2C5540}
+html[data-theme="dark"] .tagbible{border-color:#5A2C38}
+html[data-theme="dark"] .tagonly{border-color:#574922}
+html[data-theme="dark"] .tagview{border-color:#31415A}
+
+/* ── 여는 관문 (강조 박스) ───────────────────────────────── */
+.pgate{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#FBF3F1;background:linear-gradient(152deg,#250A14 0%,#4C1122 46%,#7A2340 100%);
+  border:1px solid #C79A38;box-shadow:var(--shadow-big)}
+.pgate::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,180,94,.30),rgba(224,180,94,0) 68%)}
+.pgate::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#BE8A1C,#F0CD88,#BE8A1C)}
+.pgate>*{position:relative;z-index:2}
+.pgate .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F2CE8C;
+  border:1px solid rgba(240,205,136,.5);border-radius:999px;padding:2px 12px}
+.pgate h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF6E4}
+.pgate p{margin-top:11px;font-size:.92em;line-height:1.92;color:#F6E3E6}
+.pgate p b{color:#FFE9BE}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,136,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(240,205,136,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#FFE9BE}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#F4E4E6}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(15,3,8,.38);border:1px solid rgba(240,205,136,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#FDF6F5}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F2CE8C}
+.pgate .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(240,205,136,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#FFE9BE}
+.pgate .krv-l{color:#F7CE86;border-bottom-color:rgba(247,206,134,.55)}
+.pgate .krv-l:hover{color:#FFE9BE;background:rgba(240,205,136,.16)}
+@media(max-width:640px){.pgate{padding:20px 16px 18px;border-radius:16px}.pgate h2{font-size:1.2em}.pgate .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}}
+
+/* ── 성경 밖 사료 상자 ──────────────────────────────────── */
+.xw{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.xwh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#3A0E1D 0%,#6E1D33 100%);color:#fff}
+.xwh .xk{font-size:.66em;letter-spacing:.18em;font-weight:800;color:#F3D68C}
+.xwh b{font-size:.95em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.xwh .xtag{font-size:.68em;font-weight:800;color:#2A1E05;background:#F3D68C;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.xwb{padding:15px 18px 17px}
+.xwlead{font-size:.88em;line-height:1.85;color:var(--ink)}
+.xwsrcs{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:13px}
+.xwsrc{border:1px solid var(--line2);border-left:4px solid var(--xc,var(--gold));border-radius:11px;padding:11px 13px;background:var(--bg)}
+.xwsrc.full{grid-column:1/-1}
+.xwsrc h4{font-size:.87em;font-weight:800;color:var(--wine-d);display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.xwsrc h4 .yr{font-size:.72em;font-weight:800;color:var(--gold-d);background:var(--gold-l);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.xwsrc p{margin-top:6px;font-size:.8em;line-height:1.75;color:var(--muted)}
+.xwsrc p b{color:var(--ink)}
+.xwq{margin-top:13px;padding:11px 14px;border-left:4px solid var(--gold);background:var(--gold-l);border-radius:0 11px 11px 0;font-size:.85em;line-height:1.8}
+.xwq cite{display:block;margin-top:5px;font-style:normal;font-size:.78em;font-weight:800;color:var(--gold-d)}
+.xwprov{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.76em;line-height:1.75;color:var(--muted)}
+.xwprov b{color:var(--ink)}
+.xwc{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--wine-l);font-size:.85em;line-height:1.8}
+.xwc b{color:var(--wine-d)}
+@media (max-width:760px){.xwsrcs{grid-template-columns:1fr}.xwh{padding:11px 14px}.xwh .xtag{margin-left:0}.xwb{padding:13px 14px 15px}}
+
+/* ── 인물 카드 ──────────────────────────────────────────── */
+.pcard{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow)}
+.phead{position:relative;padding:20px 22px 18px;color:#fff;
+  background:linear-gradient(150deg,var(--pc,#6E1D33) 0%,var(--pcd,#4C1122) 100%)}
+.phead .pk{font-size:.7em;letter-spacing:.16em;font-weight:800;color:rgba(255,255,255,.82)}
+.phead h3{margin-top:5px;font-size:1.34em;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.phead h3 .lat{display:block;margin-top:3px;font-size:.52em;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.75)}
+.phead .psub{margin-top:7px;font-size:.86em;font-weight:700;color:rgba(255,255,255,.92);line-height:1.6}
+.pmeta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 22px;background:var(--bg2);
+  border-bottom:1px solid var(--line)}
+.pmeta div{min-width:0}
+.pmeta b{display:block;font-size:.68em;letter-spacing:.06em;font-weight:800;color:var(--muted)}
+.pmeta span{display:block;margin-top:2px;font-size:.86em;font-weight:800;line-height:1.5}
+.pbody{padding:18px 22px 20px;font-size:.93em;line-height:1.9}
+.pbody p+p{margin-top:11px}
+.pbody b{font-weight:800}
+.pbody h4{margin-top:16px;font-size:.93em;font-weight:800;color:var(--wine-d)}
+.pbody h4:first-child{margin-top:0}
+.pbody ul{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.pbody ul li{position:relative;padding-left:16px;font-size:.9em;line-height:1.72}
+.pbody ul li::before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.pbody .src{margin-top:14px;padding:11px 14px;border-radius:11px;background:var(--bg);border:1px dashed var(--line);
+  font-size:.82em;line-height:1.75;color:var(--muted)}
+.pbody .src b{color:var(--ink)}
+.pbody .fate{margin-top:14px;padding:11px 14px;border-left:4px solid var(--gold);background:var(--gold-l);
+  border-radius:0 10px 10px 0;font-size:.86em;line-height:1.78}
+@media (max-width:760px){.pmeta{grid-template-columns:repeat(2,1fr)}.phead{padding:16px 16px 15px}.pbody{padding:15px 16px 18px}}
+
+/* ── 가계도 ─────────────────────────────────────────────── */
+.treecard{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.treebar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--bg2);
+  font-size:.78em;color:var(--muted)}
+.treebar b{color:var(--ink);font-weight:800}
+.treebar .sw{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.treebar .sw i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.treescroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 6px 14px}
+.treesvg{display:block;width:100%;min-width:920px;height:auto}
+.treesvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.treesvg .bx{fill:#FFF9F1;stroke:#C9B18A;stroke-width:1.4;rx:11}
+.treesvg .bx.hl{fill:#FBF2DA;stroke:#B8892B;stroke-width:2}
+.treesvg .nm{font-size:14px;font-weight:800;fill:#251A1C}
+.treesvg .sm{font-size:11.5px;font-weight:600;fill:#6C5A54}
+.treesvg .sm2{font-size:11px;font-weight:700;fill:#8A6414}
+.treesvg .ln{fill:none;stroke:#B08A6E;stroke-width:1.6}
+.treesvg .ln.dash{stroke-dasharray:5 4;stroke:#B8892B}
+.treesvg .cap{font-size:12px;font-weight:800;fill:#8A6414;letter-spacing:.04em}
+html[data-theme="dark"] .treesvg .bx{fill:#241E1A;stroke:#4E4238}
+html[data-theme="dark"] .treesvg .nm{fill:#F1EAE1}
+html[data-theme="dark"] .treesvg .sm{fill:#BDAFA2}
+html[data-theme="dark"] .treesvg .ln{stroke:#7A5F4A}
+html[data-theme="dark"] .treesvg .cap{fill:#E0B45E}
+
+/* ── 칩·목록 ────────────────────────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:.74em;font-weight:800;border-radius:8px;padding:2px 9px;background:var(--bg);
+  border:1px solid var(--line);color:var(--muted)}
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pair{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--bg)}
+.pair .k{font-size:.7em;letter-spacing:.1em;font-weight:800;color:var(--gold-d)}
+.pair p{margin-top:5px;font-size:.88em;line-height:1.8}
+.pair p b{color:var(--wine-d)}
+.pair.imp{background:var(--wine-l);border-color:#E6C2CC}
+@media (max-width:760px){.pairgrid{grid-template-columns:1fr}}
+
+/* ── 꼬리 ───────────────────────────────────────────────── */
+.jh-foot{margin-top:48px;background:#2A0D18;color:#F0DDE1;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#0B0807}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.72em;letter-spacing:.1em;color:#F0D196;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#EBCCD3}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#DCC0C7;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #E4CB98;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(140,97,19,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+@media (min-width:1025px){ #goSide{display:none} }
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #E4CB98}
+.gopair .gobtn:hover{background:#F5E6C8}
+html[data-theme="dark"] .gopair{background:#2A2313;border-color:#4A3A22}
+html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(20,6,12,.66)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--wine);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--wine-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--wine);background:var(--wine);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 함께 갖춘 것 · 만든 이야기 ─────────────────────────── */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feat{background:var(--bg);border:1px solid var(--line2);border-radius:13px;padding:13px 14px}
+.feat b{display:block;font-size:.86em;font-weight:800;line-height:1.35}
+.feat span{display:block;margin-top:4px;font-size:.78em;color:var(--muted);line-height:1.65}
+html[data-theme="dark"] .feat{background:#171310}
+.storyhead{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.storyhead>div:first-child{flex:1 1 300px;min-width:0}
+.storyhead .k{font-size:.74em;letter-spacing:.14em;font-weight:800;color:var(--gold-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:236px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:2.9em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.storybody b{font-weight:800}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #E8D3A4;border-radius:14px;padding:16px 18px}
+html[data-theme="dark"] .corecallout{border-color:#4A3D22}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.78}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:176px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(20,6,12,.3);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(20,6,12,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+  .topbar{padding-right:118px;gap:5px}
+  .topbar button{font-size:.78em;padding:.36em .62em}
+}
+@media (max-width:640px){
+  .wrap{padding:0 15px}
+  .hero{padding:28px 0 26px}
+  .hero h1{font-size:1.5em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat b{font-size:1.04em}
+  .panel{padding:16px 14px}
+  .sechead h2{font-size:1.1em}
+  #goMain{right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  aside.side,.gopair,svg .dim{transition:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar{display:none!important}
+  main{padding:0}
+  .tblwrap,.treescroll{overflow:visible}
+}
+
+/* ══════════ 이 서고의 배색 — 딥 네이비 & 브론즈 (Coolors 조화) ══════════ */
+:root{
+  --wine:#2C4260; --wine-d:#1A2C44; --wine-2:#41597C; --wine-l:#E9EFF7;
+  --rose:#4A5F7D; --rose-l:#E9EEF5;
+}
+html[data-theme="dark"]{
+  --wine:#A9C0DC; --wine-d:#C8D9EC; --wine-2:#8FA9C9; --wine-l:#141D29;
+  --rose:#9FB4CE; --rose-l:#161F2B;
+}
+.hero{background:radial-gradient(120% 140% at 8% 0%,#3C5678 0%,#1A2C44 48%,#0E1826 100%)}
+.side .brandbox{background:linear-gradient(158deg,#101C2C 0%,#1A2C44 52%,#2C4260 100%)}
+.pgate{background:linear-gradient(152deg,#0B1420 0%,#1A2C44 46%,#3C5678 100%);border-color:#C79A38}
+.xwh{background:linear-gradient(120deg,#162536 0%,#2C4260 100%)}
+.jh-foot{background:#0E1826}
+html[data-theme="dark"] .jh-foot{background:#070B10}
+.nm-head{background:linear-gradient(160deg,#4a5f7d 0%,#313f55 100%)}
+
+/* ══════════ 배지 · 칩 ══════════ */
+.bd{display:inline-block;font-size:.72em;font-weight:800;border-radius:999px;padding:1px 8px;
+  white-space:nowrap;border:1px solid transparent;line-height:1.6;vertical-align:.06em}
+.bd-scr{background:var(--wine-l);color:var(--wine-d);border-color:#C2D3E6}
+.bd-doc{background:#EAF0F7;color:#274A73;border-color:#B9CCE2}
+.bd-trad{background:#FBF2DA;color:#7A5A15;border-color:#E7D4A4}
+.bd-view{background:#EEF1E3;color:#44502C;border-color:#CBD4B2}
+.bd-unk{background:#F1EDEA;color:#5B5049;border-color:#D6CCC4}
+html[data-theme="dark"] .bd-scr{background:#16222F;color:#C8D9EC;border-color:#33465C}
+html[data-theme="dark"] .bd-doc{background:#152031;color:#B9CCE2;border-color:#31445E}
+html[data-theme="dark"] .bd-trad{background:#2A2313;color:#EFCB86;border-color:#574922}
+html[data-theme="dark"] .bd-view{background:#1E2317;color:#CBD4B2;border-color:#3C4630}
+html[data-theme="dark"] .bd-unk{background:#241E1B;color:#C9BEB6;border-color:#443A34}
+.chips-n{display:inline-block;font-size:.72em;font-weight:800;border-radius:999px;padding:1px 9px;
+  background:var(--wine);color:#fff;border:1px solid var(--wine-d);margin-right:2px}
+html[data-theme="dark"] .chips-n{color:#0E1826}
+
+/* ══════════ 거르기 · 찾기 ══════════ */
+.filterbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.fbtn{-webkit-appearance:none;appearance:none;cursor:pointer;font-size:.82em;font-weight:800;
+  padding:.46em .9em;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  white-space:nowrap;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.fbtn:hover{border-color:var(--wine-2);color:var(--wine-d)}
+.fbtn.on{background:var(--wine);border-color:var(--wine-d);color:#fff;box-shadow:0 6px 16px rgba(26,44,68,.22)}
+html[data-theme="dark"] .fbtn.on{color:#0E1826}
+.fbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.citytools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.searchbox{position:relative;flex:1 1 320px;display:block}
+.searchbox input{width:100%;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--ink);font-family:inherit;font-size:.9em}
+.searchbox input:focus{outline:2px solid var(--wine-2);outline-offset:1px;border-color:var(--wine-2)}
+.hitcount{font-size:.78em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #E7D4A4;border-radius:999px;padding:4px 12px;white-space:nowrap}
+html[data-theme="dark"] .hitcount{border-color:#574922}
+.nohit{margin-top:10px;padding:11px 14px;border-radius:11px;background:var(--wine-l);
+  border:1px dashed var(--wine-2);font-size:.86em;font-weight:700;color:var(--wine-d)}
+html[data-theme="dark"] .nohit{color:var(--wine)}
+
+/* ══════════ 연표 카드 ══════════ */
+.tlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.tlx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 15px;
+  box-shadow:var(--shadow);border-left:5px solid var(--wine);min-width:0}
+.tlx[hidden]{display:none!important}
+.tlx.hot{border-left-color:var(--gold);background:linear-gradient(180deg,var(--gold-l) 0%,var(--card) 62%)}
+html[data-theme="dark"] .tlx.hot{background:linear-gradient(180deg,#231C0E 0%,var(--card) 62%)}
+.tlhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px}
+.tlhead .yr{font-size:.72em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #E7D4A4;border-radius:999px;padding:1px 9px;white-space:nowrap}
+html[data-theme="dark"] .tlhead .yr{border-color:#574922}
+.tlhead b{font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.tlx p{margin-top:7px;font-size:.86em;line-height:1.78;color:var(--ink)}
+@media (max-width:760px){ .tlgrid{grid-template-columns:1fr} .tlx{padding:12px 13px 13px} }
+
+/* ══════════ 순교자 카드 ══════════ */
+.cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.cardgrid .pcard{margin-top:0}
+.pcard .pmeta{grid-template-columns:repeat(3,1fr)}
+.pcard .phead h3{font-size:1.2em}
+.pcard .phead h3 .lat{font-size:.5em}
+.pcard .pbody{font-size:.9em;line-height:1.86}
+.pcard .pbody p+p{margin-top:9px}
+.pcard .pbody .src{margin-top:11px;font-size:.8em;line-height:1.76}
+.pcard .pbody .fate{margin-top:11px;font-size:.84em;line-height:1.76}
+@media (max-width:900px){ .cardgrid{grid-template-columns:1fr} }
+@media (max-width:760px){ .pcard .pmeta{grid-template-columns:repeat(2,1fr)} }
+
+/* ══════════ 사료 상자 보강 ══════════ */
+.xwq{border-left-color:var(--gold)}
+.xwsrcs{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){ .xwsrcs{grid-template-columns:1fr} }
+
+/* ══════════ 넓은 표 ══════════ */
+table.gt.wide{min-width:940px;font-size:.82em}
+table.gt.wide th,table.gt.wide td{padding:8px 9px}
+@media (max-width:760px){ table.gt.wide{min-width:840px} }
+
+</style>
+</head>
+<body>
+<a class="sr" href="#gate">본문으로</a>
+
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<div class="layout">
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>로마 제국과 박해사</b>
+    <span>ROME AND THE PERSECUTIONS</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">로마 제국과 박해사</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a class="tj" href="#gate"><span class="no">⚑</span><span>여는 관문 — 제국의 칼 앞에서</span></a>
+      <a href="#overview"><span class="no">1</span><span>로마의 시대, 교회의 자리</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>연표와 박해</h3>
+      <a href="#timeline"><span class="no">2</span><span>황제 연표 — 아우구스투스에서 콘스탄티누스까지</span></a>
+      <a href="#ten"><span class="no">3</span><span>열 번의 박해 — 전승과 사료</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>사료와 법</h3>
+      <a href="#sources"><span class="no">4</span><span>로마 1차 사료 원문</span></a>
+      <a href="#law"><span class="no">5</span><span>로마 법과 그리스도인의 자리</span></a>
+      <a href="#catacomb"><span class="no">6</span><span>카타콤과 초대교회 유물</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>사람들</h3>
+      <a href="#martyrs"><span class="no">7</span><span>순교자 열전</span></a>
+      <a href="#apologists"><span class="no">8</span><span>변증가들 — 이성으로 답하다</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>끝과 그 뒤</h3>
+      <a href="#milan"><span class="no">9</span><span>밀라노 칙령 313년</span></a>
+      <a href="#after"><span class="no">10</span><span>제국의 기독교화를 어떻게 볼 것인가</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>구속사의 눈으로</h3>
+      <a href="#redemption"><span class="no">11</span><span>짐승의 시대에 선 어린 양</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">12</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">13</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+  <div class="sidefoot">로마 제국과 박해사(迫害史)<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="backlink" href="./신약역사서고.html">← 신약역사서고(書庫) 대문으로</a>
+    <span class="kick">ROME AND THE PERSECUTIONS · AUGUSTUS TO CONSTANTINE</span>
+    <h1>로마 제국과 박해사<span class="hanja">(迫害史)</span></h1>
+    <p class="sub">네로의 대화재에서 밀라노 칙령까지 — 제국의 법과 교회의 신앙</p>
+    <p class="lede">교회는 제국 안에서 태어났고, 제국의 법 아래에서 자랐고, 제국의 칼 앞에 섰습니다. 이 서고는 <b>아우구스투스에서 콘스탄티누스까지</b> 로마의 연표 위에 교회의 자리를 놓고, 타키투스·수에토니우스·소 플리니우스가 남긴 <b>1차 사료의 원문</b>을 나란히 세웁니다. 열 번의 박해로 정리된 전승의 틀과, 사료로 확인되는 실제 박해의 범위를 구분하고, 카타콤과 순교자와 변증가의 자리에서 교회가 무엇을 붙들었는지를 읽습니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>BC 27–AD 313</b><span>아우구스투스 → 밀라노 칙령</span></div>
+      <div class="stat"><b>10</b><span>후대 교회가 정리한 박해</span></div>
+      <div class="stat"><b>AD 64</b><span>네로의 박해</span></div>
+      <div class="stat"><b>AD 250</b><span>데키우스의 제국적 박해</span></div>
+      <div class="stat"><b>AD 313</b><span>밀라노 칙령</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="axes">
+    <div class="axis"><b>年代 연대</b><h3>언제, 누가, 어디까지</h3><p>황제의 재위 연표와 박해의 시기를 같은 축에 놓습니다. 네로의 박해는 로마에 국한되었고, 데키우스의 박해는 제국 전체에 이르렀습니다. 같은 ‘박해’라도 범위와 방식이 달랐다는 것을 연표가 보여 줍니다.</p></div>
+    <div class="axis"><b>史料 사료</b><h3>무엇으로 확인되는가</h3><p>타키투스의 『연대기』, 수에토니우스의 『황제전』, 소 플리니우스의 『서한집』, 유세비우스의 『교회사』와 순교 기록. 각 사료의 저자가 누구이고 무엇을 위하여 썼는지를 함께 적어, 인용문이 혼자 떠돌지 않게 합니다.</p></div>
+    <div class="axis"><b>信仰 신앙</b><h3>무엇을 붙들었는가</h3><p>순교는 사건이면서 고백이었습니다. “카이사르는 주님이시다” 앞에서 “예수는 주님이시다”라 말한 자리, 향 한 줌을 피우지 않은 자리, 형제를 넘기지 않은 자리 — 그 자리에 교회의 신앙이 있었습니다.</p></div>
+  </div>
+
+  <!-- ══════════ 여는 관문 ══════════ -->
+  <section class="sect" id="gate">
+    <div class="pgate">
+      <p class="kb-kick">⚑ 이 서고의 관문 — 제국의 칼 앞에서</p>
+      <h2>칼은 몸을 끊을 수 있어도<br>고백을 끊지 못합니다</h2>
+      <p>로마는 세상에서 가장 넓은 제국이었고, 그 힘은 군대와 법과 길과 신들 위에 서 있었습니다. 그 제국의 변경에서 교회가 태어났습니다. 교회가 요구받은 것은 대단한 것이 아니었습니다 — <b>향 한 줌을 피우고 “카이사르는 주님이시다”라 말하는 일</b>이었습니다. 그러나 그 한 줌이 문제였습니다. 그 말은 다른 주님이 계시다는 고백을 지우는 말이었기 때문입니다.</p>
+      <p>사드락과 메삭과 아벳느고는 느부갓네살 앞에서 이렇게 말했습니다 — “우리가 섬기는 하나님이 계시다면 우리를 맹렬히 타는 풀무불 가운데에서 능히 건져내시겠고 왕의 손에서도 건져내시리이다 … 그렇게 하지 아니하실지라도 왕이여 우리가 왕의 신들을 섬기지도 아니하고 왕이 세우신 금 신상에게 절하지도 아니할 줄을 아옵소서”(단 3:17-18). <b>건져 주시리라는 믿음</b>과 <b>건져 주시지 않아도 따르겠다는 결단</b>이 한 문장에 있습니다. 이 서고가 다루는 삼백 년의 박해사에서 신자들이 붙든 것도 이 두 문장이었습니다.</p>
+      <div class="kbsteps">
+        <div class="kbstep"><span class="n">1</span><b>제국의 평화 — 길과 법과 신들</b><p>로마의 ‘평화(pax Romana)’는 도로와 항구와 법으로 세상을 묶었습니다. 복음은 그 길을 따라 퍼졌습니다. 그러나 같은 평화가 황제 숭배라는 종교적 요구를 낳았고, 그 요구는 신자에게 <b>양보할 수 없는 자리</b>가 되었습니다.</p></div>
+        <div class="kbstep"><span class="n">2</span><b>시민의 자리 — 두 권세 앞에서</b><p>바울은 “권세는 하나님으로부터 나지 않음이 없나니” 하였고(롬 13:1), 사도들은 “사람보다 하나님께 순종하는 것이 마땅하니라”(행 5:29) 하였습니다. 두 말씀은 모순이 아니라 <b>권세의 한계</b>를 보여 줍니다. 황제는 하나님의 종이지만, 하나님의 자리에 앉지는 못합니다.</p></div>
+        <div class="kbstep"><span class="n">3</span><b>순교의 자리 — 죽음보다 귀한 고백</b><p>주님은 “누구든지 사람 앞에서 나를 시인하면 나도 하늘에 계신 내 아버지 앞에서 그를 시인할 것이요”(마 10:32) 하셨습니다. 순교는 손실이 아니라 <b>시인의 자리</b>였습니다. 그래서 순교 기록은 죽음의 장면이 아니라 고백의 장면을 남겼습니다.</p></div>
+      </div>
+      <div class="kbverses">
+        <div class="kbv"><p>“그렇게 하지 아니하실지라도 왕이여 우리가 왕의 신들을 섬기지도 아니하고 왕이 세우신 금 신상에게 절하지도 아니할 줄을 아옵소서”</p><cite>다니엘 3:18 — 제국의 신상 앞에서</cite></div>
+        <div class="kbv"><p>“누구든지 사람 앞에서 나를 시인하면 나도 하늘에 계신 내 아버지 앞에서 그를 시인할 것이요”</p><cite>마태복음 10:32 — 시인의 자리</cite></div>
+        <div class="kbv"><p>“너는 장차 받을 고난을 두려워하지 말라 … 네가 죽도록 충성하라 그리하면 내가 생명의 관을 네게 주리라”</p><cite>요한계시록 2:10 — 박해받는 교회에 주신 말씀</cite></div>
+      </div>
+      <p class="kbsig">제국은 향 한 줌을 요구했고, 교회는 그 한 줌을 드리지 않았습니다. 그 자리에서 삼백 년이 지나갔습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 1. 개관 ══════════ -->
+  <section class="sect" id="overview">
+    <div class="sechead"><h2>로마의 시대, 교회의 자리</h2><span class="tag">제국의 구조와 교회의 성장</span></div>
+    <div class="panel">
+      <h3>제국의 뼈대</h3>
+      <p>로마 제국은 <b>속주</b>와 <b>총독</b>과 <b>군단</b>으로 세워졌습니다. 유대는 AD 6년 이후 총독이 다스리는 속주가 되었고, 갈릴리는 분봉왕이, 아시아는 원로원이 파견한 총독이 맡았습니다. 도시마다 원로원과 평의회가 있었고, 시민권은 사회의 계급을 갈랐습니다(바울은 로마 시민권을 가졌습니다 — 행 22:25-28). 도로와 항구와 세금과 법이 제국을 하나로 묶었습니다.</p>
+      <p>종교도 제국의 구조 안에 있었습니다. 로마는 정복한 민족의 신들을 받아들이는 데 관대했지만, 그 관대함에는 조건이 있었습니다 — <b>제국의 질서를 거스르지 않는 신</b>이라는 조건입니다. 황제 숭배는 그 조건의 표현이었습니다. 죽은 황제는 신이 되었고, 살아 있는 황제의 ‘천재(genius)’는 예배의 대상이 되었습니다. 아시아 속주에서는 도시들이 앞다투어 황제 신전을 세웠습니다.</p>
+    </div>
+    <div class="panel">
+      <h3>삼백 년의 흐름 — 한눈에</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:8em">시기</th><th style="width:12.6em">제국의 자리</th><th>교회의 자리</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">AD 30–60년대</td><td>티베리우스 → 네로. 유대는 총독 아래</td><td>예루살렘 교회, 안디옥과 소아시아의 교회. 바울의 선교 여행</td></tr>
+            <tr><td class="no">AD 64</td><td>네로의 대화재와 박해</td><td>로마 교회가 처음으로 제국의 박해를 맞음. 베드로·바울의 증거(사료)</td></tr>
+            <tr><td class="no">AD 70</td><td>예루살렘 멸망(10번 서고)</td><td>예루살렘 교회의 중심이 흩어지고 이방 교회가 자람</td></tr>
+            <tr><td class="no">AD 81–96</td><td>도미티아누스의 황제 숭배</td><td>요한계시록의 자리. 소아시아 일곱 교회의 시험(07번 서고)</td></tr>
+            <tr><td class="no">AD 98–117</td><td>트라야누스 — 플리니우스의 서한</td><td>‘그리스도를 저주하라’는 시험. 박해가 행정 절차로 자리 잡음</td></tr>
+            <tr><td class="no">AD 117–180</td><td>하드리아누스 → 마르쿠스 아우렐리우스</td><td>변증가들의 시대. 리옹·비엔의 순교(177), 유스티누스의 순교(165년 무렵)</td></tr>
+            <tr><td class="no">AD 193–235</td><td>셉티미우스 세베루스 계열</td><td>지역적 박해. 페르페투아의 순교(203), 스킬리타니 순교(180)</td></tr>
+            <tr class="hl"><td class="no">AD 249–251</td><td>데키우스</td><td><b>제국 전체의 박해</b> — 제사 증명서(libellus). ‘배교자(lapsi)’ 문제</td></tr>
+            <tr><td class="no">AD 253–260</td><td>발레리아누스 → 갈리에누스</td><td>성직자와 저명한 신자를 겨눈 박해. 260년 관용령</td></tr>
+            <tr><td class="no">AD 284–305</td><td>디오클레티아누스 · 사두정치</td><td>303년 시작된 <b>대박해</b> — 성경을 불태우고 교회를 헐다</td></tr>
+            <tr class="hl"><td class="no">AD 311–313</td><td>갈레리우스 관용령 → 밀라노 칙령</td><td>고백의 시대가 끝나고, 제국이 교회의 재산을 돌려줌</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>연대 표기</b> — 연대는 연구자에 따라 1~2년 차이가 있습니다. 이 서고는 통용되는 연대를 적고, 확정되지 않은 해는 “무렵”이라 밝혔습니다.</p>
+    </div>
+    <div class="panel">
+      <h3>박해의 두 얼굴 — 산발적 박해와 제국적 박해</h3>
+      <div class="pairgrid">
+        <div class="pair"><p class="k">② 세기까지 — 지역적 박해</p><p>대개 총독의 판단과 지역의 고발에서 비롯되었습니다. 기간과 범위가 도시마다 달랐고, 신자를 <b>찾아나서는 일</b>은 일반적이지 않았습니다. 트라야누스의 답변(AD 112년 무렵)은 이 구조를 보여 줍니다 — “고발되면 처벌하되, 찾아나서지는 말라.”</p></div>
+        <div class="pair imp"><p class="k">250년 이후 — 제국적 박해</p><p>데키우스의 칙령은 제국의 모든 신민에게 <b>제사 증명서</b>를 요구했습니다. 박해가 제국의 일률적 행정이 되었고, 교회는 처음으로 조직적으로 배교와 순교의 자리에 섰습니다. 디오클레티아누스의 대박해는 여기에 성경 소각과 성직자 체포를 더했습니다.</p></div>
+      </div>
+      <p class="note"><b>역사학의 정리</b> — ‘사도 시대부터 박해가 끊이지 않았다’는 그림은 후대의 정리입니다. 연구자들은 250년의 데키우스 시대를 <b>제국적 박해의 시작</b>으로 보는 것이 일반적입니다. 이 서고는 그 구분을 표시하며, 전승의 ‘열 번의 박해’는 별도로 다룹니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 연표 ══════════ -->
+  <section class="sect" id="timeline">
+    <div class="sechead"><h2>황제 연표</h2><span class="tag">아우구스투스 → 콘스탄티누스</span></div>
+    <p class="lead" style="margin-top:7px;font-size:.88em;color:var(--muted)">황제마다 그 시대에 교회가 어디에 있었는지를 함께 적었습니다. 연표의 카드는 거르기와 찾기로 걸러집니다.</p>
+
+    <div class="filterbar" id="eraFilter" role="group" aria-label="세기로 거르기">
+      <button type="button" class="fbtn on" data-era="all" aria-pressed="true">전체</button>
+      <button type="button" class="fbtn" data-era="c1" aria-pressed="false">1세기</button>
+      <button type="button" class="fbtn" data-era="c2" aria-pressed="false">2세기</button>
+      <button type="button" class="fbtn" data-era="c3" aria-pressed="false">3세기</button>
+      <button type="button" class="fbtn" data-era="c4" aria-pressed="false">4세기</button>
+    </div>
+    <div class="citytools">
+      <label class="searchbox" for="q">
+        <input id="q" type="search" placeholder="황제·연대·사건 찾기 — 네로, 데키우스, 순교, 리벨리" autocomplete="off" aria-label="연표와 박해 안에서 찾기">
+      </label>
+      <span class="hitcount" id="hitCount">20항목</span>
+    </div>
+    <div class="nohit" id="noHit" hidden>고른 세기에 맞는 항목이 없습니다. 다른 세기나 낱말로 찾아보세요.</div>
+
+    <div class="tlgrid" id="tlGrid">
+      <article class="tlx" data-era="c1" data-text="아우구스투스 Augustus BC 27 AD 14 호적 예수 탄생 누가 2장 제국 평화">
+        <div class="tlhead"><span class="yr">BC 27–AD 14</span><b>아우구스투스</b><span class="bd bd-doc">사료</span></div>
+        <p>제국의 틀을 세운 첫 황제. 그의 호적령 아래 예수께서 태어나셨습니다(눅 2:1). 이 시대에 로마의 길과 헬라어와 회당이 복음의 무대를 이루었습니다.</p>
+      </article>
+      <article class="tlx" data-era="c1" data-text="티베리우스 Tiberius AD 14 37 십자가 빌라도 세례 요한 누가 3장">
+        <div class="tlhead"><span class="yr">AD 14–37</span><b>티베리우스</b><span class="bd bd-doc">사료</span></div>
+        <p>세례 요한의 사역이 시작된 “디베료 황제가 통치한 지 열다섯 해”(눅 3:1)의 황제. 예수의 십자가와 부활, 오순절의 교회가 이 재위 기간에 있었습니다.</p>
+      </article>
+      <article class="tlx" data-era="c1" data-text="칼리굴라 Caligula AD 37 41 신상 성전 유대 반란">
+        <div class="tlhead"><span class="yr">AD 37–41</span><b>칼리굴라</b><span class="bd bd-doc">사료</span></div>
+        <p>자신의 신상을 예루살렘 성전에 세우려 한 황제로 전해집니다(요세푸스·필론). 그 계획은 그의 죽음으로 중단되었습니다. 유대와 로마의 긴장이 드러난 자리입니다.</p>
+      </article>
+      <article class="tlx" data-era="c1" data-text="클라우디우스 Claudius AD 41 54 유대인 추방 크레스투스 수에토니우스 아굴라 브리스길라">
+        <div class="tlhead"><span class="yr">AD 41–54</span><b>클라우디우스</b><span class="bd bd-doc">사료</span></div>
+        <p>유대인을 로마에서 추방한 황제(행 18:2). 수에토니우스는 그 이유를 ‘크레스투스(Chrestus)로 인한 소요’라 적었습니다(『클라우디우스전』 25.4). 이 추방으로 아굴라와 브리스길라가 고린도로 왔습니다.</p>
+      </article>
+      <article class="tlx hot" data-era="c1" data-text="네로 Nero AD 54 68 대화재 박해 64 로마 십자가 불태움 베드로 바울 타키투스">
+        <div class="tlhead"><span class="yr">AD 54–68</span><b>네로</b><span class="bd bd-scr">성경</span> <span class="bd bd-doc">사료</span></div>
+        <p>AD 64년의 대화재 뒤 그리스도인을 그 불의 책임자로 삼아 처형하였습니다. 타키투스와 수에토니우스가 이 박해를 전합니다. 사도 베드로와 바울의 증거가 이 시대 로마에서 있었습니다(클레멘스).</p>
+      </article>
+      <article class="tlx" data-era="c1" data-text="베스파시아누스 Vespasian AD 69 79 예루살렘 멸망 70 성전">
+        <div class="tlhead"><span class="yr">AD 69–79</span><b>베스파시아누스</b><span class="bd bd-doc">사료</span></div>
+        <p>유대-로마 전쟁을 끝낸 황제. 그의 아들 티투스가 AD 70년에 예루살렘 성전을 무너뜨렸습니다. 교회의 중심이 예루살렘에서 이방 세계로 옮겨 가는 전환점입니다.</p>
+      </article>
+      <article class="tlx" data-era="c1" data-text="도미티아누스 Domitian AD 81 96 황제숭배 주와 신 계시록 밧모섬 요한 기억말살">
+        <div class="tlhead"><span class="yr">AD 81–96</span><b>도미티아누스</b><span class="bd bd-scr">성경</span> <span class="bd bd-doc">사료</span></div>
+        <p>자기를 ‘주와 신’이라 부르게 한 황제로 전해집니다(수에토니우스·디오). 소아시아의 황제 숭배가 강화되었고, 요한계시록의 자리와 맞물립니다. 사후 원로원은 그의 기억을 지우는 처분을 내렸습니다.</p>
+      </article>
+      <article class="tlx" data-era="c2" data-text="트라야누스 Trajan AD 98 117 플리니우스 서한 112 그리스도를 저주">
+        <div class="tlhead"><span class="yr">AD 98–117</span><b>트라야누스</b><span class="bd bd-doc">사료</span></div>
+        <p>비티니아·폰투스의 총독 플리니우스가 그리스도인 처리 문제를 보고하였고, 황제는 “찾아나서지 말고, 고발되어 유죄가 증명되면 처벌하라”고 답했습니다(『서한집』 10.96-97). 이 답변은 2세기 박해의 기본 틀이 되었습니다.</p>
+      </article>
+      <article class="tlx" data-era="c2" data-text="하드리아누스 Hadrian AD 117 138 유대인 반란 135 바르 코크바 아테나고라스">
+        <div class="tlhead"><span class="yr">AD 117–138</span><b>하드리아누스</b><span class="bd bd-doc">사료</span></div>
+        <p>유대에서 두 번째 큰 반란(132–135)이 일어나 진압되었고, 예루살렘은 ‘아일리아 카피톨리나’가 되었습니다. 그리스도인에 대한 고발 남용을 막는 답변이 이 시대에 전해집니다.</p>
+      </article>
+      <article class="tlx" data-era="c2" data-text="안토니누스 피우스 Antoninus Pius AD 138 161 유스티누스 변증 아리스티데스">
+        <div class="tlhead"><span class="yr">AD 138–161</span><b>안토니누스 피우스</b><span class="bd bd-doc">사료</span></div>
+        <p>유스티누스가 이 황제에게 첫 변증서를 올렸습니다. 아리스티데스의 변증도 이 시대에 전해집니다. 교회는 박해의 자리에서 <b>이성의 언어</b>로 답하기 시작했습니다.</p>
+      </article>
+      <article class="tlx hot" data-era="c2" data-text="마르쿠스 아우렐리우스 Marcus Aurelius AD 161 180 리옹 비엔 순교 177 유스티누스 165">
+        <div class="tlhead"><span class="yr">AD 161–180</span><b>마르쿠스 아우렐리우스</b><span class="bd bd-doc">사료</span></div>
+        <p>철학자 황제로 알려졌으나, 그의 시대에 리옹과 비엔의 순교(177)가 있었고 유스티누스가 순교하였습니다(165년 무렵). 앞의 두 박해처럼 지역적 성격을 지녔습니다.</p>
+      </article>
+      <article class="tlx" data-era="c2" data-text="셉티미우스 세베루스 Septimius Severus AD 193 211 페르페투아 203 알렉산드리아">
+        <div class="tlhead"><span class="yr">AD 193–211</span><b>셉티미우스 세베루스</b><span class="bd bd-doc">사료</span></div>
+        <p>북아프리카와 이집트에서 박해가 있었습니다. 카르타고에서 페르페투아와 펠리키타스가 순교하였고(203), 그 기록은 여성 신자의 손으로 남은 드문 순교 일기입니다.</p>
+      </article>
+      <article class="tlx" data-era="c3" data-text="막시미누스 트락스 Maximinus Thrax AD 235 238 성직자 박해">
+        <div class="tlhead"><span class="yr">AD 235–238</span><b>막시미누스 트락스</b><span class="bd bd-doc">사료</span></div>
+        <p>교회 지도자를 겨눈 박해로 전해집니다. 전승의 ‘열 번의 박해’ 목록에 여섯 번째로 오르는 황제입니다.</p>
+      </article>
+      <article class="tlx hot" data-era="c3" data-text="데키우스 Decius AD 249 251 제국적 박해 리벨리 제사 증명서 배교자 키프리아누스">
+        <div class="tlhead"><span class="yr">AD 249–251</span><b>데키우스</b><span class="bd bd-doc">사료</span></div>
+        <p>제국의 모든 신민에게 제사와 제물을 요구하고 <b>증명서(libellus)</b>를 받게 하였습니다. 박해가 처음으로 제국 전체의 행정이 되었습니다. 이집트에서 발견된 증명서 파피루스가 그 절차를 보여 줍니다.</p>
+      </article>
+      <article class="tlx" data-era="c3" data-text="발레리아누스 Valerian AD 253 260 성직자 재산 몰수 키프리아누스 258">
+        <div class="tlhead"><span class="yr">AD 253–260</span><b>발레리아누스</b><span class="bd bd-doc">사료</span></div>
+        <p>성직자와 저명한 신자를 겨누어 재산을 몰수하고 집회를 금하였습니다. 카르타고의 키프리아누스가 이 시대에 순교하였습니다(258).</p>
+      </article>
+      <article class="tlx" data-era="c3" data-text="갈리에누스 Gallienus AD 260 관용령 교회 재산 반환 평화">
+        <div class="tlhead"><span class="yr">AD 260</span><b>갈리에누스</b><span class="bd bd-doc">사료</span></div>
+        <p>박해를 멈추고 교회의 재산을 돌려주는 관용령을 내렸습니다. 이후 사십 년 가까이 교회는 비교적 평화로운 시기를 지났습니다.</p>
+      </article>
+      <article class="tlx" data-era="c3" data-text="아우렐리아누스 Aurelian AD 270 275 태양신 박해 계획">
+        <div class="tlhead"><span class="yr">AD 270–275</span><b>아우렐리아누스</b><span class="bd bd-doc">사료</span></div>
+        <p>태양신 숭배를 강조한 황제로, 박해를 계획하였다가 실행 전에 죽었다는 이야기가 전해집니다. 전승의 열 번째 목록 앞에 놓이는 자리입니다.</p>
+      </article>
+      <article class="tlx hot" data-era="c4" data-text="디오클레티아누스 Diocletian AD 284 305 대박해 303 성경 소각 교회 철거 사두정치">
+        <div class="tlhead"><span class="yr">AD 284–305</span><b>디오클레티아누스</b><span class="bd bd-doc">사료</span></div>
+        <p>303년 2월 23일부터 시작된 <b>대박해</b> — 교회 철거, 성경 소각, 예배 금지, 성직자 체포, 제사 강요의 네 칙령이 이어졌습니다. 팔레스타인과 이집트의 순교 기록이 이 시대를 전합니다.</p>
+      </article>
+      <article class="tlx" data-era="c4" data-text="갈레리우스 Galerius AD 311 관용령 세르디카 병 사망">
+        <div class="tlhead"><span class="yr">AD 311</span><b>갈레리우스</b><span class="bd bd-doc">사료</span></div>
+        <p>병으로 죽기 전 관용령을 내려 그리스도인에게 예배의 자유를 허락하고, 교회가 다시 모일 수 있게 하였습니다. 박해자 자신의 이름으로 끝이 선언된 자리입니다.</p>
+      </article>
+      <article class="tlx" data-era="c4" data-text="콘스탄티누스 Constantine AD 306 337 밀라노 칙령 313 니케아 325">
+        <div class="tlhead"><span class="yr">AD 306–337</span><b>콘스탄티누스</b><span class="bd bd-doc">사료</span></div>
+        <p>리키니우스와 함께 313년 밀라노에서 종교의 자유를 선언하고 교회의 재산을 돌려주었습니다. 325년 니케아 공의회를 소집하였습니다. 제국과 교회의 관계가 뒤바뀐 자리입니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 열 번의 박해 ══════════ -->
+  <section class="sect" id="ten">
+    <div class="sechead"><h2>열 번의 박해 — 전승과 사료</h2><span class="tag">후대 교회가 정리한 틀</span></div>
+    <p class="lead" style="margin-top:7px;font-size:.88em;color:var(--muted)">‘열 번의 박해’는 사료가 그렇게 부른 것이 아니라, 후대 교회가 역사를 정리하며 만든 틀입니다. 그 틀을 먼저 알고, 각 항목에서 <b>사료로 확인되는 것</b>과 <b>전승의 정리</b>를 구분해 읽습니다.</p>
+    <div class="panel">
+      <h3>틀은 어디서 왔는가</h3>
+      <p>유세비우스는 『교회사』에서 디오클레티아누스 앞의 박해자들을 아홉으로 세었고, 아우구스티누스는 『신의 도성』에서 <b>열 번</b>으로 정리하며 애굽의 열 가지 재앙에 견주었습니다. 오로시우스가 그 틀을 널리 퍼뜨렸습니다. 숫자 ‘열’은 역사의 사실이라기보다 <b>충만과 완결</b>을 나타내는 성경적 상징에 가깝습니다.</p>
+      <div class="chips"><span class="chips-n">사료</span><span>유세비우스 『교회사』 · 아우구스티누스 『신의 도성』 · 오로시우스</span><span class="chips-n">견해</span><span>숫자 ‘열’은 후대의 신학적 정리라는 설명이 일반적입니다</span></div>
+    </div>
+    <div class="tblwrap">
+      <table class="gt wide">
+        <thead><tr><th style="width:4.4em">순서</th><th style="width:11em">황제</th><th style="width:7.6em">때</th><th style="width:9em">범위</th><th>사료로 확인되는 자리</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td class="no">1</td><td class="nm">네로</td><td class="ref">64</td><td>로마</td><td>타키투스·수에토니우스가 대화재 뒤의 처형을 전합니다. 박해가 로마 지역에 집중되었습니다.</td></tr>
+          <tr><td class="no">2</td><td class="nm">도미티아누스</td><td class="ref">81–96</td><td>소아시아 중심</td><td>황제 숭배의 강화와 계시록의 자리. 박해의 범위와 강도에 대해서는 연구자 간 견해가 갈립니다.</td></tr>
+          <tr><td class="no">3</td><td class="nm">트라야누스</td><td class="ref">98–117</td><td>비티니아·폰투스</td><td>플리니우스의 서한과 황제의 답변이 남아 있습니다. ‘고발되면 처벌, 찾아나서지는 말라’는 절차.</td></tr>
+          <tr><td class="no">4</td><td class="nm">마르쿠스 아우렐리우스</td><td class="ref">161–180</td><td>갈리아·아시아</td><td>리옹과 비엔의 순교 기록(177)과 유스티누스의 순교가 이 시대에 놓입니다.</td></tr>
+          <tr><td class="no">5</td><td class="nm">셉티미우스 세베루스</td><td class="ref">193–211</td><td>북아프리카·이집트</td><td>페르페투아와 펠리키타스의 순교(203), 알렉산드리아의 박해 기록.</td></tr>
+          <tr><td class="no">6</td><td class="nm">막시미누스 트락스</td><td class="ref">235–238</td><td>제국 일부</td><td>성직자를 겨눈 박해로 전해집니다. 순교 기록의 분량은 적습니다.</td></tr>
+          <tr class="hl"><td class="no">7</td><td class="nm">데키우스</td><td class="ref">249–251</td><td>제국 전체</td><td><b>제사 증명서(libellus)</b> 파피루스가 실제 절차를 보여 줍니다. 제국적 박해의 시작으로 봅니다.</td></tr>
+          <tr><td class="no">8</td><td class="nm">발레리아누스</td><td class="ref">253–260</td><td>제국 전체</td><td>성직자·저명 신자를 겨눈 칙령과 재산 몰수. 키프리아누스의 순교(258).</td></tr>
+          <tr><td class="no">9</td><td class="nm">아우렐리아누스</td><td class="ref">270–275</td><td>계획 단계</td><td>박해를 계획하였다가 실행 전에 죽었다는 전승. 확인되는 순교 기록은 제한적입니다.</td></tr>
+          <tr class="hl"><td class="no">10</td><td class="nm">디오클레티아누스</td><td class="ref">303–311</td><td>제국 전체</td><td>네 차례 칙령과 팔레스타인·이집트의 순교 기록. 갈레리우스의 관용령(311)으로 끝납니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>표 읽기</b> — 열 항목 가운데 사료가 풍부한 자리는 1·3·7·10입니다. 2·6·9는 전승의 정리에 기대는 부분이 큽니다. 이 서고는 각 항목의 근거를 <span class="bd bd-doc">사료</span>와 <span class="bd bd-view">견해</span>로 구분해 표시합니다.</p>
+  </section>
+
+  <!-- ══════════ 4. 사료 ══════════ -->
+  <section class="sect" id="sources">
+    <div class="sechead"><h2>로마 1차 사료 원문</h2><span class="tag">타키투스 · 수에토니우스 · 플리니우스</span></div>
+    <p class="lead" style="margin-top:7px;font-size:.88em;color:var(--muted)">로마의 사료는 그리스도인을 변호하려고 쓰이지 않았습니다. 그런데도 그 기록들이 교회의 자리를 증언합니다. 아래 인용은 이해를 돕기 위한 요약 번역이며, 원문의 뜻을 바꾸지 않도록 줄임을 밝혀 두었습니다.</p>
+
+    <div class="xw">
+      <div class="xwh"><span class="xk">로마 사료 ①</span><b>타키투스 — 대화재와 그리스도인</b><span class="xtag">AD 116년 무렵 기록 · 사료</span></div>
+      <div class="xwb">
+        <p class="xwlead">타키투스는 원로원 의원이자 역사가로, 네로의 대화재(AD 64)를 기록하면서 그리스도인 처형을 덧붙입니다. 그는 그리스도인을 변호하지 않으면서도, 처형이 <b>불의 책임을 뒤집어씌우기 위한 것</b>이었다고 적습니다.</p>
+        <div class="xwq">“그래서 네로는 소문을 막으려고, 스스로 불을 놓았다는 사람들이 흔히 그리스도인이라 부르는 자들을 지목하여 … 죄를 씌웠다. 그들의 이름은 그들이 살해된 자 그리스도에게서 왔다. … 처음에는 자백하는 자들이 잡혔고, 그다음에는 그들의 고발로 수많은 무리가 유죄 판결을 받았다.”<cite>타키투스, 『연대기』 15.44 (요약 번역)</cite></div>
+        <div class="xwq">“그들의 죽음에는 조롱이 더해졌다. 짐승의 가죽을 뒤집어씌워 개들에게 찢기게 하거나, 십자가에 못 박거나, 불이 어두워질 무렵에 불타는 횃불로 쓰이게 하였다.”<cite>타키투스, 『연대기』 15.44 (요약 번역)</cite></div>
+        <p class="xwprov"><b>저자와 성격</b> — 타키투스는 제국의 고위 관리였고, 이 기록은 그리스도교를 ‘해로운 미신’으로 본 로마인의 시각을 담습니다. 그가 “인류에 대한 증오”라는 표현을 쓴 것은 그 시대 로마인의 평가입니다. <b>증언의 가치</b> — 박해의 사실, 시기(64년), 장소(로마), 방식(십자가·불·맹수)을 로마 쪽 기록으로 확인시켜 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="xw">
+      <div class="xwh"><span class="xk">로마 사료 ②</span><b>수에토니우스 — 두 개의 짧은 기록</b><span class="xtag">AD 120년 무렵 기록 · 사료</span></div>
+      <div class="xwb">
+        <p class="xwlead">황제들의 사생활을 다룬 전기 작가 수에토니우스는 두 곳에서 그리스도인을 언급합니다. 짧지만 중요한 기록입니다.</p>
+        <div class="xwsrcs">
+          <div class="xwsrc"><h4>『클라우디우스전』 25.4 <span class="yr">AD 49년 무렵</span></h4><p>“그는 유대인들을, 크레스투스(Chrestus)의 선동으로 계속 소요가 일어나자 로마에서 내보냈다.” — 사도행전 18:2의 유대인 추방과 맞닿는 기록입니다. ‘크레스투스’를 ‘그리스도’로 보는 견해가 일반적입니다.</p></div>
+          <div class="xwsrc"><h4>『네로전』 16.2 <span class="yr">AD 64년 무렵</span></h4><p>“새롭고 해로운 미신의 무리인 그리스도인들이 처벌을 받았다.” — 박해의 사실을 짧게 확인합니다.</p></div>
+        </div>
+        <p class="xwprov"><b>저자와 성격</b> — 수에토니우스는 황제의 업적과 추문을 함께 적는 전기 작가입니다. 신학적 관심보다 행정적 기록에 가까운 글입니다. <b>증언의 가치</b> — 네로 시대의 처형과 클라우디우스의 추방을 로마 쪽 기록으로 확인시켜 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="xw">
+      <div class="xwh"><span class="xk">로마 사료 ③</span><b>소 플리니우스와 트라야누스 — 박해의 절차</b><span class="xtag">AD 112년 무렵 · 사료</span></div>
+      <div class="xwb">
+        <p class="xwlead">비티니아·폰투스의 총독 플리니우스는 그리스도인 재판을 어떻게 할지 황제에게 물었고, 황제가 답했습니다. 이 왕복 서한은 2세기 박해가 어떤 절차로 진행되었는지를 가장 선명하게 보여 줍니다.</p>
+        <div class="xwq">“나는 그들이 그리스도인인지를 세 번 물었고, 고집하면 처형을 명하였습니다. … 그들은 정해진 날 새벽에 모여 그리스도께 신에게 하듯 번갈아 찬가를 부르고, 사기와 도둑질과 간음과 신의를 저버리는 일을 하지 않겠다고 맹세하였다고 합니다.”<cite>플리니우스, 『서한집』 10.96 (요약 번역)</cite></div>
+        <div class="xwq">“그들이 신들에게 기도하고, 네(황제)의 상 앞에 향과 포도주를 부으며 그리스도를 저주하게 하였습니다. 진짜 그리스도인은 이 가운데 어느 것도 하도록 강요받지 않는다고 합니다.”<cite>플리니우스, 『서한집』 10.96 (요약 번역)</cite></div>
+        <div class="xwq">“그들은 찾아나설 것이 아니요, 고발되어 유죄가 증명되면 처벌해야 한다. 다만 그리스도인임을 부인하고, 신들에게 예배함으로써 그것을 증명하는 자는 과거의 혐의에도 불구하고 회개로 용서를 받아야 한다. 익명의 고발은 어떤 재판에서도 받아들이지 말라.”<cite>트라야누스, 『서한집』 10.97 (요약 번역)</cite></div>
+        <p class="xwprov"><b>저자와 성격</b> — 플리니우스는 원로원 의원 출신의 총독으로, 행정의 실무자입니다. 그는 그리스도교를 이해하지 못했고, 황제의 답변은 <b>법의 일반 원칙을 세우지 않으면서</b> 실무를 지시했습니다. <b>증언의 가치</b> — 신자를 가려내던 시험(신에게 기도, 황제 상에 향, 그리스도를 저주)과, 신자들이 새벽에 모여 찬가를 부르고 윤리적으로 맹세하였다는 초기 예배의 모습을 함께 보여 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>같은 사건을 세 사료로 — 네로의 박해</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:9.6em">사료</th><th style="width:8em">저자</th><th>말하는 것</th></tr></thead>
+          <tbody>
+            <tr><td class="no">『연대기』 15.44</td><td class="ref">타키투스</td><td>대화재의 책임을 그리스도인에게 돌렸고, 처형이 조롱과 함께 이루어졌으며, 신자 수가 많았다고 전합니다. 가장 자세한 로마 측 기록입니다.</td></tr>
+            <tr><td class="no">『네로전』 16.2</td><td class="ref">수에토니우스</td><td>“그리스도인들이 처벌을 받았다”는 한 줄로 박해의 사실만 확인합니다.</td></tr>
+            <tr><td class="no">『고린도인들에게 보낸 편지』 5장</td><td class="ref">로마의 클레멘스</td><td>AD 96년 무렵, “베드로와 바울”이 로마에서 증거하였다고 적습니다. 교회 안에서 쓰인 가장 이른 로마 기록입니다.</td></tr>
+            <tr><td class="no">『교회사』 2.25</td><td class="ref">유세비우스</td><td>앞선 기록들을 모아 정리합니다. 후대의 종합이며, 그가 인용한 원자료와 구분해 읽어야 합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>사료 읽기의 규칙</b> — 한 사건을 한 사료로만 읽지 않습니다. 저자가 누구이고 무엇을 위하여 썼는지, 그가 그 사건을 직접 보았는지, 그가 인용한 자료가 무엇인지를 함께 둡니다. 그래야 인용문이 혼자 떠돌지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. 법 ══════════ -->
+  <section class="sect" id="law">
+    <div class="sechead"><h2>로마 법과 그리스도인의 자리</h2><span class="tag">무슨 죄로 재판받았는가</span></div>
+    <div class="panel">
+      <h3>일반 법령이 서기까지</h3>
+      <p>그리스도인을 겨눈 <b>제국 전체의 일반 법령</b>이 확인되는 것은 3세기 이후입니다. 그 전에는 총독의 재량과 지역의 고발이 재판을 만들었습니다. 그래서 같은 신자라도 총독에 따라, 도시에 따라 처분이 달랐습니다. 플리니우스의 서한은 그 불확실성을 그대로 보여 줍니다 — 총독이 황제에게 “무엇을 처벌해야 하는지 모르겠다”고 묻고 있는 것입니다.</p>
+      <p>죄명은 몇 갈래로 나타납니다. <b>‘그리스도인이라는 이름’ 자체</b>, <b>신들을 모독한 무신론</b>, <b>인류에 대한 증오</b>, <b>불법 집회</b>, 그리고 <b>황제의 신성 모독</b>입니다. 어느 것이 중심이었는지는 연구자마다 견해가 갈리지만, 공통된 것은 <b>제사 거부</b>가 결정적 시험으로 쓰였다는 점입니다.</p>
+    </div>
+    <div class="panel">
+      <h3>두 권세 — 로마서 13장과 사도행전 5장</h3>
+      <p>신약은 권세를 두 방향에서 다룹니다. 바울은 권세의 신적 기원을 말하고(롬 13:1-7), 사도들은 권세가 하나님의 자리를 넘을 때의 순종을 말합니다(행 5:29). 교회는 이 두 말씀을 함께 붙들고 살았습니다 — <b>제국의 시민으로서 법을 지키고, 그리스도의 증인으로서 예배를 양보하지 않았습니다</b>.</p>
+      <div class="pairgrid">
+        <div class="pair"><p class="k">직설법 — “권세는 하나님으로부터 나지 않음이 없나니”</p><p>권세의 자리는 우연이 아니라 하나님의 섭리 아래 있습니다(롬 13:1). 그러므로 신자는 질서를 존중하고 세금과 법을 지킵니다.</p></div>
+        <div class="pair imp"><p class="k">명령법 — “사람보다 하나님께 순종하는 것이 마땅하니라”</p><p>권세가 예배를 요구할 때, 순종의 한계가 드러납니다(행 5:29). 이 한 문장이 삼백 년 순교사의 신학적 뿌리입니다.</p></div>
+      </div>
+      <div class="pairgrid">
+        <div class="pair"><p class="k">직설법 — “네가 악을 행하거든 두려워하라”</p><p>권세는 악을 벌하는 하나님의 도구입니다(롬 13:4). 신자는 선을 행함으로 권세의 칼을 피할 수 있습니다.</p></div>
+        <div class="pair imp"><p class="k">명령법 — “너희 마음에 그리스도를 주로 삼아 거룩하게 하고”</p><p>변증의 준비는 논리가 아니라 <b>주로 삼은 분</b>에서 옵니다(벧전 3:15). 그때 “대답할 것을 항상 준비하되”는 명령이 따라옵니다.</p></div>
+      </div>
+      <p class="note"><b>주의</b> — 로마서 13장을 황제 숭배에 대한 동의로 읽는 것은 본문의 뜻이 아닙니다. 바울은 권세의 <b>한계</b>를 하나님의 종이라는 말로 정하고, 그 권세가 하나님의 자리에 앉을 때는 사도들이 그 자리에서 순종을 거부했습니다.</p>
+    </div>
+    <div class="panel">
+      <h3>시민권과 상소 — 바울의 자리</h3>
+      <p>바울은 로마 시민권을 이용해 상소하였습니다(“내가 가이사의 재판 자리 앞에 섰으니 마땅히 거기서 심문을 받을 것이라” — 행 25:10). 이는 신자가 법의 절차를 사용할 수 있음을 보여 주는 사례입니다. 동시에 그가 로마에 이르기까지의 길은 복음의 길이 되었습니다(행 28:30-31).</p>
+      <p>플리니우스의 기록에도 로마 시민권자가 로마로 이송된 사례가 나옵니다. 법은 신자를 보호하는 장치가 되기도 하고, 같은 법이 신자를 겨누는 칼이 되기도 했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. 카타콤 ══════════ -->
+  <section class="sect" id="catacomb">
+    <div class="sechead"><h2>카타콤과 초대교회 유물</h2><span class="tag">돌에 남은 신앙</span></div>
+    <div class="panel">
+      <h3>카타콤 — 매장의 길, 그리고 기억의 자리</h3>
+      <p>로마의 카타콤은 성벽 밖 지하에 이어진 <b>매장 갤러리</b>였습니다. 2세기부터 확장되었고, 아피아 가도의 콜리스투스 카타콤이 가장 널리 알려져 있습니다. 신자들은 죽은 자를 그곳에 묻고, 순교자의 기념일에는 그 자리에 모여 기도하고 식사하며 기억했습니다. 카타콤은 매장의 길이면서 <b>순교자의 기억이 보관된 자리</b>였습니다.</p>
+      <p>벽화와 석관에는 상징이 새겨졌습니다 — <b>물고기(ΙΧΘΥΣ)</b>, <b>닻</b>, <b>선한 목자</b>, <b>기도하는 여인(오란스)</b>, <b>포도나무</b>. 비문에는 “평화 속에 잠들다”, “그리스도인으로 살다”와 같은 문구가 남았습니다. 산 세바스티아누스 카타콤의 벽에는 “베드로와 바울이여, 우리를 위하여 기도하소서”라는 낙서가 남아 있습니다.</p>
+      <div class="xw">
+        <div class="xwh"><span class="xk">유물</span><b>초대교회의 자리를 보여 주는 세 유적</b><span class="xtag">고고학</span></div>
+        <div class="xwb">
+          <div class="xwsrcs">
+            <div class="xwsrc"><h4>두라 에우로포스의 가정 교회 <span class="yr">AD 240년대</span></h4><p>유프라테스 강가의 도시에서 발견된, 지금까지 알려진 가장 이른 기독교 예배 공간입니다. 세례반과 벽화가 남아 있어 초기 예배의 모습을 보여 줍니다.</p></div>
+            <div class="xwsrc"><h4>산 세바스티아누스의 낙서 <span class="yr">3~4세기</span></h4><p>“베드로와 바울이여, 우리를 위하여 기도하소서” — 사도의 순교 자리와 그들의 중보를 기억하던 신앙의 흔적입니다.</p></div>
+            <div class="xwsrc full"><h4>제사 증명서(libellus) 파피루스 <span class="yr">AD 250년</span></h4><p>이집트에서 발견된 증명서에는 신에게 제사하고 제물을 먹였다는 내용과 관리의 확인이 적혀 있습니다. 데키우스의 박해가 실제 행정 절차였음을 보여 주는 1차 자료입니다.</p></div>
+          </div>
+          <p class="xwprov"><b>읽는 법</b> — 유물은 신앙의 모습을 보여 주지만, 그 해석에는 견해가 따릅니다. 이 서고는 유물이 말하는 사실(연대·장소·문구)과 그 의미에 대한 해석을 구분해 적습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 순교자 ══════════ -->
+  <section class="sect" id="martyrs">
+    <div class="sechead"><h2>순교자 열전</h2><span class="tag">고백의 자리에 선 사람들</span></div>
+    <p class="lead" style="margin-top:7px;font-size:.88em;color:var(--muted)">순교 기록은 죽음의 장면보다 <b>고백의 장면</b>을 남겼습니다. 아래 카드의 인용은 순교 기록과 사료에서 옮긴 것이며, 기록의 성격을 배지로 표시했습니다.</p>
+    <div class="cardgrid">
+      <article class="pcard" data-grp="m" data-text="이그나티우스 Ignatius 안디옥 감독 107 110 로마 압송 하나님의 밀알 서신 일곱 교회">
+        <div class="phead" style="--pc:#3E4C6B;--pcd:#26314A">
+          <p class="pk">순교자 ① · 안디옥의 감독</p>
+          <h3>이그나티우스<span class="lat">Ignatius of Antioch</span></h3>
+          <p class="psub">“나는 하나님의 밀알이라, 짐승의 이로 갈아지기를 원하노라”</p>
+        </div>
+        <div class="pbody">
+          <p>안디옥 교회의 감독으로, AD 107~110년 무렵 로마로 압송되면서 일곱 교회에 편지를 보냈습니다. 그 편지들은 로마로 가는 길 위에서 쓴 것이며, 감독과 성찬과 순종에 대한 초기 교회의 모습을 담고 있습니다.</p>
+          <p class="src"><b>사료</b> — 『로마인들에게 보낸 편지』 4장: “나는 하나님의 밀알이요, 짐승의 이로 갈아져 순수한 떡이 되기를 원합니다.” 순교 기록은 그가 로마에서 맹수에게 던져졌다고 전합니다. <b>표기</b> — 편지들은 1차 사료이고, 순교의 방식은 전승의 범위에 있습니다.</p>
+          <p class="fate"><b>남은 자리</b> — 그는 죽음을 ‘떡이 되는 일’로 이해하였습니다. 성찬의 언어로 순교를 말한 것입니다.</p>
+        </div>
+      </article>
+      <article class="pcard" data-grp="m" data-text="폴리캅 Polycarp 서머나 감독 155 156 여든여섯 해 아테우스 경기장">
+        <div class="phead" style="--pc:#3E4C6B;--pcd:#26314A">
+          <p class="pk">순교자 ② · 서머나의 감독</p>
+          <h3>폴리캅<span class="lat">Polycarp of Smyrna</span></h3>
+          <p class="psub">“여든여섯 해 동안 주를 섬겼는데, 어찌 내 왕을 모독하겠는가”</p>
+        </div>
+        <div class="pbody">
+          <p>서머나의 감독으로, 사도 요한의 제자였다고 전해집니다(이레네우스). AD 155/156년 무렵 서머나의 경기장에서 순교하였습니다. 『서머나 교회의 편지』는 그 순교를 목격한 교회가 다른 교회에 보낸 기록입니다.</p>
+          <p class="src"><b>사료</b> — “여든여섯 해 동안 주를 섬겼는데 주께서 나에게 한 번도 잘못하신 적이 없으니, 내가 어찌 내 왕과 구주를 모독하겠는가.” 재판관이 “무신론자들을 없애라” 하자 그는 “나를 놓아주면 무신론자들을 없애겠다” 하였고, 결국 화형을 당하였습니다.</p>
+          <p class="fate"><b>남은 자리</b> — 그는 나이를 자랑하지 않고 <b>섬긴 세월</b>을 증언하였습니다. 신앙은 오래 견딘 시간으로도 말합니다.</p>
+        </div>
+      </article>
+      <article class="pcard" data-grp="m" data-text="유스티누스 Justin 순교자 변증가 165 루스티쿠스 사마리아">
+        <div class="phead" style="--pc:#3E4C6B;--pcd:#26314A">
+          <p class="pk">순교자 ③ · 변증가</p>
+          <h3>유스티누스<span class="lat">Justin Martyr</span></h3>
+          <p class="psub">철학의 언어로 복음을 변호한 사람</p>
+        </div>
+        <div class="pbody">
+          <p>사마리아 출신으로 여러 철학을 거친 뒤 그리스도인이 되었고, 로마에서 가르쳤습니다. 안토니누스 피우스에게 『제1변증』을 올렸고, AD 165년 무렵 순교하였다고 전해집니다.</p>
+          <p class="src"><b>사료</b> — 『순교 기록』에 따르면 재판관이 “그리스도인인가” 묻자 “그렇다”고 답하였고, 함께 있던 이들도 같은 고백을 하였습니다. <b>표기</b> — 변증서는 1차 사료, 순교 기록의 세부는 전승과 사료의 경계에 있습니다.</p>
+          <p class="fate"><b>남은 자리</b> — 그는 이성으로 믿음을 설명할 수 있다고 보았습니다. 그러나 마지막에 남긴 것은 논증이 아니라 고백이었습니다.</p>
+        </div>
+      </article>
+      <article class="pcard" data-grp="m" data-text="리옹 비엔 순교자 177 블란디나 폴티누스 갈리아">
+        <div class="phead" style="--pc:#3E4C6B;--pcd:#26314A">
+          <p class="pk">순교자 ④ · 갈리아</p>
+          <h3>리옹과 비엔의 순교자들<span class="lat">Martyrs of Lyon and Vienne</span></h3>
+          <p class="psub">교회가 다른 교회에 보낸 순교 보고</p>
+        </div>
+        <div class="pbody">
+          <p>AD 177년 갈리아의 리옹과 비엔에서 박해가 일어났습니다. 90세의 감독 폴티누스와 노예 여인 블란디나를 비롯한 많은 신자가 순교하였습니다. 이 사건은 교회가 다른 교회에 보낸 편지로 기록되어 유세비우스의 『교회사』(5.1)에 인용됩니다.</p>
+          <p class="src"><b>사료</b> — 블란디나는 고문 끝에도 “나는 그리스도인이고, 우리 가운데 어떤 악한 일도 행하여지지 않는다”고 답한 것으로 전해집니다. 이 기록은 사료이면서 동시에 교회의 목회 문서입니다.</p>
+          <p class="fate"><b>남은 자리</b> — 가장 연약한 자로 여겨진 노예가 가장 오래 견뎠습니다. 순교의 힘은 신분이 아니라 은혜에서 옵니다.</p>
+        </div>
+      </article>
+      <article class="pcard" data-grp="m" data-text="페르페투아 Perpetua 펠리키타스 203 카르타고 일기 여성 순교">
+        <div class="phead" style="--pc:#5A3E6B;--pcd:#3F2A4C">
+          <p class="pk">순교자 ⑤ · 카르타고</p>
+          <h3>페르페투아와 펠리키타스<span class="lat">Perpetua &amp; Felicitas</span></h3>
+          <p class="psub">옥중 일기 — 여성 신자의 손으로 남은 기록</p>
+        </div>
+        <div class="pbody">
+          <p>AD 203년 카르타고에서 순교한 두 여인입니다. 페르페투아는 어린아이를 둔 젊은 어머니였고, 펠리키타스는 노예였습니다. 『페르페투아의 순교』에는 그녀가 옥에서 쓴 일기가 들어 있습니다.</p>
+          <p class="src"><b>사료</b> — 일기에서 그녀는 아버지의 간청과 아이에 대한 걱정을 적으면서도 “나는 그리스도인입니다”라는 고백을 굽히지 않습니다. 이 기록은 여성 신자의 신앙을 그녀 자신의 목소리로 남긴 드문 자료입니다.</p>
+          <p class="fate"><b>남은 자리</b> — 가장 사적인 자리에서 가장 공적인 고백이 나왔습니다. 신앙은 삶의 언어로 말해집니다.</p>
+        </div>
+      </article>
+      <article class="pcard" data-grp="m" data-text="키프리아누스 Cyprian 카르타고 감독 258 발레리아누스 배교자 문제">
+        <div class="phead" style="--pc:#3E4C6B;--pcd:#26314A">
+          <p class="pk">순교자 ⑥ · 카르타고의 감독</p>
+          <h3>키프리아누스<span class="lat">Cyprian of Carthage</span></h3>
+          <p class="psub">배교자 문제를 안고 교회를 세운 목자</p>
+        </div>
+        <div class="pbody">
+          <p>카르타고의 감독으로, 데키우스의 박해 때 숨어 있으면서 교회를 지도하였고, 박해 뒤에 돌아온 배교자(lapsi)를 어떻게 받아들일지를 두고 교회 안의 큰 논쟁을 다루었습니다. 발레리아누스의 박해에서 AD 258년 순교하였습니다.</p>
+          <p class="src"><b>사료</b> — 『키프리아누스의 순교』는 그가 재판정에서 “나는 그리스도인이다”라고 답하고, 감사와 기도를 드린 뒤 참수되었다고 전합니다. <b>표기</b> — 서신과 논문은 1차 사료, 순교 기록은 교회가 남긴 증언입니다.</p>
+          <p class="fate"><b>남은 자리</b> — 박해는 교회 밖의 칼만이 아니라 교회 안의 상처도 남겼습니다. 그는 그 상처를 안고 교회를 세우는 일을 맡았습니다.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════ 8. 변증가 ══════════ -->
+  <section class="sect" id="apologists">
+    <div class="sechead"><h2>변증가들 — 이성으로 답하다</h2><span class="tag">박해의 시대에 쓴 변명</span></div>
+    <p class="lead" style="margin-top:7px;font-size:.88em;color:var(--muted)">‘변증(apologia)’은 법정에서 자기 입장을 밝히는 말이었습니다. 변증가들은 황제에게 글을 올려, 그리스도인이 제국의 질서를 해치는 자가 아니라 오히려 그 질서를 지키는 자임을 논증했습니다.</p>
+    <div class="tblwrap">
+      <table class="gt wide">
+        <thead><tr><th style="width:9.4em">변증가</th><th style="width:7.6em">때</th><th style="width:11em">대상</th><th>핵심 논지</th></tr></thead>
+        <tbody>
+          <tr><td class="no">쿼드라투스</td><td class="ref">AD 124/125년 무렵</td><td>하드리아누스</td><td>그리스도인의 무죄를 변호하고, 예수의 기적을 목격한 사람들이 그 시대까지 남아 있다고 증언합니다.</td></tr>
+          <tr><td class="no">아리스티데스</td><td class="ref">AD 2세기 초</td><td>하드리아누스 또는 안토니누스</td><td>그리스도인의 삶이 다른 민족의 종교보다 우월함을 논증합니다.</td></tr>
+          <tr><td class="no">유스티누스</td><td class="ref">AD 155년 무렵</td><td>안토니누스 피우스</td><td>그리스도인은 무신론자가 아니라 참 하나님을 아는 자이며, 그리스도교는 철학의 완성이라고 주장합니다.</td></tr>
+          <tr><td class="no">멜리토</td><td class="ref">AD 170년 무렵</td><td>마르쿠스 아우렐리우스</td><td>박해의 부당함을 호소하며, 그리스도교가 제국의 번영과 함께 시작되었다고 말합니다.</td></tr>
+          <tr><td class="no">아테나고라스</td><td class="ref">AD 177년 무렵</td><td>마르쿠스 아우렐리우스</td><td>그리스도인은 낙태와 식인이라는 오해에서 무죄하며, 한 하나님을 아는 것이 이성에 맞는다고 논증합니다.</td></tr>
+          <tr><td class="no">이레네우스</td><td class="ref">AD 180년 무렵</td><td>교회 안</td><td>영지주의에 맞서 사도적 전승과 하나의 교회를 변호합니다. 변증이 교회 밖이 아니라 안으로도 향한 자리입니다.</td></tr>
+          <tr><td class="no">터툴리안</td><td class="ref">AD 197년 무렵</td><td>아프리카 총독</td><td>“그리스도인의 피는 씨앗입니다” — 박해가 오히려 교회를 자라게 한다고 선언합니다.</td></tr>
+          <tr><td class="no">오리게네스</td><td class="ref">AD 248년 무렵</td><td>켈수스의 공격에 답함</td><td>이교 철학자 켈수스의 공격에 논리로 답하여, 신앙과 이성의 관계를 다룹니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>인용</b> — 터툴리안, 『변증서』 50장: “우리가 여러분에게 베푸는 것은 아무것도 없지만, 우리가 베인 피는 씨앗입니다.” 박해의 시대에 교회가 성장한 사실은 이 문장으로 요약되곤 합니다.</p>
+  </section>
+
+  <!-- ══════════ 9. 밀라노 ══════════ -->
+  <section class="sect" id="milan">
+    <div class="sechead"><h2>밀라노 칙령 313년</h2><span class="tag">관용에서 자유로</span></div>
+    <div class="panel">
+      <h3>박해의 끝 — 갈레리우스의 관용령</h3>
+      <p>AD 311년, 병든 갈레리우스는 관용령을 내렸습니다. 그리스도인이 예배를 드리고 다시 모일 수 있도록 허락하면서, 황제는 그들의 하나님께 자기와 제국의 안녕을 위해 기도해 달라고 덧붙였습니다. 박해를 시작한 자의 이름으로 박해의 끝이 선언된 셈입니다.</p>
+      <h3>밀라노 칙령 — 313년</h3>
+      <p>콘스탄티누스와 리키니우스는 313년 밀라노에서 만나 <b>종교의 자유</b>를 선언하고, 몰수한 교회 재산을 돌려주도록 하였습니다. 이 칙령의 핵심은 “각 사람이 자기에게 맞는 종교를 선택할 자유”였고, 그 자유는 그리스도인에게만이 아니라 모든 신민에게 주어진 것이었습니다.</p>
+      <p>이후 325년 니케아 공의회가 소집되고, 380년 테오도시우스의 칙령으로 기독교가 제국의 국교에 가까운 지위를 얻습니다. 391~392년에는 이교 제사가 금지되었습니다. 삼백 년의 박해가 끝난 뒤, 교회는 박해받는 자리에서 제국의 종교가 되는 자리로 옮겨 갔습니다.</p>
+    </div>
+    <div class="panel">
+      <h3>한눈 연표 — 끝의 자리</h3>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="gt">
+          <thead><tr><th style="width:7em">해</th><th style="width:13em">사건</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td class="no">311</td><td>갈레리우스의 관용령</td><td>박해의 중단과 예배의 허락</td></tr>
+            <tr><td class="no">313</td><td>밀라노 칙령</td><td>종교의 자유, 교회 재산의 반환</td></tr>
+            <tr><td class="no">325</td><td>니케아 공의회</td><td>아리우스 논쟁, 신앙고백의 형성</td></tr>
+            <tr><td class="no">380</td><td>테오도시우스의 칙령</td><td>기독교가 제국의 공인 종교로</td></tr>
+            <tr><td class="no">391–392</td><td>이교 제사의 금지</td><td>제국 종교의 전환</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 10. 성찰 ══════════ -->
+  <section class="sect" id="after">
+    <div class="sechead"><h2>제국의 기독교화를 어떻게 볼 것인가</h2><span class="tag">개혁주의·구속사의 눈으로</span></div>
+    <div class="panel">
+      <h3>끝난 것과 시작된 것</h3>
+      <p>밀라노 칙령 뒤에 순교의 시대는 끝났습니다. 그것은 신자들에게 큰 해방이었습니다. 그러나 교회가 제국의 종교가 되면서 새로운 위험이 들어왔습니다 — <b>신앙의 자발성</b>이 흐려지고, <b>권력과의 결탁</b>이 생겼으며, 교회의 직분이 세상의 지위와 겹치기 시작했습니다. 순교의 시대에 교회를 지킨 것은 제국의 관용이 아니라 성령의 은혜였습니다.</p>
+      <p>그러므로 이 서고는 ‘콘스탄티누스의 전환’을 한쪽으로만 평가하지 않습니다. 박해의 종식은 하나님의 섭리였고, 국교화의 위험은 역사가 증명한 교훈입니다. 개혁주의의 눈으로 볼 때, 교회의 순결은 제도의 보호가 아니라 <b>말씀과 성령</b>에 달려 있습니다.</p>
+      <div class="pairgrid">
+        <div class="pair"><p class="k">얻은 것</p><p>예배의 자유, 성경의 보존과 번역, 교회의 공적 자리, 자선과 교육의 확장. 박해의 시대에 감당하지 못한 공적 책임을 지게 된 것도 은혜의 자리였습니다.</p></div>
+        <div class="pair imp"><p class="k">잃은 것</p><p>박해 시대의 긴장과 순수, 자발적 헌신, 세상과 구별된 교회의 정체. 제국의 종교가 된 교회는 회개의 언어를 잃기 쉬웠습니다.</p></div>
+      </div>
+      <p class="note"><b>견해</b> — 콘스탄티누스의 전환을 ‘타락의 시작’으로 보는 평가와 ‘섭리의 기회’로 보는 평가가 함께 있습니다. 이 서고는 두 평가를 소개하고, 성경의 기준(교회의 머리는 그리스도, 예배의 대상은 하나님)으로 판단할 자리를 남깁니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 11. 구속사 ══════════ -->
+  <section class="sect" id="redemption">
+    <div class="sechead"><h2>짐승의 시대에 선 어린 양</h2><span class="tag">구속사의 눈으로</span></div>
+    <div class="panel">
+      <h3>제국은 짐승으로, 교회는 어린 양으로</h3>
+      <p>다니엘은 네 짐승으로 제국들의 흥망을 보았고(단 7장), 요한계시록은 그 이미지를 이어 받아 바다에서 올라온 짐승과 땅에서 올라온 짐승을 그립니다(계 13장). 짐승은 권세와 예배를 요구합니다. 그러나 보좌에 앉으신 분은 <b>죽임을 당한 어린 양</b>이었습니다(계 5:6). 이 대비가 박해사의 신학입니다.</p>
+      <p>제국의 칼은 몸을 끊을 수 있었으나, 어린 양의 피는 많은 사람을 살렸습니다. 순교자들은 짐승의 시대에 어린 양의 편에 섰고, 그 증언은 제국이 사라진 뒤에도 남았습니다. 로마의 신전은 폐허가 되었고, 순교자의 이름은 지금도 교회에 남아 있습니다.</p>
+      <div class="verse">이기는 그에게는 내가 내 보좌에 함께 앉게 하여 주기를 내가 이기고 아버지 보좌에 함께 앉은 것과 같이 하리라<cite>요한계시록 3:21</cite></div>
+    </div>
+    <div class="panel">
+      <h3>직설법과 명령법 — 고백의 두 문장</h3>
+      <div class="pairgrid">
+        <div class="pair"><p class="k">직설법 — “나를 시인하면”</p><p>사람 앞에서의 고백에 주님의 시인이 약속되어 있습니다(마 10:32). 고백은 사람의 결심이 아니라 <b>약속에 근거한 순종</b>입니다.</p></div>
+        <div class="pair imp"><p class="k">명령법 — “두려워하지 말라”</p><p>몸은 죽여도 영혼은 능히 죽이지 못하는 자들을 두려워하지 말라 하십니다(마 10:28). 두려움의 자리를 바꾸는 것이 순교의 시작입니다.</p></div>
+      </div>
+      <div class="pairgrid">
+        <div class="pair"><p class="k">직설법 — “내가 세상 끝날까지 너희와 항상 함께 있으리라”</p><p>파송의 명령에 붙은 약속입니다(마 28:20). 박해의 시대에 교회를 지킨 것은 이 약속이었습니다.</p></div>
+        <div class="pair imp"><p class="k">명령법 — “대답할 것을 항상 준비하되”</p><p>변증의 명령입니다(벧전 3:15). 순교는 침묵이 아니라 <b>대답</b>이었고, 그 대답은 온유와 두려움 가운데 이루어졌습니다.</p></div>
+      </div>
+      <p class="note"><b>짝으로 읽기</b> — 약속이 먼저이고 명령이 뒤따릅니다. 순교자의 용기는 자기 의지의 산물이 아니라, 함께 계시겠다는 약속을 믿은 결과였습니다.</p>
+    </div>
+    <div class="panel">
+      <h3>삼백 년이 남긴 것</h3>
+      <p>박해의 시대는 교회가 무엇으로 서는지를 드러냈습니다. 군중도, 재산도, 제도의 보호도 없이 교회는 <b>말씀과 성찬과 증언</b>으로 섰습니다. 그 자리에서 교회는 오늘의 교회보다 가난했고, 오늘의 교회보다 부요했습니다.</p>
+      <p>이 서고의 마지막 자리는 로마의 몰락이 아니라 <b>어린 양의 승리</b>입니다. 제국은 자기 이름을 기념비에 새겼고, 교회는 어린 양의 이름을 생명책에 새겼습니다.</p>
+      <div class="verse">또 우리 형제들이 어린 양의 피와 자기들의 증언하는 말씀으로써 그를 이겼으니 그들은 죽기까지 자기들의 생명을 아끼지 아니하였도다<cite>요한계시록 12:11</cite></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 12. 사용안내 ══════════ -->
+  <section class="sect" id="guide">
+    <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+    <div class="panel">
+      <div class="feats">
+        <div class="feat"><b>☰ 목차</b><span>왼쪽 목차에서 절을 고르면 그 자리로 갑니다. 좁은 화면은 위의 <b>☰ 목차</b>로 엽니다.</span></div>
+        <div class="feat"><b>🗓 연표</b><span>황제 연표는 <b>1·2·3·4세기</b>로 걸러 볼 수 있습니다. 교회의 자리를 함께 적어 두었습니다.</span></div>
+        <div class="feat"><b>🔍 찾기</b><span>황제 연표에서 낱말을 찾습니다. 찾은 항목 수가 옆에 표시됩니다.</span></div>
+        <div class="feat"><b>📜 사료</b><span>타키투스·수에토니우스·플리니우스의 인용은 <b>요약 번역</b>이며, 원문의 뜻을 바꾸지 않았습니다.</span></div>
+        <div class="feat"><b>🔖 배지</b><span><b>성경 · 사료 · 전승 · 견해 · 미상</b> — 근거의 종류를 가리킵니다.</span></div>
+        <div class="feat"><b>📖 성경구절</b><span>본문의 구절 표기를 누르면 개역개정 본문이 창에 뜹니다. <b>Esc</b>나 바깥을 누르면 닫힙니다.</span></div>
+        <div class="feat"><b>A− A+ · ◐ 다크</b><span>글자를 키우고 줄이며, 밝은 화면과 어두운 화면을 바꿉니다.</span></div>
+        <div class="feat"><b>✍️ 방명록 · 🔢 방문 수</b><span>오른쪽 위 <b>글쓰기</b>로 글을 남기실 수 있고, 방문 횟수는 배지에 쌓입니다.</span></div>
+      </div>
+      <p class="note"><b>표기 안내</b> — 성경 인용은 개역개정을 따랐습니다. 성경 밖 자료는 타키투스·수에토니우스·플리니우스·유세비우스·아우구스티누스·오로시우스와 순교 기록·비문·파피루스이며, 본문에서 <b>성경 · 사료 · 전승 · 견해</b>를 구분해 적었습니다. 확정되지 않은 연대는 “무렵”이라 밝혔습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 13. 만든 이야기 ══════════ -->
+  <section class="sect" id="story">
+    <div class="sechead"><h2>만든 이야기</h2><span class="tag">만든이</span></div>
+    <div class="panel">
+      <div class="storyhead">
+        <div>
+          <p class="k">만든 이야기</p>
+          <h3>로마의 기록으로 교회의 자리를 세우며</h3>
+        </div>
+        <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+          <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+          <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+          <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+          <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c56612@daum.net</span></div>
+        </div>
+      </div>
+      <div class="storybody">
+        <p>박해사를 공부할 때 가장 어려운 것은 적이 남긴 기록으로 신자의 자리를 읽는 일입니다. 타키투스는 교회를 변호하려고 쓰지 않았고, 플리니우스는 그리스도교를 이해하지 못했습니다. 그런데 바로 그 기록들이 교회가 어디에 서 있었고 무엇을 요구받았는지를 가장 정확하게 보여 줍니다. 이 서고는 <b>적의 언어로 쓰인 증언</b>을 먼저 읽으려 했습니다.</p>
+        <p>‘열 번의 박해’는 오래된 틀입니다. 그러나 그것이 성경의 기록처럼 쓰이면 사료와 전승이 섞입니다. 그래서 틀을 먼저 설명하고, 각 항목이 어느 근거에 기대는지를 표시했습니다. 숫자 ‘열’이 후대의 신학적 정리라는 점도 숨기지 않았습니다.</p>
+        <p>순교자들의 자리는 감동으로만 남기지 않으려 했습니다. 그들의 고백이 어떤 절차와 어떤 시험을 지나 나왔는지, 재판정에서 무엇을 물었고 그들이 무엇이라 답했는지를 함께 두었습니다. 그 자리에서 복음의 내용이 분명해집니다.</p>
+        <div class="corecallout">
+          <p class="cct">이 서고의 핵심</p>
+          <h4>제국의 시대에 어린 양의 승리를 보게</h4>
+          <p>로마는 자기 이름을 기념비에 새겼고, 순교자는 어린 양의 이름을 붙들었습니다. 제국은 사라졌고 그 이름은 남았습니다.</p>
+        </div>
+        <div class="verse">또 우리 형제들이 어린 양의 피와 자기들의 증언하는 말씀으로써 그를 이겼으니 그들은 죽기까지 자기들의 생명을 아끼지 아니하였도다<cite>요한계시록 12:11</cite></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+</div><!-- /layout -->
+
+<footer class="jh-foot" aria-label="만든이 안내">
+  <div class="wrap">
+    <div class="fbrand">로마 제국과 박해사(迫害史)<span>ROME AND THE PERSECUTIONS</span></div>
+    <div class="fmeta">
+      <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+      <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net
+    </div>
+    <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다. 성경 밖 자료는 타키투스·수에토니우스·플리니우스·유세비우스와 순교 기록·비문·파피루스이며, 본문에서 성경·사료·전승·견해를 구분해 밝혔습니다.</p>
+  </div>
+</footer>
+
+<div class="gopair left" id="goSide" role="group" aria-label="목차 안에서 위아래로">
+  <button type="button" class="gobtn up" title="목차 맨 위로" aria-label="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="목차 맨 아래로" aria-label="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div class="gopair" id="goMain" role="group" aria-label="본문 위아래로">
+  <button type="button" class="gobtn up" title="맨 위로" aria-label="맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="맨 아래로" aria-label="맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div id="drawerFade" aria-hidden="true"></div>
+
+<!-- 홈 화면 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+/* 로마 제국과 박해사 — 화면 도구 */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* 글자 크기 · 밝게/어둡게 */
+  var FS_KEY = 'nt09_fs', TH_KEY = 'nt09_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* 목차 서랍 */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* 이동 */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ↑·↓ 캡슐 */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* 상단 UP · ◀ 전 / 후 ▶ */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  if (backBtn) backBtn.disabled = !(window.history.length > 1);
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+
+  /* 지금 읽는 자리 표시 */
+  var targets = $$('main section[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 세기 거르기 · 찾기 ───────────────────────── */
+  var items = $$('.tlx');
+  var ebtns = $$('#eraFilter .fbtn');
+  var qEl = $('#q'), cntEl = $('#hitCount'), noEl = $('#noHit');
+  var era = 'all';
+  function norm(s) { return (s || '').toLowerCase().replace(/\s+/g, ' '); }
+  function runFilter() {
+    var q = norm(qEl ? qEl.value : '').trim();
+    var shown = 0;
+    items.forEach(function (c) {
+      var okE = (era === 'all') || (c.getAttribute('data-era') === era);
+      var hay = norm(c.textContent + ' ' + (c.getAttribute('data-text') || ''));
+      var okQ = !q || hay.indexOf(q) >= 0;
+      var show = okE && okQ;
+      c.hidden = !show;
+      if (show) shown++;
+    });
+    if (cntEl) cntEl.textContent = shown + '항목';
+    if (noEl) noEl.hidden = shown !== 0;
+  }
+  ebtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      ebtns.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      era = b.getAttribute('data-era');
+      runFilter();
+    });
+  });
+  if (qEl) qEl.addEventListener('input', runFilter);
+  runFilter();
+
+  /* 홈 화면 바로가기 안내 */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc = hpModal.querySelector('.hpguide-scroll');
+    if (sc) sc.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (hpModal && hpModal.classList.contains('on')) { hpCloseFn(); return; }
+    if (html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+})();
+</script>
+<script src="./js/krv-pop.js?v=20261207z" defer></script>
+<script src="./js/mokhoe-board.js?v=20261207z" defer></script>
+</body>
+</html>

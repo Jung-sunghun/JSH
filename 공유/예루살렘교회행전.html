@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>예루살렘 교회 행전(行傳) · 신약역사서고(書庫)</title>
+<meta name="description" content="오순절 성령 강림에서 예루살렘 공의회까지 — 사도행전 1~15장을 사건 47건으로 세우고 갈래·인물로 걸러 읽는 서고. 성전 미문의 치유, 일곱 집사, 스데반의 순교, 사마리아와 에디오피아, 사울의 회심, 고넬료, 안디옥 교회, 야고보의 순교와 베드로의 탈출, 공의회. 정성헌 목사, 대구선교교회.">
+<style>
+
+
+:root{
+  --fs:17px;
+  --bg:#F7F3E8; --bg2:#EFE7D5; --card:#FFFDF6; --ink:#1B2A33; --muted:#5C6B72;
+  --line:#DED3BC; --line2:#EDE5D3;
+  --deep:#0F3B4C; --deep-d:#0A2B39; --deep-2:#17566D; --deep-l:#E7F0F3;
+  --emerald:#1B6B57; --emerald-d:#12503F; --emerald-l:#E7F2EE;
+  --gold:#B4873A; --gold-d:#8A6420; --gold-l:#FBF2DC;
+  --terra:#A2542F; --terra-d:#7E3F21; --terra-l:#FAEAE1;
+  --crimson:#8E2B3F; --crimson-d:#6E1D2E; --crimson-l:#F8E7EB;
+  --olive:#5A6A3B; --olive-l:#EEF1E3;
+  --done:#1D6B3F; --done-l:#E9F5EE;
+  --shadow:0 10px 26px rgba(28,44,52,.10);
+  --shadow-big:0 18px 44px rgba(28,44,52,.18);
+}
+html[data-theme="dark"]{
+  --bg:#0E1418; --bg2:#161F24; --card:#172026; --ink:#EAF0F0; --muted:#A9B8B8;
+  --line:#2A383D; --line2:#212C31;
+  --deep:#8FC3D8; --deep-d:#B4D9E8; --deep-2:#A6D0E0; --deep-l:#12222A;
+  --emerald:#79C6AE; --emerald-d:#9CD9C4; --emerald-l:#11241F;
+  --gold:#E0B45E; --gold-d:#EFCB86; --gold-l:#2A2313;
+  --terra:#E79C7A; --terra-d:#F3B79B; --terra-l:#2B1B13;
+  --crimson:#E79BAE; --crimson-d:#F2BDCB; --crimson-l:#2A1519;
+  --olive:#B4C68F; --olive-l:#1B2015;
+  --done:#7FD3A0; --done-l:#12251A;
+  --shadow:0 10px 26px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.56);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--deep-2);text-decoration:none}
+button{font-family:inherit}
+.sr{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+
+/* ── 뼈대 ─────────────────────────────────────────────── */
+.layout{display:flex;align-items:flex-start;min-height:100vh}
+main{flex:1 1 auto;min-width:0;padding-bottom:150px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+
+/* ── 홈 화면 바로가기 안내 띠 ────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--deep-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+html[data-theme="dark"] #hpguideBar{background:#0B2A34;border-bottom-color:rgba(255,255,255,.16)}
+
+/* ── 목차 창 ─────────────────────────────────────────────── */
+aside.side{flex:0 0 288px;width:288px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:var(--card);border-right:1px solid var(--line);padding:0 0 170px;z-index:70}
+.side .brandbox{padding:18px 18px 15px;border-bottom:1px solid var(--line);
+  background:linear-gradient(158deg,#08222C 0%,#0A2B39 52%,#0F3B4C 100%);color:#fff}
+.side .brandbox b{display:block;font-size:1.0em;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.side .brandbox span{display:block;margin-top:3px;font-size:.66em;letter-spacing:.1em;color:#EBD3A2;font-weight:700}
+.side .brandbox .bstmt{margin-top:9px;font-size:.72em;line-height:1.7;color:#CFE0E4}
+.side .toolrow{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.side .toolrow button{flex:1 1 auto;font-size:.78em;font-weight:800;padding:.4em .5em;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.side .toolrow button:hover{border-color:var(--deep);color:var(--deep)}
+.tocwrap{padding:12px 12px 8px}
+.tocwrap .tk{font-size:.7em;letter-spacing:.14em;font-weight:800;color:var(--gold-d);padding:0 6px 6px}
+.tocgroup{margin-bottom:12px}
+.tocgroup h3{font-size:.76em;font-weight:800;color:var(--muted);padding:6px 6px 5px}
+.tocgroup a{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;
+  font-size:.86em;line-height:1.5;color:var(--ink)}
+.tocgroup a:hover{background:var(--deep-l);color:var(--deep-d)}
+.tocgroup a.on{background:var(--deep-l);color:var(--deep-d);font-weight:800}
+.tocgroup a .no{flex:none;width:1.7em;font-size:.86em;font-weight:800;color:var(--muted);text-align:center}
+.tocgroup a .no.s1{color:#34597F}.tocgroup a .no.s2{color:#1E7A74}.tocgroup a .no.s3{color:#2F7A4F}
+.tocgroup a .no.s4{color:#8A6A2A}.tocgroup a .no.s5{color:#9A5A2E}.tocgroup a .no.s6{color:#8E2B3F}
+.tocgroup a.tj{background:var(--gold-l);color:var(--gold-d);font-weight:800;margin-bottom:3px}
+.tocgroup a.tj:hover{background:var(--gold-l);color:var(--deep-d)}
+.side .sidefoot{padding:14px 18px 0;font-size:.72em;color:var(--muted);line-height:1.7;
+  border-top:1px solid var(--line2);margin-top:8px}
+.drawer-head,.drawer-close,.drawerfoot{display:none}
+.drawer-veil{display:none}
+
+/* ── 상단 붙박이 줄 ──────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  padding:8px 236px 8px 12px;background:rgba(247,243,232,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto}
+html[data-theme="dark"] .topbar{background:rgba(14,20,24,.95)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--deep);color:var(--deep)}
+.topbar .grow{flex:1 1 auto}
+.topbar .navbtn{display:none}
+.jh-nav{flex:none;display:inline-flex;align-items:stretch;height:33px;border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;background:var(--card)}
+.jh-nav>button{border:0;border-radius:0;background:transparent;padding:0 10px;font-size:.8em;font-weight:800;
+  color:var(--ink);cursor:pointer;line-height:1}
+.jh-nav>button+button{border-left:1px solid var(--line)}
+.jh-nav>button:hover:not(:disabled){background:var(--deep-l);color:var(--deep-d)}
+.jh-nav>button:disabled{opacity:.35;cursor:default}
+.upbtn{background:var(--gold)!important;border-color:var(--gold-d)!important;color:#2A1D06!important;
+  font-weight:900!important;letter-spacing:.04em}
+.upbtn:hover{background:var(--gold-d)!important;color:#FFF9EC!important}
+
+/* ── 머리 ───────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;padding:42px 0 36px;
+  background:radial-gradient(120% 140% at 8% 0%,#17566D 0%,#0A2B39 48%,#06202A 100%);
+  border-bottom:4px solid var(--gold)}
+.hero::after{content:"";position:absolute;right:-90px;top:-70px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,135,58,.30),rgba(180,135,58,0) 68%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .backlink{display:inline-block;margin-bottom:12px;font-size:.76em;font-weight:800;color:#EBD3A2;
+  border:1px solid rgba(235,211,162,.5);border-radius:999px;padding:3px 12px}
+.hero .backlink:hover{background:rgba(235,211,162,.16)}
+.hero .kick{display:inline-block;font-size:.71em;letter-spacing:.22em;font-weight:800;color:#EBD3A2}
+.hero h1{margin-top:10px;font-size:2.05em;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+.hero h1 .hanja{font-size:.58em;font-weight:700;letter-spacing:0;color:#EBD9B0;margin-left:3px}
+.hero .sub{margin-top:9px;font-size:.94em;font-weight:700;color:#CFE3E7}
+.hero .lede{margin-top:16px;max-width:58em;font-size:.95em;line-height:1.88;color:#E7F0F2}
+.hero .lede b{color:#fff}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:1.12em;line-height:1.2;font-weight:800;color:#F2DEAE;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#CFE3E7;font-weight:700;margin-top:3px}
+
+/* ── 세 갈래 ─────────────────────────────────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.axis{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--shadow);
+  border-top:5px solid var(--deep)}
+.axis:nth-child(2){border-top-color:var(--gold)}
+.axis:nth-child(3){border-top-color:var(--emerald)}
+.axis b{display:block;font-size:.7em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.axis h3{margin-top:4px;font-size:1.02em;font-weight:800;letter-spacing:-.02em}
+.axis p{margin-top:7px;font-size:.86em;line-height:1.75;color:var(--muted)}
+
+/* ── 절 ─────────────────────────────────────────────────── */
+.sect{margin-top:46px;scroll-margin-top:64px}
+.sechead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.sechead h2{font-size:1.24em;font-weight:800;letter-spacing:-.03em;color:var(--deep);
+  display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.sechead h2 .st{font-size:.62em;font-weight:900;letter-spacing:.02em;border-radius:6px;padding:2px 8px;color:#fff}
+.sechead .tag{margin-left:auto;font-size:.74em;font-weight:800;color:var(--gold-d);background:var(--gold-l);
+  border:1px solid #E7D4A4;border-radius:999px;padding:3px 11px}
+.sechead p.lead{flex:1 1 100%;margin-top:7px;font-size:.88em;color:var(--muted);line-height:1.78}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-top:14px}
+.panel>h3{font-size:.99em;font-weight:800;color:var(--deep-d);letter-spacing:-.01em}
+.panel>h3+p{margin-top:8px}
+.panel p+p{margin-top:10px}
+.panel b{font-weight:800}
+.note{margin-top:12px;font-size:.8em;color:var(--muted);line-height:1.75}
+.note b{color:var(--ink)}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);
+  background:var(--gold-l);border-radius:0 10px 10px 0;font-size:.92em;line-height:1.85}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+
+/* ── 표 ─────────────────────────────────────────────────── */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+table.gt{width:100%;border-collapse:collapse;font-size:.85em;min-width:660px}
+table.gt caption{text-align:left;padding:10px 12px;font-size:.86em;font-weight:800;color:var(--muted)}
+table.gt th,table.gt td{border-bottom:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.7}
+table.gt thead th{background:var(--bg2);font-size:.84em;font-weight:800;color:var(--ink);white-space:nowrap;
+  border-bottom:1.5px solid var(--line);position:sticky;top:0}
+table.gt tr:last-child td{border-bottom:0}
+table.gt td.no{font-weight:900;color:var(--deep);white-space:nowrap;text-align:center}
+table.gt td.nm{font-weight:800;white-space:nowrap}
+table.gt tbody tr:hover td{background:var(--bg)}
+table.gt .vf{font-weight:800;color:var(--deep)}
+table.gt td.ref{white-space:nowrap;color:var(--muted);font-size:.94em}
+table.gt td .sm{display:block;font-size:.86em;color:var(--muted);font-weight:600}
+table.gt tr.hl td{background:var(--gold-l)}
+.tagok,.tagbible,.tagonly,.tagview{display:inline-block;font-size:.72em;font-weight:800;border-radius:999px;
+  padding:1px 8px;white-space:nowrap;border:1px solid transparent}
+.tagok{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
+.tagbible{background:var(--deep-l);color:var(--deep);border-color:#C2D8DE}
+.tagonly{background:var(--gold-l);color:var(--gold-d);border-color:#E7D4A4}
+.tagview{background:var(--olive-l);color:var(--olive);border-color:#D5DCC2}
+html[data-theme="dark"] .tagok{border-color:#2C5540}
+html[data-theme="dark"] .tagbible{border-color:#2C4A55}
+html[data-theme="dark"] .tagonly{border-color:#574922}
+html[data-theme="dark"] .tagview{border-color:#3A4228}
+
+/* ── 여는 관문 (강조 박스) ───────────────────────────────── */
+.pgate{position:relative;margin-top:16px;border-radius:20px;padding:26px 28px 24px;overflow:hidden;
+  color:#F3FAFB;background:linear-gradient(152deg,#05202A 0%,#0A2B39 46%,#17566D 100%);
+  border:1px solid #C79A38;box-shadow:var(--shadow-big)}
+.pgate::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,180,94,.28),rgba(224,180,94,0) 68%)}
+.pgate::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#BE8A1C,#F0CD88,#BE8A1C)}
+.pgate>*{position:relative;z-index:2}
+.pgate .kb-kick{display:inline-block;font-size:.72em;letter-spacing:.14em;font-weight:800;color:#F2CE8C;
+  border:1px solid rgba(240,205,136,.5);border-radius:999px;padding:2px 12px}
+.pgate h2{margin-top:12px;font-size:1.42em;line-height:1.36;font-weight:800;letter-spacing:-.03em;color:#FFF6E4}
+.pgate p{margin-top:11px;font-size:.92em;line-height:1.92;color:#DEEBEE}
+.pgate p b{color:#FFE9BE}
+.kbsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:12px;margin-top:18px}
+.kbstep{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,136,.28);border-radius:14px;padding:14px 15px 15px}
+.kbstep .n{position:absolute;right:13px;top:8px;font-size:1.5em;font-weight:900;color:rgba(240,205,136,.35);line-height:1}
+.kbstep b{display:block;padding-right:26px;font-size:.95em;font-weight:800;color:#FFE9BE}
+.kbstep p{margin-top:6px;font-size:.83em;line-height:1.82;color:#E4F0F2}
+.kbverses{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:16px}
+.kbv{background:rgba(3,16,22,.42);border:1px solid rgba(240,205,136,.24);border-radius:13px;padding:13px 15px}
+.kbv p{margin:0;font-size:.86em;line-height:1.86;color:#F7FCFD}
+.kbv cite{display:block;margin-top:7px;font-style:normal;font-size:.76em;font-weight:800;color:#F2CE8C}
+.pgate .kbsig{margin-top:16px;padding-top:13px;border-top:1px solid rgba(240,205,136,.3);
+  font-size:.94em;font-weight:800;line-height:1.8;color:#FFE9BE}
+.pgate .krv-l{color:#F7CE86;border-bottom-color:rgba(247,206,134,.55)}
+.pgate .krv-l:hover{color:#FFE9BE;background:rgba(240,205,136,.16)}
+@media(max-width:640px){.pgate{padding:20px 16px 18px;border-radius:16px}.pgate h2{font-size:1.2em}.pgate .kb-kick{font-size:.66em;letter-spacing:.05em;padding:2px 9px}}
+
+/* ── 성경 밖 사료 상자 ──────────────────────────────────── */
+.xw{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.xwh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#08222C 0%,#0F3B4C 100%);color:#fff}
+.xwh .xk{font-size:.66em;letter-spacing:.18em;font-weight:800;color:#F3D68C}
+.xwh b{font-size:.95em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.xwh .xtag{font-size:.68em;font-weight:800;color:#2A1E05;background:#F3D68C;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.xwb{padding:15px 18px 17px}
+.xwlead{font-size:.88em;line-height:1.85;color:var(--ink)}
+.xwsrcs{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:13px}
+.xwsrc{border:1px solid var(--line2);border-left:4px solid var(--xc,var(--gold));border-radius:11px;padding:11px 13px;background:var(--bg)}
+.xwsrc.full{grid-column:1/-1}
+.xwsrc h4{font-size:.87em;font-weight:800;color:var(--deep-d);display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.xwsrc h4 .yr{font-size:.72em;font-weight:800;color:var(--gold-d);background:var(--gold-l);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.xwsrc p{margin-top:6px;font-size:.8em;line-height:1.75;color:var(--muted)}
+.xwsrc p b{color:var(--ink)}
+.xwq{margin-top:13px;padding:11px 14px;border-left:4px solid var(--gold);background:var(--gold-l);border-radius:0 11px 11px 0;font-size:.85em;line-height:1.8}
+.xwq cite{display:block;margin-top:5px;font-style:normal;font-size:.78em;font-weight:800;color:var(--gold-d)}
+.xwprov{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.76em;line-height:1.75;color:var(--muted)}
+.xwprov b{color:var(--ink)}
+.xwc{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--deep-l);font-size:.85em;line-height:1.8}
+.xwc b{color:var(--deep-d)}
+@media (max-width:760px){.xwsrcs{grid-template-columns:1fr}.xwh{padding:11px 14px}.xwh .xtag{margin-left:0}.xwb{padding:13px 14px 15px}}
+
+/* ── 가설과 반론 상자 ─────────────────────────────────── */
+.hypo{margin-top:18px;border:1.5px solid #D9C9A6;border-radius:16px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.hyh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(120deg,#3A2A10 0%,#6A4E1E 100%);color:#fff}
+.hyh .hk{font-size:.66em;letter-spacing:.18em;font-weight:800;color:#F3D68C}
+.hyh b{font-size:.95em;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.45}
+.hyh .htag{font-size:.66em;font-weight:800;color:#2A1E05;background:#F3D68C;border-radius:999px;padding:2px 10px;white-space:nowrap;margin-left:auto}
+.hyb{padding:15px 18px 17px}
+.hylead{font-size:.88em;line-height:1.85;color:var(--ink)}
+.hygrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+.hybox{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.hybox:nth-child(1){border-left:4px solid #34597F}
+.hybox:nth-child(2){border-left:4px solid #1E7A74}
+.hybox:nth-child(3){border-left:4px solid #B4873A}
+.hybox:nth-child(4){border-left:4px solid #A2542F}
+.hybox h4{font-size:.88em;font-weight:800;color:var(--deep-d);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.hybox p{margin-top:6px;font-size:.82em;line-height:1.78;color:var(--ink)}
+.hybox p b{font-weight:800;color:var(--deep-d)}
+.hyfoot{margin-top:11px;font-size:.8em;line-height:1.78;color:var(--muted);padding-top:9px;border-top:1px dashed var(--line)}
+.hyfoot b{color:var(--ink)}
+.hyconv{margin-top:11px;padding:11px 14px;border-radius:11px;background:var(--gold-l);font-size:.85em;line-height:1.8}
+.hyconv b{color:var(--gold-d)}
+@media (max-width:760px){.hygrid{grid-template-columns:1fr}.hyh{padding:11px 14px}.hyh .htag{margin-left:0}.hyb{padding:13px 14px 15px}}
+
+/* ── 지도 ───────────────────────────────────────────────── */
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+  margin-top:16px;overflow:hidden}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;
+  border-bottom:1px solid var(--line);background:var(--bg2)}
+.stages{display:flex;flex-wrap:wrap;gap:5px}
+.stages button{font-size:.78em;font-weight:800;padding:.42em .72em;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.stages button:hover{border-color:var(--deep)}
+.stages button.on{background:var(--deep);border-color:var(--deep-d);color:#fff}
+.stages button .k{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:.02em}
+.zoombox{margin-left:auto;display:flex;align-items:center;gap:4px}
+.zoombox button{font-size:.8em;font-weight:800;min-width:32px;height:32px;padding:0 9px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1}
+.zoombox button:hover{border-color:var(--deep);color:var(--deep)}
+#zLbl{font-size:.76em;font-weight:800;color:var(--muted);min-width:3.4em;text-align:center}
+#soloClose{display:none;background:#dc2626;border-color:#b91c1c;color:#fff}
+#soloClose:hover{background:#b91c1c;color:#fff}
+.mapscroll{overflow:auto;max-height:76vh;background:#F4EAD2;cursor:grab;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mapscroll.dragging{cursor:grabbing}
+.mapscroll svg{display:block;width:100%;height:auto}
+.mapcard.solo{position:fixed;inset:0;z-index:900;margin:0;border-radius:0;display:flex;flex-direction:column}
+.mapcard.solo .mapscroll{flex:1 1 auto;max-height:none}
+.mapfoot{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 14px;font-size:.79em;color:var(--muted);
+  border-top:1px solid var(--line);background:var(--card);line-height:1.65}
+.mapfoot .lgt{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.mapfoot .lgt i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px}
+.mapfoot .lgt i.dash{border-top-style:dashed}
+.mapfoot .tip{margin-left:auto;font-weight:800;color:var(--terra-d)}
+body.mapsolo{overflow:hidden}
+
+/* 지도 SVG 내부 */
+.mapsvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.mapsvg .sea{fill:#CBE0E4}
+.mapsvg .sea2{fill:#B3D2D8}
+.mapsvg .land{fill:#F6EEDA}
+.mapsvg .desert{fill:#EDDDB8}
+.mapsvg .coast{fill:none;stroke:#8FB0B8;stroke-width:1.8}
+.mapsvg .river{fill:none;stroke:#8FBDC7;stroke-width:4.5;stroke-linecap:round}
+.mapsvg .lake{fill:#A9CDD6;stroke:#7FA9B4;stroke-width:1.4}
+.mapsvg .ridge{fill:none;stroke:#C6AC7C;stroke-width:1.4;stroke-linecap:round}
+.mapsvg .route{fill:none;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;opacity:.92}
+.mapsvg .route.thin{stroke-width:2.2}
+.mapsvg .route.dash{stroke-dasharray:8 6}
+.mapsvg .lbl{font-weight:700;fill:#22323A;paint-order:stroke;stroke:#F7F0DE;stroke-width:3.4;stroke-linejoin:round}
+.mapsvg .lbl.city{font-size:13px}
+.mapsvg .lbl.big{font-size:15px;font-weight:800}
+.mapsvg .lbl.region{font-size:11.5px;fill:#8E7B52;letter-spacing:.16em;font-weight:800;stroke-width:3}
+.mapsvg .lbl.water{font-size:13px;fill:#3D7783;font-style:italic;font-weight:800;letter-spacing:.04em;stroke:#CBE0E4}
+.mapsvg .lbl.tiny{font-size:11px;fill:#4A5A62}
+.mapsvg .pin{cursor:pointer}
+.mapsvg .pin .pt{fill:var(--pc,#0F3B4C);stroke:#FFFDF6;stroke-width:2.2}
+.mapsvg .pin .pn{font-size:11px;font-weight:900;fill:#FFFDF6;text-anchor:middle;dominant-baseline:central}
+.mapsvg .pin .halo{fill:var(--pc,#0F3B4C);opacity:0;transition:opacity .12s}
+.mapsvg .pin.s1{--pc:#34597F}
+.mapsvg .pin.s2{--pc:#1E7A74}
+.mapsvg .pin.s3{--pc:#2F7A4F}
+.mapsvg .pin.s4{--pc:#8A6A2A}
+.mapsvg .pin.s5{--pc:#9A5A2E}
+.mapsvg .pin.s6{--pc:#8E2B3F}
+.mapsvg .pin.x{--pc:#5C6B72}
+.mapsvg .route.s1{stroke:#34597F}
+.mapsvg .route.s2{stroke:#1E7A74}
+.mapsvg .route.s3{stroke:#2F7A4F}
+.mapsvg .route.s4{stroke:#8A6A2A}
+.mapsvg .route.s5{stroke:#9A5A2E}
+.mapsvg .route.s6{stroke:#8E2B3F}
+.mapsvg .pin:hover .halo,.mapsvg .pin:focus .halo{opacity:.5}
+.mapsvg .pin:hover .pt,.mapsvg .pin:focus .pt{stroke-width:2.8}
+.mapsvg .pin:focus{outline:none}
+svg .dim{opacity:.13;transition:opacity .18s}
+.mapsvg .route.dim,.mapsvg .pin.dim,.mapsvg .lbl.dim,.mapsvg .rg.dim,.mapsvg text.dim{opacity:.12 !important}
+.mapsvg .route,.mapsvg .pin,.mapsvg .lbl,.mapsvg text{transition:opacity .18s}
+svg .lit{opacity:1}
+
+/* 지도 표지 겹창 */
+#mpop{display:none;position:fixed;inset:0;z-index:2147481500}
+#mpop.on{display:block}
+.mpop-veil{position:absolute;inset:0;background:rgba(6,26,34,.62)}
+.mpop-scroll{position:absolute;inset:0;overflow-y:auto;padding:26px 14px;display:flex;justify-content:center;align-items:flex-start}
+.mpop-box{position:relative;width:100%;max-width:680px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:0 0 18px;box-shadow:0 24px 60px rgba(0,0,0,.38);overflow:hidden}
+.mpop-top{display:flex;align-items:flex-start;gap:10px;padding:16px 56px 12px 20px;background:var(--deep-l);
+  border-bottom:1px solid var(--line)}
+.mpop-top .badge{flex:none;font-size:.72em;font-weight:900;color:#fff;background:var(--deep);border-radius:7px;padding:3px 8px;margin-top:3px}
+.mpop-top h3{font-size:1.14em;font-weight:800;letter-spacing:-.02em;color:var(--deep-d);line-height:1.35}
+.mpop-top .mref{margin-top:3px;font-size:.8em;font-weight:800;color:var(--terra-d)}
+.mpop-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:#dc2626;
+  border:1px solid #b91c1c;color:#fff;font-size:1.05em;font-weight:800;line-height:1;cursor:pointer}
+.mpop-x:hover{background:#b91c1c}
+.mpop-body{padding:14px 20px 0;font-size:.9em;line-height:1.85}
+.mpop-body p+p{margin-top:9px}
+.mpop-body .qbox{margin-top:10px;padding:10px 13px;border-left:3px solid var(--gold);background:var(--gold-l);
+  border-radius:0 9px 9px 0;font-size:.86em;line-height:1.82}
+.mpop-body .qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.mpop-foot{display:flex;justify-content:flex-end;padding:14px 20px 0}
+
+/* ── 사건 카드 ───────────────────────────────────────────── */
+.evgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.evcard{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,#0F3B4C);
+  border-radius:14px;box-shadow:var(--shadow);padding:15px 17px 16px;scroll-margin-top:64px}
+.evhead{display:flex;align-items:flex-start;gap:9px}
+.evno{flex:none;font-size:.72em;font-weight:900;letter-spacing:.03em;color:#fff;background:var(--c,#0F3B4C);
+  border-radius:7px;padding:3px 7px;margin-top:2px}
+.evhead h3{font-size:1.02em;font-weight:800;letter-spacing:-.02em;color:var(--c,#0F3B4C);line-height:1.4}
+.evhead .refs{margin-left:auto;flex:none;font-size:.74em;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+.evbody{margin-top:9px;font-size:.88em;line-height:1.8}
+.evbody p+p{margin-top:8px}
+.evrow{display:grid;grid-template-columns:5.2em 1fr;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.evrow dt{font-size:.78em;font-weight:800;color:var(--c,#0F3B4C);letter-spacing:.02em;padding-top:.18em}
+.evrow dd{font-size:.86em;line-height:1.78}
+.qbox{margin-top:9px;padding:10px 13px;border-left:3px solid var(--c,#0F3B4C);
+  background:var(--bg);border-radius:0 9px 9px 0;font-size:.85em;line-height:1.82}
+.qbox cite{display:block;margin-top:5px;font-style:normal;font-size:.8em;font-weight:800;color:var(--c,#0F3B4C)}
+
+/* ── 시간 띠 ────────────────────────────────────────────── */
+.tlcard{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.tlbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);
+  background:var(--bg2);font-size:.78em;color:var(--muted)}
+.tlbar b{color:var(--ink);font-weight:800}
+.tlbar .sw{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.tlbar .sw i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.tlscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 6px 14px}
+.tlsvg{display:block;width:100%;min-width:860px;height:auto}
+.tlsvg text{font-family:'Malgun Gothic','맑은 고딕','Noto Sans KR',sans-serif}
+.tlsvg .band{fill:#FFFDF6;stroke:#DED3BC;stroke-width:1.2}
+.tlsvg .yr{font-size:12px;font-weight:800;fill:#8A6420;letter-spacing:.04em}
+.tlsvg .seg{stroke:#FFFDF6;stroke-width:2}
+.tlsvg .nm{font-size:13px;font-weight:800;fill:#1B2A33}
+.tlsvg .sm{font-size:11px;font-weight:600;fill:#5C6B72}
+.tlsvg .ln{stroke:#C9B78E;stroke-width:1.4}
+html[data-theme="dark"] .tlsvg .band{fill:#172026;stroke:#2A383D}
+html[data-theme="dark"] .tlsvg .nm{fill:#EAF0F0}
+html[data-theme="dark"] .tlsvg .sm{fill:#A9B8B8}
+html[data-theme="dark"] .tlsvg .ln{stroke:#5A4A32}
+html[data-theme="dark"] .tlsvg .yr{fill:#EFCB86}
+@media (max-width:760px){.evgrid{grid-template-columns:1fr}}
+
+/* ── 짝 도표(직설법·명령법) ─────────────────────────────── */
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pair{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--bg)}
+.pair .k{font-size:.7em;letter-spacing:.1em;font-weight:800;color:var(--gold-d)}
+.pair p{margin-top:5px;font-size:.88em;line-height:1.8}
+.pair p b{color:var(--deep-d)}
+.pair.imp{background:var(--emerald-l);border-color:#C6DCD2}
+.pair.imp p b{color:var(--emerald-d)}
+@media (max-width:760px){.pairgrid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:.74em;font-weight:800;border-radius:8px;padding:2px 9px;background:var(--bg);
+  border:1px solid var(--line);color:var(--muted)}
+
+/* ── 꼬리 ───────────────────────────────────────────────── */
+.jh-foot{margin-top:48px;background:#06202A;color:#D9E9EC;padding:26px 0 30px;border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#080D10}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.72em;letter-spacing:.1em;color:#F0D196;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#C6DDE2}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#B7CDD2;line-height:1.8}
+
+/* ↑·↓ 캡슐 */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #E4CB98;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(140,97,19,.24);transition:opacity .16s ease}
+.gopair.left{left:26px;right:auto}
+@media (min-width:1025px){ #goSide{display:none} }
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #E4CB98}
+.gopair .gobtn:hover{background:#F5E6C8}
+html[data-theme="dark"] .gopair{background:#2A2313;border-color:#4A3A22}
+html[data-theme="dark"] .gopair .gobtn{color:#EFCB86}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#drawerFade{display:none}
+
+/* 홈 화면 안내 겹창 */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(4,18,24,.68)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--deep);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--deep-d)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--deep);background:var(--deep);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+
+/* ── 함께 갖춘 것 · 만든 이야기 ─────────────────────────── */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feat{background:var(--bg);border:1px solid var(--line2);border-radius:13px;padding:13px 14px}
+.feat b{display:block;font-size:.86em;font-weight:800;line-height:1.35}
+.feat span{display:block;margin-top:4px;font-size:.78em;color:var(--muted);line-height:1.65}
+html[data-theme="dark"] .feat{background:#131B20}
+.storyhead{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.storyhead>div:first-child{flex:1 1 300px;min-width:0}
+.storyhead .k{font-size:.74em;letter-spacing:.14em;font-weight:800;color:var(--gold-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:236px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:2.9em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.storybody b{font-weight:800}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #E8D3A4;border-radius:14px;padding:16px 18px}
+html[data-theme="dark"] .corecallout{border-color:#4A3D22}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.78}
+
+/* ── 화면 크기 ───────────────────────────────────────────── */
+@media (max-width:1180px){
+  aside.side{flex-basis:252px;width:252px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .topbar .navbtn{display:inline-flex}
+  .topbar{padding-right:200px}
+  aside.side{position:fixed;left:0;top:0;bottom:0;width:300px;max-width:86vw;height:100%;
+    transform:translateX(-102%);transition:transform .22s ease;box-shadow:20px 0 50px rgba(8,24,30,.3);
+    padding-bottom:132px}
+  html.drawer-open aside.side{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;
+    border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:3}
+  .drawer-head b{font-size:.9em}
+  .drawer-close{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:8px;padding:6px 11px;font-size:.8em;font-weight:800;cursor:pointer}
+  .drawer-veil{display:block;position:fixed;inset:0;background:rgba(8,24,30,.5);opacity:0;pointer-events:none;
+    transition:opacity .2s ease;z-index:65}
+  html.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawerfoot{display:block;padding:10px 14px}
+  .drawerfoot .drawer-close{width:100%;padding:9px}
+  .gopair.left{display:none}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+  html.drawer-open .gopair.left{display:flex;right:auto;left:calc(min(300px,86vw) - 48px);
+    bottom:calc(22px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px;z-index:151}
+  html.drawer-open #goSide .gobtn{height:34px}
+  html.drawer-open #goSide .ticon{width:16px;height:16px}
+  html.drawer-open #drawerFade{display:block;position:fixed;left:0;bottom:0;width:calc(min(300px,86vw) - 46px);
+    height:132px;z-index:149;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,var(--card) 58%,var(--card) 100%)}
+  main{padding-bottom:240px}
+  .axes{grid-template-columns:1fr}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .mapscroll{max-height:64vh}
+}
+@media (max-width:700px){
+  .topbar{padding-right:150px;gap:5px}
+  .topbar button{font-size:.78em;padding:.36em .62em}
+}
+@media (max-width:640px){
+  .wrap{padding:0 15px}
+  .hero{padding:28px 0 26px}
+  .hero h1{font-size:1.5em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat b{font-size:1.02em}
+  .panel{padding:16px 14px}
+  .sechead h2{font-size:1.1em}
+  .evcard{padding:14px 14px 15px}
+  .evhead{flex-wrap:wrap}
+  .evhead .refs{margin-left:0;width:100%;padding-top:0}
+  .evrow{grid-template-columns:1fr;gap:3px}
+  .evrow dt{padding-top:0}
+  .mapbar{padding:8px 8px}
+  .stages button{font-size:.72em;padding:.38em .58em}
+  .zoombox{margin-left:0;width:100%;justify-content:flex-end}
+  .mapfoot{font-size:.74em}
+  .mapfoot .tip{margin-left:0}
+  .mpop-top{padding:14px 50px 10px 15px}
+  .mpop-body{padding:12px 15px 0}
+  .makerbox{width:100%}
+  #goMain{right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  aside.side,.gopair,svg .dim{transition:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  aside.side,.topbar,.gopair,#hpguideBar,.mapbar{display:none!important}
+  main{padding:0}
+  .tblwrap,.tlscroll{overflow:visible}
+  .mapscroll{max-height:none;overflow:visible}
+}
+
+/* ── 이 서고의 배색 (Coolors) ─────────────────────────────── */
+:root{
+  --bg:#F5F4EA; --bg2:#E9E7D9; --card:#FFFEF7; --ink:#1A2A29; --muted:#566665;
+  --line:#D7D4C2; --line2:#E7E4D4;
+  --deep:#175A50; --deep-d:#0C3B34; --deep-2:#2C7A6C; --deep-l:#E6F1ED;
+  --emerald:#1F6B52; --emerald-d:#154B39; --emerald-l:#E8F2ED;
+  --gold:#A8792B; --gold-d:#7E5A18; --gold-l:#FAF2DC;
+  --terra:#A2542F; --terra-d:#7E3F21; --terra-l:#FAEAE1;
+  --crimson:#8E2B3F; --crimson-d:#6E1D2E; --crimson-l:#F8E7EB;
+  --olive:#55643A; --olive-l:#EEF1E3;
+  --done:#1D6B3F; --done-l:#E9F5EE;
+  --shadow:0 10px 26px rgba(26,32,26,.10);
+  --shadow-big:0 18px 44px rgba(26,32,26,.18);
+}
+html[data-theme="dark"]{
+  --bg:#101413; --bg2:#181E1D; --card:#1A211F; --ink:#ECF1EF; --muted:#A7B5B2;
+  --line:#2C3735; --line2:#232C2A;
+  --deep:#93D2C2; --deep-d:#BCE6D9; --deep-2:#7FC5B3; --deep-l:#10201D;
+  --emerald:#7BC6A8; --emerald-d:#9BD8BE; --emerald-l:#10231C;
+  --gold:#E4BE72; --gold-d:#F0D497; --gold-l:#292313;
+  --terra:#E79C7A; --terra-d:#F3B79B; --terra-l:#2A1B13;
+  --crimson:#E79BAE; --crimson-d:#F2BDCB; --crimson-l:#2A1519;
+  --olive:#B4C68F; --olive-l:#1B2015;
+  --done:#7FD3A0; --done-l:#12251A;
+  --shadow:0 10px 26px rgba(0,0,0,.42);
+  --shadow-big:0 18px 44px rgba(0,0,0,.56);
+}
+.hero{background:radial-gradient(120% 140% at 8% 0%,#2C7A6C 0%,#12463D 48%,#07231F 100%)}
+.hero::after{background:radial-gradient(circle,rgba(168,121,43,.30),rgba(168,121,43,0) 68%)}
+#hpguideBar{background:#12463D}
+html[data-theme="dark"] #hpguideBar{background:#07231F}
+.side .brandbox{background:linear-gradient(158deg,#07231F 0%,#12463D 52%,#2C7A6C 100%)}
+.jh-foot{background:#07231F}
+html[data-theme="dark"] .jh-foot{background:#080C0B}
+.pgate{background:linear-gradient(152deg,#07231F 0%,#12463D 46%,#2C7A6C 100%)}
+.xwh{background:linear-gradient(120deg,#12463D 0%,#2C7A6C 100%)}
+.hyh{background:linear-gradient(120deg,#3A2A10 0%,#6A4E1E 100%)}
+
+/* ── 거르개 (공통) ────────────────────────────────────────── */
+.fbar{position:sticky;top:52px;z-index:45;margin-top:16px;padding:10px 12px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+html.drawer-open .fbar{z-index:20}
+.frow.hide{display:none}
+.fcard.empty{display:none}
+#fQ{flex:1 1 200px;min-width:140px;font-family:inherit;font-size:.84em;padding:.42em .7em;
+  border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#fQ:focus{outline:2px solid var(--gold);outline-offset:1px}
+#fCount{flex:none;margin-left:auto;font-size:.78em;font-weight:900;color:var(--deep)}
+#fReset{font-size:.74em;font-weight:800;padding:.34em .62em;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.fempty{display:none;margin-top:12px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;
+  background:var(--bg);font-size:.86em;color:var(--muted);text-align:center}
+.fbar .tbrow+.tbrow{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2)}
+.fbar .tblab{flex:none;min-width:4.2em;font-size:.72em;font-weight:900;letter-spacing:.04em;color:var(--muted)}
+.fbar .fbtn,.fbar .gbtn{font-size:.78em;font-weight:800;padding:.38em .72em;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap}
+.fbar .fbtn:hover,.fbar .gbtn:hover{border-color:var(--deep)}
+.fbar .fbtn.on{background:var(--deep);border-color:var(--deep-d);color:#fff}
+.fbar .gbtn.on{background:var(--emerald);border-color:var(--emerald-d);color:#fff}
+table.hg thead th{position:sticky;top:0;z-index:2}
+@media (max-width:760px){.fbar{position:static}table.hg thead th{position:static}}
+@media print{.fbar{position:static;display:none}}
+
+/* ══ 04 예루살렘 교회 행전 — 이 서고만의 규격 ══════════════════ */
+/* 네 기둥 */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.pillar{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--pc,var(--deep));
+  border-radius:14px;padding:14px 15px;box-shadow:var(--shadow)}
+.pillar .pk{font-size:.68em;letter-spacing:.12em;font-weight:900;color:var(--pc,var(--deep))}
+.pillar h3{margin-top:3px;font-size:1em;font-weight:800;letter-spacing:-.02em;color:var(--pc,var(--deep))}
+.pillar p{margin-top:7px;font-size:.83em;line-height:1.75}
+.pillar .pr{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:.78em;font-weight:800;color:var(--muted)}
+.p1{--pc:#175A50}.p2{--pc:#8A5A16}.p3{--pc:#8E2B3F}.p4{--pc:#3B4A8C}
+html[data-theme="dark"] .p1{--pc:#93D2C2}html[data-theme="dark"] .p2{--pc:#E4BE72}
+html[data-theme="dark"] .p3{--pc:#E79BAE}html[data-theme="dark"] .p4{--pc:#A9B4E8}
+
+/* 인물 카드 */
+.pers{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}
+.per{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--deep);
+  border-radius:13px;padding:14px 15px;box-shadow:var(--shadow)}
+.per h3{font-size:1em;font-weight:800;letter-spacing:-.02em;color:var(--deep-d);display:flex;gap:7px;flex-wrap:wrap;align-items:baseline}
+.per h3 em{font-style:normal;font-size:.72em;font-weight:800;color:var(--gold-d)}
+.per p{margin-top:6px;font-size:.85em;line-height:1.75}
+.per .pref{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:.77em;font-weight:800;color:var(--terra-d)}
+
+/* 공의회 */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px;margin-top:14px}
+.act{border:1px solid var(--line2);border-left:4px solid var(--ac,var(--deep));border-radius:12px;
+  padding:12px 14px;background:var(--bg)}
+.act .an{font-size:.68em;letter-spacing:.1em;font-weight:900;color:var(--ac,var(--deep))}
+.act b{display:block;margin-top:2px;font-size:.92em;font-weight:800}
+.act p{margin-top:5px;font-size:.82em;line-height:1.72}
+.act cite{display:block;margin-top:5px;font-style:normal;font-size:.76em;font-weight:800;color:var(--muted)}
+
+/* 네 가지 금지 */
+.four{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.four div{border:1px solid var(--line2);border-radius:11px;padding:10px 13px;background:var(--bg);font-size:.84em;line-height:1.72}
+.four b{color:var(--deep-d)}
+
+table.hg td.fig{white-space:nowrap;font-size:.86em;color:var(--muted)}
+@media (max-width:1024px){.pillars{grid-template-columns:repeat(2,1fr)}.pers{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.pillars,.pers,.four{grid-template-columns:1fr}
+  table.hg{min-width:760px}}
+
+</style>
+</head>
+<body>
+<a class="sr" href="#gate">본문으로</a>
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내"><button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button></div>
+<div class="layout">
+
+<aside class="side" id="sideNav" aria-label="목차">
+  <div class="drawer-head"><b>목차</b><button type="button" class="drawer-close" aria-label="목차 닫기">닫기 ✕</button></div>
+  <div class="brandbox">
+    <b>예루살렘 교회 행전</b>
+    <span>THE EARLY CHURCH IN JERUSALEM · ACTS 1–15</span>
+    <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
+  </div>
+  <div class="toolrow">
+    <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+    <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+    <button type="button" class="themebtn" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  </div>
+  <nav class="tocwrap" id="toc" aria-label="목차">
+    <p class="tk">예루살렘 교회 행전</p>
+    <div class="tocgroup">
+      <h3>여는 자리</h3>
+      <a href="#gate" class="tj"><span class="no">⚑</span><span>여는 관문 — 성령이 세우신 교회</span></a>
+      <a href="#overview"><span class="no">1</span><span>연표로 보는 열다섯 장</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>사건과 사람</h3>
+      <a href="#events"><span class="no">2</span><span>사건 대장 — 거르개와 찾기</span></a>
+      <a href="#people"><span class="no">3</span><span>이 자리에 선 사람들</span></a>
+      <a href="#life"><span class="no">4</span><span>성전 곁의 공동체</span></a>
+      <a href="#council"><span class="no">5</span><span>예루살렘 공의회</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>기록의 결</h3>
+      <a href="#sources"><span class="no">6</span><span>성경 밖 사료와 발굴</span></a>
+      <a href="#redemption"><span class="no">7</span><span>구속사 — 열방의 문이 열리다</span></a>
+    </div>
+    <div class="tocgroup">
+      <h3>안내</h3>
+      <a href="#guide"><span class="no">8</span><span>사용안내</span></a>
+      <a href="#story"><span class="no">9</span><span>만든 이야기</span></a>
+    </div>
+  </nav>
+  <div class="sidefoot">예루살렘 교회 행전<br>만든이：정성헌목사 · 대구선교교회</div>
+  <div class="drawerfoot"><button type="button" class="drawer-close" aria-label="목차 닫기">닫기</button></div>
+</aside>
+<div class="drawer-veil" id="drawerVeil" aria-hidden="true"></div>
+
+<main>
+
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" title="사용안내 — 이 서고를 쓰는 법">사용안내</button>
+  <button type="button" class="navbtn" id="navBtn" aria-controls="sideNav" aria-expanded="false" title="목차 열기">☰ 목차</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" class="themebtn" title="밝게 · 어둡게">◐ 다크</button>
+  <div class="jh-nav" role="group" aria-label="이전 화면 · 다음 화면">
+    <button type="button" id="jhBack" title="이전 화면">◀ 전</button>
+    <button type="button" id="jhFwd" title="다음 화면">후 ▶</button>
+  </div>
+  <button type="button" id="storyBtn" title="만든 이야기">만든 이야기</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위 첫 화면으로" aria-label="맨 위 첫 화면으로">UP</button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="backlink" href="./신약역사서고.html">← 신약역사서고(書庫) 대문으로</a>
+    <span class="kick">THE EARLY CHURCH IN JERUSALEM · ACTS 1 – 15 · PENTECOST TO THE COUNCIL</span>
+    <h1>예루살렘 교회 행전<span class="hanja">(行傳)</span></h1>
+    <p class="sub">오순절의 성령에서 예루살렘 공의회까지</p>
+    <p class="lede">한 다락방에 모인 백이십 명에게 성령이 임하신 날, 교회가 시작되었습니다. 그날 베드로의 설교로 삼천 명이 회개하였고, 성전 곁에서 사도의 가르침과 교제와 떡을 떼심과 기도로 살아가는 공동체가 세워졌습니다. 이 자리는 <b>사도행전 1~15장</b>을 사건 단위로 세우고, 성전 미문의 앉은뱅이에서 일곱 집사와 스데반의 순교, 사마리아와 에디오피아 내시, 다메섹의 사울, 고넬료의 집, 안디옥 교회, 야고보의 순교와 베드로의 탈출을 지나 <b>예루살렘 공의회</b>까지를 따라갑니다. 무엇이 성경의 기록이고 무엇이 성경 밖 사료인지, 무엇이 확정된 것인지 무엇이 견해인지를 나누어 적었습니다.</p>
+    <div class="statrow">
+      <div class="stat"><b>15</b><span>사도행전 1~15장</span></div>
+      <div class="stat"><b>47</b><span>세운 사건</span></div>
+      <div class="stat"><b>7</b><span>일곱 집사</span></div>
+      <div class="stat"><b>12</b><span>사도 · 열둘</span></div>
+      <div class="stat"><b>49</b><span>공의회 · 49년 무렵</span></div>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+
+<div class="axes">
+  <div class="axis"><b>聖靈 성령의 주도</b><h3>교회를 세우신 분</h3><p>예루살렘 교회는 사람이 계획한 조직이 아니라, 부활하신 주님이 성령으로 세우신 몸입니다. 사도행전은 그 시작부터 끝까지 “성령이 이르시되” “성령이 충만하여”라는 말로 길을 밝힙니다.</p></div>
+  <div class="axis"><b>共同體 공동체의 삶</b><h3>성전 곁의 사람들</h3><p>첫 그리스도인들은 회당과 성전을 떠나지 않은 채 그 곁에서 살았습니다. 날마다 마음을 같이하여 성전에 모이고 집에서 떡을 떼며, 사도의 가르침과 교제와 기도에 힘썼습니다.</p></div>
+  <div class="axis"><b>擴張 박해가 연 길</b><h3>예루살렘에서 땅 끝까지</h3><p>확장은 선교 계획표가 아니라 박해로 열렸습니다. 스데반의 죽음 뒤 흩어진 자들이 두로와 시돈과 안디옥에 이르러 이방인에게도 복음을 전하였고, 그 자리에서 교회는 열방의 문 앞에 섰습니다.</p></div>
+</div>
+
+<section class="sect" id="gate">
+  <div class="pgate">
+    <p class="kb-kick">⚑ 이 서고의 관문 — 성령이 세우고 성령이 이끄신 교회</p>
+    <h2>사람의 계획이 아니라<br>아버지의 약속에서 시작되었습니다</h2>
+    <p>주님께서 승천하시기 전에 제자들에게 이르셨습니다 — “예루살렘을 떠나지 말고 내게서 들은 바 아버지께서 약속하신 것을 기다리라”(행 1:4). 그 약속이 오순절에 이루어졌습니다. 바람 같은 소리와 불 같은 혀가 임하자, 두려워 떨던 제자들이 각 지방 언어로 하나님의 큰 일을 말하기 시작하였습니다. <b>성령의 임재가 교회의 시작</b>이었습니다.</p>
+    <p>그러나 이 시작은 갑작스러운 일이 아니었습니다. 요엘을 통해 약속된 일이었고(욜 2:28-32), 다윗에게 주신 언약의 성취였습니다(행 2:30-31). 베드로는 그날 성경을 펴서 이 모든 일이 <b>하나님이 하신 일</b>임을 밝혔습니다. 교회는 사람들이 결심해서 만든 모임이 아니라, 하나님이 자기 아들을 높이시고 그 이름으로 모으신 백성입니다.</p>
+    <div class="kbsteps">
+      <div class="kbstep"><span class="n">1</span><b>약속을 기다린 자들에게 임하셨습니다</b><p>제자들은 승천 뒤에도 예루살렘에 머물러 마음을 같이하여 기도하였습니다(행 1:12-14). 그들이 기다린 것은 자신들의 능력이 아니라 아버지의 약속이었습니다.</p></div>
+      <div class="kbstep"><span class="n">2</span><b>부활의 증인으로 세워졌습니다</b><p>사도의 증언은 철학이나 이상이 아니라 목격입니다 — “우리가 다 그 죽으신 것을 증언하노라”가 아니라 “우리는 이 일에 증인이요”(행 2:32, 3:15, 5:32). 빈 무덤을 본 사람들이 그 자리에 섰습니다.</p></div>
+      <div class="kbstep"><span class="n">3</span><b>박해가 길을 열었습니다</b><p>교회가 커질 때마다 박해가 왔고, 박해가 올 때마다 복음이 흩어졌습니다. “그 흩어진 사람들이 두루 다니며 복음의 말씀을 전할새”(행 8:4) — 확장은 하나님의 섭리였습니다.</p></div>
+    </div>
+    <div class="kbverses">
+      <div class="kbv"><p>“오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라”</p><cite>사도행전 1:8</cite></div>
+      <div class="kbv"><p>“저희가 사도의 가르침을 받아 서로 교제하며 떡을 떼며 기도하기를 전혀 힘쓰니라”</p><cite>사도행전 2:42</cite></div>
+      <div class="kbv"><p>“다른 이로써는 구원을 받을 수 없나니 천하 사람 중에 구원을 받을 만한 다른 이름을 우리에게 주신 일이 없음이라”</p><cite>사도행전 4:12</cite></div>
+    </div>
+    <p class="kbsig">백이십 명의 다락방에서 시작된 증언이 사마리아를 지나 안디옥의 문에 이르기까지, 이 모든 길을 이끄신 분은 성령이셨습니다.</p>
+  </div>
+</section>
+
+<section class="sect" id="overview">
+  <div class="sechead"><h2>연표로 보는 열다섯 장</h2><span class="tag">30년 무렵 ~ 49년 무렵</span>
+    <p class="lead">사도행전 1~15장의 사건을 연대 순으로 놓았습니다. 사도행전이 밝히지 않은 햇수는 학계의 통상적인 추정을 따랐고, 모든 연대는 <b>“무렵”</b>으로 적었습니다. 성경 밖에서 확인되는 두 자리 — 아그립바 1세의 죽음과 클라우디우스의 추방령 — 를 표에 함께 표시하였습니다.</p>
+  </div>
+  <div class="tblwrap">
+    <table class="gt">
+      <thead><tr><th style="width:8.4em">연대 (무렵)</th><th style="width:12em">자리</th><th>사건</th><th style="width:10.6em">본문</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td class="ref">AD 30 <span class="sm">유월절 후 오십일째</span></td><td class="nm">예루살렘</td><td>성령 강림, 베드로의 설교, 삼천 명의 회개와 세례 — 교회의 시작</td><td class="ref">행 2:1-41</td></tr>
+        <tr><td class="ref">AD 30</td><td class="nm">성전 · 공회</td><td>성전 미문의 앉은뱅이를 고치심, 사도들의 첫 체포와 심문</td><td class="ref">행 3:1–4:22</td></tr>
+        <tr><td class="ref">AD 30~31</td><td class="nm">예루살렘</td><td>재산을 나눈 공동체, 아나니아와 삽비라, 두 번째 체포와 가말리엘의 변론</td><td class="ref">행 4:32–5:42</td></tr>
+        <tr><td class="ref">AD 30년대 초</td><td class="nm">예루살렘</td><td>일곱 집사를 세움 — 구제와 말씀 사역의 분담</td><td class="ref">행 6:1-7</td></tr>
+        <tr class="hl"><td class="ref">AD 30년대 <span class="sm">(31~36년 사이로 보는 견해가 많음)</span></td><td class="nm">예루살렘</td><td>스데반의 설교와 순교 — 흩어짐이 시작되다</td><td class="ref">행 6:8–8:1</td></tr>
+        <tr><td class="ref">AD 30년대</td><td class="nm">사마리아 · 가사 길</td><td>빌립의 사마리아 전도, 시몬, 에디오피아 내시의 세례</td><td class="ref">행 8:5-40</td></tr>
+        <tr class="hl"><td class="ref">AD 33~36 <span class="sm">무렵으로 보는 견해가 많음</span></td><td class="nm">다메섹</td><td>사울의 회심, 아나니아의 안수, 다메섹 회당의 전도</td><td class="ref">행 9:1-25</td></tr>
+        <tr><td class="ref">AD 30년대 말</td><td class="nm">룻다 · 욥바</td><td>베드로의 순회 — 애니아의 치유, 도르가의 부활</td><td class="ref">행 9:32-43</td></tr>
+        <tr class="hl"><td class="ref">AD 40 무렵</td><td class="nm">가이사랴</td><td>고넬료의 집에서 이방인에게 성령이 임하심 — 이방 선교의 문</td><td class="ref">행 10:1–11:18</td></tr>
+        <tr><td class="ref">AD 40년대 초</td><td class="nm">안디옥</td><td>안디옥 교회의 시작, 바나바와 사울, 제자들이 처음 ‘그리스도인’이라 불림</td><td class="ref">행 11:19-26</td></tr>
+        <tr><td class="ref">AD 40년대 중반</td><td class="nm">안디옥 · 예루살렘</td><td>아가보의 흉년 예언, 안디옥의 구제 헌금을 예루살렘에 보냄</td><td class="ref">행 11:27-30</td></tr>
+        <tr class="hl"><td class="ref">AD 44 <span class="sm">요세푸스가 전하는 해</span></td><td class="nm">예루살렘</td><td>아그립바 1세의 박해 — 야고보의 순교, 베드로의 투옥과 탈출, 헤롯의 죽음</td><td class="ref">행 12:1-24</td></tr>
+        <tr><td class="ref">AD 46~48</td><td class="nm">수리아 · 소아시아</td><td>1차 전도여행 — 바나바와 사울을 안디옥에서 파송</td><td class="ref">행 13:1–14:28</td></tr>
+        <tr class="hl"><td class="ref">AD 49 <span class="sm">무렵 (클라우디우스 추방령과 같은 무렵)</span></td><td class="nm">예루살렘</td><td>예루살렘 공의회 — 이방인의 자리를 성경으로 확정</td><td class="ref">행 15:1-35</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>연대에 대하여</b> — 사도행전은 사건의 햇수를 거의 적지 않습니다. 그래서 아래 표의 연대는 사도행전의 흐름과 성경 밖 사료의 몇몇 자리 — 아그립바 1세의 죽음(AD 44), 클라우디우스의 유대인 추방령(AD 49 무렵), 갈리오의 총독 재임(AD 51~52) — 를 기준으로 되짚은 것입니다. <b>오순절을 AD 30년으로 보는 견해와 33년으로 보는 견해</b>가 함께 있으므로, 이 서고는 두 견해를 병기하고 사건의 순서를 중심으로 읽게 하였습니다.</p>
+</section>
+
+<section class="sect" id="events">
+  <div class="sechead"><h2>사건 대장 — 열다섯 장의 사건</h2><span class="tag">사건 47건 · 거르개 · 찾기</span>
+    <p class="lead">사도행전 1~15장의 사건을 갈래와 인물로 나누어 세웠습니다. 아래 거르개로 한 갈래만 남기거나, 인물 단추를 겹쳐 눌러 그 사람이 선 자리만 볼 수 있습니다. 사건 이름이나 구절(예: 오순절, 행 7)로도 찾습니다. 표의 모든 사건은 <b>사도행전 본문</b>이 기록한 것입니다.</p>
+  </div>
+
+  <div class="fbar" id="fBar" role="group" aria-label="사건 거르개">
+    <div class="tbrow">
+      <span class="tblab">갈래</span>
+      <button type="button" class="fbtn on" data-facet="cat" data-val="all">전체</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="1">① 오순절과 탄생</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="2">② 성전과 첫 박해</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="3">③ 흩어짐과 이방</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="4">④ 박해와 구출</button>
+      <button type="button" class="fbtn" data-facet="cat" data-val="5">⑤ 공의회</button>
+    </div>
+    <div class="tbrow">
+      <span class="tblab">인물</span>
+      <button type="button" class="gbtn" data-facet="fig" data-val="peter" aria-pressed="false">베드로</button>
+      <button type="button" class="gbtn" data-facet="fig" data-val="john" aria-pressed="false">요한</button>
+      <button type="button" class="gbtn" data-facet="fig" data-val="stephen" aria-pressed="false">스데반</button>
+      <button type="button" class="gbtn" data-facet="fig" data-val="philip" aria-pressed="false">빌립</button>
+      <button type="button" class="gbtn" data-facet="fig" data-val="barnabas" aria-pressed="false">바나바</button>
+      <button type="button" class="gbtn" data-facet="fig" data-val="saul" aria-pressed="false">사울</button>
+      <button type="button" class="gbtn" data-facet="fig" data-val="james" aria-pressed="false">야고보</button>
+    </div>
+    <div class="tbrow">
+      <input id="fQ" type="search" placeholder="사건 이름·구절로 찾기 (예: 오순절, 스데반, 행 12)" aria-label="사건 대장 안에서 찾기">
+      <button type="button" id="fReset">거르기 지움</button>
+      <span id="fCount">47 / 47</span>
+    </div>
+  </div>
+  <div class="fempty" id="fEmpty">고른 조건에 맞는 사건이 없습니다. 거르기를 지우고 다시 찾아보세요.</div>
+
+  <div class="hgcard fcard">
+    <h3 class="hgh"><span class="hn">①</span>부활에서 오순절까지 — 교회의 탄생</h3>
+    <p class="hgdesc">승천 전 사십 일의 가르침에서 오순절의 성령 강림, 그리고 삼천 명이 세례를 받은 날까지입니다.</p>
+    <div class="tblwrap"><table class="hg">
+      <thead><tr><th style="width:3.2em">연번</th><th>사건</th><th style="width:9.4em">자리</th><th style="width:9.6em">본문</th><th style="width:8.6em">인물</th></tr></thead>
+      <tbody>
+        <tr class="frow" data-cat="1" data-fig="peter john"><td class="no">1</td><td class="ev">부활하신 주님이 사십 일 동안 하나님 나라를 말씀하심<span class="sm">사도행전의 서문은 누가복음의 이어짐을 밝힙니다.</span></td><td>예루살렘</td><td class="ref">행 1:1-3</td><td class="fig">사도들</td></tr>
+        <tr class="frow" data-cat="1" data-fig="peter john"><td class="no">2</td><td class="ev">이스라엘의 회복을 묻는 제자들에게 증인의 자리를 주심</td><td>예루살렘</td><td class="ref">행 1:6-8</td><td class="fig">사도들</td></tr>
+        <tr class="frow" data-cat="1" data-fig="peter"><td class="no">3</td><td class="ev">감람산에서 승천하심, 흰옷 입은 두 사람의 약속</td><td>감람산</td><td class="ref">행 1:9-11</td><td class="fig">사도들</td></tr>
+        <tr class="frow" data-cat="1" data-fig="peter john"><td class="no">4</td><td class="ev">다락방의 백이십 명, 맛디아를 열둘째로 세움</td><td>예루살렘</td><td class="ref">행 1:12-26</td><td class="fig">베드로 · 사도들</td></tr>
+        <tr class="frow" data-cat="1" data-fig="peter"><td class="no">5</td><td class="ev">오순절 — 성령이 바람과 불같이 임하심</td><td>예루살렘</td><td class="ref">행 2:1-4</td><td class="fig">백이십 명</td></tr>
+        <tr class="frow" data-cat="1" data-fig="peter"><td class="no">6</td><td class="ev">각 지방 언어로 하나님의 큰 일을 말함, 무리의 조롱</td><td>예루살렘</td><td class="ref">행 2:5-13</td><td class="fig">모인 무리</td></tr>
+        <tr class="frow" data-cat="1" data-fig="peter"><td class="no">7</td><td class="ev">베드로의 오순절 설교 — 요엘과 다윗의 약속을 펴서<span class="sm">“너희가 십자가에 못 박은 이 예수를 하나님이 주와 그리스도가 되게 하셨느니라”</span></td><td>예루살렘</td><td class="ref">행 2:14-36</td><td class="fig">베드로</td></tr>
+        <tr class="frow" data-cat="1" data-fig="peter"><td class="no">8</td><td class="ev">“우리가 어찌할꼬” — 회개와 세례, 삼천 명이 더하여짐</td><td>예루살렘</td><td class="ref">행 2:37-41</td><td class="fig">베드로 · 무리</td></tr>
+        <tr class="frow" data-cat="1"><td class="no">9</td><td class="ev">사도의 가르침 · 교제 · 떡을 떼심 · 기도 — 공동체의 네 기둥</td><td>예루살렘</td><td class="ref">행 2:42-47</td><td class="fig">교회</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="hgcard fcard">
+    <h3 class="hgh"><span class="hn">②</span>성전 곁의 공동체와 첫 박해</h3>
+    <p class="hgdesc">성전 미문의 앉은뱅이에서 스데반의 순교까지, 교회가 성전 곁에서 자라며 처음으로 피를 흘린 자리입니다.</p>
+    <div class="tblwrap"><table class="hg">
+      <thead><tr><th style="width:3.2em">연번</th><th>사건</th><th style="width:9.4em">자리</th><th style="width:9.6em">본문</th><th style="width:8.6em">인물</th></tr></thead>
+      <tbody>
+        <tr class="frow" data-cat="2" data-fig="peter john"><td class="no">10</td><td class="ev">성전 미문의 앉은뱅이가 사도의 손을 잡고 일어나 뛰놂<span class="sm">“은과 금은 내게 없거니와 내게 있는 이것을 네게 주노니”(행 3:6)</span></td><td>성전 미문</td><td class="ref">행 3:1-10</td><td class="fig">베드로 · 요한</td></tr>
+        <tr class="frow" data-cat="2" data-fig="peter"><td class="no">11</td><td class="ev">솔로몬 행각에서의 설교 — “그 이름을 믿으므로 이 사람이 성하게 되었나니”</td><td>성전</td><td class="ref">행 3:11-26</td><td class="fig">베드로</td></tr>
+        <tr class="frow" data-cat="2" data-fig="peter john"><td class="no">12</td><td class="ev">사도들의 첫 체포와 공회 심문, “다른 이름으로는 구원이 없느니라”</td><td>예루살렘</td><td class="ref">행 4:1-12</td><td class="fig">베드로 · 요한</td></tr>
+        <tr class="frow" data-cat="2" data-fig="peter john"><td class="no">13</td><td class="ev">위협하며 놓아준 뒤, 공동체가 함께 기도하고 다시 성령이 충만하여짐</td><td>예루살렘</td><td class="ref">행 4:23-31</td><td class="fig">교회</td></tr>
+        <tr class="frow" data-cat="2" data-fig="barnabas"><td class="no">14</td><td class="ev">재산을 나눈 공동체, 구브로 사람 요셉이 바나바라 불림</td><td>예루살렘</td><td class="ref">행 4:32-37</td><td class="fig">바나바</td></tr>
+        <tr class="frow" data-cat="2" data-fig="peter"><td class="no">15</td><td class="ev">아나니아와 삽비라 — 성령을 속인 자리에 내린 판단</td><td>예루살렘</td><td class="ref">행 5:1-11</td><td class="fig">베드로</td></tr>
+        <tr class="frow" data-cat="2" data-fig="peter"><td class="no">16</td><td class="ev">사도의 손으로 많은 표적과 기사, 병든 자를 거리로 메고 나옴</td><td>예루살렘</td><td class="ref">행 5:12-16</td><td class="fig">사도들</td></tr>
+        <tr class="frow" data-cat="2" data-fig="peter"><td class="no">17</td><td class="ev">두 번째 체포, 가말리엘의 변론, 채찍질당하고도 기뻐하며 나감</td><td>공회</td><td class="ref">행 5:17-42</td><td class="fig">사도들</td></tr>
+        <tr class="frow" data-cat="2" data-fig="philip"><td class="no">18</td><td class="ev">과부의 구제 문제로 일곱 집사를 세움 — 말씀 사역이 자람</td><td>예루살렘</td><td class="ref">행 6:1-7</td><td class="fig">일곱 집사</td></tr>
+        <tr class="frow" data-cat="2" data-fig="stephen"><td class="no">19</td><td class="ev">스데반의 체포와 설교 — 아브라함에서 성전까지, 성경의 큰 흐름</td><td>공회</td><td class="ref">행 6:8-15 · 7:1-53</td><td class="fig">스데반</td></tr>
+        <tr class="frow" data-cat="2" data-fig="stephen saul"><td class="no">20</td><td class="ev">스데반의 순교 — “주 예수여 내 영혼을 받으시옵소서”, 사울이 곁에 섬</td><td>예루살렘 성 밖</td><td class="ref">행 7:54-60</td><td class="fig">스데반 · 사울</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="hgcard fcard">
+    <h3 class="hgh"><span class="hn">③</span>흩어짐과 이방의 문 — 사마리아 · 에디오피아 · 고넬료</h3>
+    <p class="hgdesc">박해로 흩어진 자들이 복음을 들고 나가고, 하나님께서 이방인의 문을 여신 자리입니다. 1차 전도여행(행 13~14)은 <a href="./바울선교노정기.html">05 바울 선교 노정기</a>가 맡습니다.</p>
+    <div class="tblwrap"><table class="hg">
+      <thead><tr><th style="width:3.2em">연번</th><th>사건</th><th style="width:9.4em">자리</th><th style="width:9.6em">본문</th><th style="width:8.6em">인물</th></tr></thead>
+      <tbody>
+        <tr class="frow" data-cat="3"><td class="no">21</td><td class="ev">예루살렘 교회에 큰 박해가 있어 사도 외에는 다 흩어짐 — 두루 다니며 복음을 전함</td><td>유대 · 사마리아</td><td class="ref">행 8:1-4</td><td class="fig">흩어진 자들</td></tr>
+        <tr class="frow" data-cat="3" data-fig="philip"><td class="no">22</td><td class="ev">빌립의 사마리아 전도, 마술하던 시몬이 믿고 세례를 받음</td><td>사마리아</td><td class="ref">행 8:5-13</td><td class="fig">빌립 · 시몬</td></tr>
+        <tr class="frow" data-cat="3" data-fig="peter john"><td class="no">23</td><td class="ev">베드로와 요한이 내려가 사마리아 사람들이 성령을 받도록 안수함</td><td>사마리아</td><td class="ref">행 8:14-17</td><td class="fig">베드로 · 요한</td></tr>
+        <tr class="frow" data-cat="3" data-fig="peter"><td class="no">24</td><td class="ev">시몬이 성령의 은사를 돈으로 사려 하여 책망받음</td><td>사마리아</td><td class="ref">행 8:18-24</td><td class="fig">베드로 · 시몬</td></tr>
+        <tr class="frow" data-cat="3" data-fig="philip"><td class="no">25</td><td class="ev">가사로 내려가는 길에서 에디오피아 내시에게 이사야 53장을 풀어 주고 세례를 줌</td><td>가사 길</td><td class="ref">행 8:26-39</td><td class="fig">빌립</td></tr>
+        <tr class="frow" data-cat="3" data-fig="philip"><td class="no">26</td><td class="ev">빌립이 아조도와 모든 성을 지나 가이사랴에 이르러 전도함</td><td>아조도 · 가이사랴</td><td class="ref">행 8:40</td><td class="fig">빌립</td></tr>
+        <tr class="frow" data-cat="3" data-fig="saul"><td class="no">27</td><td class="ev">사울의 회심 — 다메섹 길의 빛과 음성</td><td>다메섹 길</td><td class="ref">행 9:1-9</td><td class="fig">사울</td></tr>
+        <tr class="frow" data-cat="3" data-fig="saul"><td class="no">28</td><td class="ev">아나니아의 안수와 사울의 회복, 곧 세례를 받음</td><td>다메섹</td><td class="ref">행 9:10-19</td><td class="fig">사울 · 아나니아</td></tr>
+        <tr class="frow" data-cat="3" data-fig="saul"><td class="no">29</td><td class="ev">다메섹 회당에서 예수가 하나님의 아들이심을 전파, 탈출</td><td>다메섹</td><td class="ref">행 9:20-25</td><td class="fig">사울</td></tr>
+        <tr class="frow" data-cat="3" data-fig="saul barnabas"><td class="no">30</td><td class="ev">예루살렘의 사도들이 사울을 의심할 때 바나바가 중재함</td><td>예루살렘</td><td class="ref">행 9:26-30</td><td class="fig">바나바 · 사울</td></tr>
+        <tr class="frow" data-cat="3" data-fig="peter"><td class="no">31</td><td class="ev">루스다의 애니아 치유, 욥바의 도르가를 살림</td><td>룻다 · 욥바</td><td class="ref">행 9:32-43</td><td class="fig">베드로</td></tr>
+        <tr class="frow" data-cat="3" data-fig="peter"><td class="no">32</td><td class="ev">고넬료와 베드로가 각각 환상을 보고 만나게 됨</td><td>가이사랴 · 욥바</td><td class="ref">행 10:1-23</td><td class="fig">베드로 · 고넬료</td></tr>
+        <tr class="frow" data-cat="3" data-fig="peter"><td class="no">33</td><td class="ev">고넬료의 집에서 이방인에게 성령이 임하심 — “하나님이 차별하지 않으심”</td><td>가이사랴</td><td class="ref">행 10:24-48</td><td class="fig">베드로 · 고넬료</td></tr>
+        <tr class="frow" data-cat="3" data-fig="peter"><td class="no">34</td><td class="ev">예루살렘 교회가 이 일을 변론하고 하나님께 영광을 돌림</td><td>예루살렘</td><td class="ref">행 11:1-18</td><td class="fig">베드로</td></tr>
+        <tr class="frow" data-cat="3" data-fig="barnabas saul"><td class="no">35</td><td class="ev">안디옥 교회의 시작, 바나바가 사울을 찾아감, ‘그리스도인’이라는 이름</td><td>안디옥</td><td class="ref">행 11:19-26</td><td class="fig">바나바 · 사울</td></tr>
+        <tr class="frow" data-cat="3" data-fig="barnabas saul"><td class="no">36</td><td class="ev">아가보의 흉년 예언, 안디옥 제자들이 구제 헌금을 보냄</td><td>안디옥 · 예루살렘</td><td class="ref">행 11:27-30</td><td class="fig">바나바 · 사울</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="hgcard fcard">
+    <h3 class="hgh"><span class="hn">④</span>박해와 구출 — 아그립바 1세의 날</h3>
+    <p class="hgdesc">야고보가 죽고 베드로가 갇힌 자리에서, 교회는 기도로 하나님을 붙들었습니다. 이 장의 결말은 사람의 죽음이 아니라 “하나님의 말씀은 흥왕하여 더하더라”입니다.</p>
+    <div class="tblwrap"><table class="hg">
+      <thead><tr><th style="width:3.2em">연번</th><th>사건</th><th style="width:9.4em">자리</th><th style="width:9.6em">본문</th><th style="width:8.6em">인물</th></tr></thead>
+      <tbody>
+        <tr class="frow" data-cat="4" data-fig="james"><td class="no">37</td><td class="ev">헤롯이 교회를 괴롭게 하여 요한의 형제 야고보를 칼로 죽임</td><td>예루살렘</td><td class="ref">행 12:1-2</td><td class="fig">야고보 · 헤롯</td></tr>
+        <tr class="frow" data-cat="4" data-fig="peter"><td class="no">38</td><td class="ev">베드로를 잡아 옥에 가두고, 교회가 그를 위하여 간절히 기도함</td><td>예루살렘</td><td class="ref">행 12:3-5</td><td class="fig">베드로 · 교회</td></tr>
+        <tr class="frow" data-cat="4" data-fig="peter"><td class="no">39</td><td class="ev">천사가 쇠사슬을 풀어 베드로를 끌어내고, 로데의 집 문에서 기도하던 이들이 놀람</td><td>예루살렘</td><td class="ref">행 12:6-19</td><td class="fig">베드로</td></tr>
+        <tr class="frow" data-cat="4"><td class="no">40</td><td class="ev">헤롯이 하나님께 영광을 돌리지 않아 죽임을 당함</td><td>가이사랴</td><td class="ref">행 12:20-23</td><td class="fig">헤롯</td></tr>
+        <tr class="frow" data-cat="4"><td class="no">41</td><td class="ev">바나바와 사울이 마가라 하는 요한을 데리고 예루살렘에서 돌아감</td><td>예루살렘</td><td class="ref">행 12:24-25</td><td class="fig">바나바 · 사울</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="hgcard fcard">
+    <h3 class="hgh"><span class="hn">⑤</span>예루살렘 공의회 — 이방인의 자리</h3>
+    <p class="hgdesc">“할례를 받고 모세의 법을 지켜야 구원을 받는다”는 주장 앞에서, 교회가 성경으로 답한 자리입니다.</p>
+    <div class="tblwrap"><table class="hg">
+      <thead><tr><th style="width:3.2em">연번</th><th>사건</th><th style="width:9.4em">자리</th><th style="width:9.6em">본문</th><th style="width:8.6em">인물</th></tr></thead>
+      <tbody>
+        <tr class="frow" data-cat="5"><td class="no">42</td><td class="ev">유대에서 내려온 자들이 “할례를 받지 않으면 구원받지 못한다”고 가르침</td><td>안디옥</td><td class="ref">행 15:1-5</td><td class="fig">할례자들</td></tr>
+        <tr class="frow" data-cat="5" data-fig="peter"><td class="no">43</td><td class="ev">베드로의 증언 — 이방인에게 성령을 주신 것이 하나님의 증거</td><td>예루살렘</td><td class="ref">행 15:6-11</td><td class="fig">베드로</td></tr>
+        <tr class="frow" data-cat="5" data-fig="barnabas saul"><td class="no">44</td><td class="ev">바나바와 바울이 이방 가운데서 행하신 표적과 기사를 말함</td><td>예루살렘</td><td class="ref">행 15:12</td><td class="fig">바나바 · 바울</td></tr>
+        <tr class="frow" data-cat="5"><td class="no">45</td><td class="ev">야고보가 아모스 9장을 펴서 이방인의 자리를 성경으로 확정함</td><td>예루살렘</td><td class="ref">행 15:13-21</td><td class="fig">야고보</td></tr>
+        <tr class="frow" data-cat="5"><td class="no">46</td><td class="ev">온 교회가 유다와 실라를 보내며 편지를 씀 — “성령과 우리는 …”</td><td>예루살렘</td><td class="ref">행 15:22-29</td><td class="fig">온 교회</td></tr>
+        <tr class="frow" data-cat="5"><td class="no">47</td><td class="ev">안디옥이 편지를 읽고 위로를 받아 기뻐함</td><td>안디옥</td><td class="ref">행 15:30-35</td><td class="fig">온 교회</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="note" id="eventsNote"><b>사건의 수</b> — 47건은 이 서고가 사도행전 1~15장에서 한 사건으로 묶은 단위입니다. 한 사건을 여러 절로 나누어 세지 않았고, 같은 사건을 다른 각도로 다시 적은 대목(예: 고넬료의 일을 예루살렘에서 변론한 행 11:1-18)은 따로 세웠습니다.</p>
+</section>
+
+<section class="sect" id="people">
+  <div class="sechead"><h2>이 자리에 선 사람들</h2><span class="tag">사도 · 집사 · 이방인</span>
+    <p class="lead">사도행전은 인물전이 아니라 하나님의 행하심의 기록입니다. 그러나 그 행하심은 사람들의 얼굴을 지나갑니다. 각 사람의 자리에서 무엇이 밝혀지는지를 적었습니다.</p>
+  </div>
+  <div class="pers">
+    <div class="per"><h3>베드로 <em>시몬 · 게바</em></h3><p>오순절 설교와 성전 미문의 치유, 고넬료의 집에 이르기까지 초기 교회의 입이 되었습니다. 유대인의 사도로 이방인의 문을 열었습니다. 행 12장의 탈출 뒤로는 사도행전이 그를 다시 크게 다루지 않습니다.</p><div class="pref">행 2:14 · 3:6 · 10:34 · 12:11</div></div>
+    <div class="per"><h3>요한 <em>세베대의 아들</em></h3><p>베드로와 함께 성전 미문과 사마리아에 섰습니다. 사도행전은 그를 말수가 적은 동행으로 그립니다. 교회 전승은 그가 뒤에 에베소에서 오래 살며 요한복음과 서신을 남겼다고 전합니다.</p><div class="pref">행 3:1 · 8:14 · 갈 2:9</div></div>
+    <div class="per"><h3>야고보 <em>세베대의 아들</em></h3><p>열둘 가운데 처음으로 순교한 사도입니다. 아그립바 1세가 “유대인을 기쁘게 하려고” 칼로 죽였습니다(행 12:2-3). 사도 가운데 순교가 성경에 기록된 첫 자리입니다.</p><div class="pref">행 12:2 · 막 10:39</div></div>
+    <div class="per"><h3>스데반 <em>일곱 집사 가운데 하나</em></h3><p>믿음과 성령이 충만한 사람으로, 회당에서 변론하던 자들이 이기지 못하였습니다. 그의 설교는 성전과 율법을 절대화하던 자리에서 그리스도를 가리켰고, 그 뒤 첫 순교자가 되었습니다.</p><div class="pref">행 6:5 · 7:59-60</div></div>
+    <div class="per"><h3>빌립 <em>일곱 집사 가운데 하나</em></h3><p>사마리아에 그리스도를 전하고, 가사 길에서 에디오피아 내시에게 이사야를 풀어 주었습니다. 뒤에 가이사랴에 머물며 네 딸을 두었고, 바울이 그 집에 유하였습니다(행 21:8-9).</p><div class="pref">행 8:5 · 8:35 · 21:8</div></div>
+    <div class="per"><h3>바나바 <em>구브로 사람 요셉 · 위로의 아들</em></h3><p>의심받던 사울을 사도들에게 데려가 중재하였고, 안디옥에 파견되어 그 교회를 세웠습니다. 1차 전도여행의 동역자이며, 뒤에 마가 문제로 바울과 갈라섰으나 끝까지 마가를 세웠습니다.</p><div class="pref">행 4:36 · 9:27 · 11:22-26</div></div>
+    <div class="per"><h3>사울 <em>뒤에 바울</em></h3><p>스데반의 죽음 곁에 서 있던 자가 다메섹 길에서 부활하신 주님을 만났습니다. 회심 뒤 여러 해를 지나 바나바의 손에 이끌려 안디옥에 서고, 이방 선교의 사도가 되었습니다.</p><div class="pref">행 7:58 · 9:3-6 · 13:2</div></div>
+    <div class="per"><h3>아나니아 <em>다메섹의 제자</em></h3><p>“주여 이 사람에 대하여 들었나이다”라며 두려워하면서도, 주님의 말씀을 따라 사울에게 가서 안수하였습니다. 이 한 사람의 순종이 이방 선교의 문을 열었습니다.</p><div class="pref">행 9:10-17</div></div>
+    <div class="per"><h3>고넬료 <em>이달리야 부대의 백부장</em></h3><p>경건하여 온 집으로 더불어 하나님을 경외하고 구제와 기도를 쉬지 않던 이방인이었습니다. 그의 집에서 성령이 이방인에게 임하심으로, 교회는 이방인을 받는 일에 더 이상 망설이지 않게 되었습니다.</p><div class="pref">행 10:1-4 · 10:44-48</div></div>
+  </div>
+</section>
+
+<section class="sect" id="life">
+  <div class="sechead"><h2>성전 곁의 공동체</h2><span class="tag">네 기둥 · 성전 · 식탁 · 구제</span>
+    <p class="lead">첫 그리스도인들은 회당과 성전을 곧바로 떠나지 않았습니다. 그 곁에 머물면서, 성전이 가리키던 분이 이미 오셨음을 증언하였습니다. 그들의 삶은 네 가지에 힘쓰는 삶이었습니다.</p>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar p1"><div class="pk">① 사도의 가르침</div><h3>부활의 증언 위에</h3><p>공동체는 사도의 가르침을 받았습니다. 그 가르침은 사상이 아니라 목격자의 증언 — 예수께서 죽으시고 다시 사셨다는 사실이었습니다.</p><div class="pr">행 2:42 · 4:33</div></div>
+    <div class="pillar p2"><div class="pk">② 교제</div><h3>재산을 나눈 사랑</h3><p>가진 것을 자기 것이라 하지 않고 서로의 필요를 채웠습니다. 교제는 식탁과 재산과 함께 가는 것이었습니다.</p><div class="pr">행 2:44-45 · 4:32-37</div></div>
+    <div class="pillar p3"><div class="pk">③ 떡을 떼심</div><h3>집마다 나눈 식탁</h3><p>성전에서는 모이고 집에서는 떡을 떼며 먹기를 기쁘다 하고, 이 모든 일에 백성에게 칭송을 들었습니다.</p><div class="pr">행 2:46-47</div></div>
+    <div class="pillar p4"><div class="pk">④ 기도</div><h3>위협 앞에서 오른 기도</h3><p>박해가 오면 모여 기도하였습니다. 그 기도는 원수를 부수는 기도가 아니라, 표적을 행하게 하시고 담대히 말하게 하시기를 구하는 기도였습니다.</p><div class="pr">행 1:14 · 4:23-31 · 12:5</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>성전 곁에서 — 그들이 서 있던 자리</h3>
+    <p>사도행전의 첫 열다섯 장은 성전을 배경으로 흐릅니다. 제자들은 날마다 성전에 모였고(행 2:46), 베드로와 요한은 오후 세 시 기도 시간에 성전으로 올라갔습니다(행 3:1). 솔로몬 행각에서 사도들의 표적이 행하여졌고(행 5:12), 스데반이 도전한 것도 성전 곁의 자리였습니다.</p>
+    <p>성전 강조점은 저자는 <b>성전을 지키느냐</b>가 아니라 <b>성전이 무엇을 가리키는가</b>입니다. 스데반의 설교는 이렇게 말합니다 — “지극히 높으신 이는 손으로 지은 곳에 계시지 아니하시니라”(행 7:48). 하나님은 성전을 값싸게 여기신 것이 아니라, 성전이 육신이 되신 말씀, 곧 예수 그리스도를 가리키도록 두셨습니다. 예수께서도 “이 성전을 헐라 사흘 동안에 일으키리라” 하시며 “자기 육체를 가리켜 말씀하셨더라”(요 2:21). 그러므로 첫 교회가 성전 곁에 머문 것은 배교가 아니라, 성전의 의미가 성취된 자리에서 증언한 것입니다.</p>
+    <div class="verse">너희가 이 성전을 헐라 내가 사흘 동안에 일으키리라 하신대 이는 그 몸을 가리켜 하신 말씀이라<cite>요한복음 2:19-21</cite></div>
+    <p class="note"><b>고고학</b> — 예루살렘 성전 남쪽에는 넓은 계단과 그 곁에 정결례를 위한 목욕탕(미크바)들이 발굴되어 있습니다. 사도행전이 적은 “성전에 모인 무리”와 “그리스도인이 많아지매”가 실제로 어디에 모일 수 있었는지를 보여 주는 자리입니다. 이는 성경 밖의 유물이지, 사도행전의 문장 자체를 새로 보태는 자료는 아닙니다.</p>
+  </div>
+
+  <div class="panel">
+    <h3>식탁과 구제 — 성령이 세운 사람의 자리</h3>
+    <p>교회가 커지면서 처음으로 다툼이 생겼습니다. “그리스도인들이 많아지매 과부의 구제에 있어 헬라 출신 과부들이 무시를 당하여 히브리 과부들이 무시하고 있다”는 불평이었습니다(행 6:1). 사도들은 기도와 말씀 사역을 버리고 식탁을 맡을 수 없다고 답하지 않았습니다. 오히려 <b>일곱 사람을 세워 그 자리를 맡기고</b>, 자신들은 기도와 말씀 사역에 전무하였습니다(행 6:3-4).</p>
+    <p>일곱 가운데 스데반과 빌립은 구제의 자리에서 세워졌으나 설교와 전도의 자리로 나아갔습니다. 사도행전은 구제와 말씀 사역을 갈라놓지 않으면서도, 각 사람에게 맡겨진 자리를 세우는 것이 교회의 지혜임을 보여 줍니다.</p>
+    <div class="pairgrid">
+      <div class="pair"><div class="k">직설법 — 하나님이 세우신 것</div><p>“하나님이 교회 안에 각각 그 원하는 대로 지체를 두셨느니라”<br><b>고린도전서 12:18 — 같은 원리</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 우리에게 맡기신 것</div><p>“형제들아 너희 가운데서 … 성령과 지혜가 충만하여 칭찬 받는 사람 일곱을 택하라”<br><b>사도행전 6:3</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="council">
+  <div class="sechead"><h2>예루살렘 공의회</h2><span class="tag">행 15장 · 49년 무렵</span>
+    <p class="lead">“이방인이 어떻게 구원받는가”라는 물음은 교회의 처음부터 있었습니다. 이 자리는 그 물음을 사람의 투표가 아니라 성경으로 답한 자리입니다. 이 결정 위에 바울의 선교와 모든 서신이 서 있습니다.</p>
+  </div>
+
+  <div class="acts">
+    <div class="act" style="--ac:#8E2B3F"><div class="an">① 주장</div><b>할례자들의 요구</b><p>유대에서 내려온 자들이 “모세의 법대로 할례를 받지 아니하면 능히 구원을 받지 못한다”고 가르쳤습니다. 신자 가운데 바리새인파도 할례와 법을 지키라 하였습니다.</p><cite>행 15:1 · 15:5</cite></div>
+    <div class="act" style="--ac:#175A50"><div class="an">② 베드로의 증언</div><b>성령이 증거하셨다</b><p>“마음을 아시는 하나님이 우리에게와 같이 저희에게도 성령을 주어 증언하시고, 우리가 저희와 같아서 아무 구별이 없이 믿음으로 그들의 마음을 깨끗이 하셨느니라.”</p><cite>행 15:7-11</cite></div>
+    <div class="act" style="--ac:#8A5A16"><div class="an">③ 선교의 보고</div><b>하나님이 표적으로 증언하셨다</b><p>바나바와 바울이 이방 가운데서 베푸신 표적과 기사를 말하였습니다. 이방 교회의 존재 자체가 하나님의 증거였습니다.</p><cite>행 15:12</cite></div>
+    <div class="act" style="--ac:#3B4A8C"><div class="an">④ 성경의 결정</div><b>야고보가 아모스 9장을 펴다</b><p>다윗의 무너진 장막을 다시 지어 거기서 남은 자와 내 이름으로 불리는 모든 이방 사람을 찾으리라는 약속을 인용하고, “내가 만일 어렵게 하려하면” 아니하게 하자고 결론합니다.</p><cite>행 15:13-21</cite></div>
+  </div>
+
+  <div class="panel">
+    <h3>결정의 전문 — 보낸 편지</h3>
+    <p>공의회의 답은 말이 아니라 <b>편지</b>로 갔습니다. 그 편지는 교회가 무엇을 결정했는지뿐 아니라, 그 결정이 어떤 권위 위에 서 있는지를 밝힙니다.</p>
+    <div class="verse">이에 사도와 장로와 온 교회가 그 중에서 사람을 택하여 바울과 바나바와 함께 안디옥으로 보내니 … 이는 우리와 같은 사랑하는 바나바와 바울을 보냄이라 이 사람들은 우리 주 예수 그리스도의 이름을 위하여 생명을 아끼지 아니한 자들이요 … 사랑할지니이다. 우리가 들은즉 우리 가운데서 어떤 사람들이 우리의 지시한 것도 없이 우리를 괴롭게 하여 너희 마음을 동요하게 하였으니 이 사람들이 가면 입으로 말할 것이니라. 성령과 우리는 이 요긴한 것들 외에는 아무 짐도 너희에게 지우지 아니하는 것이 옳게 여겼노니 이는 우상의 더러운 것과 피와 매어 죽인 것과 음행을 멀리할지니라 이에 대하여 삼가면 잘 되리라 평안함을 원하노라<cite>사도행전 15:22-29</cite></div>
+    <p class="note"><b>읽는 법</b> — 편지는 “성령과 우리는”이라는 한 문장으로 시작합니다. 이 결정의 권위는 회의의 다수결이 아니라 성령께 있습니다. 그리고 결정은 “짐”을 지운 결정입니다 — 할례도, 모세의 법 전체도 아닙니다.</p>
+  </div>
+
+  <div class="panel">
+    <h3>네 가지 금지 — 왜 이 넷인가</h3>
+    <p>결정은 구원의 조건을 다시 세운 것이 아니라, <b>이방인과 유대인 신자가 한 식탁과 한 자리에서 어울릴 수 있게 하는 자리</b>를 세운 것입니다. 네 가지는 이방인에게 낯설지 않은 것도 있고, 유대인에게는 견딜 수 없는 것도 있었습니다.</p>
+    <div class="four">
+      <div><b>우상의 더러운 것</b> — 우상에게 드린 제물과 그 상에서 오는 더러움을 멀리함. 이방 도시의 시장과 식탁 한가운데 우상을 둔 자리가 이미 있었다.</div>
+      <div><b>피</b> — 피를 그대로 먹는 일. 레위기 17:10-12는 이스라엘뿐 아니라 그 가운데 거류하는 외국인에게도 같은 규정을 두었습니다.</div>
+      <div><b>매어 죽인 것</b> — 피를 빼지 못한 고기. 유대인에게는 먹을 수 없는 것이었습니다.</div>
+      <div><b>음행</b> — 이방 세계에서 흔하게 여겨졌으나 성경은 선명하게 금합니다. 이방 그리스도인에게도 남는 명령입니다.</div>
+    </div>
+    <p class="note"><b>해석의 갈래</b> — 네 가지를 레위기 17~18장의 “가운데 거류하는 외국인” 규정으로 보는 견해가 널리 소개됩니다. 다른 견해는 이방 도시에서 복음의 교제를 가로막던 우상 제사와 음행의 자리로 보기도 합니다. 이 서고는 <b>어느 견해도 성경으로 단정하지 않고</b>, 결정의 본문이 밝히는 것 — 구원은 은혜로 받고, 교제는 서로 해가 되지 않게 한다 — 을 먼저 적었습니다.</p>
+  </div>
+
+  <div class="panel">
+    <h3>결과 — 그리고 다음 길</h3>
+    <p>안디옥 교회는 편지를 읽고 “그 위로한 말을 인하여 기뻐하였습니다”(행 15:31). 공의회는 이방 교회를 괴롭게 하지 않았고, 교회는 둘로 갈라지지 않았습니다. 사도행전은 곧바로 “바울과 바나바가 안디옥에 머물러 여러 사람과 함께 주의 말씀을 가르치며 전파하였더니”(행 15:35)라고 이어 씁니다.</p>
+    <p>이 자리 뒤에 2차 전도여행이 이어집니다 — “우리가 우리가 전한 각 성에서 형제들을 다시 방문하여 그들이 어떻게 지내는지 보자.” 이 길은 <a href="./바울선교노정기.html">05 바울 선교 노정기</a>가 이어서 밟습니다.</p>
+    <div class="pairgrid">
+      <div class="pair"><div class="k">직설법 — 하나님이 정하신 구원</div><p>“우리가 저희와 은혜로 구원받게 될 것을 믿노라”<br><b>사도행전 15:11</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 그 구원 안의 교제</div><p>“이방인 중에서 하나님께로 돌아오는 자들을 괴롭게 하지 말고”<br><b>사도행전 15:19</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="sources">
+  <div class="sechead"><h2>성경 밖 사료와 발굴</h2><span class="tag">사료 · 전승 · 유물</span>
+    <p class="lead">사도행전의 사람과 사건 가운데 몇은 성경 밖 문헌과 발굴에서 만납니다. 무엇이 같은 사건의 확인이고 무엇이 이름만 같을 뿐 다른 것인지를 나누어 적었습니다.</p>
+  </div>
+
+  <div class="xw">
+    <div class="xwh"><span class="xk">SOURCES</span><b>성경 밖에서 확인되는 자리</b><span class="xtag">사료</span></div>
+    <div class="xwb">
+      <p class="xwlead">사도행전은 로마 세계의 인물과 자리를 적습니다. 그 가운데 일부는 성경 밖 문헌으로도 확인됩니다. 이 서고는 <b>사료로 확인되는 것</b>과 <b>똑같은 이름을 가진 다른 사람</b>을 구분하여 적었습니다.</p>
+      <div class="xwsrcs">
+        <div class="xwsrc" style="--xc:#8E2B3F"><h4>요세푸스 · 아그립바 1세의 죽음 <span class="yr">AD 44 무렵</span></h4><p>요세푸스 《유대 고대사》 19권은 헤롯 아그립바 1세가 가이사랴에서 엄숙한 연설을 한 뒤 병들어 죽은 일을 전하면서, 그의 옷과 병에 대하여 자세히 적습니다. 사도행전 12:21-23이 적은 “하나님이 영광을 돌리지 않으므로” 죽음과 견줄 수 있습니다. 두 기록의 문체와 목적은 다르나, 그의 죽음과 그 해는 서로 맞습니다.</p></div>
+        <div class="xwsrc" style="--xc:#175A50"><h4>수에토니우스 · 클라우디우스의 추방령 <span class="yr">AD 49 무렵</span></h4><p>수에토니우스 《클라우디우스 전》 25장은 “클라우디우스가 ‘크레스투스’의 선동으로 소요가 되풀이되는 유대인들을 로마에서 추방하였다”고 적습니다. 사도행전 18:2가 아굴라와 브리스길라를 만난 자리에서 같은 일을 언급합니다. 이 추방령이 자기 교회를 어떻게 흔들었는지는 <a href="./서신서현장배경실록.html">06 서신서 현장 배경실록</a>의 로마서 항목이 다룹니다.</p></div>
+        <div class="xwsrc" style="--xc:#8A5A16"><h4>야고보 — 같은 이름, 다른 사람 <span class="yr">구분</span></h4><p>요세푸스는 대제사장 아나누스가 “예수의 형제라 하는 야고보”를 돌로 쳐 죽였다고 전합니다(《유대 고대사》 20권). 이는 AD 62년 무렵의 일로, 사도행전 12:2에서 아그립바 1세에게 칼로 죽임을 당한 <b>세베대의 아들 야고보</b>와 다른 사람입니다. 이름이 같아 흔히 섞이므로, 이 서고는 두 사람을 따로 적었습니다.</p></div>
+        <div class="xwsrc" style="--xc:#3B4A8C"><h4>예루살렘 성전 곁의 유적 <span class="yr">유물</span></h4><p>성전 남쪽과 서쪽에서 넓은 계단과 미크바(정결례를 위한 목욕탕)가 발굴되었습니다. 사도행전이 적은 “솔로몬 행각”과 “성전에 모인 무리”의 자리를 이해하는 데 도움을 줍니다. 다만 이 유물이 사도행전의 특정 문장을 확인하는 것은 아닙니다.</p></div>
+      </div>
+      <p class="xwq">“이 사람이 의롭고 경건하여 이스라엘의 위로를 기다리는 자라” — 성전에서 아기를 기다리던 시므온의 자리. 초기 공동체의 기도와 기다림의 자리가 이 유적들 곁에 있었습니다.<cite>누가복음 2:25 — 같은 성전 곁의 자리</cite></p>
+      <p class="xwprov"><b>자료의 성격</b> — 요세푸스와 수에토니우스는 그리스도인이 아닌 역사가의 기록입니다. 그 기록은 사건과 배경을 확인해 주지만, 사도행전의 평가와 같은 평가를 담지는 않습니다. 위의 두 문헌은 이 서고가 원문을 인용하지 않고 요약한 것이며, 문장은 원전이 아닙니다.</p>
+    </div>
+  </div>
+
+  <div class="xw">
+    <div class="xwh"><span class="xk">TRADITION</span><b>교회가 전하여 오는 것</b><span class="xtag">전승</span></div>
+    <div class="xwb">
+      <p class="xwlead">성경에 적히지 않아도 교회가 오래 전하여 오는 것이 있습니다. 그런 것은 <b>성경의 본문과 같은 자리에 두지 않고</b>, 전승의 자리에 둡니다.</p>
+      <div class="xwsrcs">
+        <div class="xwsrc" style="--xc:#8E2B3F"><h4>에디오피아 내시와 그 땅의 교회 <span class="yr">전승</span></h4><p>에티오피아 교회는 사도행전 8장의 내시를 자기 땅에 복음을 처음 전한 사람으로 전하여 옵니다. 사도행전은 그가 “기쁘게 가더라”에서 문장을 닫고, 그 뒤를 적지 않습니다.</p></div>
+        <div class="xwsrc" style="--xc:#175A50"><h4>베드로와 마가의 관계 <span class="yr">전승</span></h4><p>마가복음이 베드로의 증언을 따라 기록되었다는 것은 파피아스와 초대교회의 전승으로 전하여 옵니다. 사도행전은 베드로의 탈출 뒤 그가 “다른 곳으로 가니라”(행 12:17)고만 적습니다.</p></div>
+        <div class="xwsrc" style="--xc:#8A5A16"><h4>일곱 집사의 나머지 사람들 <span class="yr">전승</span></h4><p>스데반·빌립·프로고로·니가노르·디몬·바메나·니골라의 이름은 성경에 있으나, 그 뒤의 행적은 일부만 전해집니다. 니골라는 스스로 이방인이었습니다.</p></div>
+        <div class="xwsrc" style="--xc:#3B4A8C"><h4>사도행전의 저자 <span class="yr">전승</span></h4><p>이 책이 누가의 글이라는 것은 본문에 저자 이름이 없고, 초대교회의 전승과 ‘우리’ 구절(행 16:10-17 등)의 증언으로 전하여 옵니다. 이 서고는 그 전승을 전승으로 적습니다.</p></div>
+      </div>
+      <p class="xwprov"><b>구분</b> — 위의 넷은 성경 본문이 확정하지 않는 것입니다. 교회의 기억으로 소중히 전하되, 본문의 권위와 같은 자리에 두지 않습니다.</p>
+    </div>
+  </div>
+
+  <div class="hypo">
+    <div class="hyh"><span class="hk">QUAESTIO</span><b>지금도 논의가 있는 자리</b><span class="htag">논의</span></div>
+    <div class="hyb">
+      <p class="hylead">사도행전의 연대와 배경에는 확정되지 않은 물음이 있습니다. 이 서고는 그것을 단정하지 않고, 무엇이 본문이고 무엇이 견해인지를 나누어 적습니다.</p>
+      <div class="hygrid">
+        <div class="hybox"><h4>오순절의 해 — AD 30인가 33인가</h4><p>예수의 공생애 햇수와 십자가의 해를 어떻게 계산하는가에 따라 오순절은 <b>AD 30년</b> 또는 <b>33년</b> 무렵으로 계산됩니다. 이 서고는 두 견해를 병기하고, 사건의 순서를 중심으로 읽습니다.</p></div>
+        <div class="hybox"><h4>스데반 순교의 연대</h4><p>사도행전은 햇수를 적지 않습니다. 30년대 초로 보는 견해와 중반으로 보는 견해가 있으므로, 이 서고는 <b>“30년대”</b>로만 적었습니다.</p></div>
+        <div class="hybox"><h4>사울의 회심과 갈라디아서</h4><p>회심을 33~36년 무렵으로 보는 견해가 많으나 확정되지 않았습니다. 갈라디아서 1:17-18의 “삼 년”과 아라비아 체류를 어떻게 계산하는가에 따라 달라집니다.</p></div>
+        <div class="hybox"><h4>행 15장과 갈라디아서 2장</h4><p>두 자리를 같은 사건으로 보는 견해와 다른 사건으로 보는 견해가 있습니다. 이 서고는 행 15장의 본문이 밝히는 것만 서술하고, 갈라디아서와의 관계는 단정하지 않았습니다.</p></div>
+      </div>
+      <p class="hyfoot"><b>이 서고의 규칙</b> — 본문, 사료의 증언, 학계의 견해, 교회의 전승을 서로 다른 자리에 두고 적습니다. 견해는 견해로, 본문은 본문으로 읽습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="redemption">
+  <div class="sechead"><h2>구속사 — 열방의 문이 열리다</h2><span class="tag">바벨에서 오순절로</span>
+    <p class="lead">사도행전 1~15장의 흐름은 한 줄기입니다. 하나님께서 아브라함에게 약속하신 “땅의 모든 족속이 너로 말미암아 복을 얻으리라”가 예루살렘의 다락방에서 시작되어 안디옥의 문에 이르기까지 성취되어 갑니다.</p>
+  </div>
+
+  <div class="panel">
+    <h3>바벨의 흩어짐과 오순절의 모임</h3>
+    <p>창세기 11장에서 사람들은 “우리 이름을 내고 온 지면에 흩어짐을 면하자” 하였으나, 하나님이 그 언어를 혼잡하게 하여 흩으셨습니다. 오순절에 성령이 임하셨을 때 그 방향이 뒤집혔습니다 — 각 지방 사람들이 <b>자기 언어로</b> 하나님의 큰 일을 들었습니다(행 2:8-11). 흩어진 것을 모으시는 하나님의 일이 시작된 것입니다.</p>
+    <p>그러나 이 모임은 언어의 통일이 아니라 <b>한 이름 안의 모임</b>이었습니다. 베드로는 “다른 이로써는 구원을 받을 수 없나니”라고 선포하였습니다(행 4:12). 열방은 각자의 언어로, 한 분의 이름으로 모입니다.</p>
+    <div class="verse">그 때에 내가 여러 백성의 입술을 깨끗하게 하여 그들이 다 여호와의 이름을 부르며 한 가지로 나를 섬기게 하리라<cite>스바냐 3:9 — 오순절의 그림자</cite></div>
+  </div>
+
+  <div class="panel">
+    <h3>세 걸음 — 유대 · 사마리아 · 이방</h3>
+    <p>주님께서 행 1:8에서 말씀하신 순서대로 복음이 나아갔습니다. 이 순서는 우연이 아니라, 유대인에게 먼저(롬 1:16)라는 하나님의 방식이었습니다. 그리고 그 순서의 끝에서 교회는 이방인을 형제로 받았습니다.</p>
+    <div class="tblwrap"><table class="gt">
+      <thead><tr><th style="width:7em">걸음</th><th style="width:12em">자리</th><th>하나님이 여신 방법</th><th style="width:9.4em">본문</th></tr></thead>
+      <tbody>
+        <tr><td class="no">①</td><td class="nm">예루살렘</td><td>오순절의 성령 강림과 사도의 증언, 성전 곁의 삶</td><td class="ref">행 1–7</td></tr>
+        <tr><td class="no">②</td><td class="nm">사마리아</td><td>박해로 흩어진 빌립의 전도, 베드로·요한의 안수</td><td class="ref">행 8:4-25</td></tr>
+        <tr class="hl"><td class="no">③</td><td class="nm">이방</td><td>고넬료의 집에 성령이 임하심, 예루살렘 교회의 승인</td><td class="ref">행 10–11</td></tr>
+        <tr><td class="no">④</td><td class="nm">안디옥 · 열방</td><td>흩어진 자들의 전도, 바나바와 사울의 파송, 공의회의 결정</td><td class="ref">행 11:19-26 · 13:1-3 · 15</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="panel">
+    <h3>직설법과 명령법 — 하나님이 하신 일과 우리에게 하시는 말씀</h3>
+    <p>사도행전의 설교는 늘 같은 순서입니다. 먼저 <b>하나님이 하신 일</b>을 말하고(직설법), 그다음 <b>우리가 할 일</b>을 말합니다(명령법). 두 법은 떨어져 있지 않고 짝을 이룹니다.</p>
+    <div class="pairgrid">
+      <div class="pair"><div class="k">직설법 — 하나님이 높이신 이름</div><p>“이 예수를 하나님이 살리시고 … 주와 그리스도가 되게 하셨느니라”<br><b>사도행전 2:32-36</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 그 이름 앞에서</div><p>“너희가 회개하여 각각 예수 그리스도의 이름으로 세례를 받고”<br><b>사도행전 2:38</b></p></div>
+      <div class="pair"><div class="k">직설법 — 그 이름이 일으킨 것</div><p>“그 이름을 믿으므로 이 사람이 강하게 되었나니”<br><b>사도행전 3:16</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 그러므로 돌이키라</div><p>“그러므로 너희가 회개하고 돌이켜 너희 죄 없이 함을 받으라”<br><b>사도행전 3:19</b></p></div>
+      <div class="pair"><div class="k">직설법 — 회개와 죄 사함을 주신 분</div><p>“이스라엘에게 회개함과 죄 사함을 주시려고 그를 오른손으로 높이사”<br><b>사도행전 5:31</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 그 앞에 선 사람의 자리</div><p>“사람보다 하나님께 순종하는 것이 마땅하니라”<br><b>사도행전 5:29</b></p></div>
+      <div class="pair"><div class="k">직설법 — 이방인에게도 주신 것</div><p>“이방인에게도 생명 얻는 회개를 주셨도다”<br><b>사도행전 11:18</b></p></div>
+      <div class="pair imp"><div class="k">명령법 — 그들을 괴롭게 하지 말라</div><p>“이방인 중에서 하나님께로 돌아오는 자들을 괴롭게 하지 말고”<br><b>사도행전 15:19</b></p></div>
+    </div>
+    <div class="corecallout">
+      <p class="cct">이 서고의 핵심</p>
+      <h4>교회의 문은 사람이 연 것이 아닙니다</h4>
+      <p>오순절의 성령, 성전 미문의 걸음, 사마리아의 세례, 고넬료의 집에 임하신 성령, 공의회의 결정 — 이 모든 자리에서 문을 여신 분은 하나님이셨습니다. 교회는 그 문 앞에서 뒤늦게 따라 걸었습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="guide">
+  <div class="sechead"><h2>사용안내</h2><span class="tag">이 서고를 쓰는 법</span></div>
+  <div class="panel">
+    <div class="feats">
+      <div class="feat"><b>☰ 목차</b><span>왼쪽 목차에서 자리를 고르면 그곳으로 갑니다. 좁은 화면은 위의 <b>☰ 목차</b>로 엽니다.</span></div>
+      <div class="feat"><b>▦ 거르개</b><span>갈래로 한 묶음만 남기거나, 인물 단추를 겹쳐 눌러 그 사람이 선 사건만 봅니다.</span></div>
+      <div class="feat"><b>🔍 찾기</b><span>사건 이름이나 구절(예: 오순절, 스데반, 행 12)로 찾습니다. 찾은 줄만 남습니다.</span></div>
+      <div class="feat"><b>📖 성경구절</b><span>굵게 밑줄 그어진 구절 표기를 누르면 개역개정 본문이 창에 뜹니다. Esc나 바깥을 누르면 닫힙니다.</span></div>
+      <div class="feat"><b>A− A+</b><span>글자를 키우고 줄입니다. 고른 크기는 다음에 열 때도 남습니다.</span></div>
+      <div class="feat"><b>◐ 다크</b><span>한 번 누르면 어두운 화면, 다시 누르면 밝은 화면입니다.</span></div>
+      <div class="feat"><b>◀ 전 · 후 ▶</b><span>브라우저처럼 앞뒤 화면으로 옮깁니다. <b>UP</b>은 맨 위로 갑니다.</span></div>
+      <div class="feat"><b>✍️ 방명록 · 👁️ 방문 수</b><span>오른쪽 위 <b>글쓰기</b>로 운영자에게 글을 남기실 수 있고, 이 서고를 연 횟수가 배지에 조용히 쌓입니다.</span></div>
+    </div>
+    <p class="note"><b>표기 안내</b> — 성경 인용은 개역개정을 따랐습니다. 사건의 장절은 개역개정의 장·절을 따랐습니다. 성경 밖 사료는 요약하여 적었고 원문 인용이 아닙니다. 연대는 모두 “무렵”이며, 확정되지 않은 것은 확정되지 않았다고 적었습니다.</p>
+  </div>
+</section>
+
+<section class="sect" id="story">
+  <div class="sechead"><h2>만든 이야기</h2><span class="tag">만든이</span></div>
+  <div class="panel">
+    <div class="storyhead">
+      <div>
+        <p class="k">만든 이야기</p>
+        <h3>한 다락방에서 시작된 열다섯 장</h3>
+      </div>
+      <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+        <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+        <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+        <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+        <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c56612@daum.net</span></div>
+      </div>
+    </div>
+    <div class="storybody">
+      <p>사도행전을 설교 본문으로 잡으면 늘 같은 자리에서 걸립니다. 오순절의 방언이 무엇이었는지, 스데반의 설교가 왜 그렇게 긴지, 고넬료의 집에서 무슨 일이 있었는지, 공의회의 네 가지 금지가 무슨 뜻인지 — 본문은 적혀 있는데 그 사이를 잇는 지도가 손에 없었습니다.</p>
+      <p>그래서 사도행전 1~15장을 <b>사건 47건</b>으로 세우고, 사건마다 자리와 본문과 그 자리에 선 사람을 함께 놓았습니다. 사건의 이름만 보아도 어디서 무엇이 일어났는지 잡히도록 하였고, 갈래와 인물로 걸러 볼 수 있게 하였습니다.</p>
+      <p>사도행전은 로마 제국의 문헌에 몇 번 비칩니다. 그래서 성경 밖 사료를 따로 모았습니다. 다만 같은 이름이 다른 사람을 가리키는 경우가 있어 — 사도행전 12장의 야고보와 요세푸스가 전하는 야고보처럼 — 그 둘을 나누어 적었습니다. 전승으로 전하여 오는 것은 본문과 같은 자리에 두지 않았습니다.</p>
+      <p>연대는 모두 “무렵”입니다. 오순절을 30년으로 보는지 33년으로 보는지에 따라 아래 연표가 조금씩 움직입니다. 이 서고는 두 견해를 병기하고, 사건의 순서가 드러나게 하였습니다.</p>
+      <div class="corecallout">
+        <p class="cct">이 서고의 핵심</p>
+        <h4>교회는 사람이 세운 조직이 아니라 하나님이 세우신 몸입니다</h4>
+        <p>다락방에서 안디옥까지, 이 열다섯 장의 모든 문은 하나님이 여셨습니다. 그 문 앞에서 교회는 기도하고, 증언하고, 때로는 두려워하며 뒤따랐습니다. 이 서고가 그 자리를 비추는 까닭은, 오늘의 교회도 같은 문 앞에 서 있기 때문입니다.</p>
+      </div>
+      <div class="verse">오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라 하시니라<cite>사도행전 1:8</cite></div>
+    </div>
+  </div>
+</section>
+</div></main></div><!-- /layout -->
+<footer class="jh-foot" aria-label="만든이 안내">
+  <div class="wrap">
+    <div class="fbrand">예루살렘 교회 행전<span>THE EARLY CHURCH IN JERUSALEM · ACTS 1–15</span></div>
+    <div class="fmeta">
+      <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+      <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c56612@daum.net
+    </div>
+    <p class="fnote">성경 인용은 개역개정을 따랐습니다. 개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</p>
+  </div>
+</footer>
+
+<div class="gopair left" id="goSide" role="group" aria-label="목차 안에서 위아래로">
+  <button type="button" class="gobtn up" title="목차 맨 위로" aria-label="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="목차 맨 아래로" aria-label="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div class="gopair" id="goMain" role="group" aria-label="본문 위아래로">
+  <button type="button" class="gobtn up" title="맨 위로" aria-label="맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="gobtn dn" title="맨 아래로" aria-label="맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div id="drawerFade"></div>
+
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* 글자 크기 · 밝게/어둡게 */
+  var FS_KEY = 'nt04_fs', TH_KEY = 'nt04_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtns = $$('.themebtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크'; });
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  });
+
+  /* 목차 서랍 */
+  function openDrawer() {
+    html.classList.add('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'true');
+    var side = $('#sideNav'); if (side) side.scrollTop = 0;
+  }
+  function closeDrawer() {
+    html.classList.remove('drawer-open');
+    var nav = $('#navBtn'); if (nav) nav.setAttribute('aria-expanded', 'false');
+  }
+  var navBtn = $('#navBtn');
+  if (navBtn) navBtn.addEventListener('click', function () {
+    if (html.classList.contains('drawer-open')) { closeDrawer(); } else { openDrawer(); }
+  });
+  $$('.drawer-close').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+  var veil = $('#drawerVeil');
+  if (veil) veil.addEventListener('click', closeDrawer);
+  var side = $('#sideNav');
+  if (side) side.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && window.innerWidth <= 1024) closeDrawer();
+  });
+
+  /* 이동 */
+  var OFFSET = 62;
+  function goTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      if (!document.getElementById(href.slice(1))) return;
+      e.preventDefault();
+      goTo(href.slice(1));
+      if (history.replaceState) history.replaceState(null, '', href);
+    });
+  });
+
+  /* ↑·↓ 캡슐 */
+  function docH() { return Math.max(document.body.scrollHeight, document.documentElement.scrollHeight); }
+  function bindGo(sel, fn) {
+    $$(sel).forEach(function (el) {
+      el.addEventListener('click', function (ev) { ev.preventDefault(); fn(); });
+    });
+  }
+  bindGo('#goMain .up', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goMain .dn', function () { window.scrollTo({ top: docH(), behavior: 'smooth' }); });
+  bindGo('#goSide .up', function () { if (side) side.scrollTo({ top: 0, behavior: 'smooth' }); });
+  bindGo('#goSide .dn', function () { if (side) side.scrollTo({ top: side.scrollHeight, behavior: 'smooth' }); });
+
+  /* 상단 UP · ◀ 전 / 후 ▶ */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var backBtn = $('#jhBack'), fwdBtn = $('#jhFwd');
+  function syncNav() {
+    if (backBtn) backBtn.disabled = !(window.history.length > 1);
+    if (fwdBtn) fwdBtn.disabled = true;
+  }
+  if (backBtn) backBtn.addEventListener('click', function () { history.back(); });
+  if (fwdBtn) fwdBtn.addEventListener('click', function () { history.forward(); });
+  window.addEventListener('popstate', syncNav);
+  syncNav();
+
+  /* 지금 읽는 자리 표시 */
+  var targets = $$('main section[id], main div.sect[id]');
+  var tocLinks = $$('#toc a');
+  var lastId = null, ticking = false;
+  function spy() {
+    ticking = false;
+    var top = OFFSET + 50, best = null;
+    for (var i = 0; i < targets.length; i++) {
+      var r = targets[i].getBoundingClientRect();
+      if (r.top <= top) best = targets[i]; else break;
+    }
+    if (!best || best.id === lastId) return;
+    lastId = best.id;
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', a.getAttribute('href') === '#' + best.id);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    setTimeout(spy, 120);
+  }, { passive: true });
+  spy();
+
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { goTo('guide'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { goTo('story'); });
+
+  /* ── 거르개 (공통) ─────────────────────────────────────── */
+  function initFilter(o) {
+    var bar = $(o.bar); if (!bar) return;
+    var rows = $$(o.rows || '.frow');
+    var qEl = $(o.q || '#fQ'), cntEl = $(o.count || '#fCount');
+    var single = {}, multi = {};
+    var TOTAL = rows.length;
+    function apply() {
+      var q = (qEl && qEl.value || '').trim().toLowerCase();
+      var n = 0;
+      rows.forEach(function (r) {
+        var ok = true, f, i;
+        for (f in single) {
+          if (single[f] === 'all') continue;
+          var rv = (r.getAttribute('data-' + f) || '').split(/\s+/);
+          if (rv.indexOf(single[f]) < 0) { ok = false; break; }
+        }
+        if (ok) {
+          for (f in multi) {
+            var keys = Object.keys(multi[f]);
+            if (!keys.length) continue;
+            var rv2 = (r.getAttribute('data-' + f) || '').split(/\s+/);
+            for (i = 0; i < keys.length; i++) {
+              if (rv2.indexOf(keys[i]) < 0) { ok = false; break; }
+            }
+            if (!ok) break;
+          }
+        }
+        if (ok && q) ok = (r.textContent || '').toLowerCase().indexOf(q) >= 0;
+        r.classList.toggle('hide', !ok);
+        if (ok) n++;
+      });
+      if (cntEl) cntEl.textContent = n + ' / ' + TOTAL;
+      $$('.fcard').forEach(function (card) {
+        if (card.classList.contains('frow')) return;
+        var all = card.querySelectorAll('.frow').length;
+        if (!all) return;
+        var vis = card.querySelectorAll('.frow:not(.hide)').length;
+        card.classList.toggle('empty', vis === 0);
+        var tb = card.querySelector('.tblwrap');
+        if (tb) tb.style.display = vis ? '' : 'none';
+      });
+      var empty = $(o.empty || '#fEmpty');
+      if (empty) empty.style.display = n ? 'none' : 'block';
+    }
+    $$('[data-facet]', bar).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-facet'), v = b.getAttribute('data-val');
+        if (b.classList.contains('gbtn')) {
+          multi[f] = multi[f] || {};
+          if (multi[f][v]) { delete multi[f][v]; b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }
+          else { multi[f][v] = 1; b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); }
+        } else {
+          single[f] = v;
+          $$('[data-facet="' + f + '"]', bar).forEach(function (x) { x.classList.toggle('on', x === b); });
+        }
+        apply();
+      });
+    });
+    if (qEl) qEl.addEventListener('input', apply);
+    var rs = $(o.reset || '#fReset');
+    if (rs) rs.addEventListener('click', function () {
+      single = {}; multi = {};
+      $$('[data-facet]', bar).forEach(function (x) {
+        var f = x.getAttribute('data-facet'), v = x.getAttribute('data-val');
+        if (x.classList.contains('gbtn')) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }
+        else { x.classList.toggle('on', v === 'all'); }
+      });
+      if (qEl) qEl.value = '';
+      apply();
+    });
+    apply();
+  }
+  window.__initFilter = initFilter;
+
+  /* 홈 화면 바로가기 안내 */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var sc2 = hpModal.querySelector('.hpguide-scroll');
+    if (sc2) sc2.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hpModal && hpModal.classList.contains('on')) { hpCloseFn(); e.stopPropagation(); } }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (html.classList.contains('drawer-open')) { closeDrawer(); return; }
+    if (window.__ntClose) window.__ntClose();
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 1024 && html.classList.contains('drawer-open')) closeDrawer();
+  });
+
+})();
+
+
+(function(){
+  'use strict';
+  if (window.__initFilter) window.__initFilter({bar:'#fBar', rows:'.frow', count:'#fCount', q:'#fQ', reset:'#fReset', empty:'#fEmpty'});
+})();
+
+</script>
+<script src="./js/krv-pop.js?v=20261207z" defer></script>
+<script src="./js/mokhoe-board.js?v=20261207z" defer></script>
+</body>
+</html>
