@@ -3913,7 +3913,9 @@ PptxPack.prototype.renderSp = function(sp, ctx){
       const fr = pKid(styleEl, 'fontRef');
       if(fr) defColor = pColor(fr.firstElementChild, ctx);
     }
-    const tx = this.textBoxHtml(txBody, r, ctx, levels, { defColor: defColor });
+    const nvSpPr = pKid(sp, 'nvSpPr');
+    const isTextBox = pA(pKid(nvSpPr, 'cNvSpPr'), 'txBox') === '1';
+    const tx = this.textBoxHtml(txBody, r, ctx, levels, { defColor: defColor, defaultAlgn: isTextBox ? 'l' : 'ctr' });
     if(tx) html = '<div class="px-el" style="' + this.frameStyle(r, ctx) + '">' + inner + tx + '</div>';
   }
   return html;
@@ -4041,7 +4043,7 @@ PptxPack.prototype.textBoxHtml = function(txBody, r, ctx, levels, opts){
     return 1;
   })();
   const grpScale = ctx.grp ? ctx.grp.sx : 1;
-  const inner = this.paragraphsHtml(txBody, ctx, levels, { defColor: opts && opts.defColor, fsScale: fsScale * grpScale, wrap: wrap });
+  const inner = this.paragraphsHtml(txBody, ctx, levels, { defColor: opts && opts.defColor, fsScale: fsScale * grpScale, wrap: wrap, defaultAlgn: opts && opts.defaultAlgn });
   if(!inner) return '';
   const just = anchor === 'ctr' ? 'center' : (anchor === 'b' ? 'flex-end' : 'flex-start');
   const padL = pCq(lIns * grpScale, W), padR = pCq(rIns * grpScale, W);
@@ -4065,7 +4067,7 @@ PptxPack.prototype.paragraphsHtml = function(txBody, ctx, levels, opts){
     const pPr = pKid(p, 'pPr');
     const lvl = Math.max(0, Math.min(8, pNum(pA(pPr, 'lvl'), 0)));
     const base = (levels && levels[lvl]) || { sz: 18, color: null };
-    const algn = (pA(pPr, 'algn') || base.algn || 'l');
+    const algn = (pA(pPr, 'algn') || base.algn || opts.defaultAlgn || 'l');
     const marL = (pA(pPr, 'marL') != null) ? pEmu(pA(pPr, 'marL')) : (base.marL || 0);
     const indent = (pA(pPr, 'indent') != null) ? pEmu(pA(pPr, 'indent')) : (base.indent || 0);
     const lnSpc = pKid(pPr, 'lnSpc');
@@ -4665,12 +4667,16 @@ PptxPack.prototype._bgNode = function(doc){
 
 PptxPack.prototype.backgroundCss = function(info, ctx){
   const docs = [info.doc, info.layoutDoc, info.masterDoc];
-  for(const doc of docs){
+  const relSets = [info.rels, info.layoutRels, info.masterRels];
+  for(let di = 0; di < docs.length; di++){
+    const doc = docs[di];
+    if(!doc) continue;
     const bg = this._bgNode(doc);
     if(!bg) continue;
     const pr = pKid(bg, 'bgPr');
     if(pr){
-      const f = this.fillOf(pr, ctx);
+      const sub = Object.assign({}, ctx, { rels: relSets[di] || info.rels });
+      const f = this.fillOf(pr, sub);
       if(f.type === 'solid') return 'background:' + f.color + ';';
       if(f.type === 'grad' && f.css) return 'background:' + f.css + ';';
       if(f.type === 'image' && f.src){
@@ -4691,7 +4697,7 @@ PptxPack.prototype.renderSlide = function(idx, suffix){
   const info = this.slideInfo(path);
   const ctx = {
     W: this.W, H: this.H, info: info, isSlide: true, defs: [], n: 0,
-    themeColors: this.themeColors, clrMap: this.clrMap, grp: null,
+    themeColors: this.themeColors, clrMap: this.clrMap, grp: null, rels: info.rels,
     nid: function(prefix){
       this.n++;
       return 'px' + prefix + this.n + '_' + suffix;
