@@ -134,6 +134,8 @@
     return VISIT_MAP[dir + '/' + base] || VISIT_MAP[base] || null;
   }
 
+  var DIAG = { stage: 'idle', err: '', text: '' };   /* 방문 수를 못 받을 때 까닭을 보기 위한 자취 */
+
   /* ── 서고 방문 수 — 오른쪽 위 배지 ──────────────────────────────────
      「방문 신호」를 보낼 때 웹앱이 그 서고의 누적 횟수를 함께 돌려준다.
      (visit_ → {ok, key, count} · 열쇠 없이도 돌아온다. 열쇠가 필요한 것은 전체 목록 visits 뿐)
@@ -141,14 +143,20 @@
   function countVisit(key, label) {
     if (!READY) return Promise.resolve(null);
     var body = JSON.stringify({ action: 'visit', key: key, label: label });
+    DIAG.stage = 'start';
     return fetch(API, {
       method: 'POST', mode: 'cors', redirect: 'follow', keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body
-    }).then(function (r) { return r.text(); }).then(function (t) {
+    }).then(function (r) {
+      DIAG.stage = 'response';
+      return r.text();
+    }).then(function (t) {
+      DIAG.stage = 'text'; DIAG.text = String(t).slice(0, 120);
       var d = null;
-      try { d = JSON.parse(t); } catch (e) {}
+      try { d = JSON.parse(t); } catch (e) { DIAG.stage = 'json'; }
       return (d && d.ok) ? (Number(d.count) || 0) : null;
-    }).catch(function () {
+    }).catch(function (e) {
+      DIAG.stage = 'catch'; DIAG.err = String(e);
       /* 응답을 못 받아도 방문은 남긴다 — 두 번 세지 않도록 한 번만 */
       try {
         var again = fetch(API, {
@@ -156,7 +164,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body
         });
         if (again && again.catch) again.catch(function () {});
-      } catch (e) {}
+      } catch (e2) {}
       return null;
     });
   }
@@ -196,7 +204,7 @@
     if (cached != null) paintVisit(cached);
     var t = 0;
     try { t = Number(sessionStorage.getItem('mhb_v_' + key)) || 0; } catch (e) {}
-    if (t && (Date.now() - t) < VISIT_GAP) return;   /* 30분 안에 다시 열면 한 번으로 센다 */
+    if (t && (Date.now() - t) < VISIT_GAP && cached != null) return;   /* 30분 안에 다시 열면 한 번으로 센다 */
     try { sessionStorage.setItem('mhb_v_' + key, String(Date.now())); } catch (e) {}
     countVisit(key, label).then(function (n) {
       if (n != null) { paintVisit(n); writeCache(key, n); }
@@ -709,5 +717,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.MokhoeBoard = { bump: bump, reload: loadCounts, openWrite: openWrite };
+  window.MokhoeBoard = { bump: bump, reload: loadCounts, openWrite: openWrite, diag: function () { return DIAG; } };
 })();
