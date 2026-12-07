@@ -4959,13 +4959,17 @@ PptxPack.prototype.renderDiagramDrawing = function(path, r, ctx){
 };
 
 PptxPack.prototype.renderDiagram = function(gd, r, ctx){
+  const D = function(m){ try{ (window.__diag = window.__diag || []).push(String(m)); }catch(e){} };
   let res = null;
-  try{ res = this.diagramResource(gd, ctx); }catch(e){ res = null; }
+  try{ res = this.diagramResource(gd, ctx); }catch(e){ res = null; D('res-err: ' + (e && e.message)); }
+  D('res: ' + JSON.stringify(res));
   if(res && res.drawing){
     let html = '';
-    try{ html = this.renderDiagramDrawing(res.drawing, r, ctx); }catch(e){ html = ''; }
+    try{ html = this.renderDiagramDrawing(res.drawing, r, ctx); }catch(e){ html = ''; D('draw-err: ' + (e && e.stack)); }
+    D('htmlLen: ' + html.length);
     if(html) return html;
   }
+  D('fallback');
   return this.smartArtFallback(gd, r, ctx);
 };
 
