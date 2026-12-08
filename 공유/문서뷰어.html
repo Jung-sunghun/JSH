@@ -963,6 +963,26 @@ html[data-theme="dark"] .pg-viewport{border-color:#2a3440; box-shadow:none}
 }
 .pg-btn[disabled]:hover{filter:none; transform:none; box-shadow:0 2px 0 #4c554f}
 .pg-count{min-width:86px; text-align:center; font-size:12.5px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+/* 쪽 번호 바로가기 — 「12 / 145쪽」의 12 자리에 숫자를 넣고 Enter 하면 그 쪽으로 갑니다.
+   다른 곳을 눌러도 그 쪽으로 가고, 범위를 벗어난 숫자는 첫 쪽·마지막 쪽으로 맞춥니다. */
+.pg-jump{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.pg-jump input{
+  width:48px; height:30px; text-align:center; border:1px solid var(--line); border-radius:8px;
+  background:var(--paper); color:var(--ink); font:inherit; font-size:13px; font-weight:800; padding:0 3px;
+  font-variant-numeric:tabular-nums;
+}
+.pg-jump input:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
+.pg-jump-of{font-size:12.5px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+.pg-jump-of b{font-weight:800; color:var(--ink-soft)}
+.pg-jump-extra{font-size:11.5px; font-weight:700; color:var(--ink-faint)}
+@media (max-width:860px){
+  .pg-jump input{width:46px; height:28px; font-size:13px}
+  .pg-jump-of{font-size:12px}
+}
+/* 아이폰 사파리는 16px 보다 작은 칸을 누르면 화면을 제멋대로 확대합니다 — 손가락으로 쓰는 기기에서만 16px */
+@media (pointer:coarse){
+  .pg-jump input, .pdf-pagebox input, .ppt-pos input{font-size:16px}
+}
 /* EPUB 을 한 쪽씩으로 볼 때 */
 .epub-wrap.paged{display:flex; flex-direction:column; height:100%; min-height:0; max-width:none; padding-bottom:0}
 .epub-wrap.paged .epub-bar{flex:0 0 auto; position:static; margin:0 auto 8px; width:100%; max-width:1060px}
@@ -1342,7 +1362,9 @@ body.doc-ppt #sidebarScrim{display:none !important}
 .ppt-tools{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow-x:auto}
 .ppt-tools::-webkit-scrollbar{display:none}
 .ppt-nav{display:flex;align-items:center;gap:4px;flex:0 0 auto}
-.ppt-pos{min-width:66px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.ppt-pos{min-width:66px;display:inline-flex;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.ppt-pos input{width:40px;height:25px;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;font-weight:800;padding:0 2px;font-variant-numeric:tabular-nums}
+.ppt-pos input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .ppt-btn{flex:0 0 auto;height:29px;min-width:29px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel-2);color:var(--ink-soft);font-size:12.5px;font-weight:700;line-height:1;cursor:pointer}
 .ppt-btn:hover{color:var(--ink);border-color:var(--accent)}
 .ppt-btn:disabled{opacity:.38;cursor:default}
@@ -1381,8 +1403,11 @@ html[data-theme="dark"] .ppt-btn.primary{color:#08131c}
 .ppt-app.ppt-show .ppt-cbtn:disabled{opacity:.32;cursor:default}
 .ppt-app.ppt-show .ppt-cbtn.exit{background:rgba(206,64,64,.38);border-color:rgba(255,150,150,.55);color:#fff}
 .ppt-app.ppt-show .ppt-cbtn.exit:hover{background:rgba(206,64,64,.62);border-color:#ff9a9a;color:#fff}
-.ppt-app.ppt-show .ppt-cpos{min-width:74px;text-align:center;color:#fff;font-size:13.5px;font-weight:800;
+.ppt-app.ppt-show .ppt-cpos{display:inline-flex;align-items:center;gap:3px;min-width:74px;justify-content:center;color:#fff;font-size:13.5px;font-weight:800;
   font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ppt-app.ppt-show .ppt-cpos input{width:46px;height:30px;text-align:center;border:1px solid rgba(255,255,255,.36);border-radius:8px;
+  background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:14px;font-weight:800;padding:0 3px;font-variant-numeric:tabular-nums}
+.ppt-app.ppt-show .ppt-cpos input:focus{outline:none;background:rgba(255,255,255,.28);border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
 .ppt-app.ppt-show .ppt-csep{flex:0 0 auto;width:1px;height:20px;background:rgba(255,255,255,.24);margin:0 2px}
 .ppt-app.ppt-show .ppt-exitx{display:flex;position:absolute;right:10px;top:10px;z-index:6;width:40px;height:40px;
   align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:rgba(12,16,22,.34);
@@ -1631,10 +1656,10 @@ html[data-theme="dark"] .ppt-btn.primary{color:#08131c}
           <li>인쇄는 <b>🖨</b> 또는 <kbd>Ctrl</kbd>+<kbd>P</kbd>입니다. 화면 꾸밈은 빠지고 문서만 인쇄됩니다.</li>
           <li>문서마다 보던 스크롤 위치를 기억해, 다시 누르면 그 자리에서 이어집니다.</li>
           <li>전자책(EPUB)·워드·한글·글 문서(MD·TXT)·PDF·파워포인트는 위쪽 <b>📖 한 쪽씩</b> / <b>📜 위아래</b> 단추로 보기 방식을 바꿉니다. <b>한 쪽씩</b>은 화면 크기에 딱 맞춰 쪽을 나누어 좌우로 넘겨 봅니다. 단추에 지금 반대쪽 이름이 적혀 있습니다.</li>
-          <li>한 쪽씩 볼 때는 <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b>, 키보드 <kbd>←</kbd> <kbd>→</kbd>, 좌우로 미는 손짓(<b>오른쪽으로 밀면 다음, 왼쪽으로 밀면 이전</b>), 화면 왼쪽·오른쪽 가장자리를 눌러도 넘어갑니다. 지금 몇 쪽인지(<b>3 / 7쪽</b>)도 그 옆에 함께 보입니다.</li>
+          <li>한 쪽씩 볼 때는 <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b>, 키보드 <kbd>←</kbd> <kbd>→</kbd>, 좌우로 미는 손짓(<b>오른쪽으로 밀면 다음, 왼쪽으로 밀면 이전</b>), 화면 왼쪽·오른쪽 가장자리를 눌러도 넘어갑니다. 지금 몇 쪽인지(<b>◀ <u>3</u> / 7쪽 ▶</b>)도 그 옆에 함께 보입니다. 그 <b>3</b> 자리를 누르면 숫자가 잡히고, 가고 싶은 쪽 번호를 넣고 <kbd>Enter</kbd>(또는 다른 곳을 누름) 하면 그 쪽으로 바로 갑니다. 없는 쪽(0·쪽수보다 큰 수)을 넣으면 첫 쪽·마지막 쪽으로 맞춰 줍니다.</li>
           <li>오른쪽 아래 <b>↑</b>·<b>↓</b> 단추는 어느 보기에서나 늘 보입니다 — 위아래 보기에서는 맨 위·맨 아래로, 한 쪽씩 보기에서는 첫 쪽·마지막 쪽으로 갑니다. (파워포인트 보기에서는 슬라이드를 1픽셀도 가리지 않도록 감추고, 위쪽 얇은 줄의 단추로 넘깁니다.)</li>
-          <li>파워포인트를 열면 왼쪽에는 <b>슬라이드 축소판</b>만 나오고, 오른쪽에는 슬라이드가 창에 꽉 차게 놓입니다. 위 얇은 줄의 <b>◀ 3 / 21 ▶</b>·<b>화면에 맞춤</b>·<b>노트</b>·<b>발표 보기</b>로 다룹니다. 열린 문서로 바꾸려면 그 줄의 맨 앞 <b>📂 열린 문서</b>를 누릅니다. 슬라이드를 가리는 떠 있는 단추는 없습니다.</li>
-          <li>화면 맨 아래 <b>「새 창에서 크게 보기」</b>를 누르면, 위 메뉴도 검색창도 없이 <b>왼쪽에 목차, 오른쪽 아래에 ↑·↓ 단추</b>만 있는 새 창에서 문서를 넓게 봅니다. 목차 항목을 누르면 그 자리로 가고, <kbd>Home</kbd>·<kbd>End</kbd>는 맨 위·맨 아래, <kbd>←</kbd> <kbd>→</kbd>는 한 화면씩( PDF는 한 쪽씩) 넘깁니다. 새 창에서도 손가락으로 <b>오른쪽으로 밀면 다음, 왼쪽으로 밀면 이전</b>입니다. <b>Ctrl＋마우스 휠</b>을 굴리면 브라우저 화면 전체가 아니라 <b>새 창 안의 본문만</b> 커지고 작아지며, 목차와 단추 크기는 그대로입니다. 파워포인트는 그 왼쪽 자리에 <b>1번부터 마지막까지 슬라이드 축소판</b>이 나오고, 슬라이드가 창에 꽉 차게 맞춰지며, 넘기는 단추는 슬라이드 바깥 <b>맨 위 얇은 한 줄</b>에 있습니다.</li>
+          <li>파워포인트를 열면 왼쪽에는 <b>슬라이드 축소판</b>만 나오고, 오른쪽에는 슬라이드가 창에 꽉 차게 놓입니다. 위 얇은 줄의 <b>◀ <u>3</u> / 21 ▶</b>·<b>화면에 맞춤</b>·<b>노트</b>·<b>발표 보기</b>로 다룹니다(그 <b>3</b> 자리에 장 번호를 넣고 <kbd>Enter</kbd> 하면 그 슬라이드로 바로 갑니다 — 발표 보기의 조작 바에서도 같습니다). 열린 문서로 바꾸려면 그 줄의 맨 앞 <b>📂 열린 문서</b>를 누릅니다. 슬라이드를 가리는 떠 있는 단추는 없습니다.</li>
+          <li>화면 맨 아래 <b>「새 창에서 크게 보기」</b>를 누르면, 위 메뉴도 검색창도 없이 <b>왼쪽에 목차, 오른쪽 아래에 ↑·↓ 단추</b>만 있는 새 창에서 문서를 넓게 봅니다. 목차 항목을 누르면 그 자리로 가고, <kbd>Home</kbd>·<kbd>End</kbd>는 맨 위·맨 아래, <kbd>←</kbd> <kbd>→</kbd>는 한 화면씩( PDF는 한 쪽씩) 넘깁니다. 새 창에서도 아래 오른쪽 <b>◀ <u>12</u> / 145 ▶</b>의 숫자 자리에 쪽(장) 번호를 넣고 <kbd>Enter</kbd> 하면 그 쪽으로 갑니다. 새 창에서도 손가락으로 <b>오른쪽으로 밀면 다음, 왼쪽으로 밀면 이전</b>입니다. <b>Ctrl＋마우스 휠</b>을 굴리면 브라우저 화면 전체가 아니라 <b>새 창 안의 본문만</b> 커지고 작아지며, 목차와 단추 크기는 그대로입니다. 파워포인트는 그 왼쪽 자리에 <b>1번부터 마지막까지 슬라이드 축소판</b>이 나오고, 슬라이드가 창에 꽉 차게 맞춰지며, 넘기는 단추는 슬라이드 바깥 <b>맨 위 얇은 한 줄</b>에 있습니다.</li>
           <li>맨 위 <b>검색창</b>에 숫자를 넣고 엔터하면 그 쪽(전자책은 그 편)으로 갑니다. 낱말을 넣고 엔터하면 문서 안에서 찾아 노랗게 표시하고 <b>1/5</b>처럼 몇 번째인지 보여 줍니다. <b>▲ ▼</b>로 앞뒤 결과를 오가고 <kbd>Ctrl</kbd>+<kbd>F</kbd>로 검색창에 바로 갑니다.</li>
           <li>문서를 열면 왼쪽 창이 <b>📑 목차</b>로 바뀝니다. 전자책은 책의 차례, PDF는 책갈피(없으면 쪽 목차), 워드·한글·글은 제목, 파워포인트는 슬라이드, 엑셀은 시트가 나오고, 항목을 누르면 그 쪽(그 자리)로 바로 갑니다. 목록으로 돌아가려면 <b>📂 열린 문서</b>를 누릅니다.</li>
           <li>최근에 본 문서는 문서 이름 옆 <b>「최근」</b> 박스에 한 줄로 늘어섭니다. 항목이 많아도 줄이 바뀌지 않고 글자가 조금씩 작아집니다.</li><li>휴대폰에서 다른 앱에 갔다 오거나 브라우저가 화면을 새로 열어도 <b>열어 둔 문서가 그대로 남습니다</b> — 이 브라우저 안(IndexedDB)에 파일과 보던 쪽을 담아 두었다가 다시 펼칩니다. 50MB가 넘는 파일은 담지 않고, 위 <b>✕ 닫기</b>를 누르면 담아 둔 것도 함께 지웁니다.</li>
@@ -1651,7 +1676,7 @@ html[data-theme="dark"] .ppt-btn.primary{color:#08131c}
         </ul>
         <h3>형식마다 이렇게 보입니다</h3>
         <ul>
-          <li><b>PDF</b> — PDF를 열면 <b>글자를 뽑아 전자책처럼 한 쪽씩</b> 펼칩니다. 글자를 키우거나 줄여도(<b>Ctrl＋마우스 휠</b>·<b>A＋/A−</b>·아래 <b>− ＋</b>) 위아래 스크롤이 생기지 않고, 한 창 안에서 쪽만 다시 나뉘어 <b>◀ 1 / N쪽 ▶</b>로 좌우로 넘어갑니다. 표·그림·조판 그대로 보시려면 아래 <b>「원본 쪽」</b>을 누릅니다(다시 글자로 보려면 <b>📖 글자로 보기</b>). PDF에 글자가 거의 없는 <b>그림(스캔) PDF</b>는 원본 그림 그대로 보여 드립니다. 쪽 넘김은 <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b>·<b>← →</b>, 손가락으로는 <b>오른쪽으로 밀면 다음 쪽, 왼쪽으로 밀면 앞 쪽</b>, 위아래 보기에서는 쪽 번호 입력도 됩니다. 「새 창에서 크게 보기」·「⬇ 내려받기」도 아래 하단 바 왼쪽에 있습니다.</li>
+          <li><b>PDF</b> — PDF를 열면 <b>글자를 뽑아 전자책처럼 한 쪽씩</b> 펼칩니다. 글자를 키우거나 줄여도(<b>Ctrl＋마우스 휠</b>·<b>A＋/A−</b>·아래 <b>− ＋</b>) 위아래 스크롤이 생기지 않고, 한 창 안에서 쪽만 다시 나뉘어 <b>◀ 1 / N쪽 ▶</b>로 좌우로 넘어갑니다. 표·그림·조판 그대로 보시려면 아래 <b>「원본 쪽」</b>을 누릅니다(다시 글자로 보려면 <b>📖 글자로 보기</b>). PDF에 글자가 거의 없는 <b>그림(스캔) PDF</b>는 원본 그림 그대로 보여 드립니다. 쪽 넘김은 <b>화면 맨 아래 오른쪽 끝의 ◀ ▶</b>·<b>← →</b>, 손가락으로는 <b>오른쪽으로 밀면 다음 쪽, 왼쪽으로 밀면 앞 쪽</b>, 아래 <b><u>3</u> / N쪽</b>의 숫자 자리에 쪽 번호를 넣고 <kbd>Enter</kbd> 해도 그 쪽으로 갑니다. 「새 창에서 크게 보기」·「⬇ 내려받기」도 아래 하단 바 왼쪽에 있습니다.</li>
           <li><b>한글(HWPX)</b> — 문단과 표를 살려 보여 드립니다. <b>한글(HWP)</b>은 글자를 추출해 보여 드립니다.</li>
           <li><b>워드(DOCX)</b> — 제목·굵게·기울임·목록·표를 살려 보여 드립니다.</li>
           <li><b>엑셀(XLSX·CSV)</b> — 시트 탭을 눌러 바꾸며 표로 봅니다. CSV는 글자 인코딩을 알아서 맞춥니다.</li>
@@ -7576,7 +7601,6 @@ const PaperSound = (function(){
     const flow = area.querySelector('[data-pg="flow"]');
     const inner = area.querySelector('[data-pg="inner"]');
     if(!vp || !flow) return null;
-    const countEl = document.querySelector('#docFoot [data-pg="count"]');
     const prevB = document.querySelector('#docFoot [data-pg="prev"]');
     const nextB = document.querySelector('#docFoot [data-pg="next"]');
     const saved = state.pagePos[entry.key] || null;
@@ -7622,10 +7646,9 @@ const PaperSound = (function(){
     const pager = createPager({
       viewport: vp, flow: flow, wrap: inner,
       onChange: function(page, pages){
-        if(countEl){
-          const orig = origPageOf(page);
-          countEl.textContent = (page + 1) + ' / ' + pages + '쪽' + (orig ? ' · 원본 ' + orig + '쪽' : '');
-        }
+        syncPageJump('pg', page + 1, pages);
+        const orig = origPageOf(page);
+        setPageJumpExtra('pg', orig ? ' · 원본 ' + orig + '쪽' : '');
         if(prevB) prevB.disabled = page <= 0;
         if(nextB) nextB.disabled = page >= pages - 1;
         saveTextPage(entry, page, pages);
@@ -7639,6 +7662,11 @@ const PaperSound = (function(){
     if(prevB) prevB.addEventListener('click', function(){ pager.step(-1); });
     if(nextB) nextB.addEventListener('click', function(){ pager.step(1); });
     bindPagerGestures(vp, pager);
+    /* 하단 바의 쪽 번호 칸 — 넣고 Enter 하면 그 쪽으로 */
+    bindPageJump('pg', function(n){
+      const total = Math.max(1, pager.pages || 1);
+      pager.goTo(Math.max(1, Math.min(total, Math.round(n))) - 1);
+    });
     state.viewCleanup.push(function(){ if(activeTextPager === pager) activeTextPager = null; pager.destroy(); });
     return pager;
   }
@@ -7655,7 +7683,7 @@ const PaperSound = (function(){
         '<button type="button" class="pdf-btn" data-pdf="orig" title="인쇄판 그대로 보기 (표·그림·조판)">원본 쪽</button>' +
         '<button type="button" class="pdf-btn" data-pdf="win">새 창에서 크게 보기</button>' +
         '<a class="pdf-btn" data-pdf="save" href="' + url + '" download="' + name + '">⬇ 내려받기</a>',
-      nav: pagerFootHtml('pg', '1 / 1쪽')
+      nav: pagerFootHtml('pg', '1 / 1쪽', null, { unit: '쪽' })
     };
   }
 
@@ -7696,7 +7724,7 @@ const PaperSound = (function(){
         '<a class="pdf-btn" data-pdf="save" href="' + url + '" download="' + name + '">⬇ 내려받기</a>',
       nav:
         '<button type="button" class="pdf-btn" data-pdf="prev" title="앞쪽 (←)" aria-label="앞쪽">◀</button>' +
-        '<span class="pdf-pagebox"><input type="text" inputmode="numeric" autocomplete="off" data-pdf="page" value="1" aria-label="쪽 번호"><span>/ <b data-pdf="total">–</b></span></span>' +
+        '<span class="pdf-pagebox"><input type="text" inputmode="numeric" autocomplete="off" data-pdf="page" value="1" aria-label="쪽 번호"><span>/ <b data-pdf="total">–</b>쪽</span></span>' +
         '<button type="button" class="pdf-btn" data-pdf="next" title="뒤쪽 (→)" aria-label="뒤쪽">▶</button>'
     };
   }
@@ -7804,10 +7832,19 @@ const PaperSound = (function(){
     if(bFitH) bFitH.classList.toggle('on', v.fitH);
 
     if(v.pageInput){
+      /* 쪽 번호 칸 — 누르면 지금 숫자가 잡히고, 넣고 Enter(또는 다른 곳을 누름)하면 그 쪽으로 */
+      v.pageInput.addEventListener('focus', () => { try{ v.pageInput.select(); }catch(e){} });
       v.pageInput.addEventListener('keydown', e => {
-        if(e.key === 'Enter'){ e.preventDefault(); goTo(v, parseInt(v.pageInput.value, 10) || 1); v.pageInput.blur(); }
+        e.stopPropagation();
+        if(e.key === 'Enter'){ e.preventDefault(); v.pageInput.blur(); }
+        else if(e.key === 'Escape'){ e.preventDefault(); v.pageInput.value = v.current; v.pageInput.blur(); }
       });
-      v.pageInput.addEventListener('change', () => goTo(v, parseInt(v.pageInput.value, 10) || 1));
+      v.pageInput.addEventListener('blur', () => {
+        if(!v.pageInput || v.dead) return;
+        const digits = String(v.pageInput.value).replace(/[^0-9]/g, '');
+        goTo(v, digits ? Number(digits) : v.current);
+        if(v.pageInput) v.pageInput.value = v.current;
+      });
     }
 
     stage.addEventListener('scroll', () => { schedule(v); queueQuickNav(); }, { passive: true });
@@ -8089,7 +8126,7 @@ const PaperSound = (function(){
     if(!want.size) want.add(Math.max(1, Math.min(v.numPages, cur)));
     if(cur !== v.current){
       v.current = cur;
-      if(v.pageInput) v.pageInput.value = cur;
+      if(v.pageInput && document.activeElement !== v.pageInput) v.pageInput.value = cur;
       saveOpenPos(cur);
       markOutlineForPage(cur);
     }
@@ -9148,11 +9185,67 @@ function bindPagerGestures(vp, pager){
   });
 }
 
-/* 한 쪽씩 볼 때 쓰는 하단 쪽 넘김 줄 — 문서 맨 아래 하단 바의 오른쪽 끝에 놓습니다 */
-function pagerFootHtml(attr, label, countAttr){
+/* 쪽 번호 넣는 칸 — 「12 / 145쪽」의 12 자리 (넣고 Enter 하거나 다른 곳을 누르면 그 쪽으로) */
+function pageJumpHtml(attr, unit, cls){
+  const u = (unit == null) ? '쪽' : unit;
+  return '<span class="pg-jump' + (cls ? ' ' + cls : '') + '">' +
+    '<input type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-' + attr + '="page" value="1" ' +
+      'aria-label="쪽 번호 — 넣고 Enter 하면 그 쪽으로" title="쪽 번호를 넣고 Enter — 그 쪽으로 바로 갑니다">' +
+    '<span class="pg-jump-of">/ <b data-' + attr + '="pages">1</b>' + u + '</span>' +
+    '<span class="pg-jump-extra" data-' + attr + '="extra"></span>' +
+  '</span>';
+}
+
+/* 지금 쪽·전체 쪽수를 칸에 채웁니다 (지금 치고 있는 칸은 건드리지 않습니다) */
+function syncPageJump(attr, cur, pages){
+  const tots = document.querySelectorAll('[data-' + attr + '="pages"]');
+  for(let i = 0; i < tots.length; i++){ if(pages != null) tots[i].textContent = pages; }
+  const inps = document.querySelectorAll('input[data-' + attr + '="page"]');
+  for(let i = 0; i < inps.length; i++){
+    const inp = inps[i];
+    inp.__dvJumpCur = cur;
+    if(document.activeElement === inp) continue;
+    if(String(inp.value) !== String(cur)) inp.value = cur;
+  }
+}
+/* 칸 옆에 덧붙이는 글 (PDF 글자 보기의 「· 원본 12쪽」 같은) */
+function setPageJumpExtra(attr, text){
+  const list = document.querySelectorAll('[data-' + attr + '="extra"]');
+  for(let i = 0; i < list.length; i++) list[i].textContent = text || '';
+}
+
+/* 칸에 넣은 쪽 번호로 — 범위 밖 숫자는 go 가 1쪽·마지막 쪽으로 맞춥니다 */
+function bindPageJump(attr, go){
+  const inps = document.querySelectorAll('input[data-' + attr + '="page"]');
+  for(let i = 0; i < inps.length; i++){
+    const inp = inps[i];
+    inp.__dvJumpGo = go;
+    if(inp.__dvJumpBound) continue;
+    inp.__dvJumpBound = true;
+    /* 누르면 지금 숫자가 잡힙니다 — 바로 새 숫자를 침 */
+    inp.addEventListener('focus', function(){ try{ inp.select(); }catch(e){} });
+    inp.addEventListener('keydown', function(e){
+      e.stopPropagation();          /* 치는 동안에는 화살표·스페이스가 쪽을 넘기지 않게 */
+      if(e.key === 'Enter'){ e.preventDefault(); inp.blur(); }
+      else if(e.key === 'Escape'){ e.preventDefault(); inp.value = String(inp.__dvJumpCur || 1); inp.blur(); }
+    });
+    inp.addEventListener('blur', function(){
+      if(!document.contains(inp)) return;          /* 문서를 바꾸며 걷힌 칸 */
+      const fn = inp.__dvJumpGo;
+      const digits = String(inp.value).replace(/[^0-9]/g, '');
+      if(!digits){ inp.value = String(inp.__dvJumpCur || 1); return; }
+      try{ if(fn) fn(Number(digits)); }catch(err){ console.warn('쪽 번호로 가지 못했습니다.', err); }
+    });
+  }
+}
+
+/* 한 쪽씩 볼 때 쓰는 하단 쪽 넘김 줄 — 문서 맨 아래 하단 바의 오른쪽 끝에 놓습니다.
+   jump 를 주면 「12 / 145쪽」의 12 자리가 바로 넣을 수 있는 칸이 됩니다. */
+function pagerFootHtml(attr, label, countAttr, jump){
   const ca = countAttr || 'count';
+  const mid = jump ? pageJumpHtml(attr, jump.unit) : '<span class="pg-count" data-' + attr + '="' + ca + '">' + label + '</span>';
   return '<button type="button" class="pg-btn" data-' + attr + '="prev" title="앞 쪽 (←)" aria-label="앞 쪽">◀</button>' +
-    '<span class="pg-count" data-' + attr + '="' + ca + '">' + label + '</span>' +
+    mid +
     '<button type="button" class="pg-btn" data-' + attr + '="next" title="뒤 쪽 (→)" aria-label="뒤 쪽">▶</button>';
 }
 
@@ -9170,7 +9263,6 @@ function startTextPager(area, entry){
   const flow = area.querySelector('[data-pg="flow"]');
   const inner = area.querySelector('[data-pg="inner"]');
   if(!vp || !flow) return null;
-  const countEl = document.querySelector('#docFoot [data-pg="count"]');
   const prevB = document.querySelector('#docFoot [data-pg="prev"]');
   const nextB = document.querySelector('#docFoot [data-pg="next"]');
   const saved = state.pagePos[entry.key] || null;
@@ -9178,7 +9270,7 @@ function startTextPager(area, entry){
   const pager = createPager({
     viewport: vp, flow: flow, wrap: inner,
     onChange: function(page, pages){
-      if(countEl) countEl.textContent = (page + 1) + ' / ' + pages + '쪽';
+      syncPageJump('pg', page + 1, pages);
       if(prevB) prevB.disabled = page <= 0;
       if(nextB) nextB.disabled = page >= pages - 1;
       saveTextPage(entry, page, pages);
@@ -9194,6 +9286,10 @@ function startTextPager(area, entry){
   if(prevB) prevB.addEventListener('click', function(){ pager.step(-1); });
   if(nextB) nextB.addEventListener('click', function(){ pager.step(1); });
   bindPagerGestures(vp, pager);
+  bindPageJump('pg', function(n){
+    const total = Math.max(1, pager.pages || 1);
+    pager.goTo(Math.max(1, Math.min(total, Math.round(n))) - 1);
+  });
   state.viewCleanup.push(function(){ if(activeTextPager === pager) activeTextPager = null; pager.destroy(); });
   return pager;
 }
@@ -9205,7 +9301,7 @@ function startTextPager(area, entry){
     if(paged){
       return {
         html: pageShellHtml(bodyHtml + tail),
-        foot: { nav: pagerFootHtml('pg', '1 / 1쪽') },
+        foot: { nav: pagerFootHtml('pg', '1 / 1쪽', null, { unit: '쪽' }) },
         meta: label + ' · 한 쪽씩',
         pageMode: true,
         after: function(area){ startTextPager(area, entry); }
@@ -9234,7 +9330,7 @@ function startTextPager(area, entry){
           '<span class="ppt-sep"></span>' +
           '<div class="ppt-nav">' +
             '<button type="button" class="ppt-btn" data-ppt="prev" title="앞 슬라이드 (←)" aria-label="앞 슬라이드">◀</button>' +
-            '<span class="ppt-pos" data-ppt="pos">1 / ' + n + '</span>' +
+            pageJumpHtml('ppt', '', 'ppt-pos') +
             '<button type="button" class="ppt-btn" data-ppt="next" title="뒤 슬라이드 (→)" aria-label="뒤 슬라이드">▶</button>' +
           '</div>' +
           '<span class="ppt-sep"></span>' +
@@ -9254,7 +9350,7 @@ function startTextPager(area, entry){
       /* 발표 보기에서만 보이는 조작 바와 오른쪽 위 ✕ — 슬라이드 위에 떠 있다가 스스로 숨습니다 */
       '<div class="ppt-ctl" data-ppt="ctl" aria-hidden="true">' +
         '<button type="button" class="ppt-cbtn" data-ppt="ctlprev" title="앞 슬라이드 (←)" aria-label="앞 슬라이드">◀</button>' +
-        '<span class="ppt-cpos" data-ppt="ctlpos">1 / ' + n + '</span>' +
+        pageJumpHtml('ppt', '장', 'ppt-cpos') +
         '<button type="button" class="ppt-cbtn" data-ppt="ctlnext" title="뒤 슬라이드 (→)" aria-label="뒤 슬라이드">▶</button>' +
         '<span class="ppt-csep"></span>' +
         '<button type="button" class="ppt-cbtn exit" data-ppt="exit" title="발표 보기 끝내기 (Esc)">✕ 발표 끝내기</button>' +
@@ -9269,14 +9365,11 @@ function startTextPager(area, entry){
     const frame = area.querySelector('[data-ppt="frame"]');
     const thumbsWrap = area.querySelector('[data-ppt="thumbs"]');
     const notesBox = area.querySelector('[data-ppt="notes"]');
-    const posEl = area.querySelector('[data-ppt="pos"]');
     const zoomLabel = area.querySelector('[data-ppt="zoomlabel"]');
     const ctlBar = area.querySelector('[data-ppt="ctl"]');
-    const ctlPos = area.querySelector('[data-ppt="ctlpos"]');
     const ctlPrev = area.querySelector('[data-ppt="ctlprev"]');
     const ctlNext = area.querySelector('[data-ppt="ctlnext"]');
     const foot = document.querySelector('#docFoot');
-    const countEl = foot ? foot.querySelector('[data-ppt="count"]') : null;
     const prevB = foot ? foot.querySelector('[data-ppt="prev"]') : null;
     const nextB = foot ? foot.querySelector('[data-ppt="next"]') : null;
     if(!app || !stage || !frame) return;
@@ -9353,9 +9446,7 @@ function startTextPager(area, entry){
       const sl = data.slides[i];
       frame.innerHTML = sl.html;
       layout();
-      if(posEl) posEl.textContent = (i + 1) + ' / ' + n;
-      if(countEl) countEl.textContent = (i + 1) + ' / ' + n + '장';
-      if(ctlPos) ctlPos.textContent = (i + 1) + ' / ' + n;
+      syncPageJump('ppt', i + 1, n);
       if(prevB) prevB.disabled = i <= 0;
       if(nextB) nextB.disabled = i >= n - 1;
       if(ctlPrev) ctlPrev.disabled = i <= 0;
@@ -9427,6 +9518,10 @@ function startTextPager(area, entry){
 
     if(prevB) prevB.addEventListener('click', function(){ show(index - 1); });
     if(nextB) nextB.addEventListener('click', function(){ show(index + 1); });
+    /* 쪽 번호 칸(도구줄·하단 바·발표 보기) — 넣고 Enter 하면 그 장으로 */
+    bindPageJump('ppt', function(num){
+      show(Math.max(1, Math.min(Math.max(1, data.slides.length), Math.round(num))) - 1);
+    });
 
     /* 손가락으로 좌우 넘기기 (평상 보기 — 오른쪽으로 밀면 다음 장, 왼쪽으로 밀면 이전 장.
        발표 보기는 아래 발표 보기 전용 동작이 맡습니다) */
@@ -9463,6 +9558,8 @@ function startTextPager(area, entry){
       clearTimeout(ctlTimer);
       ctlTimer = 0;
       if(!ctlBar) return;
+      /* 쪽 번호를 치고 있으면 바를 걷지 않습니다 */
+      if(ctlBar.contains(document.activeElement)){ ctlTimer = setTimeout(hideCtl, 2500); return; }
       ctlBar.classList.remove('on');
       ctlBar.setAttribute('aria-hidden', 'true');
     }
@@ -9651,7 +9748,7 @@ function buildEpubView(entry){
       mode: 'epub',
       pageMode: paged,
       html: epubShellHtml(book, entry, paged),
-      foot: { nav: pagerFootHtml('epub', paged ? '1 / 1쪽' : '1 / ' + book.spine.length + '편', paged ? 'pgcount' : 'count') },
+      foot: { nav: paged ? pagerFootHtml('epub', '1 / 1쪽', 'pgcount', { unit: '쪽' }) : pagerFootHtml('epub', '1 / ' + book.spine.length + '편') },
       meta: bits.join(' · '),
       controls: [],
       after: function(area){ startEpub(area, book, entry, paged); }
@@ -9701,7 +9798,6 @@ function startEpub(area, book, entry, paged){
   const scrimEl = area.querySelector('[data-epub="scrim"]');
   const tocListEl = area.querySelector('[data-epub="tocList"]');
   const endNoteEl = area.querySelector('[data-epub="endnote"]');
-  const pgCountEl = document.querySelector('#docFoot [data-epub="pgcount"]');
   if(!docEl || !selectEl || !panelEl) return;
 
   const bookStyle = document.createElement('style');
@@ -9735,6 +9831,11 @@ function startEpub(area, book, entry, paged){
         onEdge: function(delta){ stepChapter(delta); }
       });
       bindPagerGestures(vpEl, v.pager);
+      bindPageJump('epub', function(n){
+        if(!v.pager) return;
+        const total = Math.max(1, v.pager.pages || 1);
+        v.pager.goTo(Math.max(1, Math.min(total, Math.round(n))) - 1);
+      });
     }
   }
 
@@ -9790,7 +9891,7 @@ function startEpub(area, book, entry, paged){
 
   /* 쪽이 바뀔 때 — 쪽 번호와 앞뒤 단추, 보던 자리 */
   function onPageChange(page, pages){
-    if(pgCountEl) pgCountEl.textContent = (page + 1) + ' / ' + pages + '쪽';
+    syncPageJump('epub', page + 1, pages);
     const first = v.index <= 0 && page <= 0;
     const last = v.index >= total - 1 && page >= pages - 1;
     for(const b of epubBtns('prev')) b.disabled = first;
@@ -10716,7 +10817,7 @@ function epubStep(delta){
         if(readModeOf(entry) === 'page'){
           return {
             mode: 'ppt', html: pptViewHtml(data), meta: data.meta + ' · 파워포인트 보기', pageMode: true,
-            foot: { nav: pagerFootHtml('ppt', '1 / ' + data.slides.length + '장') },
+            foot: { nav: pagerFootHtml('ppt', '1 / ' + data.slides.length + '장', 'count', { unit: '장' }) },
             after: area => startPptView(area, data, entry)
           };
         }
@@ -11533,7 +11634,7 @@ function epubStep(delta){
 '.sbar-btn:disabled{opacity:.38; cursor:default}',
 '.sbar-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}',
 'html[data-theme="dark"] .sbar-btn.primary{color:#08131c}',
-'#dvpSCount{min-width:72px; text-align:center; font-size:12.5px; font-weight:800; color:var(--ink-soft); font-variant-numeric:tabular-nums}',
+'#dvpSCount{min-width:0; padding-right:2px; text-align:left; font-size:12.5px; font-weight:800; color:var(--ink-soft); font-variant-numeric:tabular-nums}',
 'span.sbar-sep{flex:0 0 auto; width:1px; height:18px; background:var(--line); margin:0 3px}',
 '#dvpSlideBar .sp{flex:1 1 auto; min-width:4px}',
 '#dvpNotes{flex:0 0 auto; max-height:28%; overflow:auto; padding:10px 16px 12px; background:var(--panel); border-top:1px solid var(--line); font-size:12.8px; line-height:1.7; color:var(--ink-soft)}',
@@ -11559,7 +11660,7 @@ function epubStep(delta){
 '#dvpPresent .pv-b:disabled{opacity:.32; cursor:default}',
 '#dvpPresent .pv-b.exit{background:rgba(206,64,64,.38); border-color:rgba(255,150,150,.55); color:#fff}',
 '#dvpPresent .pv-b.exit:hover{background:rgba(206,64,64,.62); border-color:#ff9a9a; color:#fff}',
-'#dvpPVCnt{min-width:74px; text-align:center; color:#fff; font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.02em}',
+'#dvpPVCnt{min-width:0; padding-right:2px; text-align:left; color:#fff; font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.02em}',
 '#dvpPresent .pv-sep{flex:0 0 auto; width:1px; height:20px; background:rgba(255,255,255,.24); margin:0 2px}',
 'body.is-present #dvpPVX{display:flex; position:absolute; right:10px; top:10px; z-index:81; width:40px; height:40px; align-items:center; justify-content:center; padding:0; border:0; border-radius:50%; background:rgba(12,16,22,.34); color:rgba(255,255,255,.8); font-size:17px; line-height:1; cursor:pointer; opacity:.62; transition:opacity .18s ease, background .18s ease, color .18s ease}',
 'body.is-present #dvpPVX:hover, body.is-present #dvpPVX:focus-visible{opacity:1; background:rgba(12,16,22,.72); color:#fff}',
@@ -11590,7 +11691,14 @@ function epubStep(delta){
 '#dvpPgBox button:hover{background:rgba(255,255,255,.3)}',
 '#dvpPgBox button:active{background:rgba(0,0,0,.18); transform:translateY(1px)}',
 '#dvpPgBox button:disabled{opacity:.42; cursor:default; background:rgba(255,255,255,.07); transform:none}',
-'#dvpPgCount{min-width:62px; text-align:center; font-size:12.5px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-.01em; text-shadow:0 1px 1px rgba(0,0,0,.32)}',
+'#dvpPgCount{min-width:0; padding-right:2px; text-align:left; font-size:12.5px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-.01em; text-shadow:0 1px 1px rgba(0,0,0,.32)}',
+'/* 쪽·장 번호 바로가기 — 「12 / 145」의 앞자리에 숫자를 넣고 Enter 하면 그 쪽·그 장으로. */',
+'.dvp-jump{width:52px; height:30px; text-align:center; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); font:inherit; font-size:14px; font-weight:800; padding:0 3px; font-variant-numeric:tabular-nums; box-sizing:border-box}',
+'.dvp-jump:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}',
+'#dvpPgBox .dvp-jump, #dvpPresent .dvp-jump{width:50px; height:28px; border:1px solid rgba(255,255,255,.36); background:rgba(255,255,255,.16); color:#fff; font-size:14px; text-shadow:0 1px 1px rgba(0,0,0,.32)}',
+'#dvpPgBox .dvp-jump:focus, #dvpPresent .dvp-jump:focus{outline:none; background:rgba(255,255,255,.3); border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.22)}',
+'#dvpPresent .dvp-jump.pv{width:46px; height:30px}',
+'@media (pointer:coarse){ .dvp-jump, #dvpPgBox .dvp-jump, #dvpPresent .dvp-jump{font-size:16px; width:56px} }',
 '/* ↑ 위 · ↓ 아래 — 서고들과 같이 세로로 쌓은 한 알약 */',
 '#dvpNav{display:flex; flex-direction:column; align-items:stretch; gap:0; width:44px; border:1px solid var(--btn-edge); border-radius:999px; overflow:hidden; background:linear-gradient(180deg, var(--btn-1) 0%, var(--btn-2) 100%); box-shadow:inset 0 1px 0 var(--btn-hi), inset 0 -2px 0 rgba(0,0,0,.18), 0 4px 0 var(--btn-edge), 0 8px 16px rgba(10,40,30,.3)}',
 '#dvpNav button{width:100%; height:32px; padding:0; border:0; border-radius:0; background:transparent; color:#fff; font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:none; text-shadow:0 1px 1px rgba(0,0,0,.32); transition:background .15s ease}',
@@ -11660,6 +11768,9 @@ function epubStep(delta){
     var pvCnt = doc.getElementById('dvpPVCnt');
     var pvExit = doc.getElementById('dvpPVExit');
     var pvX = doc.getElementById('dvpPVX');
+    var pgIn = doc.getElementById('dvpPgIn');
+    var sIn = doc.getElementById('dvpSIn');
+    var pvIn = doc.getElementById('dvpPVIn');
 
     var st = {
       mode: 'scroll', outline: [], els: [], active: -2, sound: true, unit: '쪽',
@@ -11980,7 +12091,8 @@ function epubStep(delta){
       if(box) box.style.display = (st.mode === 'pages' || st.mode === 'pdf' || st.mode === 'slides') ? 'flex' : 'none';
       doc.body.classList.toggle('paged-mode', st.mode === 'pages' || st.mode === 'pdf' || st.mode === 'slides');
       var origNo = origPageOf(st.page);
-      if(pgCount) pgCount.textContent = st.page + ' / ' + st.pages + st.unit + (origNo ? ' · 원본 ' + origNo + '쪽' : '');
+      if(pgCount) pgCount.textContent = '/ ' + st.pages + st.unit + (origNo ? ' · 원본 ' + origNo + '쪽' : '');
+      jumpFill(pgIn, st.page);
       var pagedHere = (st.mode === 'pages' || st.mode === 'pdf' || st.mode === 'slides');
       if(btnPrev) btnPrev.disabled = st.page <= 1;
       if(btnNext) btnNext.disabled = st.page >= st.pages;
@@ -11992,7 +12104,8 @@ function epubStep(delta){
       }
       /* 파워포인트 — 슬라이드 위 얇은 줄에 지금 장·앞뒤 단추 */
       if(st.mode === 'slides'){
-        if(sCount) sCount.textContent = st.page + ' / ' + st.pages;
+        if(sCount) sCount.textContent = '/ ' + st.pages;
+        jumpFill(sIn, st.page);
         if(sPrev) sPrev.disabled = st.page <= 1;
         if(sNext) sNext.disabled = st.page >= st.pages;
       }
@@ -12055,6 +12168,36 @@ function epubStep(delta){
       if(st.mode === 'slides'){ slideShow(n); return; }
       host.scrollTop = (n >= st.pages) ? host.scrollHeight : 0;
     }
+
+    /* ---------- 쪽·장 번호 바로가기 ----------
+       아래 바·슬라이드 위 줄·발표 보기의 숫자 칸에 넣고 Enter(또는 다른 곳을 누름) 하면
+       지금 보기(글자 한 쪽씩·PDF·슬라이드)에 맞춰 그 쪽·그 장으로 갑니다. */
+    function jumpFill(el, n){
+      if(!el) return;
+      if(doc.activeElement === el) return;       /* 치고 있는 칸은 건드리지 않음 */
+      if(String(el.value) !== String(n)) el.value = n;
+    }
+    function jumpGo(el){
+      if(!el) return;
+      var raw = String(el.value == null ? '' : el.value).replace(/[^0-9]/g, '');
+      if(!raw){ el.value = st.page; return; }
+      var n = clamp(Number(raw), 1, Math.max(1, st.pages));
+      stepTo(n);
+      el.value = st.page;
+    }
+    function bindJump(el){
+      if(!el) return;
+      el.addEventListener('focus', function(){ try{ el.select(); }catch(e){} });
+      el.addEventListener('keydown', function(e){
+        e.stopPropagation();                 /* 치는 동안 화살표·스페이스가 쪽을 넘기지 않게 */
+        if(e.key === 'Enter'){ e.preventDefault(); el.blur(); }
+        else if(e.key === 'Escape'){ e.preventDefault(); el.value = st.page; el.blur(); }
+      });
+      el.addEventListener('blur', function(){ jumpGo(el); });
+    }
+    bindJump(pgIn);
+    bindJump(sIn);
+    bindJump(pvIn);
 
     if(btnPrev) btnPrev.addEventListener('click', function(){ stepPage(-1); });
     if(btnNext) btnNext.addEventListener('click', function(){ stepPage(1); });
@@ -12280,6 +12423,9 @@ function epubStep(delta){
 
     doc.addEventListener('keydown', function(e){
       if(e.ctrlKey || e.metaKey || e.altKey) return;
+      var tg = e.target || {};
+      /* 쪽·장 번호를 치고 있으면 넘김 단축키를 듣지 않습니다 */
+      if(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName || '') || tg.isContentEditable) return;
       var k = e.key;
       if(k === 'Home'){ e.preventDefault(); firstThing(); }
       else if(k === 'End'){ e.preventDefault(); lastThing(); }
@@ -12935,7 +13081,8 @@ function epubStep(delta){
       if(!fit) return;
       fit.innerHTML = st.slides[n - 1].html || '';
       fitSlide();
-      if(pvCnt) pvCnt.textContent = n + ' / ' + st.slides.length;
+      if(pvCnt) pvCnt.textContent = '/ ' + st.slides.length;
+      jumpFill(pvIn, n);
       if(pvPrev) pvPrev.disabled = n <= 1;
       if(pvNext) pvNext.disabled = n >= st.slides.length;
       paintThumb(n - 1); paintThumb(n); paintThumb(n - 2);
@@ -12983,6 +13130,7 @@ function epubStep(delta){
       clearTimeout(pvTimer);
       pvTimer = 0;
       if(!pvBar) return;
+      if(pvBar.contains(doc.activeElement)){ pvTimer = setTimeout(hidePv, 2500); return; }   /* 장 번호를 치는 중 */
       pvBar.classList.remove('on');
       pvBar.setAttribute('aria-hidden', 'true');
     }
@@ -13197,7 +13345,8 @@ function epubStep(delta){
         '<main id="dvpMain">\n' +
           '<div id="dvpSlideBar" hidden>' +
             '<button type="button" id="dvpSPrev" class="sbar-btn" title="앞 슬라이드 (←)" aria-label="앞 슬라이드">◀</button>' +
-            '<span id="dvpSCount">1 / 1</span>' +
+            '<input type="text" id="dvpSIn" class="dvp-jump" inputmode="numeric" autocomplete="off" aria-label="장 번호 — 넣고 Enter" title="장 번호를 넣고 Enter — 그 슬라이드로 갑니다">' +
+            '<span id="dvpSCount">/ 1</span>' +
             '<button type="button" id="dvpSNext" class="sbar-btn" title="뒤 슬라이드 (→)" aria-label="뒤 슬라이드">▶</button>' +
             '<span class="sbar-sep"></span>' +
             '<button type="button" id="dvpSFit" class="sbar-btn" title="슬라이드를 창에 꼭 맞춥니다">화면 맞춤</button>' +
@@ -13210,7 +13359,8 @@ function epubStep(delta){
           /* 발표 보기에서만 보이는 조작 바와 오른쪽 위 ✕ — 슬라이드 위에 떠 있다가 스스로 숨습니다 */
           '<div id="dvpPresent" aria-hidden="true">' +
             '<button type="button" id="dvpPVPrev" class="pv-b" title="앞 슬라이드 (←)" aria-label="앞 슬라이드">◀</button>' +
-            '<span id="dvpPVCnt">1 / 1</span>' +
+            '<input type="text" id="dvpPVIn" class="dvp-jump pv" inputmode="numeric" autocomplete="off" aria-label="장 번호 — 넣고 Enter" title="장 번호를 넣고 Enter — 그 슬라이드로 갑니다">' +
+            '<span id="dvpPVCnt">/ 1</span>' +
             '<button type="button" id="dvpPVNext" class="pv-b" title="뒤 슬라이드 (→)" aria-label="뒤 슬라이드">▶</button>' +
             '<span class="pv-sep"></span>' +
             '<button type="button" id="dvpPVExit" class="pv-b exit" title="발표 보기 끝내기 (Esc)">✕ 발표 끝내기</button>' +
@@ -13218,7 +13368,8 @@ function epubStep(delta){
           '<button type="button" id="dvpPVX" title="발표 보기 끝내기 (Esc)" aria-label="발표 보기 끝내기">✕</button>\n' +
           '<div id="dvpBar">\n' +
             '<div id="dvpPgBox"><button type="button" id="dvpPrev" title="앞 쪽 (←)" aria-label="앞 쪽">◀</button>' +
-            '<span id="dvpPgCount">1 / 1쪽</span>' +
+            '<input type="text" id="dvpPgIn" class="dvp-jump" inputmode="numeric" autocomplete="off" aria-label="쪽 번호 — 넣고 Enter" title="쪽 번호를 넣고 Enter — 그 쪽으로 갑니다">' +
+            '<span id="dvpPgCount">/ 1쪽</span>' +
             '<button type="button" id="dvpNext" title="뒤 쪽 (→)" aria-label="뒤 쪽">▶</button></div>\n' +
             '<div id="dvpNav"><button type="button" id="dvpTop" title="첫 쪽 (Home)" aria-label="첫 쪽">↑</button>' +
             '<button type="button" id="dvpBot" title="마지막 쪽 (End)" aria-label="마지막 쪽">↓</button></div>\n' +
