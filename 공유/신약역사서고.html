@@ -71,7 +71,7 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 /* ── 머리 ────────────────────────────────────────────────── */
 .hero{position:relative;overflow:hidden;
   background:linear-gradient(158deg,#1E3049 0%,#2B4162 54%,#34506F 100%);
-  color:#fff;padding:38px 0 32px;border-bottom:4px solid var(--gold)}
+  color:#fff;padding:32px 0 26px;border-bottom:4px solid var(--gold)}
 .hero .wrap{position:relative;z-index:2}
 .hero .kick{display:inline-block;font-size:.72em;letter-spacing:.22em;font-weight:800;color:#F0D196}
 .hero h1{margin-top:8px;font-size:2.02em;line-height:1.22;letter-spacing:-.035em;font-weight:800}
@@ -79,6 +79,8 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .hero .sub{margin-top:8px;color:#CBDCEC;font-size:.94em;font-weight:700;letter-spacing:.01em}
 .hero .lede{margin-top:16px;max-width:56em;color:#E6EEF7;font-size:.95em;line-height:1.85}
 .hero .lede b{color:#fff}
+/* 머리 소개 글은 노란 카드 아래 전폭을 쓴다 — 줄 수를 다섯 줄 안으로 줄여 서고 단추를 위로 올린다 */
+.abk-split .hero .lede,.hero .abk-wide .lede{max-width:none}
 .statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
 .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;
   padding:11px 13px;text-align:center}
@@ -1079,6 +1081,6 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 </script>
 <script src="./js/mokhoe-board.js?v=20261207z" defer></script>
 <!-- [저자 출간 도서] 노란 카드 · 안내 창 (서고 공통 — 공유/js/author-books.js) -->
-<script src="./js/author-books.js?v=20261209f" data-host="header.hero .wrap" data-stop=".statrow" defer></script>
+<script src="./js/author-books.js?v=20261209g" data-host="header.hero .wrap" data-stop=".statrow" data-split=".lede" defer></script>
 </body>
 </html>

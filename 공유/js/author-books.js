@@ -13,6 +13,9 @@
                     왼쪽 글이 되고, 노란 카드는 그 오른쪽에 선다.
                     카드는 제 높이(약 150px)를 지키고 왼쪽 글의 아랫선에 맞춘다.
    · data-stop      이 자식부터는 카드 아래로 내린다 (생략하면 모든 자식이 왼쪽)
+   · data-split     이 자식부터는 카드 아래로 내려 화면 전폭을 쓴다 — 카드는 제목 옆
+                    오른쪽 위에 올라가고, 소개 글은 그 아래 전폭으로 흐른다
+                    (긴 소개 글이 카드에 밀려 줄줄이 길어지는 서고에 쓴다)
    · data-mode      card(기본) · bar(머리 글 아래 오른쪽 슬림 띠) · pill(작은 단추)
    · data-pill-host pill 을 넣을 곳 (기본: data-host)
    · data-before    pill 을 이 자식 앞에 끼운다 (생략하면 맨 뒤)
@@ -48,7 +51,8 @@
     before: attr('data-before'),
     watch: attr('data-watch'),
     keep: attr('data-keep'),
-    width: attr('data-width')
+    width: attr('data-width'),
+    split: attr('data-split')
   };
 
   var CSS = `
@@ -64,6 +68,13 @@
 .abk-host>*:not(.abk-left):not(.abk-slot){grid-row:auto}
 .abk-host.abk-haskeep{grid-template-columns:minmax(0,1fr) min(var(--abk-w,424px),46%) auto}
 .abk-host>.abk-keep{grid-column:3;grid-row:1;align-self:start;justify-self:end}
+
+/* ── data-split 화면 — 카드는 제목 옆 오른쪽 위로, 소개 글은 그 아래 전폭 ──
+   왼쪽 제목 줄에 카드를 나란히 올리고, 소개 글은 두 칸을 모두 쓰는 아랫줄로 내려
+   글이 카드에 밀려 길어지지 않게 한다 */
+.abk-host.abk-split{align-items:start}
+.abk-host.abk-split>.abk-slot{align-self:start}
+.abk-host.abk-split>.abk-wide{grid-column:1/-1;grid-row:2;min-width:0}
 
 /* ── 「저자 출간 도서」 큰 노란 카드 단추 ── */
 #hpBookBtn{position:relative;display:grid;grid-template-rows:auto auto auto;gap:4px;
@@ -137,6 +148,9 @@
   .abk-left{order:1}
   .abk-host>.abk-slot{order:2;grid-column:1;grid-row:auto;align-self:start;display:block}
   .abk-host>*:not(.abk-left):not(.abk-slot){order:3}
+  .abk-host.abk-split>.abk-left{align-self:auto}
+  .abk-host.abk-split>.abk-wide{grid-column:1;grid-row:auto;order:2}
+  .abk-host.abk-split>.abk-slot{order:3}
   .abk-host.abk-haskeep{grid-template-columns:minmax(0,1fr)}
   .abk-host>.abk-keep{grid-column:1;grid-row:auto;order:3;justify-self:start;align-self:auto}
   #hpBookBtn{padding:12px 14px 11px;border-radius:16px;font-size:16px}
@@ -512,18 +526,29 @@
 
   function mountCard(host, slot) {
     var stop = CFG.stop ? childOf(host, CFG.stop) : null;
+    var splitAt = CFG.split ? childOf(host, CFG.split) : null;
     var left = document.createElement('div');
     left.className = 'abk-left';
+    var wide = null;
     var kids = [].slice.call(host.children), moved = 0, i, k;
     for (i = 0; i < kids.length; i++) {
       k = kids[i];
       if (stop && (k === stop || k.contains(stop))) break;
+      if (splitAt && !wide && (k === splitAt || k.contains(splitAt))) {
+        wide = document.createElement('div');
+        wide.className = 'abk-wide';
+      }
+      if (wide) { wide.appendChild(k); continue; }
       left.appendChild(k);
       moved++;
     }
-    if (!moved) return false;
+    if (!moved) {   /* 나눌 자리가 첫 자식이면 되돌리고 그냥 둔다 */
+      if (wide) { while (wide.firstChild) host.appendChild(wide.firstChild); }
+      return false;
+    }
     host.insertBefore(left, host.firstChild);
     host.classList.add('abk-host');
+    if (wide) { host.appendChild(wide); host.classList.add('abk-split'); }
     if (CFG.keep) {
       var keep = childOf(host, CFG.keep);
       if (keep) { keep.classList.add('abk-keep'); host.classList.add('abk-haskeep'); }
