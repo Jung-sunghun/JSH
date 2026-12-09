@@ -11,13 +11,13 @@
 
    · data-host      카드를 넣을 머리(제목) 상자 — 이 상자 안의 앞쪽 자식들이
                     왼쪽 글이 되고, 노란 카드는 그 오른쪽에 선다.
-                    카드는 왼쪽 글의 윗선·아랫선에 맞추어 늘어난다(균형).
+                    카드는 제 높이(약 150px)를 지키고 왼쪽 글의 아랫선에 맞춘다.
    · data-stop      이 자식부터는 카드 아래로 내린다 (생략하면 모든 자식이 왼쪽)
-   · data-mode      card(기본) · pill — 제목 글이 따로 없는 도구 화면은 pill
+   · data-mode      card(기본) · bar(머리 글 아래 오른쪽 슬림 띠) · pill(작은 단추)
    · data-pill-host pill 을 넣을 곳 (기본: data-host)
    · data-before    pill 을 이 자식 앞에 끼운다 (생략하면 맨 뒤)
    · data-watch     화면을 다시 그리는 서고 — 이 상자의 자식이 바뀌면 다시 붙인다
-   · data-width     카드 너비를 직접 정할 때만 (기본: clamp(300px,35%,372px))
+   · data-width     카드 너비를 직접 정할 때만 (기본: min(424px,46%))
 
    책이 늘거나 값이 바뀌면 이 파일 하나만 고치면 모든 서고에 함께 반영됩니다.
    (목회서고 대문 index.html 은 확정된 배치를 그대로 두려고 자기 안의 것을 씁니다)
@@ -52,22 +52,23 @@
   };
 
   var CSS = `
-/* ── 서고 머리 배치 — 왼쪽 제목·설명 글, 그 오른쪽에 노란 카드 ──
-   카드는 왼쪽 글의 윗선과 아랫선에 그대로 맞추어 늘어난다 (좌우 균형) */
-.abk-host{display:grid;grid-template-columns:minmax(0,1fr) var(--abk-w,clamp(300px,35%,372px));
-  column-gap:22px;align-items:start}
+/* ── 서고 머리 배치 — 왼쪽 제목·설명 글, 그 오른쪽 아래에 노란 카드 ──
+   카드는 컴팩트한 제 높이를 지키고, 왼쪽 글의 아랫선에 딱 맞추어 선다.
+   왼쪽 글 위쪽 옆은 숨 쉬는 여백으로 비워 둔다 */
+.abk-host{display:grid;grid-template-columns:minmax(0,1fr) min(var(--abk-w,424px),46%);
+  column-gap:26px;align-items:start}
 .abk-left{grid-column:1;grid-row:1;min-width:0}
-.abk-slot{grid-column:2;grid-row:1;display:flex;align-self:stretch;min-width:0;margin:0}
+.abk-slot{grid-column:2;grid-row:1;display:flex;align-items:flex-end;align-self:end;min-width:0;margin:0}
 .abk-host>*{grid-column:1}
 .abk-host>.abk-slot{grid-column:2}
 .abk-host>*:not(.abk-left):not(.abk-slot){grid-row:auto}
-.abk-host.abk-haskeep{grid-template-columns:minmax(0,1fr) var(--abk-w,clamp(300px,35%,372px)) auto}
+.abk-host.abk-haskeep{grid-template-columns:minmax(0,1fr) min(var(--abk-w,424px),46%) auto}
 .abk-host>.abk-keep{grid-column:3;grid-row:1;align-self:start;justify-self:end}
 
 /* ── 「저자 출간 도서」 큰 노란 카드 단추 ── */
-#hpBookBtn{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;
-  width:100%;height:100%;
-  margin:0;padding:10px 15px 8px;cursor:pointer;text-align:left;overflow:hidden;
+#hpBookBtn{position:relative;display:grid;grid-template-rows:auto auto auto;gap:4px;
+  width:100%;height:auto;
+  margin:0;padding:9px 15px 8px;cursor:pointer;text-align:left;overflow:hidden;
   -webkit-appearance:none;appearance:none;font-family:inherit;font-size:17px;line-height:1.3;
   border:2px solid #ffeaa8;border-radius:17px;
   background:linear-gradient(158deg,#ffe879 0%,#ffd43b 44%,#ffc107 100%);
@@ -109,8 +110,8 @@
 #hpBookBtn:hover .hb-cta i{transform:translateX(4px)}
 
 @media (min-width:901px) and (max-width:1199px){
-  .abk-host{grid-template-columns:minmax(0,1fr) 330px;column-gap:18px}
-  #hpBookBtn{padding:10px 13px 9px;font-size:16px}
+  .abk-host{grid-template-columns:minmax(0,1fr) min(var(--abk-w,408px),46%);column-gap:20px}
+  #hpBookBtn{padding:9px 13px 8px;font-size:16px}
   #hpBookBtn .hb-cover{width:47px}
   #hpBookBtn .hb-tag{font-size:11px}
   #hpBookBtn .hb-t1{font-size:18.5px}
@@ -283,31 +284,34 @@
   #hpBookModal .hbk-foot>*{width:100%}
 }
 
-/* 카드가 왼쪽 글 높이에 맞추어 길어지면 표지와 글자를 함께 키우고, 가운데를 세운다 */
-.abk-slot[data-h] #hpBookBtn .hb-mid{align-self:center}
-.abk-slot[data-h="mid"] #hpBookBtn .hb-cover{width:72px}
-.abk-slot[data-h="mid"] #hpBookBtn .hb-t1{font-size:22px}
-.abk-slot[data-h="mid"] #hpBookBtn .hb-t2{font-size:14.6px}
-.abk-slot[data-h="tall"] #hpBookBtn{padding:16px 17px 14px;gap:8px}
-.abk-slot[data-h="tall"] #hpBookBtn .hb-cover{width:104px}
-.abk-slot[data-h="tall"] #hpBookBtn .hb-t1{font-size:25px}
-.abk-slot[data-h="tall"] #hpBookBtn .hb-t2{font-size:15.5px;line-height:1.55}
-.abk-slot[data-h="tall"] #hpBookBtn .hb-cta{font-size:13.5px}
-.abk-slot[data-h="tall"] #hpBookBtn .hb-tag{font-size:12px;padding:3px 11px}
-.abk-slot[data-h="x"] #hpBookBtn{padding:18px 18px 16px;gap:9px}
-.abk-slot[data-h="x"] #hpBookBtn .hb-cover{width:126px}
-.abk-slot[data-h="x"] #hpBookBtn .hb-t1{font-size:27px}
-.abk-slot[data-h="x"] #hpBookBtn .hb-t2{font-size:16.5px;line-height:1.6}
-.abk-slot[data-h="x"] #hpBookBtn .hb-cta{font-size:14px}
-.abk-slot[data-h="x"] #hpBookBtn .hb-tag{font-size:12.5px;padding:3px 12px}
-@media (max-width:900px){
-  .abk-slot[data-h] #hpBookBtn{padding:12px 14px 11px;gap:4px}
-  .abk-slot[data-h] #hpBookBtn .hb-cover{width:52px}
-  .abk-slot[data-h] #hpBookBtn .hb-t1{font-size:19px}
-  .abk-slot[data-h] #hpBookBtn .hb-t2{font-size:13.4px;line-height:1.42}
-  .abk-slot[data-h] #hpBookBtn .hb-cta{font-size:12.6px}
-  .abk-slot[data-h] #hpBookBtn .hb-tag{font-size:11.2px;padding:2px 9px}
-  .abk-slot[data-h] #hpBookBtn .hb-mid{align-self:stretch}
+/* ── 제목 글이 짧은 도구 화면 — 머리 글 아래 오른쪽에 놓는 슬림 띠 ──
+   (개역개정·원어성경 그래프처럼 화면 오른쪽 위에 고정 단추가 있는 서고) */
+.abk-barwrap{display:flex;justify-content:flex-end;margin:16px 0 8px}
+.abk-bar{display:flex;align-items:center;gap:11px;max-width:100%;margin:0;
+  padding:7px 14px 7px 11px;cursor:pointer;text-align:left;
+  -webkit-appearance:none;appearance:none;font-family:inherit;font-size:13px;line-height:1.25;
+  border:2px solid #ffeaa8;border-radius:14px;
+  background:linear-gradient(158deg,#ffe879 0%,#ffd43b 44%,#ffc107 100%);
+  color:#1a2740;
+  box-shadow:0 7px 18px rgba(6,14,26,.26),inset 0 2px 0 rgba(255,255,255,.7);
+  transition:transform .15s ease,box-shadow .18s ease,filter .15s ease;
+  -webkit-tap-highlight-color:transparent}
+.abk-bar:hover{transform:translateY(-1px);filter:saturate(1.05)}
+.abk-bar:active{transform:none}
+.abk-bar:focus-visible{outline:3px solid #fff8de;outline-offset:2px}
+.abk-bar .abk-bc{flex:0 0 auto;display:block;width:32px;height:auto;border-radius:2px;
+  transform:rotate(-2.5deg);box-shadow:0 3px 8px rgba(80,52,0,.35),0 0 0 1px rgba(255,255,255,.5)}
+.abk-bar .abk-btxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.abk-bar .abk-b1{display:block;font-size:14px;font-weight:900;letter-spacing:-.02em;color:#16233a}
+.abk-bar .abk-b2{display:block;font-size:12.5px;font-weight:800;color:#5b4108;white-space:nowrap}
+.abk-bar .abk-bgo{margin-left:6px;font-size:12.5px;font-weight:900;color:#3a2703;white-space:nowrap}
+.abk-bar .abk-bgo i{font-style:normal;font-size:1.1em}
+@media (max-width:620px){
+  .abk-barwrap{justify-content:stretch;margin-top:12px}
+  .abk-bar{width:100%;padding:7px 11px 7px 9px;gap:9px}
+  .abk-bar .abk-bc{width:28px}
+  .abk-bar .abk-b2{white-space:normal}
+  .abk-bar .abk-bgo{display:none}
 }
 
 /* ── 제목 글이 없는 도구 화면 — 같은 노란 빛의 작은 단추 ── */
@@ -463,6 +467,19 @@
       '</button>' +
     '</div>';
 
+  var BAR =
+    '<div class="abk-barwrap" id="hpBookBar">' +
+      '<button type="button" class="abk-bar" aria-haspopup="dialog" aria-controls="hpBookModal"' +
+        ' title="정성헌 목사가 펴낸 책과 나올 책을 소개합니다">' +
+        '<img class="abk-bc" src="{{BASE}}img/books/b1.webp" width="440" height="651" alt="" loading="lazy" decoding="async">' +
+        '<span class="abk-btxt">' +
+          '<b class="abk-b1">저자 출간 도서</b>' +
+          '<span class="abk-b2">레위기 1권 판매 중 · 2~4권 · 조에생명 · 룻기 65강 예고</span>' +
+        '</span>' +
+        '<span class="abk-bgo">자세히 보기 <i aria-hidden="true">→</i></span>' +
+      '</button>' +
+    '</div>';
+
   var PILL =
     '<div class="abk-pillwrap" id="abkPill">' +
       '<button type="button" class="abk-pill" aria-haspopup="dialog" aria-controls="hpBookModal"' +
@@ -523,14 +540,15 @@
     return true;
   }
 
-  /* 왼쪽 글의 높이에 맞추어 카드를 늘리므로, 높이가 달라지면 속 내용도 키운다 */
-  function fit(slot) {
-    var h = slot.getBoundingClientRect().height;
-    var v = h >= 392 ? 'x' : (h >= 262 ? 'tall' : (h >= 188 ? 'mid' : ''));
-    if (slot.getAttribute('data-h') !== v) {
-      if (v) slot.setAttribute('data-h', v);
-      else slot.removeAttribute('data-h');
-    }
+  /* 머리 글 아래, 멈춤 지점 앞에 슬림 띠를 끼운다 — 오른쪽 위 고정 단추를 피한다 */
+  function mountBar(host) {
+    var stop = CFG.stop ? childOf(host, CFG.stop) : null;
+    var box = document.createElement('div');
+    box.innerHTML = fill(BAR);
+    var bar = box.firstElementChild;
+    if (!bar) return false;
+    if (stop) host.insertBefore(bar, stop); else host.appendChild(bar);
+    return true;
   }
 
   function mount() {
@@ -549,6 +567,11 @@
       return true;
     }
 
+    if (CFG.mode === 'bar') {
+      if (document.getElementById('hpBookBar')) return true;
+      return mountBar(host);
+    }
+
     if (host.querySelector('#hpBookBtn')) return true;
     if (host.classList.contains('abk-host') && host.querySelector('#hpBookSlot')) return true;
 
@@ -556,20 +579,13 @@
     box.innerHTML = fill(CARD);
     var slot = box.firstElementChild;
     if (!mountCard(host, slot)) return false;
-
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function () { fit(slot); });
-      ro.observe(slot);
-    }
-    fit(slot);
-    setTimeout(function () { fit(slot); }, 400);
-    window.addEventListener('resize', function () { fit(slot); });
     return true;
   }
 
   /* ── 안내 창 열기·닫기 ──────────────────────────────────────────────── */
   function wire() {
     var ad = document.getElementById('hpBookBtn') ||
+             document.querySelector('#hpBookBar .abk-bar') ||
              (window.__abkPill ? window.__abkPill.querySelector('.abk-pill') : null);
     var box = document.getElementById('hpBookModal');
     if (!ad || !box || ad.getAttribute('data-abk-wired')) return;
@@ -643,6 +659,7 @@
         new MutationObserver(function () {
           setTimeout(function () {
             if (CFG.mode === 'pill') { if (!document.getElementById('abkPill')) { window.__abkPill = null; mount(); } }
+            else if (CFG.mode === 'bar') { if (!document.getElementById('hpBookBar')) mount(); }
             else if (!document.getElementById('hpBookBtn')) mount();
             wire();
           }, 30);
