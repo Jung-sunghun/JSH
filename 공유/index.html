@@ -485,14 +485,15 @@ html.nm-open #hpBookBtn{display:none!important}
 #hpBookModal *{box-sizing:border-box}
 #hpBookModal .hbk-veil{position:fixed;inset:0;z-index:0;background:rgba(10,6,12,.68);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-#hpBookModal .hbk-scroll{position:fixed;inset:0;z-index:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  display:flex;flex-direction:column;align-items:center;padding:20px 14px 26px}
-#hpBookModal .hbk-box{position:relative;flex:0 0 auto;width:100%;max-width:790px;margin:auto 0;
+#hpBookModal .hbk-scroll{position:fixed;inset:0;z-index:1;overflow:hidden;display:flex;
+  align-items:center;justify-content:center;padding:18px 14px}
+#hpBookModal .hbk-box{position:relative;display:flex;flex-direction:column;width:100%;max-width:790px;
+  max-height:calc(100vh - 36px);margin:auto;
   background:#fdfbf6;color:#241a1c;border:1px solid #e4d3b4;border-radius:20px;
   box-shadow:0 30px 80px rgba(12,6,10,.5),0 2px 8px rgba(12,6,10,.22);
   font-family:inherit;font-size:16px;line-height:1.72;text-align:left;
   word-break:keep-all;overflow-wrap:break-word}
-#hpBookModal .hbk-head{position:sticky;top:0;z-index:4;padding:24px 26px 22px;color:#fff;overflow:hidden;
+#hpBookModal .hbk-head{position:relative;flex:0 0 auto;padding:24px 26px 22px;color:#fff;overflow:hidden;
   border-radius:20px 20px 0 0;
   background:radial-gradient(125% 145% at 10% 0%,#a02d41 0%,#7c1f2e 46%,#4a0f1b 100%);
   box-shadow:0 6px 16px rgba(40,8,16,.18)}
@@ -509,7 +510,7 @@ html.nm-open #hpBookBtn{display:none!important}
   background:rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:17px;font-weight:700;line-height:1}
 #hpBookModal .hbk-x:hover{background:rgba(255,255,255,.32)}
 #hpBookModal .hbk-x:focus-visible{outline:3px solid #f2dfb2;outline-offset:2px}
-#hpBookModal .hbk-body{padding:20px 26px 6px}
+#hpBookModal .hbk-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 26px 6px}
 #hpBookModal .hbk-sec{margin:0 0 24px;padding:0 0 22px;border-bottom:1px dashed #e3d4bb}
 #hpBookModal .hbk-sec:last-of-type{margin-bottom:10px;padding-bottom:0;border-bottom:0}
 #hpBookModal .hbk-tag{display:flex;align-items:center;gap:8px;margin:0 0 12px;
@@ -567,7 +568,7 @@ html.nm-open #hpBookBtn{display:none!important}
 #hpBookModal .hbk-next .sb{position:relative;margin:5px 0 0;font-size:.84em;font-weight:800;color:#f3d79b}
 #hpBookModal .hbk-next .cp{position:relative;margin:9px 0 0;font-size:.86em;color:#e7eef7;line-height:1.78}
 #hpBookModal .hbk-next .mt{position:relative;margin:9px 0 0;font-size:.76em;color:#bccde1}
-#hpBookModal .hbk-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+#hpBookModal .hbk-foot{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:10px;
   padding:14px 26px 16px;border-top:1px solid #e8dbc4;border-radius:0 0 20px 20px;
   background:linear-gradient(180deg,#fbf6ec,#f6efdf)}
 #hpBookModal .hbk-cardlink{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;
@@ -580,13 +581,15 @@ html.nm-open #hpBookBtn{display:none!important}
 #hpBookModal .hbk-close:hover{background:linear-gradient(180deg,#9c2b3e,#6d1726)}
 #hpBookModal .hbk-close:focus-visible,#hpBookModal .hbk-cardlink:focus-visible{outline:3px solid #8c2434;outline-offset:2px}
 @media (max-width:640px){
-  #hpBookModal .hbk-scroll{padding:8px 8px 12px}
-  #hpBookModal .hbk-box{border-radius:16px;font-size:15px}
-  #hpBookModal .hbk-head{padding:18px 17px 16px;position:relative;border-radius:16px 16px 0 0;box-shadow:none}
-  #hpBookModal .hbk-h1{font-size:1.3em;margin-right:34px}
-  #hpBookModal .hbk-lead{font-size:.84em}
-  #hpBookModal .hbk-x{position:fixed;top:8px;right:8px;z-index:6;width:34px;height:34px;font-size:15px;
-    background:#7c1f2e;border-color:#f0cf8b;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+  #hpBookModal .hbk-scroll{padding:8px}
+  #hpBookModal .hbk-box{border-radius:16px;font-size:15px;max-height:calc(100vh - 16px)}
+  #hpBookModal .hbk-head{position:relative;padding:12px 54px 12px 16px;
+    border-radius:16px 16px 0 0;box-shadow:none}
+  #hpBookModal .hbk-eyebrow{display:none}
+  #hpBookModal .hbk-lead{display:none}
+  #hpBookModal .hbk-h1{font-size:1.14em;margin:0;line-height:1.32;letter-spacing:-.03em}
+  #hpBookModal .hbk-x{position:absolute;top:50%;right:10px;transform:translateY(-50%);z-index:6;
+    width:34px;height:34px;font-size:15px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55)}
   #hpBookModal .hbk-body{padding:15px 16px 4px}
   #hpBookModal .hbk-feat{grid-template-columns:1fr;gap:14px}
   #hpBookModal .hbk-cv{width:154px;margin:0 auto}
@@ -1419,6 +1422,7 @@ html.nm-open #hpBookBtn{display:none!important}
   var modal=document.getElementById('hpBookModal');
   if(!ad||!modal) return;
   var scroll=modal.querySelector('.hbk-scroll');
+  var bodyBox=modal.querySelector('.hbk-body');
   var lastFocus=null,prevHtml='',prevBody='';
 
   /* 단추를 오른쪽 위 「👁️ 방문자수 · ✍️ 글쓰기」 바로 왼쪽에 가지런히 놓는다 */
@@ -1464,7 +1468,7 @@ html.nm-open #hpBookBtn{display:none!important}
     document.body.style.overflow='hidden';
     modal.classList.add('hbk-on');
     modal.setAttribute('aria-hidden','false');
-    if(scroll) scroll.scrollTop=0;
+    if(bodyBox) bodyBox.scrollTop=0;
     var f=modal.querySelector('.hbk-x');
     if(f&&f.focus) f.focus();
   }
