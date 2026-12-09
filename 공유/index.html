@@ -440,43 +440,93 @@ main{padding-bottom:150px}
 </style>
 <!-- [저자 출간 도서] 상단 박스 단추 · 안내 창 ───────────────────────────── -->
 <style>
-/* ── 상단 오른쪽 「저자 출간 도서」 박스 단추 ── */
-#hpBookBtn{position:fixed;top:8px;right:var(--hpbook-right,12px);z-index:2147481999;
-  display:flex;align-items:center;gap:9px;margin:0;padding:7px 13px 7px 9px;min-height:50px;
-  cursor:pointer;-webkit-appearance:none;appearance:none;border:2px solid #f0cf8b;border-radius:13px;
-  background:linear-gradient(180deg,#93283a 0%,#7c1f2e 52%,#5e1320 100%);
-  color:#fff;font-family:inherit;text-align:left;line-height:1.15;
-  box-shadow:0 5px 16px rgba(52,8,18,.42),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.28);
-  transition:transform .14s ease,box-shadow .15s ease,filter .15s ease,opacity .22s ease;-webkit-tap-highlight-color:transparent}
-#hpBookBtn:hover{filter:brightness(1.07);transform:translateY(-1px);
-  box-shadow:0 9px 22px rgba(52,8,18,.5),inset 0 1px 0 rgba(255,255,255,.36)}
-#hpBookBtn.hb-hide{opacity:0;transform:translateY(-14px);pointer-events:none}
-#hpBookBtn:focus-visible{outline:3px solid #f2dfb2;outline-offset:2px}
-#hpBookBtn .hb-plate{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
-  border-radius:50%;background:radial-gradient(circle at 32% 26%,#fdf1c8,#e9c46a 48%,#b98a2a 100%);
-  font-size:15px;line-height:1;color:#5e1220;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 1px 3px rgba(0,0,0,.32)}
-#hpBookBtn .hb-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-#hpBookBtn .hb-t1{display:block;font-size:1.06em;font-weight:900;letter-spacing:-.02em;color:#fff;
-  text-shadow:0 1px 2px rgba(0,0,0,.38);white-space:nowrap}
-#hpBookBtn .hb-t2{display:block;font-size:.73em;font-weight:700;letter-spacing:-.01em;color:#ffdfa2;white-space:nowrap}
-#hpBookBtn .hb-t2 i{font-style:normal;color:#d9b274;margin:0 3px}
-#hpBookBtn .hb-go{flex:0 0 auto;margin-left:1px;font-size:.82em;color:#f7dfae;opacity:.92}
-html.nm-open #hpBookBtn{display:none!important}
-/* 좁은 화면 — 안내 단추와 부딪치지 않게 한 줄로 줄인다 */
-@media (max-width:1199px){
-  #hpBookBtn{min-height:46px;padding:6px 12px 6px 8px}
-  #hpBookBtn .hb-plate{width:27px;height:27px;font-size:13px}
-  #hpBookBtn .hb-t1{font-size:.95em}
-  #hpBookBtn .hb-t2{display:none}
+/* ── 대문 머리 배치 — 왼쪽 소개 글 · 오른쪽 「저자 출간 도서」 큰 노란 카드 ── */
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:26px;row-gap:16px;
+  align-items:start}
+.heroIntro{grid-column:1;grid-row:1;align-self:center}
+.heroBook{grid-column:2;grid-row:1/span 2;display:flex;align-self:stretch}
+.heroGrid .values{grid-column:1;grid-row:2;margin-top:0}
+
+/* ── 「저자 출간 도서」 큰 노란 카드 단추 ── */
+#hpBookBtn{position:relative;display:flex;flex-direction:column;gap:9px;width:100%;height:100%;
+  margin:0;padding:15px 17px 14px;cursor:pointer;text-align:left;overflow:hidden;
+  -webkit-appearance:none;appearance:none;font-family:inherit;line-height:1.3;
+  border:2px solid #ffeaa8;border-radius:18px;
+  background:linear-gradient(158deg,#ffe879 0%,#ffd43b 44%,#ffc107 100%);
+  color:#1a2740;
+  box-shadow:0 12px 28px rgba(6,14,26,.45),0 2px 4px rgba(6,14,26,.28),
+    inset 0 2px 0 rgba(255,255,255,.72),inset 0 -3px 0 rgba(163,112,0,.16);
+  transition:transform .15s ease,box-shadow .18s ease,filter .15s ease;
+  -webkit-tap-highlight-color:transparent}
+#hpBookBtn:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 92% at 10% -4%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%)}
+#hpBookBtn>*{position:relative;z-index:1}
+#hpBookBtn:hover{transform:translateY(-2px);filter:saturate(1.05);
+  box-shadow:0 18px 36px rgba(6,14,26,.52),0 3px 6px rgba(6,14,26,.3),
+    inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(163,112,0,.2)}
+#hpBookBtn:active{transform:translateY(0)}
+#hpBookBtn:focus-visible{outline:3px solid #fff8de;outline-offset:3px}
+
+#hpBookBtn .hb-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+  padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.66);
+  border:1px solid rgba(140,96,0,.3);color:#6a4700;
+  font-size:.72em;font-weight:900;letter-spacing:.02em;line-height:1.5;white-space:nowrap}
+#hpBookBtn .hb-tag b{color:#8c2434;font-weight:900}
+#hpBookBtn .hb-tag i{font-style:normal;color:#b8935a}
+
+#hpBookBtn .hb-mid{display:flex;align-items:center;gap:13px;min-width:0;margin:auto 0}
+#hpBookBtn .hb-cover{flex:0 0 auto;display:block;width:78px;height:auto;border-radius:3px;
+  transform:rotate(-2.5deg);
+  box-shadow:0 5px 12px rgba(80,52,0,.4),0 0 0 1px rgba(255,255,255,.5)}
+#hpBookBtn .hb-txt{display:flex;flex-direction:column;gap:5px;min-width:0}
+#hpBookBtn .hb-t1{display:block;font-size:1.34em;font-weight:900;letter-spacing:-.03em;
+  color:#16233a;line-height:1.18}
+#hpBookBtn .hb-t2{display:block;font-size:.79em;font-weight:800;letter-spacing:-.01em;
+  color:#5b4108;line-height:1.5}
+
+#hpBookBtn .hb-cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;padding-top:9px;border-top:1px dashed rgba(126,86,0,.34);
+  font-size:.87em;font-weight:900;letter-spacing:-.01em;color:#3a2703}
+#hpBookBtn .hb-cta i{font-style:normal;font-size:1.15em;transition:transform .15s ease}
+#hpBookBtn:hover .hb-cta i{transform:translateX(4px)}
+
+@media (min-width:901px) and (max-width:1199px){
+  .heroGrid{grid-template-columns:minmax(0,1fr) 300px;column-gap:20px}
+  #hpBookBtn{padding:13px 14px 12px}
+  #hpBookBtn .hb-cover{width:62px}
+  #hpBookBtn .hb-t1{font-size:1.16em}
+  #hpBookBtn .hb-t2{font-size:.75em}
+}
+/* 태블릿 가로 — 카드를 한 줄 띠로 펌쳐 오른쪽 빈자리를 없앤다 */
+@media (min-width:601px) and (max-width:900px){
+  #hpBookBtn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+    column-gap:16px;row-gap:7px;align-items:center;padding:14px 17px}
+  #hpBookBtn .hb-tag{grid-column:1/-1;grid-row:1;justify-self:start}
+  #hpBookBtn .hb-mid{grid-column:1/3;grid-row:2;margin:0;gap:14px}
+  #hpBookBtn .hb-t1{font-size:1.22em}
+  #hpBookBtn .hb-t2{font-size:.8em}
+  #hpBookBtn .hb-cta{grid-column:3;grid-row:2;align-self:center;margin:0;
+    padding:9px 15px;border:1px solid rgba(140,96,0,.28);border-radius:999px;
+    background:rgba(255,255,255,.52);font-size:.86em;white-space:nowrap;gap:7px}
 }
 @media (max-width:900px){
-  #hpBookBtn{position:static;right:auto;top:auto;width:100%;min-height:0;padding:9px 14px;
-    border:0;border-top:1px solid rgba(255,255,255,.24);border-bottom:2px solid #f0cf8b;border-radius:0;
-    justify-content:center;gap:8px;background:linear-gradient(180deg,#93283a,#6b1626)}
-  #hpBookBtn .hb-plate{width:26px;height:26px;font-size:13px}
-  #hpBookBtn .hb-t1{font-size:.9em}
-  #hpBookBtn .hb-t2{display:block;font-size:.68em}
+  .heroGrid{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .heroIntro,.heroGrid .values,.heroBook{grid-column:1;grid-row:auto}
+  .heroIntro{order:1}
+  .heroGrid .values{order:2;margin-top:2px}
+  .heroBook{order:3}
+  #hpBookBtn{padding:14px 15px 13px;border-radius:16px}
+  #hpBookBtn .hb-mid{gap:12px;margin:0}
+  #hpBookBtn .hb-cover{width:64px}
+  #hpBookBtn .hb-t1{font-size:1.16em}
+  #hpBookBtn .hb-t2{font-size:.76em}
+}
+@media (max-width:430px){
+  #hpBookBtn{padding:12px 13px 11px}
+  #hpBookBtn .hb-cover{width:52px}
+  #hpBookBtn .hb-t1{font-size:1.08em}
+  #hpBookBtn .hb-t2{font-size:.73em}
+  #hpBookBtn .hb-cta{font-size:.82em}
 }
 
 /* ── 「저자 출간 도서」 안내 창 ── */
@@ -632,16 +682,6 @@ html.nm-open #hpBookBtn{display:none!important}
   <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
 </div>
 
-<!-- [저자 출간 도서] 상단 오른쪽 박스 단추 -->
-<button type="button" id="hpBookBtn" aria-haspopup="dialog" aria-controls="hpBookModal" title="정성헌 목사가 펴낸 책과 나올 책을 소개합니다">
-  <span class="hb-plate" aria-hidden="true">📚</span>
-  <span class="hb-txt">
-    <b class="hb-t1">저자 출간 도서</b>
-    <span class="hb-t2">레위기 1권 판매 중<i>·</i>룻기 강해 예고</span>
-  </span>
-  <span class="hb-go" aria-hidden="true">▸</span>
-</button>
-
 <!-- [저자 출간 도서] 안내 창 -->
 <div id="hpBookModal" role="dialog" aria-modal="true" aria-labelledby="hpBookTitle" aria-hidden="true">
   <div class="hbk-veil" data-hbk-close="1"></div>
@@ -760,10 +800,26 @@ html.nm-open #hpBookBtn{display:none!important}
 </div>
 
 <header class="hero">
-  <div class="wrap">
-    <span class="kick">REFORMED FAITH LIBRARY</span>
-    <h1>목회서고(書庫)</h1>
-    <p class="sub">말씀을 바르게 분별하고 전하기 위하여 모은 자료를, 필요한 것부터 한 파일씩 바로 여십시오.</p>
+  <div class="wrap heroGrid">
+    <div class="heroIntro">
+      <span class="kick">REFORMED FAITH LIBRARY</span>
+      <h1>목회서고(書庫)</h1>
+      <p class="sub">말씀을 바르게 분별하고 전하기 위하여 모은 자료를, 필요한 것부터 한 파일씩 바로 여십시오.</p>
+    </div>
+    <!-- [저자 출간 도서] 대문 머리 오른쪽 큰 노란 카드 -->
+    <div class="heroBook" id="hpBookSlot">
+      <button type="button" id="hpBookBtn" aria-haspopup="dialog" aria-controls="hpBookModal" title="정성헌 목사가 펴낸 책과 나올 책을 소개합니다">
+        <span class="hb-tag"><b>판매 중</b><i>·</i>차기작 예고</span>
+        <span class="hb-mid">
+          <img class="hb-cover" src="./img/books/b1.webp" width="440" height="651" alt="" loading="lazy" decoding="async">
+          <span class="hb-txt">
+            <b class="hb-t1">저자 출간 도서</b>
+            <span class="hb-t2">레위기 1권 판매 중<br>2~4권 · 조에생명 · 룻기 65강 예고</span>
+          </span>
+        </span>
+        <span class="hb-cta">자세히 보기 <i aria-hidden="true">→</i></span>
+      </button>
+    </div>
     <div class="values">
       <div class="vbox"><h3>핵심가치</h3>
         <p>계시로 받은 성경의 권위를 고백하며, 개혁주의 바른 신학과 성경신학, 언약신학, 구속사적 해석으로 하나님 나라의 보물을 캐내어 함께 나눈다.</p></div>
@@ -1425,39 +1481,7 @@ html.nm-open #hpBookBtn{display:none!important}
   var bodyBox=modal.querySelector('.hbk-body');
   var lastFocus=null,prevHtml='',prevBody='';
 
-  /* 단추를 오른쪽 위 「👁️ 방문자수 · ✍️ 글쓰기」 바로 왼쪽에 가지런히 놓는다 */
-  var watched=false;
-  function placeAd(){
-    var root=document.documentElement;
-    if(window.innerWidth<=900){ root.style.removeProperty('--hpbook-right'); return; }
-    var bar=document.getElementById('mhbBar'), right=12;
-    if(bar){
-      var r=bar.getBoundingClientRect();
-      if(r.width>0) right=Math.max(10,Math.round(window.innerWidth-r.left+11));
-    }
-    root.style.setProperty('--hpbook-right',right+'px');
-  }
-  function watchBar(){
-    var bar=document.getElementById('mhbBar');
-    if(!bar||watched) return;
-    watched=true;
-    placeAd();
-    if(window.ResizeObserver){ new ResizeObserver(function(){ placeAd(); }).observe(bar); }
-  }
-  placeAd();
-  watchBar();
-  window.addEventListener('resize',function(){ setTimeout(placeAd,60); });
-  window.addEventListener('load',function(){ watchBar(); placeAd(); });
-  [80,200,500,1000,2000,3200,5000].forEach(function(t){ setTimeout(function(){ watchBar(); placeAd(); },t); });
-
-  /* 본문을 읽는 동안에는 이 책 단추가 글을 가리지 않도록 상단 띠과 함께 사라진다 */
-  function onScroll(){
-    var y=window.pageYOffset||document.documentElement.scrollTop||0;
-    if(y>96) ad.classList.add('hb-hide'); else ad.classList.remove('hb-hide');
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  onScroll();
-
+  /* 이 책 카드는 대문 머리(hero) 오른쪽에 그대로 놓여 있다 — 따로 자리를 잡거나 따라다닐 필요가 없다 */
   function isOpen(){ return modal.classList.contains('hbk-on'); }
   function open(){
     if(isOpen()) return;
