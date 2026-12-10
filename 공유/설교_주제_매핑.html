@@ -215,57 +215,56 @@ body.tm-open #mhbBar{display:none!important}
 
   /* ── 배치: 갈래별 부채꼴 → 힘 완화 ─────────────────────────────────── */
   function layout() {
-    var byG = {};
-    T.forEach(function (t) { (byG[t.g] = byG[t.g] || []).push(t); });
+    var byG = {}, gc = {};
+    T.forEach(function (t) { (byG[t.g] = byG[t.g] || []).push(t); gc[t.g] = (gc[t.g] || 0) + 1; });
     var gs = Object.keys(byG).map(Number).sort(function (a, b) { return a - b; });
-    var wsum = 0;
-    gs.forEach(function (g) {
+    var R0 = 560, anchor = {};
+    gs.forEach(function (g, gi) {
+      var ang = -Math.PI / 2 + Math.PI * 2 * gi / gs.length;
+      anchor[g] = [Math.cos(ang) * R0, Math.sin(ang) * R0];
       byG[g].sort(function (a, b) { return b.c - a.c; });
-      byG[g].w = byG[g].reduce(function (s, t) { return s + Math.sqrt(t.c); }, 0);
-      wsum += byG[g].w;
-    });
-    var acc = -Math.PI / 2;
-    gs.forEach(function (g) {
-      var a0 = acc, span = Math.PI * 2 * byG[g].w / wsum; acc = a0 + span;
-      var list = byG[g], n = list.length;
-      list.forEach(function (t, k) {
-        var f = n > 1 ? k / (n - 1) : 0.5;
-        var ang = a0 + span * (0.08 + 0.84 * f);
-        var rad = 170 + 330 * Math.sqrt((k + 0.6) / n);
-        t.gx = Math.cos(ang) * (150 + span * 40); t.gy = Math.sin(ang) * (150 + span * 40);
-        t.x = Math.cos(ang) * rad; t.y = Math.sin(ang) * rad;
+      byG[g].forEach(function (t, k) {
+        var rr = 34 * Math.sqrt(k + 0.5), aa = k * 2.39996 + gi;
+        t.x = anchor[g][0] + Math.cos(aa) * rr;
+        t.y = anchor[g][1] + Math.sin(aa) * rr;
+        t.ax = anchor[g][0]; t.ay = anchor[g][1];
       });
     });
-    var N = T.length;
-    for (var it = 0; it < 420; it++) {
-      var al = 1 - it / 420;
-      T.forEach(function (t) { t.fx = 0; t.fy = 0; });
-      for (var i = 0; i < N; i++) {
+    var N = T.length, i, j, it, al;
+    for (it = 0; it < 700; it++) {
+      al = 1 - it / 700 * 0.85;
+      for (i = 0; i < N; i++) { T[i].fx = 0; T[i].fy = 0; }
+      for (i = 0; i < N; i++) {
         var a = T[i];
-        for (var j = i + 1; j < N; j++) {
+        for (j = i + 1; j < N; j++) {
           var b = T[j];
-          var dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy + 1;
-          if (d2 > 250000) continue;
-          var d = Math.sqrt(d2);
-          var f = (900 + 5 * Math.sqrt(a.c * b.c)) / d2;
-          var ux = dx / d, uy = dy / d;
+          var dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy + 0.01;
+          if (d2 > 640000) continue;
+          var dd = Math.sqrt(d2);
+          var f = 26000 * (1 + (a.r + b.r) / 70) / d2;
+          var ux = dx / dd, uy = dy / dd;
           a.fx -= ux * f; a.fy -= uy * f; b.fx += ux * f; b.fy += uy * f;
+          var sep = (a.r + b.r) * 1.08 + 8;
+          if (dd < sep) {
+            var push = (sep - dd) * 0.5;
+            a.fx -= ux * push; a.fy -= uy * push; b.fx += ux * push; b.fy += uy * push;
+          }
         }
       }
-      E.forEach(function (e) {
-        var a = T[e.a], b = T[e.b];
-        var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) + 0.01;
-        var rest = 54 + 1.35 * (a.r + b.r) + 2.1 * Math.log(1 + e.w) * 6;
-        var f = (d - rest) * 0.014 * Math.min(1, 0.25 + e.w / 60);
-        var ux = dx / d, uy = dy / d;
-        a.fx += ux * f; a.fy += uy * f; b.fx -= ux * f; b.fy -= uy * f;
-      });
-      T.forEach(function (t) {
-        t.fx += (t.gx - t.x) * 0.0045;
-        t.fy += (t.gy - t.y) * 0.0045;
-        t.x += t.fx * al * 0.55;
-        t.y += t.fy * al * 0.55;
-      });
+      for (var k2 = 0; k2 < E.length; k2++) {
+        var e = E[k2], na = T[e.a], nb = T[e.b];
+        var ex = nb.x - na.x, ey = nb.y - na.y, ed = Math.sqrt(ex * ex + ey * ey) + 0.01;
+        var rest = 80 + 3.2 * (na.r + nb.r) + 8 * Math.log(1 + e.w);
+        var ff = (ed - rest) * 0.006;
+        var vx = ex / ed, vy = ey / ed;
+        na.fx += vx * ff; na.fy += vy * ff; nb.fx -= vx * ff; nb.fy -= vy * ff;
+      }
+      for (i = 0; i < N; i++) {
+        var t = T[i];
+        t.fx += (t.ax - t.x) * 0.012;
+        t.fy += (t.ay - t.y) * 0.012;
+        t.x += t.fx * al * 0.5; t.y += t.fy * al * 0.5;
+      }
     }
     var xs = T.map(function (t) { return t.x; }), ys = T.map(function (t) { return t.y; });
     var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
@@ -349,7 +348,7 @@ body.tm-open #mhbBar{display:none!important}
     }
 
     /* 주제 노드 */
-    var showLabel = view.s > 0.55;
+    var showLabel = view.s > 1.45, midLabel = view.s > 0.98;
     for (var n = 0; n < T.length; n++) {
       var t = T[n];
       if (!visible(t)) continue;
@@ -371,7 +370,7 @@ body.tm-open #mhbBar{display:none!important}
         ctx.strokeStyle = 'rgba(242,193,78,.5)'; ctx.lineWidth = 1.2; ctx.stroke();
       }
       var fs = Math.min(13, 10.4 + t.r * 0.12);
-      if (showLabel || isSel || isHov || t.c >= 60) {
+      if (showLabel || (midLabel && t.c >= 20) || isSel || isHov || t.c >= 60) {
         ctx.font = (isSel || isHov ? '700 ' : '500 ') + fs.toFixed(1) + 'px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
         ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(11,15,20,.88)';
