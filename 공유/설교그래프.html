@@ -950,7 +950,7 @@ body.tm-open #mhbBar{display:none!important}
     var byG = {}, gc = {};
     T.forEach(function (t) { (byG[t.g] = byG[t.g] || []).push(t); gc[t.g] = (gc[t.g] || 0) + 1; });
     var gs = Object.keys(byG).map(Number).sort(function (a, b) { return a - b; });
-    var R0 = 560, anchor = {};
+    var R0 = 480, anchor = {};
     gs.forEach(function (g, gi) {
       var ang = -Math.PI / 2 + Math.PI * 2 * gi / gs.length;
       anchor[g] = [Math.cos(ang) * R0, Math.sin(ang) * R0];
@@ -987,7 +987,8 @@ body.tm-open #mhbBar{display:none!important}
         var e = E[k2], na = T[e.a], nb = T[e.b];
         var ex = nb.x - na.x, ey = nb.y - na.y, ed = Math.sqrt(ex * ex + ey * ey) + 0.01;
         var rest = 80 + 3.2 * (na.r + nb.r) + 8 * Math.log(1 + e.w);
-        var ff = (ed - rest) * 0.006;
+        var deg = Math.min(ADJ[e.a].length, ADJ[e.b].length);
+        var ff = (ed - rest) * 0.0055 / (1 + 0.10 * deg);
         var vx = ex / ed, vy = ey / ed;
         na.fx += vx * ff; na.fy += vy * ff; nb.fx -= vx * ff; nb.fy -= vy * ff;
       }
@@ -1080,7 +1081,8 @@ body.tm-open #mhbBar{display:none!important}
     }
 
     /* 주제 노드 */
-    var showLabel = view.s > 1.45, midLabel = view.s > 0.98;
+    var showLabel = view.s > 1.4, midLabel = view.s > 0.95;
+    var drawList = [];
     for (var n = 0; n < T.length; n++) {
       var t = T[n];
       if (!visible(t)) continue;
@@ -1088,28 +1090,48 @@ body.tm-open #mhbBar{display:none!important}
       if (x < -80 || x > W + 80 || y < -80 || y > H + 80) continue;
       var isSel = st.sel === t.i, isHov = st.hover === t.i;
       var near = sel && ADJ[sel.i].some(function (p) { return p[0] === t.i; });
-      if (sel && !isSel && !near) ctx.globalAlpha = 0.34;
+      var alpha = 1;
+      if (sel && !isSel && !near) alpha = 0.34;
+      ctx.globalAlpha = alpha;
       var grad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.15, x, y, r);
-      grad.addColorStop(0, t.color);
-      grad.addColorStop(1, shade(t.color, -0.34));
+      grad.addColorStop(0, shade(t.color, 0.16));
+      grad.addColorStop(1, shade(t.color, -0.38));
       ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832);
       ctx.fillStyle = grad; ctx.fill();
       ctx.lineWidth = isSel ? 2.2 : (isHov ? 1.6 : 0.8);
-      ctx.strokeStyle = isSel ? '#fff' : (near ? '#f2c14e' : 'rgba(11,15,20,.55)');
+      ctx.strokeStyle = isSel ? '#fff' : (near ? '#f2c14e' : 'rgba(11,15,20,.6)');
       ctx.stroke();
       if (isSel) {
         ctx.beginPath(); ctx.arc(x, y, r + 6, 0, 6.2832);
         ctx.strokeStyle = 'rgba(242,193,78,.5)'; ctx.lineWidth = 1.2; ctx.stroke();
       }
-      var fs = Math.min(13, 10.4 + t.r * 0.12);
-      if (showLabel || (midLabel && t.c >= 20) || isSel || isHov || t.c >= 60) {
-        ctx.font = (isSel || isHov ? '700 ' : '500 ') + fs.toFixed(1) + 'px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(11,15,20,.88)';
-        ctx.strokeText(t.name, x, y + r + 4);
-        ctx.fillStyle = isSel ? '#fff' : '#dfe9f4';
-        ctx.fillText(t.name, x, y + r + 4);
+      ctx.globalAlpha = 1;
+      drawList.push({ t: t, x: x, y: y, r: r, sel: isSel, hov: isHov, alpha: alpha });
+    }
+    /* 이름표 — 큰 주제부터 놓고, 이미 놓인 이름과 겹치면 건너뛴다 */
+    var boxes = [];
+    drawList.sort(function (a, b) { return (b.sel ? 1e9 : 0) + (b.hov ? 1e8 : 0) + b.t.c - ((a.sel ? 1e9 : 0) + (a.hov ? 1e8 : 0) + a.t.c); });
+    for (var d2 = 0; d2 < drawList.length; d2++) {
+      var o = drawList[d2];
+      if (!(o.sel || o.hov || showLabel || (midLabel && o.t.c >= 20) || o.t.c >= 55)) continue;
+      var fs2 = Math.min(13, 10.2 + o.t.r * 0.12);
+      ctx.font = (o.sel || o.hov ? '700 ' : '500 ') + fs2.toFixed(1) + 'px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+      var tw = ctx.measureText(o.t.name).width;
+      var lx = Math.round(o.x - tw / 2), ly = Math.round(o.y + o.r + 4);
+      var box = [lx - 3, ly - 2, lx + tw + 3, ly + fs2 + 3];
+      var hit = false;
+      for (var bi = 0; bi < boxes.length; bi++) {
+        var bx = boxes[bi];
+        if (box[0] < bx[2] && box[2] > bx[0] && box[1] < bx[3] && box[3] > bx[1]) { hit = true; break; }
       }
+      if (hit && !(o.sel || o.hov)) continue;
+      boxes.push(box);
+      ctx.globalAlpha = o.sel || o.hov ? 1 : Math.min(1, 0.62 + o.alpha * 0.38);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(11,15,20,.9)';
+      ctx.strokeText(o.t.name, lx, ly);
+      ctx.fillStyle = o.sel ? '#fff' : (o.hov ? '#f2c14e' : '#e2ebf5');
+      ctx.fillText(o.t.name, lx, ly);
       ctx.globalAlpha = 1;
     }
     if (!sel) drawTitleHint();
