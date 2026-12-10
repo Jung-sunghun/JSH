@@ -304,11 +304,11 @@ body.tm-open #mhbBar{display:none!important}
     sat = [];
     var t = selTopic();
     if (!t) return;
-    var list = BYT[t.i] || [];
-    var base = 44 + t.r * 1.8;
+    var list = (BYT[t.i] || []).slice(0, 160);
+    var base = 40 + t.r * 1.6;
     list.forEach(function (r, k) {
       var ang = k * 2.399963 + 0.6;
-      var rad = base + 13 * Math.sqrt(k) * 2.2;
+      var rad = base + 9.5 * Math.sqrt(k) * 1.8;
       sat.push({ r: r, x: t.x + Math.cos(ang) * rad, y: t.y + Math.sin(ang) * rad, rad: rad, ang: ang });
     });
   }
@@ -333,7 +333,9 @@ body.tm-open #mhbBar{display:none!important}
       ctx.font = '600 12px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       Object.keys(seen).forEach(function (k) {
-        var o = seen[k], x = sx(o.x / o.n), y = sy(o.y / o.n);
+        var o = seen[k], gx2 = o.x / o.n, gy2 = o.y / o.n;
+        var gl2 = Math.hypot(gx2, gy2) || 1;
+        var x = sx(gx2 * (1 + 78 / gl2)), y = sy(gy2 * (1 + 78 / gl2));
         if (x < -100 || x > W + 100 || y < -60 || y > H + 60) return;
         ctx.globalAlpha = 0.22;
         ctx.fillStyle = GC[k];
@@ -350,9 +352,9 @@ body.tm-open #mhbBar{display:none!important}
       var on = sel && (sel.i === e.a || sel.i === e.b);
       if (!st.edges && !on) continue;
       if (!on && e.w < (st.edges ? 8 : 0)) continue;
-      var al = on ? 0.62 : 0.06 + 0.22 * (e.w / maxW);
+      var al = on ? 0.40 : 0.06 + 0.22 * (e.w / maxW);
       ctx.strokeStyle = on ? 'rgba(242,193,78,' + al + ')' : 'rgba(126,156,189,' + al + ')';
-      ctx.lineWidth = on ? 1.3 + 1.6 * (e.w / maxW) : 0.55 + 1.1 * (e.w / maxW);
+      ctx.lineWidth = on ? 0.9 + 1.2 * (e.w / maxW) : 0.55 + 1.1 * (e.w / maxW);
       ctx.beginPath();
       ctx.moveTo(sx(a.x), sy(a.y));
       ctx.lineTo(sx(b.x), sy(b.y));
@@ -561,7 +563,7 @@ body.tm-open #mhbBar{display:none!important}
     html += '<div class="tg">' + adj.map(function (p) {
       var b = T[p[0]];
       return '<b data-t="' + b.i + '"><i style="background:' + b.color + '"></i>' + esc(b.name) +
-        ' <em>' + fmt(b.c) + '</em></b>';
+        ' <em>함께 ' + fmt(p[1]) + '편</em></b>';
     }).join('') + '</div>';
     html += '<div class="sect">이 주제를 깊이 다룬 설교 ' + fmt(list.length) + '</div>';
     html += '<div id="tmList">' + sermonItems(list, 0, 30) + '</div>';
@@ -597,9 +599,12 @@ body.tm-open #mhbBar{display:none!important}
       var t = T[l.t];
       return '<b data-t="' + t.i + '"><i style="background:' + t.color + '"></i>' + esc(t.name) + '</b>';
     }).join('') + '</div>';
+    var seenEv = {};
     r.links.forEach(function (l) {
+      var dup = seenEv[l.ev];
+      seenEv[l.ev] = 1;
       html += '<div class="sm"><div class="t" style="font-size:12.5px">' + esc(T[l.t].name) + '</div>' +
-        '<div class="e">“' + esc(l.ev) + '”</div></div>';
+        (dup ? '<div class="m">같은 대지·근거 문장</div>' : '<div class="e">“' + esc(l.ev) + '”</div>') + '</div>';
     });
     if (r.heads && r.heads.length) {
       html += '<div class="sect">대지</div>' + r.heads.map(function (h) {
