@@ -1068,12 +1068,12 @@ body.tm-open #mhbBar{display:none!important}
         var o = seen[tg.g] || (seen[tg.g] = { n: 0, x: 0, y: 0 });
         o.n++; o.x += tg.ax; o.y += tg.ay;
       }
-      ctx.font = '600 12px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+      ctx.font = '600 11.5px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       Object.keys(seen).forEach(function (k) {
         var o = seen[k], gx2 = o.x / o.n, gy2 = o.y / o.n;
         var gl2 = Math.hypot(gx2, gy2) || 1;
-        var x = sx(gx2 * (1 + 78 / gl2)), y = sy(gy2 * (1 + 78 / gl2));
+        var x = sx(gx2 + gx2 / gl2 * 190), y = sy(gy2 + gy2 / gl2 * 190);
         if (x < -100 || x > W + 100 || y < -60 || y > H + 60) return;
         ctx.globalAlpha = 0.22;
         ctx.fillStyle = GC[k];
