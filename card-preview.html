@@ -889,6 +889,8 @@ function openBook(id) {
       $('#toc-label').textContent = on ? '목차 접기' : '목차 43강 보기';
     });
   }
+  const mbox = bookModal.querySelector('.mbox');
+  if (mbox) mbox.scrollTop = 0;   // 책을 바꿔 열 때마다 맨 위(앞·뒤표지)부터 보이게
   openModal(bookModal);
 }
 $$('.bcard').forEach(c => c.addEventListener('click', () => openBook(c.dataset.book)));
