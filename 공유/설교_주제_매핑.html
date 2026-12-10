@@ -218,10 +218,10 @@ body.tm-open #mhbBar{display:none!important}
     var byG = {}, gc = {};
     T.forEach(function (t) { (byG[t.g] = byG[t.g] || []).push(t); gc[t.g] = (gc[t.g] || 0) + 1; });
     var gs = Object.keys(byG).map(Number).sort(function (a, b) { return a - b; });
-    var R0 = 480, anchor = {};
+    var RX = 820, RY = 300, anchor = {};
     gs.forEach(function (g, gi) {
       var ang = -Math.PI / 2 + Math.PI * 2 * gi / gs.length;
-      anchor[g] = [Math.cos(ang) * R0, Math.sin(ang) * R0];
+      anchor[g] = [Math.cos(ang) * RX, Math.sin(ang) * RY];
       byG[g].sort(function (a, b) { return b.c - a.c; });
       byG[g].forEach(function (t, k) {
         var rr = 34 * Math.sqrt(k + 0.5), aa = k * 2.39996 + gi;
@@ -262,15 +262,15 @@ body.tm-open #mhbBar{display:none!important}
       }
       for (i = 0; i < N; i++) {
         var t = T[i];
-        t.fx += (t.ax - t.x) * 0.012;
-        t.fy += (t.ay - t.y) * 0.012;
+        t.fx += (t.ax - t.x) * 0.03;
+        t.fy += (t.ay - t.y) * 0.03;
         t.x += t.fx * al * 0.5; t.y += t.fy * al * 0.5;
       }
     }
     var xs = T.map(function (t) { return t.x; }), ys = T.map(function (t) { return t.y; });
     var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
     var cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
-    T.forEach(function (t) { t.x -= cx; t.y -= cy; });
+    T.forEach(function (t) { t.x -= cx; t.y -= cy; t.ax -= cx; t.ay -= cy; });
   }
 
   /* ── 화면 ────────────────────────────────────────────────────────── */
@@ -287,9 +287,10 @@ body.tm-open #mhbBar{display:none!important}
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
     var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
     var padTop = W < 640 ? 150 : 120, padBot = W < 640 ? 90 : 60;
-    var sw = Math.max(x1 - x0, 120) + 220, sh = Math.max(y1 - y0, 120) + 220;
-    view.s = Math.min((W - 40) / sw, (H - padTop - padBot) / sh);
+    var sw = Math.max(x1 - x0, 120) + 150, sh = Math.max(y1 - y0, 120) + 150;
+    view.s = Math.min((W - 30) / sw, (H - padTop - padBot) / sh);
     view.s = Math.max(0.12, Math.min(view.s, 2.2));
+    if (W < 640 && view.s < 0.36) view.s = 0.36;
     view.tx = W / 2 - ((x0 + x1) / 2) * view.s;
     view.ty = (H + padTop - padBot) / 2 - ((y0 + y1) / 2) * view.s;
     draw();
@@ -319,6 +320,27 @@ body.tm-open #mhbBar{display:none!important}
     ctx.fillRect(0, 0, W, H);
     var sel = selTopic(), maxW = 0;
     E.forEach(function (e) { if (e.w > maxW) maxW = e.w; });
+
+    /* 갈래 이름 — 지도의 방향을 알려 주는 옅은 표지 */
+    if (view.s < 1.25) {
+      var seen = {};
+      for (var gi = 0; gi < T.length; gi++) {
+        var tg = T[gi];
+        if (!visible(tg)) continue;
+        var o = seen[tg.g] || (seen[tg.g] = { n: 0, x: 0, y: 0 });
+        o.n++; o.x += tg.ax; o.y += tg.ay;
+      }
+      ctx.font = '600 12px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      Object.keys(seen).forEach(function (k) {
+        var o = seen[k], x = sx(o.x / o.n), y = sy(o.y / o.n);
+        if (x < -100 || x > W + 100 || y < -60 || y > H + 60) return;
+        ctx.globalAlpha = 0.22;
+        ctx.fillStyle = GC[k];
+        ctx.fillText(G[k], x, y);
+        ctx.globalAlpha = 1;
+      });
+    }
 
     /* 연결선 */
     ctx.lineCap = 'round';
