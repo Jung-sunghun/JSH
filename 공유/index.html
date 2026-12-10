@@ -624,6 +624,20 @@ main{padding-bottom:150px}
 #hpBookModal .hbk-next .sb{position:relative;margin:5px 0 0;font-size:.84em;font-weight:800;color:#f3d79b}
 #hpBookModal .hbk-next .cp{position:relative;margin:9px 0 0;font-size:.86em;color:#e7eef7;line-height:1.78}
 #hpBookModal .hbk-next .mt{position:relative;margin:9px 0 0;font-size:.76em;color:#bccde1}
+#hpBookModal .hbk-vol{margin:22px 0 0;padding:0 0 22px;border-bottom:1px dashed #e3d4bb}
+#hpBookModal .hbk-vol:last-of-type{margin-bottom:0;padding-bottom:0;border-bottom:0}
+#hpBookModal .hbk-covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:540px;margin:0 auto 14px;align-items:start}
+#hpBookModal .hbk-covers figure{margin:0;min-width:0}
+#hpBookModal .hbk-covers img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #eee3d0;background:#fff;box-shadow:0 8px 20px rgba(60,25,20,.16)}
+#hpBookModal .hbk-covers figcaption{margin:6px 0 0;text-align:center;font-size:.68em;font-weight:800;letter-spacing:.08em;color:#9a8467}
+#hpBookModal .hbk-quote{margin:0 0 4px;padding:13px 18px;border-left:4px solid #c1912f;border-radius:0 10px 10px 0;
+  background:#fdf7ea;font-size:.9em;font-weight:800;line-height:1.75;color:#5e1220}
+#hpBookModal .hbk-volt{margin:4px 0 0;font-size:1.16em;font-weight:900;letter-spacing:-.03em;line-height:1.38;color:#4a0f1b}
+#hpBookModal .hbk-vols{margin:4px 0 0;font-size:.87em;font-weight:800;color:#8c2434;line-height:1.5}
+#hpBookModal .hbk-vhook{margin:11px 0 0;font-size:.9em;font-weight:800;line-height:1.72;color:#4a0f1b}
+#hpBookModal .hbk-vold{margin:7px 0 0;font-size:.86em;line-height:1.8;color:#3b2c2d}
+#hpBookModal .hbk-volm{margin:9px 0 0;font-size:.75em;font-weight:700;color:#6d5949;line-height:1.6}
+#hpBookModal .hbk-vol .hbk-badge{display:inline-block;margin:10px 0 0}
 #hpBookModal .hbk-foot{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:10px;
   padding:14px 26px 16px;border-top:1px solid #e8dbc4;border-radius:0 0 20px 20px;
   background:linear-gradient(180deg,#fbf6ec,#f6efdf)}
@@ -660,6 +674,13 @@ main{padding-bottom:150px}
   #hpBookModal .hbk-next{padding:16px 16px 15px}
   #hpBookModal .hbk-next h4{font-size:1.08em}
   #hpBookModal .hbk-next .heb{font-size:1.9em;top:4px;right:10px}
+  #hpBookModal .hbk-covers{gap:9px;max-width:none;margin:0 auto 12px}
+  #hpBookModal .hbk-covers figcaption{font-size:.62em;margin-top:4px}
+  #hpBookModal .hbk-quote{padding:11px 13px;font-size:.84em}
+  #hpBookModal .hbk-volt{font-size:1.06em}
+  #hpBookModal .hbk-vols{font-size:.82em}
+  #hpBookModal .hbk-vhook{font-size:.86em}
+  #hpBookModal .hbk-vold{font-size:.83em;line-height:1.75}
   #hpBookModal .hbk-foot{flex-direction:column-reverse;gap:8px;padding:12px 16px 14px}
   #hpBookModal .hbk-foot>*{width:100%}
 }
@@ -784,16 +805,103 @@ main{padding-bottom:150px}
           </div>
         </section>
 
-        <!-- ④ 차기 출간 예고 -->
+        <!-- ④ 차기 출간 예고 — 룻기 강해 전 4권 -->
         <section class="hbk-sec" aria-labelledby="hbkSec4">
-          <p class="hbk-tag" id="hbkSec4"><span class="n">4</span>차기 출간 예고 <span class="st">룻기 강해 · 전 4권 예정</span></p>
-          <div class="hbk-next">
-            <span class="heb" aria-hidden="true">רוּת</span>
-            <h4>구약의 사도행전, 룻기</h4>
-            <p class="sb">총 65강 · 전 4권 출간 예정</p>
-            <p class="cp">사사들이 치리하던 때, 그 땅에 흉년이 들었습니다. 떡집이라 불리던 베들레헴에 빵이 떨어지고, 한 가문이 모압에서 모두 무너집니다. 그 어둠 속에서 하나님은 ‘바욤 하제(바로 그 날)’를 정해 두시고, 이방 여인 룻과 기업을 무르는 자(고엘) 보아스를 통해 다윗과 그리스도의 족보를 이어 가십니다. 영적 흉년의 시대에 다시 읽는 구속사의 사도행전입니다.</p>
-            <p class="mt">레위기 강해 완간 후 이어집니다 · 서론 9강, 룻기 1장 18강, 2장 10강, 3장 10강, 4장 18강</p>
-          </div>
+          <p class="hbk-tag" id="hbkSec4"><span class="n">4</span>차기 출간 예고 <span class="st">룻기 강해 · 전 4권 · 65강</span></p>
+          <h3 class="hbk-h3">하나님의 시간표가 무너진 집을 다시 세우다</h3>
+          <p class="hbk-h3sub">『룻기 강해』 전 4권 · 앞표지와 뒤표지, 권별 소개 · 레위기 강해 완간 후 순차 출간</p>
+          <p class="hbk-quote">하나님의 시간표는 흉년에도 멈추지 않았습니다. 율법이 포기한 자리에 복음이 값을 치렀습니다. 과부의 눈물이 왕의 족보가 되었습니다.</p>
+
+          <article class="hbk-vol">
+            <div class="hbk-covers">
+              <figure>
+                <img src="./img/books/r1f.webp" width="440" height="624" loading="lazy" decoding="async" alt="하나님의 시간표 바욤하제(בַּיּוֹם הַזֶּה) — 앞표지">
+                <figcaption>앞표지</figcaption>
+              </figure>
+              <figure>
+                <img src="./img/books/r1b.webp" width="440" height="624" loading="lazy" decoding="async" alt="하나님의 시간표 바욤하제(בַּיּוֹם הַזֶּה) — 뒤표지">
+                <figcaption>뒤표지</figcaption>
+              </figure>
+            </div>
+            <p class="hbk-kick">룻기 강해 · 제1권</p>
+            <h4 class="hbk-volt">하나님의 시간표 바욤하제(בַּיּוֹם הַזֶּה)</h4>
+            <p class="hbk-vols">사사시대의 영적 흉년과 '바욤하제' 고엘의 서막</p>
+            <p class="hbk-vhook">빵을 찾아 떠난 남자는 무덤을 얻었고, 빈손으로 돌아온 여인에게는 하나님의 시간표가 열렸습니다.</p>
+            <p class="hbk-vold">룻기는 사사들이 치리하던 때에 그 땅에 흉년이 들었다는 한 문장으로 시작합니다. 흉년은 밭에서 시작된 재앙이 아니었습니다. 참 왕을 버린 시대였고, 사람마다 자기 소견에 옳은 대로 행하던 사백 년이었습니다. 떡 집이라는 뜻을 가진 베들레헴에서 태어난 엘리멜렉은 그 이름이 하나님은 나의 왕이시라는 고백인데도, 빵 때문에 약속의 땅을 떠나 모압에 거류하였고, 모압에 머문 지 십 년쯤에 두 아들까지 죽어 남은 것은 아내와 며느리뿐이었습니다. 저주받은 땅에서 돌아온 것은 마라 같은 쓴 인생을 안은 나오미와, 그 여인을 붙든 이방 여인 룻이었습니다.</p>
+            <p class="hbk-vold">이 책은 룻기 서론 아홉 강과 1장 1~9절 강해 아홉 강을 묶었습니다. 서론은 히브리어 바욤하제, 곧 바로 그 날을 따라갑니다. 구약의 오순절 그 날에 하나님이 시내 산에 내려오셔서 백성과 언약을 맺으셨고, 같은 절기에 성령이 예루살렘에 임하셔서 신약교회가 탄생하였습니다. 그날 제단에 올려진 떡 두 덩이는 구약교회와 신약교회였습니다. 보아스와 룻의 만남도 추수가 끝난 그 절기 안에 있었습니다. 유대인들이 오순절에 룻기를 읽는 전통이 있는데, 룻기서에도 바욤하제가 있기 때문입니다.</p>
+            <p class="hbk-vold">하나님의 시간은 카이로스라 합니다. 옷을 지으려 자로 재는 치수처럼 어긋남이 없고, 흉년으로 무너진 집안도 빈손으로 돌아온 여인도 그 치수 위에 놓여 있었습니다. 이방 여인 하나를 구원하시려고 사백 년을 준비하신 하나님의 시간표가, 룻기를 여는 첫 문장에서 이미 돌아가고 있었습니다.</p>
+            <p class="hbk-volm">서론 9강 + 룻 1장 1~9강 · 18강</p>
+            <span class="hbk-badge">출판 예고 · 레위기 완간 후 순차 출간</span>
+          </article>
+
+          <article class="hbk-vol">
+            <div class="hbk-covers">
+              <figure>
+                <img src="./img/books/r2f.webp" width="440" height="624" loading="lazy" decoding="async" alt="어머니의 하나님이 나의 하나님 — 앞표지">
+                <figcaption>앞표지</figcaption>
+              </figure>
+              <figure>
+                <img src="./img/books/r2b.webp" width="440" height="624" loading="lazy" decoding="async" alt="어머니의 하나님이 나의 하나님 — 뒤표지">
+                <figcaption>뒤표지</figcaption>
+              </figure>
+            </div>
+            <p class="hbk-kick">룻기 강해 · 제2권</p>
+            <h4 class="hbk-volt">어머니의 하나님이 나의 하나님</h4>
+            <p class="hbk-vols">상남자(깁보르, גִּבּוֹר) 보아스의 은혜</p>
+            <p class="hbk-vhook">같은 길에서 두 여인이 갈라졌습니다. 한 사람은 시어머니에게 입을 맞추고 돌아갔고, 한 사람은 그를 붙들고 죽을 자리를 따라갔습니다.</p>
+            <p class="hbk-vold">룻기 1장의 끝은 빈 봉투와 같습니다. 남편과 두 아들을 다 잃은 나오미에게 남은 길은 베들레헴 한 곳뿐이었고, 그 길을 따라오는 젊은 며느리는 저주받은 모압 여인이었습니다. 돌아가라고 권하는 시어머니 앞에서 룻은 고백합니다. 어머니의 백성이 나의 백성이 되고 어머니의 하나님이 나의 하나님이 되시리니.</p>
+            <p class="hbk-vold">하나님은 그 고백에서 시작하셨습니다. 이방 여인을 아브라함의 딸로 세우시고, 그 고백을 베들레헴의 밭에서 응답하셨습니다. 룻이 나아간 밭은 우연히 엘리멜렉의 친족에게 속한 밭이었고, 마침 그 밭 주인이 들어오는 때였습니다. 성경이 우연하다 하고 마침이라 한 자리에, 하나님의 때와 장소와 만남이 미리 놓여 있었습니다.</p>
+            <p class="hbk-vold">이 책은 1장 10~18강과 2장 1~10강을 묶었습니다. 룻과 오르바가 갈라지는 자리, 붙든 자가 살고 입 맞춘 자가 돌아간 자리를 지나 한 사람이 예비되어 있는 밭에 이릅니다. 그 이름은 보아스입니다. 유력한 자, 힘과 재물을 겸한 자, 성경이 용사라 옮긴 깁보르입니다. 그 깁보르가 이방 과부에게 먼저 복을 빌고, 자기 밭에서 이삭을 줍게 하고, 여호와의 날개 아래 보호를 받으러 온 네게 온전한 상을 주시기를 빌었습니다. 헤세드라는 말이 그 사랑의 이름입니다.</p>
+            <p class="hbk-vold">나오미가 남편의 고향으로 돌아온 길은 빈손이었습니다. 그러나 하나님은 그 빈손을 채울 사람을 이미 세워 두셨고, 이방 여인이 하나님을 알지 못한 채 들어선 밭은 하나님을 만나게 하는 자리였습니다. 룻이 하나님을 알게 된 것은 어머니의 하나님에서 시작되었습니다.</p>
+            <p class="hbk-volm">룻 1장 10~18강 + 2장 1~10강 · 19강</p>
+            <span class="hbk-badge">출판 예고 · 레위기 완간 후 순차 출간</span>
+          </article>
+
+          <article class="hbk-vol">
+            <div class="hbk-covers">
+              <figure>
+                <img src="./img/books/r3f.webp" width="440" height="624" loading="lazy" decoding="async" alt="율법이 포기한 자리, 복음이 값을 치르다 — 앞표지">
+                <figcaption>앞표지</figcaption>
+              </figure>
+              <figure>
+                <img src="./img/books/r3b.webp" width="440" height="624" loading="lazy" decoding="async" alt="율법이 포기한 자리, 복음이 값을 치르다 — 뒤표지">
+                <figcaption>뒤표지</figcaption>
+              </figure>
+            </div>
+            <p class="hbk-kick">룻기 강해 · 제3권</p>
+            <h4 class="hbk-volt">율법이 포기한 자리, 복음이 값을 치르다</h4>
+            <p class="hbk-vols">타작마당의 기다림에서 성문 법정의 속량까지</p>
+            <p class="hbk-vhook">율법은 선했습니다. 그러므로 값을 치를 수 없었습니다. 명령 두 개가 서로 다른 곳을 가리켰고, 그 사이에 선 사람은 아무것도 하지 못했습니다.</p>
+            <p class="hbk-vold">성문 앞 법정에 두 사람이 마주 섰습니다. 한 사람은 우선권을 가진 친족이었고, 한 사람은 보아스였습니다. 이방 여인 룻을 두고 율법이 할 수 있는 말은 두 가지였습니다. 모압 사람은 여호와의 총회에 들어오지 못한다는 말과, 죽은 자의 이름이 끊어지지 않도록 계대결혼을 행하라는 말입니다. 어느 쪽을 따르든 죄가 되는 자리에서 율법은 침묵했습니다. 그 자리를 채운 것은 계산이었습니다. 나는 내 기업에 손해가 있을까 하여. 그 계산 끝에 그 사람의 이름은 성경에 남지 않았습니다.</p>
+            <p class="hbk-vold">이 책은 룻기 3장 열 강과 4장 1~6강을 묶었습니다. 오십 일 동안 보리와 밀을 주운 여인에게 시어머니는 안식할 곳을 구해 주려 하고, 그 계획은 타작마당에서 드러납니다. 목욕하고 기름을 바르고 의복을 입고 내려가되, 주인이 먹고 마시기를 다할 때까지 알리지 않는 기다림이 있었습니다. 룻이 청한 것은 한 남자의 사랑이 아니라 기업 무를 자의 자리, 곧 고엘이었습니다. 옷자락을 펴 종을 덮으소서, 그 한 마디가 이 책의 중심입니다.</p>
+            <p class="hbk-vold">보아스는 자기 기업에 손해가 날 것을 알면서 그 자리를 택했습니다. 성문 곁 열 사람의 증인 앞에서 그 선택은 증서가 되었습니다. 값은 그가 치렀고, 그 값 위에 복음이 섰습니다. 나를 위하여가 아니라 너를 위하여 서는 사랑이 여기에서 시작됩니다.</p>
+            <p class="hbk-volm">룻 3장 1~10강 + 4장 1~6강 · 16강</p>
+            <span class="hbk-badge">출판 예고 · 레위기 완간 후 순차 출간</span>
+          </article>
+
+          <article class="hbk-vol">
+            <div class="hbk-covers">
+              <figure>
+                <img src="./img/books/r4f.webp" width="440" height="624" loading="lazy" decoding="async" alt="과부의 눈물이 왕의 족보가 되기까지 — 앞표지">
+                <figcaption>앞표지</figcaption>
+              </figure>
+              <figure>
+                <img src="./img/books/r4b.webp" width="440" height="624" loading="lazy" decoding="async" alt="과부의 눈물이 왕의 족보가 되기까지 — 뒤표지">
+                <figcaption>뒤표지</figcaption>
+              </figure>
+            </div>
+            <p class="hbk-kick">룻기 강해 · 제4권</p>
+            <h4 class="hbk-volt">과부의 눈물이 왕의 족보가 되기까지</h4>
+            <p class="hbk-vols">고엘의 완성, 무너진 집에서 피어난 그리스도의 복음</p>
+            <p class="hbk-vhook">성경의 족보는 이름을 지우지 않고 남깁니다. 그 명단에는 사람의 눈으로는 지워졌어야 할 이름들이 들어 있습니다.</p>
+            <p class="hbk-vold">룻기 4장은 재판 기록으로 시작해 족보로 끝납니다. 성문 곁 열 사람의 증인 앞에서 보아스는 산 것을 그대로 밝히고, 장로들과 백성은 이방 여인을 맞아들인 그 집에 이스라엘의 집을 세운 라헬과 레아의 복을 빌어 줍니다. 그리고 오벳이 태어납니다. 그 아이를 안은 것은 룻이 아니라 나오미였습니다. 마라라고 자기를 불렀던 여인이 손자에서 아들을 얻고, 잃었던 기업과 이름을 되찾습니다.</p>
+            <p class="hbk-vold">마지막 다섯 절의 족보에는 열 이름이 있습니다. 베레스, 헤스론, 람, 암미나답, 나손, 살몬, 보아스, 오벳, 이새, 다윗. 팔백육십 년이 이 열 이름 안에 접혀 있고, 그 주인공은 아직 태어나지도 않은 다윗입니다.</p>
+            <p class="hbk-vold">예수님의 족보에는 세 여인이 있습니다. 유다의 며느리였던 다말, 여리고의 라합, 모압의 룻. 셋 다 이방 여인이었고, 율법의 눈으로는 메시아의 족보에 오를 수 없는 이름이었습니다. 마태복음 1장은 그 이름들을 지우지 않고 그대로 옮겨 적었습니다. 무너진 집에서 피어난 줄기 하나가 왕의 집이 되고, 그 집에서 그리스도가 나셨습니다.</p>
+            <p class="hbk-vold">성경의 족보는 우리를 베들레헴과 골고다 언덕으로 데려갑니다. 열 이름의 끝에서 이름 위에 이름 되신 분을 만나게 됩니다. 누가 이 명단에 올랐는가. 자격이 아니라 선택이고, 값이 아니라 은혜입니다.</p>
+            <p class="hbk-vold">---</p>
+            <p class="hbk-volm">룻 4장 7~18강 · 12강</p>
+            <span class="hbk-badge">출판 예고 · 레위기 완간 후 순차 출간</span>
+          </article>
         </section>
       </div>
 
@@ -820,7 +928,7 @@ main{padding-bottom:150px}
           <img class="hb-cover" src="./img/books/b1.webp" width="440" height="651" alt="" loading="lazy" decoding="async">
           <span class="hb-txt">
             <b class="hb-t1">저자 출간 도서</b>
-            <span class="hb-t2">레위기 1권 판매 중<br>2~4권 · 조에생명 · 룻기 65강 예고</span>
+            <span class="hb-t2">레위기 1권 판매 중 · 2~4권 준비<br>조에생명 · 룻기 전 4권 예고</span>
           </span>
         </span>
         <span class="hb-cta">자세히 보기 <i aria-hidden="true">→</i></span>
