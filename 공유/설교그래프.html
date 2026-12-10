@@ -1138,24 +1138,67 @@ body.tm-open #mhbBar{display:none!important}
       ctx.globalAlpha = 1;
       drawList.push({ t: t, x: x, y: y, r: r, sel: isSel, hov: isHov, alpha: alpha });
     }
-    /* 이름표 — 큰 주제부터 놓고, 이미 놓인 이름과 겹치면 건너뛴다 */
+    /* 이름표 — 예수 그리스도·성령·하나님 여호와를 먼저 놓고, 겹치면 위·아래·옆 자리로 비켜 놓는다 */
     var boxes = [];
-    drawList.sort(function (a, b) { return (b.sel ? 1e9 : 0) + (b.hov ? 1e8 : 0) + b.t.c - ((a.sel ? 1e9 : 0) + (a.hov ? 1e8 : 0) + a.t.c); });
+    var PINNED = { '예수 그리스도': 3, '성령': 2, '하나님 여호와': 1 };
+    function pinRank(t) { return PINNED[t.name] || 0; }
+    function boxScore(box, self) {
+      var s = 0;
+      for (var bi = 0; bi < boxes.length; bi++) {
+        var bx = boxes[bi];
+        var ox = Math.min(box[2], bx[2]) - Math.max(box[0], bx[0]);
+        var oy = Math.min(box[3], bx[3]) - Math.max(box[1], bx[1]);
+        if (ox > 0 && oy > 0) s += ox * oy * 40;
+      }
+      /* 큰 동그라미 위에 글자가 얹히지 않도록 */
+      for (var ni = 0; ni < drawList.length; ni++) {
+        var dn = drawList[ni];
+        if (dn.t === self || dn.r < 4) continue;
+        var cx2 = Math.max(box[0], Math.min(dn.x, box[2]));
+        var cy2 = Math.max(box[1], Math.min(dn.y, box[3]));
+        var ddx = dn.x - cx2, ddy = dn.y - cy2;
+        if (ddx * ddx + ddy * ddy < dn.r * dn.r) s += 400;
+      }
+      return s;
+    }
+    drawList.sort(function (a, b) {
+      return (b.sel ? 1e9 : 0) + (b.hov ? 1e8 : 0) + pinRank(b.t) * 1e6 + b.t.c
+        - ((a.sel ? 1e9 : 0) + (a.hov ? 1e8 : 0) + pinRank(a.t) * 1e6 + a.t.c);
+    });
     for (var d2 = 0; d2 < drawList.length; d2++) {
       var o = drawList[d2];
-      if (!(o.sel || o.hov || showLabel || (midLabel && o.t.c >= 20) || o.t.c >= 55)) continue;
+      var pin = pinRank(o.t) > 0;
+      if (!(o.sel || o.hov || pin || showLabel || (midLabel && o.t.c >= 20) || o.t.c >= 55)) continue;
       var fs2 = Math.min(13, 10.2 + o.t.r * 0.12);
       ctx.font = (o.sel || o.hov ? '700 ' : '500 ') + fs2.toFixed(1) + 'px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
       var tw = ctx.measureText(o.t.name).width;
-      var lx = Math.round(o.x - tw / 2), ly = Math.round(o.y + o.r + 4);
-      var box = [lx - 3, ly - 2, lx + tw + 3, ly + fs2 + 3];
-      var hit = false;
-      for (var bi = 0; bi < boxes.length; bi++) {
-        var bx = boxes[bi];
-        if (box[0] < bx[2] && box[2] > bx[0] && box[1] < bx[3] && box[3] > bx[1]) { hit = true; break; }
+      var g2 = 4, rc = o.r + g2, cx3 = o.x, cy3 = o.y;
+      var cand = [
+        [cx3 - tw / 2, cy3 + rc],                       /* 아래 */
+        [cx3 - tw / 2, cy3 - rc - fs2],                 /* 위 */
+        [cx3 + rc + 2, cy3 - fs2 / 2],                  /* 오른쪽 */
+        [cx3 - rc - 2 - tw, cy3 - fs2 / 2],             /* 왼쪽 */
+        [cx3 + o.r * 0.72 + 3, cy3 + o.r * 0.72 + 2],   /* 오른아래 */
+        [cx3 - o.r * 0.72 - 3 - tw, cy3 + o.r * 0.72 + 2], /* 왼아래 */
+        [cx3 + o.r * 0.72 + 3, cy3 - o.r * 0.72 - 2 - fs2], /* 오른위 */
+        [cx3 - o.r * 0.72 - 3 - tw, cy3 - o.r * 0.72 - 2 - fs2], /* 왼위 */
+        [cx3 - tw / 2, cy3 + rc + fs2 + 5],             /* 아래 한 줄 더 */
+        [cx3 - tw / 2, cy3 - rc - fs2 * 2 - 5],         /* 위 한 줄 더 */
+        [cx3 + rc + 6 + tw * 0.35, cy3 + rc * 0.4],     /* 오른쪽 멀리 */
+        [cx3 - rc - 6 - tw * 1.35, cy3 + rc * 0.4]      /* 왼쪽 멀리 */
+      ];
+      var pick = null, best = 1e9;
+      for (var ci = 0; ci < cand.length; ci++) {
+        var lx0 = Math.round(cand[ci][0]), ly0 = Math.round(cand[ci][1]);
+        var b0 = [lx0 - 3, ly0 - 2, lx0 + tw + 3, ly0 + fs2 + 3];
+        var sc = boxScore(b0, o.t);
+        if (sc < best) { best = sc; pick = [lx0, ly0, b0]; }
+        if (sc === 0) break;
       }
-      if (hit && !(o.sel || o.hov)) continue;
-      boxes.push(box);
+      if (!pick) continue;
+      if (best > 0 && !pin && !(o.sel || o.hov)) continue;
+      boxes.push(pick[2]);
+      var lx = pick[0], ly = pick[1];
       ctx.globalAlpha = o.sel || o.hov ? 1 : Math.min(1, 0.62 + o.alpha * 0.38);
       ctx.textAlign = 'left'; ctx.textBaseline = 'top';
       ctx.lineWidth = 3.2; ctx.strokeStyle = 'rgba(11,15,20,.9)';
