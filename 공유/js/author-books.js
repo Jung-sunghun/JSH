@@ -6,7 +6,7 @@
 
    붙이는 법 — 서고 HTML 끝에 한 줄:
 
-     <script src="./js/author-books.js?v=20261211a"
+     <script src="./js/author-books.js?v=20261211b"
              data-host="header.hero .wrap" data-stop=".statrow" defer></script>
 
    · data-host      카드를 넣을 머리(제목) 상자 — 이 상자 안의 앞쪽 자식들이
