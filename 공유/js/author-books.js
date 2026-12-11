@@ -67,16 +67,15 @@
    왼쪽 글 위쪽 옆은 숨 쉬는 여백으로 비워 둔다.
    머리 글과 카드만 이 한 줄(.abk-top)에 묶고, data-stop 뒤의 내용은 서고 상자의
    원래 자식으로 그대로 두어 전폭 흐름을 지킨다 — 서고 배치를 건드리지 않는다. */
-.abk-top{display:flex;align-items:flex-end;gap:26px;width:100%;min-width:0}
+.abk-top{display:flex;align-items:flex-start;gap:26px;width:100%;min-width:0}
 .abk-top>.abk-left{flex:1 1 auto;min-width:0}
-.abk-top>.abk-slot{flex:0 0 auto;width:min(var(--abk-w,424px),46%);min-width:0;margin:0;
+.abk-top>.abk-slot{flex:0 0 auto;align-self:flex-end;width:min(var(--abk-w,424px),46%);min-width:0;margin:0;
   display:flex;align-items:flex-end}
 .abk-top>.abk-keep{flex:0 0 auto;align-self:flex-start}
 
 /* ── data-split 화면 — 카드는 제목 옆 오른쪽 위로, 소개 글은 그 아래 전폭 ──
    제목 줄에만 카드를 나란히 올리고, 소개 글은 상자 안 원래 자리에서 전폭으로 흐른다 */
-.abk-split>.abk-top{align-items:flex-start}
-.abk-split>.abk-top>.abk-slot{align-items:flex-start}
+.abk-split>.abk-top>.abk-slot{align-self:flex-start}
 
 /* ── 「저자 출간 도서」 큰 노란 카드 단추 ── */
 #hpBookBtn{position:relative;display:grid;grid-template-rows:auto auto auto;gap:4px;
