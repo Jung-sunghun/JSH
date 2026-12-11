@@ -6,7 +6,7 @@
 
    붙이는 법 — 서고 HTML 끝에 한 줄:
 
-     <script src="./js/author-books.js?v=20261211b"
+     <script src="./js/author-books.js?v=20261211c"
              data-host="header.hero .wrap" data-stop=".statrow" defer></script>
 
    · data-host      카드를 넣을 머리(제목) 상자 — 이 상자 안의 앞쪽 자식들이
@@ -364,6 +364,11 @@
 @media (max-width:600px){
   .abk-pill{padding:6px 10px 6px 6px;font-size:12px}
   .abk-pill .abk-pl{display:none}
+}
+/* 아주 좁은 화면 — 윗머리 단추 줄이 넘쳐 가로 스크롤이 생기지 않도록
+   노란 단추가 들어 있는 머리줄만 다음 줄로 접히게 한다 (단추 크기는 그대로) */
+@media (max-width:600px){
+  .topbar:has(> .abk-pillwrap){flex-wrap:wrap}
 }
 `;
 
