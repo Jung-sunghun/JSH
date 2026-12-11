@@ -6,7 +6,7 @@
 
    붙이는 법 — 서고 HTML 끝에 한 줄:
 
-     <script src="./js/author-books.js?v=20261209a"
+     <script src="./js/author-books.js?v=20261211a"
              data-host="header.hero .wrap" data-stop=".statrow" defer></script>
 
    · data-host      카드를 넣을 머리(제목) 상자 — 이 상자 안의 앞쪽 자식들이
@@ -16,6 +16,12 @@
    · data-split     이 자식부터는 카드 아래로 내려 화면 전폭을 쓴다 — 카드는 제목 옆
                     오른쪽 위에 올라가고, 소개 글은 그 아래 전폭으로 흐른다
                     (긴 소개 글이 카드에 밀려 줄줄이 길어지는 서고에 쓴다)
+
+   ※ 머리 글과 카드만 「.abk-top」 한 줄에 묶는다. data-stop 뒤의 내용은
+     상자 안에 그대로 두고 폭도 건드리지 않는다 — 서고의 grid·flex 배치와
+     뒤따르는 카드·표·목차가 카드에 밀려 좁아지지 않게 하기 위해서다.
+     (2026-12-11: 상자 전체를 grid로 바꾸던 방식이 신앙고백·성경주석·구약역사서고 등
+      머리 뒤에 내용이 많은 서고의 본문을 한 칸 폭으로 눌러, 이 방식으로 바꾸었다)
    · data-mode      card(기본) · bar(머리 글 아래 오른쪽 슬림 띠) · pill(작은 단추)
    · data-pill-host pill 을 넣을 곳 (기본: data-host)
    · data-before    pill 을 이 자식 앞에 끼운다 (생략하면 맨 뒤)
@@ -58,23 +64,19 @@
   var CSS = `
 /* ── 서고 머리 배치 — 왼쪽 제목·설명 글, 그 오른쪽 아래에 노란 카드 ──
    카드는 컴팩트한 제 높이를 지키고, 왼쪽 글의 아랫선에 딱 맞추어 선다.
-   왼쪽 글 위쪽 옆은 숨 쉬는 여백으로 비워 둔다 */
-.abk-host{display:grid;grid-template-columns:minmax(0,1fr) min(var(--abk-w,424px),46%);
-  column-gap:26px;align-items:start}
-.abk-left{grid-column:1;grid-row:1;min-width:0}
-.abk-slot{grid-column:2;grid-row:1;display:flex;align-items:flex-end;align-self:end;min-width:0;margin:0}
-.abk-host>*{grid-column:1}
-.abk-host>.abk-slot{grid-column:2}
-.abk-host>*:not(.abk-left):not(.abk-slot){grid-row:auto}
-.abk-host.abk-haskeep{grid-template-columns:minmax(0,1fr) min(var(--abk-w,424px),46%) auto}
-.abk-host>.abk-keep{grid-column:3;grid-row:1;align-self:start;justify-self:end}
+   왼쪽 글 위쪽 옆은 숨 쉬는 여백으로 비워 둔다.
+   머리 글과 카드만 이 한 줄(.abk-top)에 묶고, data-stop 뒤의 내용은 서고 상자의
+   원래 자식으로 그대로 두어 전폭 흐름을 지킨다 — 서고 배치를 건드리지 않는다. */
+.abk-top{display:flex;align-items:flex-end;gap:26px;width:100%;min-width:0}
+.abk-top>.abk-left{flex:1 1 auto;min-width:0}
+.abk-top>.abk-slot{flex:0 0 auto;width:min(var(--abk-w,424px),46%);min-width:0;margin:0;
+  display:flex;align-items:flex-end}
+.abk-top>.abk-keep{flex:0 0 auto;align-self:flex-start}
 
 /* ── data-split 화면 — 카드는 제목 옆 오른쪽 위로, 소개 글은 그 아래 전폭 ──
-   왼쪽 제목 줄에 카드를 나란히 올리고, 소개 글은 두 칸을 모두 쓰는 아랫줄로 내려
-   글이 카드에 밀려 길어지지 않게 한다 */
-.abk-host.abk-split{align-items:start}
-.abk-host.abk-split>.abk-slot{align-self:start}
-.abk-host.abk-split>.abk-wide{grid-column:1/-1;grid-row:2;min-width:0}
+   제목 줄에만 카드를 나란히 올리고, 소개 글은 상자 안 원래 자리에서 전폭으로 흐른다 */
+.abk-split>.abk-top{align-items:flex-start}
+.abk-split>.abk-top>.abk-slot{align-items:flex-start}
 
 /* ── 「저자 출간 도서」 큰 노란 카드 단추 ── */
 #hpBookBtn{position:relative;display:grid;grid-template-rows:auto auto auto;gap:4px;
@@ -121,7 +123,8 @@
 #hpBookBtn:hover .hb-cta i{transform:translateX(4px)}
 
 @media (min-width:901px) and (max-width:1199px){
-  .abk-host{grid-template-columns:minmax(0,1fr) min(var(--abk-w,408px),46%);column-gap:20px}
+  .abk-top{gap:20px}
+  .abk-top>.abk-slot{width:min(var(--abk-w,408px),46%)}
   #hpBookBtn{padding:9px 13px 8px;font-size:16px}
   #hpBookBtn .hb-cover{width:47px}
   #hpBookBtn .hb-tag{font-size:11px}
@@ -143,16 +146,11 @@
     background:rgba(255,255,255,.52);font-size:12.5px;white-space:nowrap;gap:7px}
 }
 @media (max-width:900px){
-  .abk-host{grid-template-columns:minmax(0,1fr);row-gap:14px}
-  .abk-left,.abk-host>*{grid-column:1;grid-row:auto}
-  .abk-left{order:1}
-  .abk-host>.abk-slot{order:2;grid-column:1;grid-row:auto;align-self:start;display:block}
-  .abk-host>*:not(.abk-left):not(.abk-slot){order:3}
-  .abk-host.abk-split>.abk-left{align-self:auto}
-  .abk-host.abk-split>.abk-wide{grid-column:1;grid-row:auto;order:2}
-  .abk-host.abk-split>.abk-slot{order:3}
-  .abk-host.abk-haskeep{grid-template-columns:minmax(0,1fr)}
-  .abk-host>.abk-keep{grid-column:1;grid-row:auto;order:3;justify-self:start;align-self:auto}
+  .abk-top{flex-direction:column;align-items:stretch;gap:14px}
+  .abk-top>.abk-left{flex:0 0 auto;order:1;width:100%}
+  .abk-top>.abk-slot{order:2;width:100%;display:block;align-self:stretch}
+  .abk-top>.abk-keep{order:3;align-self:stretch}
+  .abk-split>.abk-top{align-items:stretch}
   #hpBookBtn{padding:12px 14px 11px;border-radius:16px;font-size:16px}
   #hpBookBtn .hb-cover{width:50px}
   #hpBookBtn .hb-tag{font-size:11.2px}
@@ -632,37 +630,36 @@
     return n;
   }
 
+  /* 머리 글과 카드만 한 줄(.abk-top)로 묶는다.
+     나눔 자리(data-stop·data-split) 뒤의 내용은 상자 안 원래 자리에 그대로 두므로
+     서고의 grid·flex 배치와 뒤따르는 카드·표·목차의 폭을 건드리지 않는다. */
   function mountCard(host, slot) {
     var stop = CFG.stop ? childOf(host, CFG.stop) : null;
     var splitAt = CFG.split ? childOf(host, CFG.split) : null;
+    var boundary = splitAt || stop;      /* data-split 이 있으면 그 자식부터 전폭 */
+    var keep = CFG.keep ? childOf(host, CFG.keep) : null;
+    var top = document.createElement('div');
+    top.className = 'abk-top';
     var left = document.createElement('div');
     left.className = 'abk-left';
-    var wide = null;
     var kids = [].slice.call(host.children), moved = 0, i, k;
     for (i = 0; i < kids.length; i++) {
       k = kids[i];
-      if (stop && (k === stop || k.contains(stop))) break;
-      if (splitAt && !wide && (k === splitAt || k.contains(splitAt))) {
-        wide = document.createElement('div');
-        wide.className = 'abk-wide';
-      }
-      if (wide) { wide.appendChild(k); continue; }
+      if (boundary && (k === boundary || k.contains(boundary))) break;
       left.appendChild(k);
       moved++;
     }
-    if (!moved) {   /* 나눌 자리가 첫 자식이면 되돌리고 그냥 둔다 */
-      if (wide) { while (wide.firstChild) host.appendChild(wide.firstChild); }
-      return false;
+    if (!moved) return false;   /* 나눌 자리가 첫 자식이면 그냥 둔다 */
+    host.insertBefore(top, host.firstChild);
+    top.appendChild(left);
+    top.appendChild(slot);
+    if (keep && keep.parentNode === host) {   /* 오른쪽 끝 단추 묶음 (기독교강요 등) */
+      keep.classList.add('abk-keep');
+      top.appendChild(keep);
+      host.classList.add('abk-haskeep');
     }
-    host.insertBefore(left, host.firstChild);
-    host.classList.add('abk-host');
-    if (wide) { host.appendChild(wide); host.classList.add('abk-split'); }
-    if (CFG.keep) {
-      var keep = childOf(host, CFG.keep);
-      if (keep) { keep.classList.add('abk-keep'); host.classList.add('abk-haskeep'); }
-    }
+    if (splitAt) host.classList.add('abk-split');
     if (CFG.width) host.style.setProperty('--abk-w', CFG.width);
-    host.appendChild(slot);
     return true;
   }
 
@@ -706,7 +703,7 @@
     }
 
     if (host.querySelector('#hpBookBtn')) return true;
-    if (host.classList.contains('abk-host') && host.querySelector('#hpBookSlot')) return true;
+    if (host.querySelector('.abk-top > #hpBookSlot')) return true;
 
     var box = document.createElement('div');
     box.innerHTML = fill(CARD);
