@@ -860,7 +860,13 @@ body.tm-open #mhbBar{display:none!important}
   function mar(sp) { return (sp.pre ? '…' : '') + hl(sp.s, qterms) + (sp.post ? '…' : ''); }
   function uniq(a) {
     var out = [];
-    a.filter(Boolean).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
+    a.filter(Boolean).forEach(function (x) {
+      if (out.indexOf(x) >= 0) return;
+      /* ‘강해설교(完)’ 와 ‘강해설교(完)/레위기강론’ 처럼 앞이 겹치면 긴 쪽만 남긴다 */
+      if (out.some(function (y) { return x.indexOf(y) === 0; })) out = out.filter(function (y) { return x.indexOf(y) !== 0; });
+      else if (out.some(function (y) { return y.indexOf(x) === 0; })) return;
+      out.push(x);
+    });
     return out.join(' · ');
   }
 
@@ -993,7 +999,7 @@ body.tm-open #mhbBar{display:none!important}
     html += sn.length ? sn.map(function (sp) {
       return '<div class="sm"><div class="e">' + mar(sp) + '</div></div>';
     }).join('') : '<div class="sm"><div class="e">본문이 짧아 보여 줄 문장이 없습니다</div></div>';
-    if (b.n > sn.length) html += '<div class="m" style="font-size:11px;color:#6b7d92;margin:4px 0 8px">… 밖에 ' + fmt(b.n - sn.length) + '곳 더 있습니다</div>';
+    if (b.n > sn.length) html += '<div class="m" style="font-size:11px;color:#6b7d92;margin:4px 0 8px">이 밖에 ' + fmt(b.n - sn.length) + '곳 더 있습니다</div>';
     if (r.links && r.links.length) {
       html += '<div class="sect">이 설교가 깊이 다룬 주제</div><div class="tg">' + r.links.map(function (l) {
         var t = T[l.t];
