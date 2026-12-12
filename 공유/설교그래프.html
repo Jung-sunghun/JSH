@@ -843,6 +843,22 @@ start();
  #tmHint{bottom:8px;font-size:10.5px}
 }
 
+/* ── 본문 전체 검색 ───────────────────────────────────────────────────── */
+#tmRes .rbh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;
+ background:#0b131b;border-top:1px solid #22303f;border-bottom:1px solid #16212c;padding:7px 12px;
+ font-size:10.5px;letter-spacing:.45px;color:#7f93a8;text-transform:uppercase}
+#tmRes .rbh b{font-size:11px;letter-spacing:.45px;color:#9fb0c4;font-weight:600}
+#tmRes .rbh .st{margin-left:auto;text-transform:none;letter-spacing:0;font-size:10.5px;color:#6b7d92;
+ max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tmRes .rb .bs{margin-top:5px;font-size:11.5px;line-height:1.55;color:#a9bccf;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#tmRes .rb .bs+.bs{margin-top:3px}
+#tmRes .rb .bs mark{background:none}
+#tmRes .rb .n{font-style:normal;color:#f2c14e;font-weight:600}
+#tmRes mark{background:#f2c14e26;color:#f6d47b;border-radius:3px;padding:0 1px;font-weight:600}
+#tmPanel mark{background:#f2c14e26;color:#f6d47b;border-radius:3px;padding:0 1px;font-weight:600}
+#tm .btn.off{opacity:.45}
+
 /* 주제 지도가 열려 있는 동안 서고 공통 글쓰기·방문 배지는 감춘다 */
 body.tm-open #mhbBar{display:none!important}
 
@@ -856,7 +872,8 @@ body.tm-open #mhbBar{display:none!important}
       <span class="stat" id="tmStat"></span>
     </div>
     <div class="bar">
-      <input id="tmQ" type="text" placeholder="주제·설교 제목·본문 구절 검색 (예: 언약, 성막, 레위기 16)">
+      <input id="tmQ" type="text" placeholder="주제·설교 제목·구절·본문 낱말 검색 (예: 언약, 성막, 레위기 16)">
+      <button class="btn" id="tmBody" title="설교 본문 전체 검색 (2,639편 · 약 14MB, 처음 한 번만 받습니다)">본문 검색</button>
       <select class="sel" id="tmMin" title="주제를 깊이 다룬 설교 편수">
         <option value="0">모든 주제</option>
         <option value="10">10편 이상</option>
@@ -1425,40 +1442,258 @@ body.tm-open #mhbBar{display:none!important}
     if (st.sel >= 0) { st.sel = -1; st.satSel = -1; sat = []; draw(); }
   };
 
-  /* ── 검색 ────────────────────────────────────────────────────────── */
+  /* ── 검색 (주제·제목·구절 = 즉시 / 설교 본문 = 압축 데이터를 한 번만 받아 검색) ── */
   var q = document.getElementById('tmQ'), tid = null;
-  function search() {
-    var term = q.value.trim().toLowerCase();
-    if (!term) { results.classList.remove('show'); results.innerHTML = ''; return; }
-    var terms = term.split(/\s+/), out = [];
+  var bodyBtn = document.getElementById('tmBody');
+  var BDIR = 'sermon_map_data/', BCH = [["c0.json.gz",2845941,578],["c1.json.gz",2771066,504],["c2.json.gz",2834288,375],["c3.json.gz",2810110,528],["c4.json.gz",2806284,654]];
+  var BCACHE = 'jsh-sermon-body-2026-12-12v1';
+  var BT = null, bP = null, bOn = true, bTok = 0, qterms = [], BN = R.length;
+  var BFILE = location.protocol === 'file:';
+
+  function bMsg(s) { var e2 = document.getElementById('tmBst'); if (e2) e2.textContent = s; }
+  function mb(n) { return (n / 1048576).toFixed(1) + 'MB'; }
+
+  /* 본문 압축 데이터: 5묶음 · 총 14.1MB · 처음 한 번만 받아 브라우저 캐시에 남긴다 */
+  function loadBody() {
+    if (bP) return bP;
+    var total = 0; BCH.forEach(function (c) { total += c[1]; });
+    bP = (function () {
+      var cache = null;
+      return (async function () {
+        var acc = [], got = 0, k, n;
+        if (window.caches && location.protocol === 'https:') {
+          try { cache = await caches.open(BCACHE); } catch (e) { cache = null; }
+        }
+        for (k = 0; k < BCH.length; k++) {
+          var f = BDIR + BCH[k][0], buf = null;
+          if (cache) { try { var hit = await cache.match(f); if (hit) buf = await hit.arrayBuffer(); } catch (e) { } }
+          if (!buf) {
+            var res = await fetch(f, { cache: 'force-cache' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            buf = await res.arrayBuffer();
+            if (cache) { try { await cache.put(f, new Response(buf, { headers: { 'Content-Type': 'application/gzip' } })); } catch (e) { } }
+          }
+          var txt, o;
+          try {
+            if (!window.DecompressionStream) throw new Error('no DecompressionStream');
+            txt = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+            o = JSON.parse(txt);
+          } catch (e1) {
+            /* 서버가 이미 풀어 보낸 경우(Content-Encoding: gzip) 그대로 읽는다 */
+            o = JSON.parse(new TextDecoder('utf-8').decode(buf));
+          }
+          for (n = 0; n < o.i.length; n++) acc.push({ i: o.i[n], t: o.t[n] });
+          got += buf.byteLength;
+          bMsg('내려받는 중 ' + (k + 1) + '/' + BCH.length + ' · ' + mb(got) + ' / ' + mb(total));
+        }
+        BT = acc;
+        return acc;
+      })();
+    })();
+    bP.catch(function () { bP = null; });
+    return bP;
+  }
+
+  /* 주제·설교 제목·구절 — 원래대로 즉시(0ms) */
+  function instantSearch() {
+    var term = qterms.join(' '), out = [];
     T.forEach(function (t) {
       if (!visible(t)) return;
       var nm = t.name.toLowerCase(), hay = nm + ' ' + G[t.g];
-      if (terms.every(function (x) { return hay.indexOf(x) >= 0; })) {
+      if (qterms.every(function (x) { return hay.indexOf(x) >= 0; })) {
         var s = nm.indexOf(term) === 0 ? 0 : 1;
-        if (!terms.every(function (x) { return nm.indexOf(x) >= 0; })) s = 2;  /* 갈래 이름으로만 걸린 것 */
+        if (!qterms.every(function (x) { return nm.indexOf(x) >= 0; })) s = 2;  /* 갈래 이름으로만 걸린 것 */
         out.push({ k: 0, t: t, s: s });
       }
     });
     R.forEach(function (r) {
       var hay = (r.title + ' ' + r.ref + ' ' + r.book + ' ' + (CATS[r.cat] || '')).toLowerCase();
-      if (terms.every(function (x) { return hay.indexOf(x) >= 0; })) out.push({ k: 1, r: r, s: 2 });
+      if (qterms.every(function (x) { return hay.indexOf(x) >= 0; })) out.push({ k: 1, r: r, s: 2 });
     });
     out.sort(function (a, b) { return a.s - b.s || (a.k - b.k) || 0; });
-    out = out.slice(0, 44);
-    results.innerHTML = out.length ? out.map(function (o, i) {
-      if (o.k === 0) return '<div class="r" data-i="' + i + '"><b>◆ ' + esc(o.t.name) + '</b><span>주제 · 설교 ' + fmt(o.t.c) + '편 · ' + esc(G[o.t.g]) + '</span></div>';
-      return '<div class="r" data-i="' + i + '"><b>' + esc(o.r.title) + '</b><span>' + esc([o.r.ref, (o.r.date || '').slice(0, 7), CATS[o.r.cat]].filter(Boolean).join(' · ')) + '</span></div>';
-    }).join('') : '<div class="r"><b>찾는 주제·설교가 없습니다</b><span>다른 낱말로 찾아보세요</span></div>';
-    results._items = out;
-    results.classList.add('show');
+    return out.slice(0, 44);
   }
-  q.addEventListener('input', function () { clearTimeout(tid); tid = setTimeout(search, 130); });
+
+  /* 본문 전체 — 2,639편을 메모리에서 훑어 공백 구분 다중 단어 AND */
+  function bodySearch() {
+    if (!BT) return null;
+    var latin = /[a-z]/.test(qterms.join('')), out = [], k, j;
+    for (k = 0; k < BT.length; k++) {
+      var it = BT[k];
+      var hay = latin ? (it.l || (it.l = it.t.toLowerCase())) : it.t;
+      var n = 0, per = [], ok = true;
+      for (j = 0; j < qterms.length; j++) {
+        var w = qterms[j], c = 0, p = 0;
+        while ((p = hay.indexOf(w, p)) >= 0) { c++; p += w.length; }
+        if (!c) { ok = false; break; }
+        per.push(c); n += c;
+      }
+      if (ok) out.push({ it: it, n: n, per: per, ci: latin });
+    }
+    out.sort(function (a, b) { return b.n - a.n; });
+    return out;
+  }
+
+  /* 앞뒤 문장 미리보기: 검색어가 나온 자리에서 앞 문장 경계와 뒤 문장 경계까지 */
+  function clip(txt, hay, at, len, maxLen) {
+    var N = txt.length, lo = Math.max(0, at - 300), hi = Math.min(N, at + len + 300), i;
+    var st = lo, en = hi;
+    for (i = at - 1; i >= lo; i--) {
+      var ch = hay[i];
+      if (ch === '\n') { st = i + 1; break; }
+      if ((ch === '.' || ch === '?' || ch === '!') && (i + 1 >= N || /\s/.test(hay.charAt(i + 1)))) { st = i + 2; break; }
+      if (i === lo) st = lo;
+    }
+    for (i = at + len; i < hi; i++) {
+      var c2 = hay.charAt(i);
+      if (c2 === '\n') { en = i; break; }
+      if ((c2 === '.' || c2 === '?' || c2 === '!') && (i + 1 >= N || /\s/.test(hay.charAt(i + 1)))) { en = i + 1; break; }
+      if (i === hi - 1) en = hi;
+    }
+    if (st < 0) st = 0;
+    if (en > N) en = N;
+    var pre = false, post = false;
+    if (en - st > maxLen) {
+      var pad = Math.max(50, Math.floor((maxLen - len) / 2));
+      if (at - pad > st) { st = at - pad; pre = true; }
+      if (at + len + pad < en) { en = at + len + pad; post = true; }
+    }
+    return { s: txt.slice(st, en).replace(/\s*\n\s*/g, ' ').trim(), a: st, b: en, pre: pre, post: post };
+  }
+  function snippetList(b, maxN, maxLen) {
+    var hay = b.ci ? (b.it.l || b.it.t) : b.it.t, txt = b.it.t;
+    var w = qterms[0], pos = [], p = 0, g = 0, out = [];
+    if (!w) return out;
+    while ((p = hay.indexOf(w, p)) >= 0 && g < 80) { pos.push(p); p += w.length; g++; }
+    for (var i = 0; i < pos.length && out.length < maxN; i++) {
+      var sp = clip(txt, hay, pos[i], w.length, maxLen);
+      if (!sp.s) continue;
+      if (out.length && sp.a <= out[out.length - 1].b) continue;
+      out.push(sp);
+    }
+    return out;
+  }
+  function hl(s, terms) {
+    var low = s.toLowerCase(), spans = [];
+    terms.forEach(function (w) {
+      var i = 0;
+      while (w && (i = low.indexOf(w, i)) >= 0) { spans.push([i, i + w.length]); i += w.length; }
+    });
+    if (!spans.length) return esc(s);
+    spans.sort(function (a, b) { return a[0] - b[0]; });
+    var out = '', pos = 0;
+    spans.forEach(function (sp) {
+      if (sp[0] < pos) return;
+      out += esc(s.slice(pos, sp[0])) + '<mark>' + esc(s.slice(sp[0], sp[1])) + '</mark>';
+      pos = sp[1];
+    });
+    return out + esc(s.slice(pos));
+  }
+  function mar(sp) { return (sp.pre ? '…' : '') + hl(sp.s, qterms) + (sp.post ? '…' : ''); }
+  function uniq(a) {
+    var out = [];
+    a.filter(Boolean).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
+    return out.join(' · ');
+  }
+
+  function bodyRow(b, k) {
+    var r = R[b.it.i];
+    var meta = [r.ref, (r.date || '').slice(0, 7).replace('-', '.'), CATS[r.cat] || ''].filter(Boolean).join(' · ');
+    var sn = snippetList(b, 2, 190);
+    return '<div class="r rb" data-bi="' + k + '"><b>' + esc(r.title) + '</b>' +
+      '<span>' + (meta ? esc(meta) + ' · ' : '') + '본문 <i class="n">' + fmt(b.n) + '회</i></span>' +
+      sn.map(function (sp) { return '<div class="bs">' + mar(sp) + '</div>'; }).join('') +
+      '</div>';
+  }
+
+  function paint(inst, bodies, state) {
+    var h = '', i;
+    for (i = 0; i < inst.length; i++) {
+      var o = inst[i];
+      if (o.k === 0) {
+        h += '<div class="r" data-i="' + i + '"><b>◆ ' + esc(o.t.name) + '</b><span>주제 · 설교 ' +
+          fmt(o.t.c) + '편 · ' + esc(G[o.t.g]) + '</span></div>';
+      } else {
+        h += '<div class="r" data-i="' + i + '"><b>' + esc(o.r.title) + '</b><span>' +
+          esc([o.r.ref, (o.r.date || '').slice(0, 7), CATS[o.r.cat]].filter(Boolean).join(' · ')) + '</span></div>';
+      }
+    }
+    var st = '';
+    if (BFILE) st = 'PC 저장본은 온라인에서만';
+    else if (state === 'load') st = '내려받는 중…';
+    else if (state === 'err') st = '불러오지 못했습니다';
+    else if (state === 'off') st = '꺼짐';
+    else if (bodies) st = '본문 ' + fmt(bodies.length) + '편에서 찾음';
+    h += '<div class="rbh"><b>설교 본문 ' + fmt(BN) + '편</b><span class="st" id="tmBst">' + st + '</span></div>';
+    if (bodies && bodies.length) {
+      var lim = Math.min(bodies.length, 50);
+      for (i = 0; i < lim; i++) h += bodyRow(bodies[i], i);
+      if (bodies.length > lim) h += '<div class="r"><b>본문에 나온 설교가 ' + fmt(bodies.length - lim) + '편 더 있습니다</b><span>검색어를 더 좁혀 보세요</span></div>';
+    } else if (bodies) {
+      h += '<div class="r"><b>본문에 그 낱말이 나오는 설교가 없습니다</b><span>다른 낱말로 찾아보세요</span></div>';
+    } else if (state === 'load') {
+      h += '<div class="r"><b>설교 본문을 내려받고 있습니다</b><span>2,639편 · 약 14MB · 처음 한 번만 받습니다</span></div>';
+    } else if (state === 'err') {
+      h += '<div class="r"><b>본문 데이터를 불러오지 못했습니다</b><span>인터넷 연결을 확인한 뒤 다시 검색해 주세요</span></div>';
+    } else if (state === 'off') {
+      h += '<div class="r"><b>본문 검색이 꺼져 있습니다</b><span>위의 ‘본문 검색’ 단추를 누르면 2,639편 본문에서도 찾습니다</span></div>';
+    }
+    if (!inst.length && bodies == null && state === '') {
+      h += '<div class="r"><b>찾는 주제·설교가 없습니다</b><span>다른 낱말로 찾아보세요</span></div>';
+    }
+    results.innerHTML = h;
+    placeRes();
+  }
+
+  /* 결과 창은 머리(검색줄·갈래 칩) 높이 아래에서 시작한다 — 단추가 줄바꿈해도 겹치지 않게 */
+  function placeRes() {
+    var hd = document.querySelector('#tm header');
+    if (hd && hd.offsetHeight) results.style.top = (hd.offsetHeight + 4) + 'px';
+  }
+  window.addEventListener('resize', placeRes);
+  if (window.ResizeObserver) { try { new ResizeObserver(placeRes).observe(document.querySelector('#tm header')); } catch (e) { } }
+
+  function search() {
+    var term = q.value.trim().toLowerCase();
+    var tok = ++bTok;
+    if (!term) {
+      results.classList.remove('show'); results.innerHTML = '';
+      results._items = []; results._bodies = null; qterms = [];
+      return;
+    }
+    qterms = term.split(/\s+/).filter(Boolean);
+    var inst = instantSearch();
+    results._items = inst;
+    results.classList.add('show');
+    if (!bOn || BFILE) { results._bodies = null; paint(inst, null, 'off'); return; }
+    if (BT) { results._bodies = bodySearch(); paint(inst, results._bodies, ''); return; }
+    results._bodies = null;
+    paint(inst, null, 'load');
+    bMsg('설교 본문 ' + BCH.length + '묶음 내려받는 중…');
+    loadBody().then(function () {
+      if (tok !== bTok) return;
+      results._bodies = bodySearch();
+      paint(results._items, results._bodies, '');
+    }).catch(function () {
+      if (tok !== bTok) return;
+      paint(results._items, null, 'err');
+    });
+  }
+  q.addEventListener('input', function () { clearTimeout(tid); tid = setTimeout(search, 140); });
   q.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { var f = results.querySelector('.r[data-i]'); if (f) f.click(); }
+    if (e.key === 'Enter') {
+      var f = results.querySelector('.r[data-i]') || results.querySelector('.r[data-bi]');
+      if (f) f.click();
+    }
     if (e.key === 'Escape') { results.classList.remove('show'); }
   });
   results.addEventListener('click', function (e) {
+    var bd = e.target.closest('[data-bi]');
+    if (bd) {
+      var b = (results._bodies || [])[+bd.getAttribute('data-bi')];
+      if (b) { results.classList.remove('show'); showBodySermon(b); }
+      return;
+    }
     var d = e.target.closest('.r[data-i]'); if (!d) return;
     var o = results._items[+d.getAttribute('data-i')]; if (!o) return;
     results.classList.remove('show');
@@ -1473,6 +1708,54 @@ body.tm-open #mhbBar{display:none!important}
   document.addEventListener('pointerdown', function (e) {
     if (!results.contains(e.target) && e.target !== q) results.classList.remove('show');
   });
+
+  /* 본문에서 찾은 설교의 상세 — 검색어가 나온 문장과 그 설교의 주제 */
+  function showBodySermon(b) {
+    if (st.sel >= 0) { st.sel = -1; st.satSel = -1; sat = []; draw(); }
+    var r = R[b.it.i];
+    var meta = uniq([r.ref, (r.date || '').slice(0, 10), CATS[r.cat] || '', SERS[r.ser] || '']);
+    var sn = snippetList(b, 12, 320);
+    var html = (meta ? '<p class="lead">' + esc(meta) + '</p>' : '');
+    html += '<div class="sect">본문 검색</div><div class="fl">' +
+      qterms.map(function (w, i) { return '<span>‘' + esc(w) + '’ ' + fmt(b.per[i] || 0) + '회</span>'; }).join('') +
+      '<span>모두 ' + fmt(b.n) + '회</span></div>';
+    html += '<div class="sect">검색어가 나온 문장</div>';
+    html += sn.length ? sn.map(function (sp) {
+      return '<div class="sm"><div class="e">' + mar(sp) + '</div></div>';
+    }).join('') : '<div class="sm"><div class="e">본문이 짧아 보여 줄 문장이 없습니다</div></div>';
+    if (b.n > sn.length) html += '<div class="m" style="font-size:11px;color:#6b7d92;margin:4px 0 8px">… 밖에 ' + fmt(b.n - sn.length) + '곳 더 있습니다</div>';
+    if (r.links && r.links.length) {
+      html += '<div class="sect">이 설교가 깊이 다룬 주제</div><div class="tg">' + r.links.map(function (l) {
+        var t = T[l.t];
+        return '<b data-t="' + t.i + '"><i style="background:' + t.color + '"></i>' + esc(t.name) + '</b>';
+      }).join('') + '</div>';
+    }
+    html += '<button class="more" id="tmBackRes" style="margin-top:14px">← 검색 결과로</button>';
+    openPanel(html, esc(r.title) + '<small>' + esc(meta) + '</small>');
+    var bk = document.getElementById('tmBackRes');
+    if (bk) bk.onclick = function () { search(); };
+  }
+
+  /* 본문 검색 켜기/끄기 */
+  if (bodyBtn) {
+    if (BFILE) {
+      bOn = false;
+      bodyBtn.classList.remove('on');
+      bodyBtn.classList.add('off');
+      bodyBtn.title = 'PC 저장본에서는 본문 검색을 쓸 수 없습니다 — 온라인 화면에서 쓰세요';
+    } else {
+      bodyBtn.classList.add('on');
+      bodyBtn.onclick = function () {
+        bOn = !bOn;
+        this.classList.toggle('on', bOn);
+        this.classList.toggle('off', !bOn);
+        this.title = bOn ? '설교 본문 전체 검색 켜짐 (약 14MB, 한 번만)' : '설교 본문 전체 검색 꺼짐 — 주제·제목만 찾습니다';
+        if (bOn && !BT && q.value.trim()) loadBody().catch(function () { });
+        search();
+      };
+    }
+  }
+
 
   /* ── 칩·필터 ─────────────────────────────────────────────────────── */
   var chips = document.getElementById('tmChips');
