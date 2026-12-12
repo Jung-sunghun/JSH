@@ -904,7 +904,9 @@ body.tm-open #mhbBar{display:none!important}
     } else if (state === 'err') {
       h += '<div class="r"><b>본문 데이터를 불러오지 못했습니다</b><span>인터넷 연결을 확인한 뒤 다시 검색해 주세요</span></div>';
     } else if (state === 'off') {
-      h += '<div class="r"><b>본문 검색이 꺼져 있습니다</b><span>위의 ‘본문 검색’ 단추를 누르면 2,639편 본문에서도 찾습니다</span></div>';
+      h += BFILE
+        ? '<div class="r"><b>PC 저장본은 본문 검색을 쓸 수 없습니다</b><span>인터넷이 되는 곳에서 웹 주소로 열면 2,639편 본문까지 찾습니다</span></div>'
+        : '<div class="r"><b>본문 검색이 꺼져 있습니다</b><span>위의 ‘본문 검색’ 단추를 누르면 2,639편 본문에서도 찾습니다</span></div>';
     }
     if (!inst.length && bodies == null && state === '') {
       h += '<div class="r"><b>찾는 주제·설교가 없습니다</b><span>다른 낱말로 찾아보세요</span></div>';
