@@ -8701,6 +8701,12 @@
    "출9:9": "그 재가 애굽 온 땅의 티끌이 되어 애굽 온 땅의 사람과 짐승에게 붙어서 악성 종기가 생기리라"
   });
 
+  /* ── 신약역사서고(2026-12-12): 예수 공생애 노정기가 인용한 요 7:40·41 보충 ── */
+  Object.assign(KRV, {
+    "요7:40": "이 말씀을 들은 무리 중에서 어떤 사람은 이 사람이 참으로 그 선지자라 하며",
+    "요7:41": "어떤 사람은 그리스도라 하며 어떤 이들은 그리스도가 어찌 갈릴리에서 나오겠느냐"
+  });
+
   window.KRVPop = {
     ready: true, open: open, close: close, linkify: linkify,
     count: function () { return Object.keys(KRV).length; }
