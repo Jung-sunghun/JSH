@@ -2848,6 +2848,13 @@ function tvsBlock(str, nameOnly){
   });
   return h + '</div></div>';
 }
+/* 이 파일의 개역한글 색인(VB66) 밖 구절은 개역개정 본문(krv-x6.js)으로 펼친다 */
+function krvFallbackRows(p){
+  try{
+    if(!p || !window.KRV_X || !window.KRV_X[p.num + ':' + p.ch]) return [];
+    return window.KRV_X[p.num + ':' + p.ch].filter(function(r){ return r[0] >= p.v1 && r[0] <= p.v2; });
+  }catch(e){ return []; }
+}
 function toggleTv(b){
   const ref = b.dataset.ref;
   const nx = b.nextElementSibling;
@@ -2863,7 +2870,14 @@ function toggleTv(b){
       + rows.map(function(r){ return '<div class="tvr"><span class="tvrn">' + r[0] + '</span><span class="tvrt">' + esc(r[1]) + '</span></div>'; }).join('')
       + '</div>';
   } else {
-    panel.innerHTML = '<div class="tvhd"><b>' + esc(ref) + '</b></div><div class="tvnone">이 구절의 본문은 이 파일에 실려 있지 않습니다. 위의 <b>장 바로가기</b>로 장을 열어 보세요.</div>';
+    const fb = krvFallbackRows(p);
+    if(fb.length){
+      panel.innerHTML = '<div class="tvhd"><b>' + esc(ref) + '</b><span>개역개정</span></div><div class="tvrows">'
+        + fb.map(function(r){ return '<div class="tvr"><span class="tvrn">' + r[0] + '</span><span class="tvrt">' + esc(r[1]) + '</span></div>'; }).join('')
+        + '</div><div class="tvnone">이 구절은 이 파일의 개역한글 색인 밖에 있어 개역개정 본문으로 펼쳤습니다.</div>';
+    } else {
+      panel.innerHTML = '<div class="tvhd"><b>' + esc(ref) + '</b></div><div class="tvnone">이 구절의 본문은 이 파일에 실려 있지 않습니다. 위의 <b>장 바로가기</b>로 장을 열어 보세요.</div>';
+    }
   }
   panel.hidden = false;
   b.classList.add('on');
@@ -2951,7 +2965,10 @@ function termHtml(n){
       + (d.acc ? '<p class="tacc">좌표 신뢰도 — ' + esc(d.acc) + '</p>' : '')
       + '</div>';
     if(d.geo) h += '<div class="tsec"><div class="tsec-h">지리적 특징</div><p>' + esc(d.geo) + '</p></div>';
-    if(!(d.lat >= 24.0 && d.lat <= 36.2 && d.lon >= 29.0 && d.lon <= 48.0)){
+    if(typeof d.lat !== 'number' || typeof d.lon !== 'number'){
+      /* 이 권은 지명에 좌표를 싣지 않았다 — 지도 칸 없이 나머지 항목만 펼친다 */
+    }
+    else if(!(d.lat >= 24.0 && d.lat <= 36.2 && d.lon >= 29.0 && d.lon <= 48.0)){
       h += '<div class="tsec"><div class="tsec-h">좌표 지도</div><p class="tnote">이 자리는 이 지도 틀(위도 24–36.2° · 경도 29–48°) 밖이라 핀을 찍지 않았습니다. 위도 ' + d.lat.toFixed(3) + '° · 경도 ' + d.lon.toFixed(3) + '°</p></div>';
     }
     else h += '<div class="tsec"><div class="tsec-h">좌표 지도 — 이스라엘 · 가나안 · 애굽 · 시나이</div>'
