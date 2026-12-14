@@ -3190,7 +3190,7 @@ function emphBlock(e){
   }
   // ② 사인
   if(sig.length){
-    rows += '<div class="emph-row"><div class="emph-n">' + (++nBadge) + '</div><div class="emph-b"><div class="emph-t">사인 — ‘에고 에이미’(ἐγώ εἰμι) · ‘아멘 아멘 레고 휘민’(ἀμὴν ἀμὴν λέγω ὑμῖν)</div>';
+    rows += '<div class="emph-row"><div class="emph-n">' + (++nBadge) + '</div><div class="emph-b"><div class="emph-t">사인 — ‘엘로헤 이스라엘’(אֱלֹהֵי יִשְׂרָאֵל) · ‘하이 야훼’(חַי יְהוָה)</div>';
     rows += '<div class="emph-note">이 장에서 하나님이 자기 이름으로 사인하신 자리 <b>' + sig.length + '곳</b></div>';
     rows += '<ul class="emph-ul sig">' + sig.map(x => '<li><b>' + x.v + '절</b> ' + hebwrap(esc(x.he)) + ''
       + ' <span class="tag">' + esc(x.tag) + '</span>'
@@ -3212,7 +3212,7 @@ function emphBlock(e){
   if(vrows.length){
     rows += '<div class="emph-row"><div class="emph-n">' + (++nBadge) + '</div><div class="emph-b"><div class="emph-t">주동사 — 직설법 선언과 명령법 선포</div>';
     rows += '<table class="emph-tb">' + vrows.map(r => '<tr><th>' + esc(r[0]) + '</th><td><b>' + r[1] + '절</b> ' + esc(r[2] || '') + '</td></tr>').join('') + '</table>';
-    rows += '<div class="emph-note">선언과 명령을 짝지어 나란히 놓았습니다. 은혜의 직설법이 먼저 서고, 그 위에 명령법이 놓입니다. 헬라어에서 ‘에고 에이미’(ἐγώ εἰμι)는 주어를 생략한 채 서는 자기 계시의 문장으로, 존재 자체를 세우는 선언입니다.</div>';
+    rows += '<div class="emph-note">선언과 명령을 짝지어 나란히 놓았습니다. 은혜의 직설법이 먼저 서고, 그 위에 명령법이 놓입니다. 히브리어에서 사인은 ‘엘로헤 이스라엘’(אֱלֹהֵי יִשְׂרָאֵל)처럼 하나님의 이름이 붙어 ‘이스라엘의 하나님 여호와’로 서는 문장과, ‘하이 야훼’(חַי יְהוָה)처럼 그 살아 계심을 걸고 맹세하시는 문장으로 섭니다.</div>';
     rows += '</div></div>';
   }
   if(!rows) return '';
