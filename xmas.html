@@ -415,7 +415,7 @@
   var musicOn = false, muted = false, musicTimer = null;
   var MASTER_LEVEL = 0.195;   /* 기존 0.13 대비 1.5배(50% 상향) */
 
-  var EIGHTH = 0.50;          /* 8분음표 길이(초) */
+  var EIGHTH = 0.625;         /* 8분음표 길이(초) — 8분음표 기준 BPM 96, 6/8의 점4분음표 ≈ 32 */
   var BAR    = EIGHTH * 6;    /* 6/8 한 마디 */
 
   /* --- 멜로디: [MIDI, 시작(8분음표 단위), 길이(8분음표 단위), 세기] --- */
