@@ -70,15 +70,16 @@
   }
   #intro.gone{opacity:0;transform:translateY(-16px)}
   .intro-name{
-    margin:0 0 7px;font-family:var(--serif);font-weight:800;
-    font-size:clamp(21px,5vw,31px);letter-spacing:.26em;text-indent:.26em;
+    margin:0 0 9px;font-family:var(--serif);font-weight:800;
+    font-size:clamp(32px,7vw,46px);letter-spacing:.26em;text-indent:.26em;
     background:linear-gradient(100deg,#fff6dd 8%,#f5d79b 42%,#fffaf0 66%,#d9b471 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 2px 14px rgba(240,207,138,.30));
   }
   .intro-sub{
     margin:0;font-family:var(--serif);font-weight:400;
-    font-size:clamp(13px,3.5vw,17px);line-height:1.7;color:#eef3ff;
+    font-size:clamp(17px,4.5vw,24px);line-height:1.55;color:#eef3ff;
+    text-wrap:balance;
     text-shadow:0 1px 16px rgba(0,0,0,.9),0 0 30px rgba(110,160,255,.24);
     opacity:.95;
   }
@@ -87,8 +88,8 @@
     position:fixed;left:50%;top:70%;z-index:7;
     transform:translate(-50%,-50%);
     display:inline-flex;align-items:center;gap:.42em;
-    margin:0;padding:10px 20px;border:0;
-    font-family:var(--serif);font-size:clamp(13px,3.5vw,16px);letter-spacing:.06em;
+    margin:0;padding:12px 24px;border:0;
+    font-family:var(--serif);font-size:clamp(16.5px,4.4vw,21px);letter-spacing:.05em;
     color:#fff7e2;background:rgba(7,15,29,.60);
     border:1px solid rgba(255,226,163,.50);border-radius:999px;
     backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
@@ -106,8 +107,8 @@
   /* ---------- 성탄 메시지 카드 ---------- */
   #card{
     position:fixed;left:50%;top:60%;z-index:8;
-    width:min(90vw,480px);max-height:82vh;overflow:auto;overscroll-behavior:contain;
-    padding:clamp(26px,4.6vw,40px) clamp(20px,4.4vw,40px) clamp(24px,4vw,34px);
+    width:min(92vw,520px);max-height:82vh;overflow:auto;overscroll-behavior:contain;
+    padding:clamp(28px,4.8vw,44px) clamp(20px,4.4vw,42px) clamp(26px,4.2vw,36px);
     border-radius:24px;
     background:
       radial-gradient(130% 80% at 50% -18%, rgba(255,231,180,.16), rgba(255,255,255,0) 58%),
@@ -135,19 +136,19 @@
     visibility:visible;transition-delay:0s;
   }
   @media (max-aspect-ratio: 4/5){
-    #card{top:64%;width:min(91vw,470px);max-height:68vh}
+    #card{top:64%;width:min(92vw,480px);max-height:70vh}
   }
   #card::before{
     content:"";position:absolute;inset:7px;border-radius:19px;
     border:1px solid rgba(240,207,138,.15);pointer-events:none;
   }
   .card-orn{
-    font-size:12px;letter-spacing:.62em;text-indent:.62em;color:var(--gold);
+    font-size:14px;letter-spacing:.62em;text-indent:.62em;color:var(--gold);
     opacity:.8;margin-bottom:12px;
   }
   .card-title{
     margin:0 0 2px;font-family:var(--serif);font-weight:800;
-    font-size:clamp(24px,6.2vw,33px);letter-spacing:.12em;text-indent:.12em;
+    font-size:clamp(30px,8.4vw,46px);letter-spacing:.12em;text-indent:.12em;
     background:linear-gradient(100deg,#fff8e6,#f0cd8a 44%,#fffdf5 72%,#d7ad62);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 2px 18px rgba(240,207,138,.26));
@@ -163,8 +164,8 @@
     background:var(--gold);box-shadow:0 0 12px rgba(240,207,138,.8);
   }
   .card-body p{
-    margin:0 0 1.15em;font-family:var(--serif);
-    font-size:clamp(14.5px,3.85vw,16.5px);line-height:2.05;color:#f7f4ec;
+    margin:0 0 1.05em;font-family:var(--serif);
+    font-size:clamp(18px,5.1vw,23px);line-height:1.95;color:#f7f4ec;
     letter-spacing:.005em;
     text-shadow:0 1px 12px rgba(0,0,0,.5);
     word-break:keep-all;
@@ -172,7 +173,7 @@
   .card-body p:last-child{margin-bottom:0}
   .card-sign{
     margin-top:clamp(20px,4vw,28px);font-family:var(--serif);
-    font-size:clamp(15px,3.9vw,17.5px);letter-spacing:.2em;text-indent:.2em;color:var(--gold-soft);
+    font-size:clamp(19px,5.1vw,24px);letter-spacing:.2em;text-indent:.2em;color:var(--gold-soft);
   }
   .card-sign::before{
     content:"";display:block;width:42px;height:1px;margin:0 auto 15px;
@@ -182,9 +183,9 @@
   #mute{
     position:fixed;z-index:9;
     top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);
-    width:42px;height:42px;border-radius:50%;
+    width:46px;height:46px;border-radius:50%;
     display:none;align-items:center;justify-content:center;
-    font-size:16px;line-height:1;color:#ffeec3;
+    font-size:18px;line-height:1;color:#ffeec3;
     background:rgba(8,17,33,.55);border:1px solid rgba(240,207,138,.30);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     cursor:pointer;padding:0;
@@ -259,19 +260,19 @@
   }
   @keyframes fbTwinkle{0%,100%{opacity:.22}50%{opacity:.95}}
   @media (max-height:470px){
-    #card{top:50%;max-height:96vh;width:min(88vw,620px);padding:14px 22px 14px;border-radius:18px}
+    #card{top:50%;max-height:96vh;width:min(90vw,680px);padding:14px 24px 14px;border-radius:18px}
     .card-orn{display:none}
-    .card-title{font-size:21px;letter-spacing:.1em}
+    .card-title{font-size:26px;letter-spacing:.1em}
     .card-rule{margin:8px auto 10px;width:52px}
-    .card-body p{font-size:12.5px;line-height:1.75;margin-bottom:.55em}
-    .card-sign{margin-top:10px;font-size:13px;letter-spacing:.16em}
+    .card-body p{font-size:15px;line-height:1.75;margin-bottom:.55em}
+    .card-sign{margin-top:10px;font-size:15.5px;letter-spacing:.16em}
     .card-sign::before{width:30px;margin-bottom:8px}
   }
   @media (max-height:480px) and (orientation:landscape){
     #intro{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
-    .intro-name{font-size:15px;letter-spacing:.2em}
-    .intro-sub{font-size:12px}
-    #hint{padding:6px 14px;font-size:11.5px}
+    .intro-name{font-size:20px;letter-spacing:.2em}
+    .intro-sub{font-size:14px}
+    #hint{padding:7px 16px;font-size:14px}
   }
   @media (max-height:640px){
     #card{padding:22px 20px 20px}
@@ -319,6 +320,8 @@
 </section>
 
 <button id="mute" type="button" aria-label="음악 끄기" title="음악 끄기">🔊</button>
+
+<audio id="bgm" src="silent-night.mp3" loop preload="auto" playsinline></audio>
 
 <noscript>
   <div class="ns-wrap">
@@ -405,271 +408,109 @@
   }
 
   /* ============================================================
-     차분한 피아노 독주 「고요한 밤 거룩한 밤」
-     - 6/8박자, 1818년 Franz Xaver Gruber 작곡(퍼블릭 도메인)
-     - 8분음표 ≈ 0.50초(♩≈60, 점4분음표 ≈ 40)의 경건하고 여유로운 템포
-     - 오른손 멜로디 + 왼손 저음 아르페지오, 서스테인 페달 울림(리버브)
-     - 사용자가 누른 뒤에만 시작한다
+     피아노 독주 「고요한 밤 거룩한 밤」 — silent-night.mp3 (실제 피아노 음원)
+     - 페이지가 열리면 바로 재생을 시도한다.
+     - 브라우저 자동재생 정책으로 막히면(NotAllowedError) 첫 사용자 동작
+       (pointerdown / touchstart / click / keydown)에서 즉시 재생을 시작한다.
+     - 우측 상단 버튼: 재생 중이면 음소거/해제, 막힌 상태면 재생 시작.
      ============================================================ */
-  var actx = null, masterGain = null, comp = null, dryBus = null, wetBus = null, convolver = null;
-  var musicOn = false, muted = false, musicTimer = null;
-  var MASTER_LEVEL = 0.195;   /* 기존 0.13 대비 1.5배(50% 상향) */
+  var bgm = document.getElementById('bgm');
+  var musicState = 'idle';   /* idle | playing | blocked | muted */
+  var userMuted = false;
+  var gestureArmed = false;
+  var GESTURE_EVS = ['pointerdown', 'touchstart', 'click', 'keydown'];
 
-  var EIGHTH = 0.625;         /* 8분음표 길이(초) — 8분음표 기준 BPM 96, 6/8의 점4분음표 ≈ 32 */
-  var BAR    = EIGHTH * 6;    /* 6/8 한 마디 */
-
-  /* --- 멜로디: [MIDI, 시작(8분음표 단위), 길이(8분음표 단위), 세기] --- */
-  var M = [
-    /* 1마디 — 고요한 밤 */ [67, 0.0, 1.5, .62], [69, 1.5, 0.5, .50], [67, 2.0, 1.0, .54], [64, 3.0, 3.0, .58],
-    /* 2마디 — 거룩한 밤 */ [67, 6.0, 1.5, .60], [69, 7.5, 0.5, .48], [67, 8.0, 1.0, .52], [64, 9.0, 3.0, .56],
-    /* 3마디 — 어둠에   */ [74, 12.0, 2.0, .58], [74, 14.0, 1.0, .48], [71, 15.0, 3.0, .54],
-    /* 4마디 — 묻힌 밤   */ [72, 18.0, 2.0, .58], [72, 20.0, 1.0, .48], [67, 21.0, 3.0, .54],
-    /* 5마디 — 주의 부모 앉아서 */ [69, 24.0, 2.0, .56], [69, 26.0, 1.0, .46], [72, 27.0, 1.5, .52], [71, 28.5, 0.5, .44], [69, 29.0, 1.0, .50],
-    /* 6마디 */ [67, 30.0, 1.5, .56], [69, 31.5, 0.5, .46], [67, 32.0, 1.0, .50], [64, 33.0, 3.0, .54],
-    /* 7마디 — 감사 기도 드릴 때 */ [69, 36.0, 2.0, .58], [69, 38.0, 1.0, .46], [72, 39.0, 1.5, .54], [71, 40.5, 0.5, .44], [69, 41.0, 1.0, .50],
-    /* 8마디 */ [67, 42.0, 1.5, .56], [69, 43.5, 0.5, .46], [67, 44.0, 1.0, .50], [64, 45.0, 3.0, .54],
-    /* 9마디 — 아기 잘도 */ [74, 48.0, 2.0, .60], [74, 50.0, 1.0, .48], [77, 51.0, 1.5, .56], [74, 52.5, 0.5, .46], [71, 53.0, 1.0, .52],
-    /* 10마디 — 잔다 */ [72, 54.0, 3.0, .58], [76, 57.0, 3.0, .52],
-    /* 11마디 — 아기 잘도 잔다 */ [72, 60.0, 1.5, .56], [67, 61.5, 0.5, .46], [64, 62.0, 1.0, .50], [67, 63.0, 1.5, .50], [65, 64.5, 0.5, .44], [62, 65.0, 1.0, .48],
-    /* 12마디 */ [60, 66.0, 5.4, .54]
-  ];
-
-  /* --- 왼손 반주: 마디별 화음 [근음, 3음, 5음] (MIDI) --- */
-  var LH = [
-    { bass:43, ch:[55, 64, 67] },  /* C  */
-    { bass:43, ch:[55, 64, 67] },  /* C  */
-    { bass:43, ch:[62, 67, 71] },  /* G  */
-    { bass:36, ch:[55, 64, 67] },  /* C  */
-    { bass:41, ch:[60, 65, 69] },  /* F  */
-    { bass:43, ch:[55, 64, 67] },  /* C  */
-    { bass:41, ch:[60, 65, 69] },  /* F  */
-    { bass:43, ch:[55, 64, 67] },  /* C  */
-    { bass:43, ch:[62, 67, 71] },  /* G7 */
-    { bass:36, ch:[55, 64, 67] },  /* C  */
-    { bass:43, ch:[55, 64, 67] },  /* C  */
-    { bass:36, ch:[55, 64, 67] }   /* C  */
-  ];
-  /* 6/8 아르페지오: [8분음표 위치, 음 높이 인덱스, 세기, 길이] */
-  var LH_PATTERN = [
-    [0, -12, .30, 5.0],
-    [1, 0,   .15, 1.6],
-    [2, 1,   .17, 1.6],
-    [3, 0,   .19, 2.6],
-    [4, 2,   .14, 1.6],
-    [5, 1,   .15, 1.6]
-  ];
-
-  function midiToFreq(m){ return 440 * Math.pow(2, (m - 69) / 12); }
-
-  function makeImpulse(seconds, decay){
-    var rate = actx.sampleRate;
-    var len = Math.floor(rate * seconds);
-    var buf = actx.createBuffer(2, len, rate);
-    for(var ch=0; ch<2; ch++){
-      var d = buf.getChannelData(ch);
-      for(var i=0;i<len;i++){
-        var t = i / len;
-        /* 어둡고 부드러운 잔향 — 뒤로 갈수록 고음이 사라진다 */
-        d[i] = (Math.random()*2-1) * Math.pow(1-t, decay) * (1 - 0.55*t);
-      }
-    }
-    return buf;
+  function syncMuteUI(){
+    muteEl.classList.add('on');
+    var icon, label;
+    if(musicState === 'blocked' || musicState === 'idle'){ icon = '🔈'; label = '음악 켜기'; }
+    else if(userMuted || musicState === 'muted'){ icon = '🔇'; label = '음악 켜기'; }
+    else { icon = '🔊'; label = '음악 끄기'; }
+    muteEl.textContent = icon;
+    muteEl.setAttribute('aria-label', label);
+    muteEl.title = label;
   }
 
-  function initAudio(){
-    if(actx) return true;
-    try{
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if(!AC) return false;
-      actx = new AC();
-
-      comp = actx.createDynamicsCompressor();
-      comp.threshold.value = -18;
-      comp.knee.value = 16;
-      comp.ratio.value = 3;
-      comp.attack.value = 0.006;
-      comp.release.value = 0.28;
-
-      masterGain = actx.createGain();
-      masterGain.gain.value = 0;
-      comp.connect(masterGain);
-      masterGain.connect(actx.destination);
-
-      dryBus = actx.createGain();
-      dryBus.gain.value = 0.82;
-      dryBus.connect(comp);
-
-      wetBus = actx.createGain();
-      wetBus.gain.value = 0.52;
-
-      convolver = actx.createConvolver();
-      convolver.buffer = makeImpulse(3.4, 2.6);
-
-      var wetTone = actx.createBiquadFilter();
-      wetTone.type = 'lowpass';
-      wetTone.frequency.value = 2600;
-      wetTone.Q.value = 0.2;
-
-      wetBus.connect(convolver);
-      convolver.connect(wetTone);
-      wetTone.connect(comp);
-      return true;
-    }catch(e){ return false; }
+  function onFirstGesture(){
+    if(musicState !== 'blocked' || userMuted) return;
+    attemptPlay();
+  }
+  function armGestureStart(){
+    if(gestureArmed) return;
+    gestureArmed = true;
+    for(var i=0;i<GESTURE_EVS.length;i++) document.addEventListener(GESTURE_EVS[i], onFirstGesture, { capture:true, passive:true });
+  }
+  function disarmGestureStart(){
+    if(!gestureArmed) return;
+    gestureArmed = false;
+    for(var i=0;i<GESTURE_EVS.length;i++) document.removeEventListener(GESTURE_EVS[i], onFirstGesture, true);
   }
 
-  function noiseBuffer(){
-    if(!initAudio()) return null;
-    if(noiseBuffer._b) return noiseBuffer._b;
-    var len = Math.floor(actx.sampleRate * 0.08);
-    var b = actx.createBuffer(1, len, actx.sampleRate);
-    var d = b.getChannelData(0);
-    for(var i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
-    noiseBuffer._b = b;
-    return b;
-  }
-
-  /* 피아노 한 음: 부드러운 해머 어택 + 자연스러운 배음 감쇠 + 따뜻한 로우패스 */
-  function piano(freq, when, durSec, vel, pan){
-    if(!actx) return;
-    var peak = Math.max(0.0002, vel);
-    var body = actx.createGain();
-    body.gain.setValueAtTime(0.0001, when);
-    body.gain.exponentialRampToValueAtTime(peak, when + 0.008);
-    body.gain.exponentialRampToValueAtTime(peak * 0.34, when + 0.34);
-    body.gain.exponentialRampToValueAtTime(0.0001, when + Math.max(0.55, durSec + 0.55));
-
-    var lp = actx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.Q.value = 0.22;
-    var f0 = Math.min(4600, Math.max(900, freq * 6.5));
-    lp.frequency.setValueAtTime(f0, when);
-    lp.frequency.exponentialRampToValueAtTime(Math.max(520, freq * 2.4), when + Math.min(1.35, Math.max(0.5, durSec)));
-
-    body.connect(lp);
-
-    var panner = null;
-    if(actx.createStereoPanner){
-      panner = actx.createStereoPanner();
-      panner.pan.value = pan || 0;
-      lp.connect(panner);
-      panner.connect(dryBus);
-      panner.connect(wetBus);
+  function attemptPlay(){
+    if(!bgm) return;
+    bgm.volume = 1.0;
+    bgm.muted = userMuted;
+    if(!bgm.paused && !bgm.ended){ return; }
+    var p;
+    try{ p = bgm.play(); }
+    catch(e){ if(!userMuted){ musicState = 'blocked'; armGestureStart(); } syncMuteUI(); return; }
+    if(p && typeof p.then === 'function'){
+      p.then(function(){
+        musicState = userMuted ? 'muted' : 'playing';
+        disarmGestureStart();
+        syncMuteUI();
+      }).catch(function(err){
+        var name = err && err.name;
+        if(name === 'AbortError' && userMuted){ syncMuteUI(); return; }
+        if(!userMuted){ musicState = 'blocked'; armGestureStart(); }
+        syncMuteUI();
+      });
     } else {
-      lp.connect(dryBus);
-      lp.connect(wetBus);
+      musicState = userMuted ? 'muted' : 'playing';
+      disarmGestureStart();
+      syncMuteUI();
     }
-
-    /* 배음: [배음수, 세기, 감쇠계수] — 높은 배음일수록 빨리 사라진다 */
-    var partials = [[1, 1.0, 1.0], [2, 0.36, 0.66], [3, 0.15, 0.46], [4, 0.07, 0.34], [5, 0.035, 0.24]];
-    var decayBase = Math.max(0.55, durSec + 0.35);
-    for(var i=0;i<partials.length;i++){
-      var p = partials[i];
-      var f = freq * p[0];
-      if(f > 7800) continue;
-      var amp = p[1] * 0.22;
-      var dec = decayBase * p[2];
-      for(var d=0; d<2; d++){
-        var o = actx.createOscillator();
-        o.type = 'sine';
-        o.frequency.value = f;
-        o.detune.value = (d === 0 ? -1.7 : 1.7);
-        var g = actx.createGain();
-        g.gain.setValueAtTime(0.0001, when);
-        g.gain.exponentialRampToValueAtTime(amp * (d === 0 ? 0.62 : 0.38), when + 0.01);
-        g.gain.exponentialRampToValueAtTime(0.0001, when + dec);
-        o.connect(g); g.connect(body);
-        o.start(when);
-        o.stop(when + dec + 0.05);
-      }
-    }
-
-    /* 해머 노이즈 — 아주 짧고 여린 어택 */
-    var nb = noiseBuffer();
-    if(nb){
-      var ns = actx.createBufferSource();
-      ns.buffer = nb;
-      var bp = actx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.value = clamp(freq * 4.2, 1100, 4200);
-      bp.Q.value = 0.9;
-      var ng = actx.createGain();
-      ng.gain.setValueAtTime(peak * 0.16, when);
-      ng.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
-      ns.connect(bp); bp.connect(ng); ng.connect(body);
-      ns.start(when);
-      ns.stop(when + 0.09);
-    }
-  }
-
-  function scheduleVerse(baseTime){
-    var i, n;
-    /* 오른손 멜로디 */
-    for(i=0;i<M.length;i++){
-      n = M[i];
-      var when = baseTime + n[1] * EIGHTH;
-      var dur  = n[2] * EIGHTH;
-      var pan  = 0.10 * Math.sin(i * 1.7);
-      piano(midiToFreq(n[0]), when, dur, n[3] * 0.62, pan);
-      /* 긴 음은 한 옥타브 위의 아주 여린 배음으로 은은한 울림을 더한다 */
-      if(n[2] >= 3){
-        piano(midiToFreq(n[0] + 12), when + 0.012, dur * 0.85, n[3] * 0.10, pan * -0.6);
-      }
-    }
-    /* 왼손 아르페지오 */
-    for(i=0;i<LH.length;i++){
-      var bar = LH[i];
-      var b0 = baseTime + i * BAR;
-      for(var k=0;k<LH_PATTERN.length;k++){
-        var pt = LH_PATTERN[k];
-        var note = (pt[1] < 0) ? (bar.bass + pt[1]) : bar.ch[pt[1]];
-        piano(midiToFreq(note), b0 + pt[0] * EIGHTH, pt[3] * EIGHTH, pt[2], -0.16);
-      }
-    }
-  }
-
-  var verseIndex = 0, nextVerseTime = 0;
-
-  function musicTick(){
-    if(!actx || !musicOn) return;
-    var now = actx.currentTime;
-    while(nextVerseTime < now + 1.5){
-      scheduleVerse(nextVerseTime);
-      verseIndex++;
-      nextVerseTime += BAR * 12 + BAR;   /* 한 절 뒤 한 마디 쉼 — 고요한 숨 */
-    }
-  }
-
-  function startMusic(){
-    if(musicOn) return;
-    if(!initAudio()) return;
-    try{
-      if(actx.state === 'suspended' && actx.resume) actx.resume();
-      musicOn = true;
-      nextVerseTime = actx.currentTime + 0.35;
-      verseIndex = 0;
-      masterGain.gain.cancelScheduledValues(actx.currentTime);
-      masterGain.gain.setValueAtTime(0.0001, actx.currentTime);
-      masterGain.gain.exponentialRampToValueAtTime(muted ? 0.0001 : MASTER_LEVEL, actx.currentTime + 2.4);
-      musicTick();
-      if(musicTimer) clearInterval(musicTimer);
-      musicTimer = setInterval(musicTick, 240);
-      muteEl.classList.add('on');
-      muteEl.textContent = muted ? '🔇' : '🔊';
-    }catch(e){ /* 오디오가 안 되어도 장면과 카드는 그대로 동작한다 */ }
   }
 
   function setMuted(m){
-    muted = m;
-    muteEl.textContent = muted ? '🔇' : '🔊';
-    muteEl.setAttribute('aria-label', muted ? '음악 켜기' : '음악 끄기');
-    muteEl.title = muted ? '음악 켜기' : '음악 끄기';
-    if(actx && masterGain){
-      var t = actx.currentTime;
-      masterGain.gain.cancelScheduledValues(t);
-      masterGain.gain.setTargetAtTime(muted ? 0.0001 : MASTER_LEVEL, t, 0.28);
+    userMuted = m;
+    if(bgm){
+      bgm.volume = 1.0;
+      bgm.muted = userMuted;
     }
+    if(userMuted){ musicState = 'muted'; }
+    else if(bgm && !bgm.paused && !bgm.ended){ musicState = 'playing'; }
+    else { musicState = 'blocked'; }
+    syncMuteUI();
+    if(!userMuted && bgm && bgm.paused){ attemptPlay(); }
   }
-  muteEl.addEventListener('click', function(){ setMuted(!muted); });
+
+  muteEl.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(userMuted){ setMuted(false); return; }
+    if(musicState === 'blocked' || musicState === 'idle' || (bgm && bgm.paused)){
+      /* 자동재생이 막힌 상태에서 이 버튼을 누르면, 이 클릭이 첫 사용자 동작이 되어 바로 재생된다 */
+      userMuted = false;
+      attemptPlay();
+      return;
+    }
+    setMuted(true);
+  });
+
+  if(bgm){
+    bgm.addEventListener('play', function(){
+      if(!userMuted){ musicState = 'playing'; disarmGestureStart(); }
+      syncMuteUI();
+    });
+    bgm.addEventListener('pause', function(){
+      if(!userMuted) musicState = 'blocked';
+      syncMuteUI();
+    });
+    bgm.addEventListener('volumechange', function(){ syncMuteUI(); });
+  }
+
+  syncMuteUI();
+  attemptPlay();
 
   /* ============================================================
      별을 누르면 열리는 흐름
@@ -684,7 +525,7 @@
     hintEl.classList.add('gone');
     document.body.classList.add('revealed');
     try{ hintEl.blur(); }catch(e){}
-    if(fromGesture) startMusic();
+    /* 음악은 페이지 로드 즉시(또는 첫 사용자 동작에서) 이미 재생 중이다 */
     setTimeout(function(){ cardEl.classList.add('show'); }, 1750);
   }
 
@@ -2492,12 +2333,16 @@
     },
     audio: function(){
       return {
-        started: musicOn,
-        master: masterGain ? masterGain.gain.value : null,
-        target: MASTER_LEVEL,
-        compressor: comp ? { threshold: comp.threshold.value, ratio: comp.ratio.value } : null,
-        tempo: { eighthSec: EIGHTH, barSec: BAR },
-        notes: M.length
+        state: musicState,
+        muted: userMuted,
+        paused: bgm ? bgm.paused : null,
+        ended: bgm ? bgm.ended : null,
+        currentTime: bgm ? bgm.currentTime : null,
+        duration: bgm ? bgm.duration : null,
+        volume: bgm ? bgm.volume : null,
+        readyState: bgm ? bgm.readyState : null,
+        loop: bgm ? bgm.loop : null,
+        src: bgm ? bgm.currentSrc : null
       };
     }
   };
