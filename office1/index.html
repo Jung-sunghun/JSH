@@ -111,7 +111,7 @@ td.ttl .tn{display:block;font-weight:400;color:var(--muted);font-size:.9em;margi
 .owner.o-pickle{color:var(--pickle-ink)} .owner.o-muse{color:var(--muse-ink)} .owner.o-user{color:#7a5f10}
 
 /* ── 공용 공간 ───────────────────────────────── */
-.rooms{margin-top:30px}
+.rooms{margin:26px 0 0}
 .rooms h2{font-size:1.12em;font-weight:800;color:var(--navy);margin-bottom:12px}
 .room-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .room{display:block;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px;
@@ -163,6 +163,24 @@ footer a{font-weight:700}
     <div class="stat s-wait"><div class="n" id="n-wait">0</div><div class="l">대기</div></div>
     <div class="stat s-prog"><div class="n" id="n-prog">0</div><div class="l">진행중</div></div>
     <div class="stat s-done"><div class="n" id="n-done">0</div><div class="l">완료</div></div>
+  </section>
+
+  <section class="rooms" aria-label="지창고 사무실1 공용 공간">
+    <h2>지창고 사무실1 — 공용 공간</h2>
+    <div class="room-grid">
+      <a class="room" href="https://drive.google.com/drive/folders/1mpXeR4xJKyMm__X3maD-mJJ6_SlvWV2Q" target="_blank" rel="noopener">
+        <div class="ic">📥</div><div class="rn">01_피클_책상</div><div class="rd">피클이 쓰는 책상</div>
+      </a>
+      <a class="room" href="https://drive.google.com/drive/folders/1QXP21SP5-98AJoGGCCnA2Mu-AAmwf74N" target="_blank" rel="noopener">
+        <div class="ic">📥</div><div class="rn">02_뮤즈_책상</div><div class="rd">뮤즈가 쓰는 책상</div>
+      </a>
+      <a class="room" href="https://drive.google.com/drive/folders/1hOCvmhEwueduqa1tVuDoLTxH9JgboH_w" target="_blank" rel="noopener">
+        <div class="ic">📤</div><div class="rn">03_공동_책상</div><div class="rd">함께 나누는 완성본</div>
+      </a>
+      <a class="room" href="https://drive.google.com/drive/folders/1VJl4TlmLIn0l5MrCI8_CJ3QkAPzmZiU_" target="_blank" rel="noopener">
+        <div class="ic">🏢</div><div class="rn">사무실1</div><div class="rd">사용 규칙·공용 폴더</div>
+      </a>
+    </div>
   </section>
 
   <div class="bar">
@@ -218,24 +236,6 @@ footer a{font-weight:700}
       </thead>
       <tbody id="board"></tbody>
     </table>
-  </section>
-
-  <section class="rooms" aria-label="지창고 사무실1 공용 공간">
-    <h2>지창고 사무실1 — 공용 공간</h2>
-    <div class="room-grid">
-      <a class="room" href="https://drive.google.com/drive/folders/1mpXeR4xJKyMm__X3maD-mJJ6_SlvWV2Q" target="_blank" rel="noopener">
-        <div class="ic">📥</div><div class="rn">01_피클_책상</div><div class="rd">피클이 쓰는 책상</div>
-      </a>
-      <a class="room" href="https://drive.google.com/drive/folders/1QXP21SP5-98AJoGGCCnA2Mu-AAmwf74N" target="_blank" rel="noopener">
-        <div class="ic">📥</div><div class="rn">02_뮤즈_책상</div><div class="rd">뮤즈가 쓰는 책상</div>
-      </a>
-      <a class="room" href="https://drive.google.com/drive/folders/1hOCvmhEwueduqa1tVuDoLTxH9JgboH_w" target="_blank" rel="noopener">
-        <div class="ic">📤</div><div class="rn">03_공동_책상</div><div class="rd">함께 나누는 완성본</div>
-      </a>
-      <a class="room" href="https://drive.google.com/drive/folders/1VJl4TlmLIn0l5MrCI8_CJ3QkAPzmZiU_" target="_blank" rel="noopener">
-        <div class="ic">🏢</div><div class="rn">사무실1</div><div class="rd">사용 규칙·공용 폴더</div>
-      </a>
-    </div>
   </section>
 
   <footer>
