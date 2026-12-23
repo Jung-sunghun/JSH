@@ -363,7 +363,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 .topbar a.tblink:hover{background:#1C2E49;color:#fff}
 .topbar a.tblink:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (max-width:700px){ .topbar a.tblink{font-size:.78em;padding:.36em .62em} }
-.crossnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.crossnav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .crossbtn{display:flex;flex-direction:column;gap:3px;padding:15px 18px 16px;border-radius:14px;
   background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);
   transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
@@ -388,6 +388,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   <button type="button" id="guideBtn" aria-controls="guideTitle">사용안내</button>
   <button type="button" id="storyBtn">만든 이야기</button>
   <a class="tblink" href="./구약역사서고.html">🏛️ 구약서고</a>
+  <a class="tblink" href="./성경지도서고.html" target="_blank" rel="noopener noreferrer">🗺️ 성경지도서고</a>
   <a class="tblink" href="./index.html">목회서고</a>
   <span class="grow"></span>
   <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
@@ -425,6 +426,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
         <div class="nv" data-tone="t15" role="listitem"><a class="nvb" href="./신약섭리열방실록.html"><span class="num">12</span><span class="txt"><span class="lb">신약 섭리와 열방실록</span><span class="sub">攝理列邦實錄 · 완성</span></span><span class="car">→</span></a></div>
         <div class="nv" role="listitem"><a class="nvb" href="./구약역사서고.html" style="background:#2b4f3a;border-color:rgba(127,211,160,.35)"><span class="num">📜</span><span class="txt"><span class="lb">구약역사서고</span><span class="sub">舊約歷史書庫</span></span><span class="car">→</span></a></div>
         <div class="nv" role="listitem"><a class="nvb" href="./index.html" style="background:#3b4b63;border-color:rgba(200,150,62,.4)"><span class="num">🏛️</span><span class="txt"><span class="lb">목회서고</span><span class="sub">牧會書庫 대문</span></span><span class="car">→</span></a></div>
+        <div class="nv" role="listitem"><a class="nvb" href="./성경지도서고.html" target="_blank" rel="noopener noreferrer" style="background:#12434d;border-color:rgba(126,211,220,.35)"><span class="num">🗺️</span><span class="txt"><span class="lb">성경지도서고</span><span class="sub">聖經地圖書庫</span></span><span class="car">→</span></a></div>
       </div>
       <p class="navnote"><b>열두 자리가 모두 완간되었습니다.</b> 01 유대 분봉왕과 헤롯 가문 실록에서 12 신약 섭리와 열방실록까지, 열두 서고가 모두 완성되어 열립니다.</p>
     </div>
@@ -906,7 +908,13 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
       <a class="crossbtn" href="./index.html">
         <span class="ck">대문 · MOKHOE LIBRARY</span>
         <b>목회서고(書庫)</b>
-        <span class="cd">열세 메뉴를 한자리에서 — 성경주석 · 신앙고백 · 칼빈 강요 · 서고들</span>
+        <span class="cd">열네 메뉴를 한자리에서 — 성경주석 · 신앙고백 · 칼빈 강요 · 서고들</span>
+        <em>대문 열기 →</em>
+      </a>
+      <a class="crossbtn" href="./성경지도서고.html" target="_blank" rel="noopener noreferrer">
+        <span class="ck">지도 · BIBLE MAP LIBRARY</span>
+        <b>성경지도서고(書庫)</b>
+        <span class="cd">4세기 초 원전(약 303–325년)으로 읽는 성경의 땅과 시간 — 제1관~제6관 · 별관 1·2</span>
         <em>대문 열기 →</em>
       </a>
     </div>
