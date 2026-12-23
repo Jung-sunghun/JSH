@@ -1162,7 +1162,7 @@ body.lb-open{overflow:hidden}
     <section class="hall-system" id="hallSystem" aria-label="성경지도서고 전체 서고 체계">
       <div class="hs-head">
         <h2>성경지도서고(書庫) — 전체 서고 체계</h2>
-        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1·2까지. 지금 보시는 곳은 <b>제1관</b>이며, 지금 만드는 관은 <span class="hs-soon">제작 중</span>, 아직 만들지 않은 관은 <span class="hs-soon">제작 예정</span>으로 표시했습니다. (읽기 전용 목차)</p>
+        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1·2까지. 지금 보시는 곳은 <b>제1관</b>이며, 완성된 관은 <span class="hs-cur">완성</span>, 아직 만들지 않은 관은 <span class="hs-soon">제작 예정</span>으로 표시했습니다. (읽기 전용 목차)</p>
       </div>
       <ol class="hs-list" id="hallSystemList"></ol>
     </section>
@@ -1412,9 +1412,9 @@ window.__MAP_GALLERY__ = {"_note": "2차 참고 PD 고지도 미리보기 데이
     { no: '제1관', name: '고대 제국과 연대', current: true,
       src: '유세비우스 『크로니콘』 제1권 (325년경까지 수록 · 히에로니무스 라틴어판 약 380년)',
       desc: '민족별 연대기 9개 민족 · 비교 연표 · 올림피아드 249회 · 중심지 41곳 지도 · 2차 참고 도서관' },
-    { no: '제2관', name: '족장·출애굽의 땅', status: '제작 중',
-      src: "유세비우스 『오노마스티콘』 (약 313–325년) — 모세오경",
-      desc: '창세기·출애굽기·레위기·민수기·신명기 지명' },
+    { no: '제2관', name: '족장·출애굽의 땅', status: '완성', done: true,
+      src: "유세비우스 『오노마스티콘』 (약 313–325년) — 창세기·출애굽기",
+      desc: '창세기·출애굽기 지명 130항목 전수 · 확정/유력 핀 70곳 · 미상·논란 추정 권역 28곳 · 2차 참고 도서관' },
     { no: '제3관', name: '정복과 12지파의 땅',
       src: "유세비우스 『오노마스티콘』 — 여호수아·사사기",
       desc: '가나안 정복 경로 · 지파별 분배 성읍 · 사사 시대 무대' },
@@ -1441,7 +1441,7 @@ window.__MAP_GALLERY__ = {"_note": "2차 참고 PD 고지도 미리보기 데이
         return '<li class="hs-item' + (h.current ? ' current' : '') + '">' +
           '<div class="hs-no">' + esc(h.no) + '</div>' +
           '<div class="hs-body"><div class="hs-title"><b>' + esc(h.name) + '</b> ' +
-          (h.current ? '<span class="hs-cur">현재 서고</span>' : '<span class="hs-soon">' + esc(h.status || '제작 예정') + '</span>') + '</div>' +
+          (h.current ? '<span class="hs-cur">현재 서고</span>' : (h.done ? '<span class="hs-cur">완성</span>' : '<span class="hs-soon">' + esc(h.status || '제작 예정') + '</span>')) + '</div>' +
           '<div class="hs-src">' + esc(h.src) + '</div>' +
           '<div class="hs-desc">' + esc(h.desc) + '</div></div></li>';
       }).join('');
@@ -1450,7 +1450,7 @@ window.__MAP_GALLERY__ = {"_note": "2차 참고 PD 고지도 미리보기 데이
     if (d) {
       d.innerHTML = HALLS.map(function (h) {
         return '<div class="d-hall' + (h.current ? ' current' : '') + '"><b>' + esc(h.no) + ' · ' + esc(h.name) + '</b> ' +
-          (h.current ? '<span class="hs-cur">현재</span>' : '<span class="hs-soon">' + esc(h.status || '제작 예정') + '</span>') + '</div>';
+          (h.current ? '<span class="hs-cur">현재</span>' : (h.done ? '<span class="hs-cur">완성</span>' : '<span class="hs-soon">' + esc(h.status || '제작 예정') + '</span>')) + '</div>';
       }).join('');
     }
   }
@@ -2236,6 +2236,6 @@ window.__MAP_GALLERY__ = {"_note": "2차 참고 PD 고지도 미리보기 데이
 
 </script>
 <script src="./js/krv-pop.js?v=20261212e" defer></script>
-<script src="./js/mokhoe-board.js?v=20261223a" defer></script>
+<script src="./js/mokhoe-board.js?v=20261223b" defer></script>
 </body>
 </html>
