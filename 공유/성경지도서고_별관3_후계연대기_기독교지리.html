@@ -726,11 +726,18 @@ button{font-family:inherit; font-size:inherit; cursor:pointer}
 }
 .tabs{display:flex; gap:.3rem; flex-wrap:wrap; margin-left:auto}
 .tab-btn{
-  border:1px solid rgba(255,255,255,.35); background:transparent; color:#fff;
-  border-radius:999px; padding:.32rem .8rem; font-size:.98rem; font-weight:700;
+  border:2px solid #f3c14b; background:#fff7e6; color:#0c2a30;
+  border-radius:999px; padding:.32rem .8rem; font-size:.98rem; font-weight:800;
+  box-shadow:0 2px 5px rgba(0,0,0,.28);
+  transition:background .12s ease, border-color .12s ease, box-shadow .12s ease, transform .12s ease;
 }
-.tab-btn:hover{background:rgba(255,255,255,.14)}
-.tab-btn[aria-selected="true"]{background:var(--gold); border-color:var(--gold); color:var(--navy-ink)}
+.tab-btn:hover{background:#ffffff; border-color:#ffe08a; color:#071d21; box-shadow:0 4px 12px rgba(0,0,0,.38); transform:translateY(-1px)}
+.tab-btn:focus-visible{outline:3px solid #fff; outline-offset:2px}
+.tab-btn[aria-selected="true"]{
+  background:linear-gradient(180deg,#ffd35c 0%,#f5b42e 100%); border-color:#fff0b8; color:#102427;
+  box-shadow:0 3px 0 #a6741c, 0 5px 12px rgba(0,0,0,.38);
+}
+.tab-btn[aria-selected="true"]:hover{background:linear-gradient(180deg,#ffdf7a 0%,#ffc244 100%); color:#0b1e21}
 .menu-btn{
   display:none; border:1px solid rgba(255,255,255,.5); background:transparent; color:#fff;
   border-radius:8px; padding:.3rem .6rem; font-weight:700;
@@ -1508,6 +1515,29 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
   .hero-side .hero-home{width:100%; padding:14px 18px; font-size:16px; white-space:normal}
   .hero-side .hero-back5{width:100%}
 }
+
+
+/* ===== 2026-12-24: 상단 배지 자리 확보 · ↑↓/←→ 캡슐 정렬 · 탭 고대비 ===== */
+@media (min-width:821px){
+  .topbar-inner{padding-right:var(--mhb-reserve, 244px); row-gap:.35rem}
+  .topbar-inner > .tabs{flex-wrap:wrap; justify-content:flex-end; min-width:0; max-width:100%}
+  .topbar-inner .tab-btn{flex:0 0 auto; white-space:nowrap}
+}
+@media (min-width:821px) and (max-width:1500px){
+  .topbar-inner .tab-btn{font-size:.9rem; padding:.28rem .6rem}
+}
+@media (max-width:820px){ .topbar-inner{padding-right:196px} }
+@media (max-width:430px){ .topbar-inner{padding-right:190px} }
+/* ↑·↓ 캡슐 위로 올리고 그 아래 정중앙에 ←·→ (이전·다음 화면) 캡슐 */
+:root{ --cap-right:16px; --cap-w:48px; --cap-btnh:44px; --cap-bottom:22px; --cap-gap:8px; }
+.capsule{ right:var(--cap-right); width:var(--cap-w); bottom:var(--cap-bottom); }
+.capsule button{ height:var(--cap-btnh); }
+.capsule.capsule-updown{ bottom:calc(var(--cap-bottom) + var(--cap-gap) + (var(--cap-btnh) * 2) + 4px); }
+.capsule.capsule-prevnext{ bottom:var(--cap-bottom); }
+.capsule-prevnext button:disabled{ opacity:.36; cursor:not-allowed; background:rgba(27,54,93,.72); }
+@media (max-width:820px){
+  :root{ --cap-right:10px; --cap-w:44px; --cap-btnh:40px; --cap-bottom:calc(20px + env(safe-area-inset-bottom, 0px)); --cap-gap:8px; }
+}
 </style>
 </head>
 <body>
@@ -1775,9 +1805,13 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
   </div>
 </div>
 
-<div class="capsule" role="group" aria-label="위아래 이동">
+<div class="capsule capsule-updown" role="group" aria-label="위아래 이동">
   <button type="button" id="upBtn" aria-label="맨 위로 이동">↑</button>
   <button type="button" id="downBtn" aria-label="아래로 이동">↓</button>
+</div>
+<div class="capsule capsule-prevnext" role="group" aria-label="이전·다음 화면">
+  <button type="button" id="prevTabBtn" aria-label="이전 화면" title="이전 화면" disabled>←</button>
+  <button type="button" id="nextTabBtn" aria-label="다음 화면" title="다음 화면" disabled>→</button>
 </div>
 <nav class="capsule drawer-capsule" role="group" aria-label="목차 위아래 이동">
   <button type="button" id="drawerUpBtn" aria-label="목차 맨 위로 이동">↑</button>
@@ -5241,19 +5275,98 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
     'doc-isidore': '세비야의 이시도루스 『연대기』', 'doc-cosmas': '코스마스 『그리스도교 지리서』',
     timeline: '통합 연표 비교', map: '항해·거점 지도', library: '2차 자료·도판', sources: '원전 검증'
   };
-  function showTab(id) {
+  var tabStack = [], histIdx = -1, curTab = null, prevTab = null, histOk = true;
+  function updateTabNavBtns() {
+    var pb = q('#prevTabBtn'), nb = q('#nextTabBtn');
+    if (pb) pb.disabled = (histIdx <= 0);
+    if (nb) nb.disabled = (histIdx >= tabStack.length - 1);
+  }
+  function showTab(id, fromHistory) {
     if (TABS.indexOf(id) === -1) id = 'overview';
+    if (!fromHistory) {
+      if (curTab === null) {
+        tabStack = [id]; histIdx = 0;
+        try { history.replaceState({ tab: id, idx: 0 }, '', '#' + id); } catch (e) { histOk = false; }
+      } else if (id !== curTab) {
+        tabStack = tabStack.slice(0, histIdx + 1);
+        tabStack.push(id); histIdx = tabStack.length - 1;
+        try { history.pushState({ tab: id, idx: histIdx }, '', '#' + id); } catch (e) { histOk = false; }
+      }
+    }
+    if (id !== curTab) { prevTab = curTab; curTab = id; }
     placeTabs(id);
     qa('section.tab').forEach(function (s) { s.hidden = (s.id !== 'tab-' + id); });
     qa('.tab-btn').forEach(function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-tab') === id ? 'true' : 'false');
     });
     closeDrawer();
-    try { history.replaceState(null, '', '#' + id); } catch (e) {}
-    if (id === 'map') { initMap(); }
+    updateTabNavBtns();
+    if (id === 'map' && typeof initMap === 'function') { initMap(); }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
-  /* 탭 줄: 대문에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24) */
+  /* 탭 방문 기록 스택 — ←·→ 버튼과 브라우저 뒤로/앞으로(popstate·hashchange)를 같이 맞춘다 (2026-12-24) */
+  function applyStackIndex(idx) {
+    if (idx < 0 || idx >= tabStack.length) return;
+    histIdx = idx;
+    showTab(tabStack[histIdx], true);
+  }
+  function stepTab(delta) {
+    var target = histIdx + delta;
+    if (target < 0 || target >= tabStack.length) return;
+    var before = histIdx;
+    if (histOk) {
+      try { history.go(delta); } catch (e) {}
+      setTimeout(function () { if (histIdx === before) applyStackIndex(target); }, 180);
+    } else {
+      applyStackIndex(target);
+    }
+  }
+  window.addEventListener('popstate', function (e) {
+    var st = e.state;
+    if (st && st.tab && TABS.indexOf(st.tab) !== -1) {
+      if (typeof st.idx === 'number' && st.idx >= 0 && st.idx < tabStack.length && tabStack[st.idx] === st.tab) histIdx = st.idx;
+      else {
+        var k = tabStack.indexOf(st.tab);
+        if (k !== -1) histIdx = k;
+        else { tabStack = tabStack.slice(0, histIdx + 1); tabStack.push(st.tab); histIdx = tabStack.length - 1; }
+      }
+      showTab(st.tab, true);
+      return;
+    }
+    var h = (location.hash || '').replace('#', '');
+    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : 'overview');
+    var f = tabStack.indexOf(id);
+    if (f !== -1) histIdx = f; else { tabStack = [id]; histIdx = 0; }
+    showTab(id, true);
+  });
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '');
+    if (TABS.indexOf(h) === -1 || h === curTab) return;
+    var f = tabStack.indexOf(h);
+    if (f !== -1) histIdx = f;
+    else { tabStack = tabStack.slice(0, histIdx + 1); tabStack.push(h); histIdx = tabStack.length - 1; try { history.replaceState({ tab: h, idx: histIdx }, '', '#' + h); } catch (e) {} }
+    showTab(h, true);
+  });
+  if (q('#prevTabBtn')) q('#prevTabBtn').addEventListener('click', function () { stepTab(-1); });
+  if (q('#nextTabBtn')) q('#nextTabBtn').addEventListener('click', function () { stepTab(1); });
+  /* 상단 오른쪽 공용 배지(👁️·글쓰기) 너비를 실측해 탭 줄 오른쪽 여백(--mhb-reserve)을 잡는다 */
+  function syncBadgeReserve() {
+    var bar = document.getElementById('mhbBar');
+    if (!bar) { document.documentElement.style.setProperty('--mhb-reserve', '244px'); return; }
+    var r = bar.getBoundingClientRect();
+    var edge = Math.max(0, window.innerWidth - r.right);
+    document.documentElement.style.setProperty('--mhb-reserve', Math.ceil(r.width + edge + 14) + 'px');
+    if (!syncBadgeReserve._ro && window.ResizeObserver) {
+      syncBadgeReserve._ro = new ResizeObserver(function () { syncBadgeReserve(); });
+      syncBadgeReserve._ro.observe(bar);
+    }
+  }
+  syncBadgeReserve();
+  document.addEventListener('DOMContentLoaded', syncBadgeReserve);
+  window.addEventListener('load', syncBadgeReserve);
+  window.addEventListener('resize', syncBadgeReserve);
+  [150, 400, 800, 1500, 2600, 4000].forEach(function (t) { setTimeout(syncBadgeReserve, t); });
+    /* 탭 줄: 대문에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24) */
   var _tabsNav = document.querySelector('.hero .tabs');
   function placeTabs(id) {
     var nav = _tabsNav;
