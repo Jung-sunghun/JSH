@@ -801,6 +801,38 @@ body.dm-open{overflow:hidden}
 @media (min-width:821px){ .topbar-inner{padding-right:232px} }
 @media (max-width:820px){ .topbar-inner{padding-right:196px} }
 @media (max-width:430px){ .topbar-inner{padding-right:190px} }
+
+/* ===== 2026-12-24 히어로 개편: 탭 버튼을 히어로 제목 옆으로 · 대문 버튼 고대비 주황 · 히어로 만든이 줄 삭제 ===== */
+.hero{display:block}
+.hero-main{display:flex; flex-direction:column; gap:.5rem}
+.hero-top{display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem 1.1rem; flex-wrap:wrap}
+.hero-titles{flex:1 1 280px; min-width:0}
+.hero .tabs{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:.4rem; margin:0; padding-top:.15rem; min-width:0; max-width:100%}
+.hero .tab-btn{font-size:.96rem; padding:.34rem .8rem}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:1.1rem; align-items:start}
+.hero-copy{min-width:0}
+.hero-side{display:flex; flex-direction:column; align-items:stretch; gap:.55rem; min-width:0}
+.hero-side .hero-home{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; padding:15px 30px; border-radius:12px;
+  background:#e85a1b; color:#ffffff; font-size:19px; font-weight:800; line-height:1.25; letter-spacing:.01em;
+  text-decoration:none; white-space:nowrap; border:2px solid #ffd3b8;
+  box-shadow:0 4px 0 #9a3407, 0 8px 20px rgba(0,0,0,.35);
+  transition:background .12s ease, transform .12s ease, box-shadow .12s ease}
+.hero-side .hero-home:hover{background:#ff6b2b; color:#ffffff; transform:translateY(-1px); box-shadow:0 5px 0 #9a3407, 0 10px 24px rgba(0,0,0,.4)}
+.hero-side .hero-home:focus-visible{outline:3px solid #fff; outline-offset:3px}
+.hero-side .hero-back5{width:100%}
+@media (max-width:1100px){
+  .hero .tabs{flex:1 1 100%; justify-content:flex-start; padding-top:0}
+}
+@media (max-width:820px){
+  .hero-top{flex-direction:column; align-items:stretch; gap:.5rem}
+  .hero-titles{flex:0 0 auto}
+  .hero .tabs{flex:0 0 auto; display:flex; justify-content:flex-start; gap:.34rem; padding-top:0}
+  .hero .tab-btn{font-size:.86rem; padding:.28rem .62rem}
+  .hero-grid{grid-template-columns:minmax(0,1fr); row-gap:.55rem}
+  .hero-side{order:-1}
+  .hero-side .hero-home{width:100%; padding:14px 18px; font-size:16px; white-space:normal}
+  .hero-side .hero-back5{width:100%}
+}
 </style>
 </head>
 <body>
@@ -809,15 +841,6 @@ body.dm-open{overflow:hidden}
   <div class="topbar-inner">
     <div class="brand"><span class="seal">書庫</span><span>성경지도서고(書庫) · 별관 1 복음서 카논 표</span></div>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="목차 열기">☰ 목차</button>
-    <nav class="tabs" aria-label="화면 전환">
-      <button type="button" class="tab-btn" data-tab="overview" aria-selected="true">대문</button>
-      <button type="button" class="tab-btn" data-tab="canon" aria-selected="false">카논 표</button>
-      <button type="button" class="tab-btn" data-tab="search" aria-selected="false">구절 검색</button>
-      <button type="button" class="tab-btn" data-tab="sections" aria-selected="false">섹션 일람</button>
-      <button type="button" class="tab-btn" data-tab="places" aria-selected="false">제5관 지명</button>
-      <button type="button" class="tab-btn" data-tab="library" aria-selected="false">2차 참고 · 도서관</button>
-      <button type="button" class="tab-btn" data-tab="sources" aria-selected="false">원전 검증</button>
-    </nav>
   </div>
 </header>
 
@@ -836,20 +859,27 @@ body.dm-open{overflow:hidden}
 
   <!-- ================= 대문 ================= -->
   <section class="tab" id="tab-overview" role="region" aria-label="대문">
-    <div class="hero">
+        <div class="hero">
       <div class="hero-main">
-        <div class="hero-head">
+        <div class="hero-top">
           <div class="hero-titles">
             <p class="kicker">성경지도서고(書庫) · 별관 1 — 사복음서 상호 참조의 원전</p>
             <h1>복음서 카논 표</h1>
           </div>
-          <div class="hero-actions">
-            <a class="hero-home" href="./성경지도서고.html" target="_blank" rel="noopener noreferrer">← 성경지도서고(書庫) 대문으로</a>
-            <a class="hero-back5" href="./성경지도서고_제5관_복음의땅.html" target="_blank" rel="noopener noreferrer">↩ 제5관 「복음의 땅」으로 복귀</a>
-          </div>
+          <nav class="tabs" aria-label="화면 전환">
+      <button type="button" class="tab-btn" data-tab="overview" aria-selected="true">대문</button>
+      <button type="button" class="tab-btn" data-tab="canon" aria-selected="false">카논 표</button>
+      <button type="button" class="tab-btn" data-tab="search" aria-selected="false">구절 검색</button>
+      <button type="button" class="tab-btn" data-tab="sections" aria-selected="false">섹션 일람</button>
+      <button type="button" class="tab-btn" data-tab="places" aria-selected="false">제5관 지명</button>
+      <button type="button" class="tab-btn" data-tab="library" aria-selected="false">2차 참고 · 도서관</button>
+      <button type="button" class="tab-btn" data-tab="sources" aria-selected="false">원전 검증</button>
+    </nav>
         </div>
-        <p class="sub">유세비우스 『복음서 카논 표(Eusebian Canons I–X)』 — 카르피아누스에게 보낸 편지(Epistula ad Carpianum) · 열 개의 표 · 사복음서 단락 1,170개</p>
-        <div class="badges">
+        <div class="hero-grid">
+          <div class="hero-copy">
+          <p class="sub">유세비우스 『복음서 카논 표(Eusebian Canons I–X)』 — 카르피아누스에게 보낸 편지(Epistula ad Carpianum) · 열 개의 표 · 사복음서 단락 1,170개</p>
+          <div class="badges">
           <span class="badge primary">1차 원전 · 유세비우스 『카논 표』 I–X + 카르피아누스 편지</span>
           <span class="badge secondary">2차 참고 · 도서관 사본 · PD 카논 표 도판 16점</span>
           <span class="badge soft">Mark DelCogliano 2004 (편지 영역 · PD)</span>
@@ -857,24 +887,22 @@ body.dm-open{overflow:hidden}
           <span class="badge soft">SBLGNT 정렬본 adamb924/eusebian-canons (PD)</span>
           <span class="badge first-badge">사복음서 상호 참조 체계의 선구적 원전 — 유세비우스 『카논 표』</span>
         </div>
-        <p class="first-claim"><b>성경 지리학의 설계도·원전은 유세비우스가 최초</b> — 이 표현은 같은 저자의 <b>『오노마스티콘』(약 313–325년)</b>, 곧 현존하는 최초의 체계적 성경 지리서·지명 사전을 가리킵니다. 현존하는 가장 오래된 실물 그림 성경 지도는 6세기 「마다바 모자이크 지도」(542–614년경)이며, 이 지도도 『오노마스티콘』을 기반으로 삼았습니다. <b>이 별관 1의 『복음서 카논 표』(4세기 초)는 지리서가 아니라</b>, 같은 저자가 사복음서의 병행 단락을 열 개의 표로 묶어 각 복음서의 본문과 순서를 그대로 둔 채 서로 오가게 만든 상호 참조 체계입니다. 편지에서 유세비우스는 알렉산드리아의 암모니우스가 먼저 마태 곁에 다른 복음서의 해당 단락을 나란히 놓았으나 다른 세 복음서의 순서가 무너졌다고 전하며, 자신은 열 개의 표로 그것을 바로잡았다고 밝힙니다. 오늘날 사복음서의 병행 구절을 ‘하이퍼링크’처럼 오가게 한 고대 교회 최초의 체계적 상호 참조 장치가 이 카논 표입니다.</p>
-        <p class="src-line">원전: <a href="https://www.tertullian.org/fathers/eusebius_letter_to_carpianus.htm" target="_blank" rel="noopener noreferrer">Eusebius, Letter to Carpianus, trans. M. DelCogliano (2004)</a> · <a href="https://www.tertullian.org/fathers/eusebius_canon_tables_01.htm" target="_blank" rel="noopener noreferrer">Eusebius, The Gospel Canon Tables (K. P. Edgecomb 전사)</a> · <a href="https://github.com/adamb924/eusebian-canons" target="_blank" rel="noopener noreferrer">eusebian-canons (SBLGNT 정렬본)</a> · 퍼블릭 도메인 · 2026-12-24 내려받아 1:1 대조</p>
-      </div>
-      <div id="makerBox">
-        <h3>만든이</h3>
-        <dl>
-          <div class="mk"><dt>만든이</dt><dd>정성헌목사</dd></div>
-          <div class="mk"><dt>교회</dt><dd>대구선교교회</dd></div>
-          <div class="mk"><dt>교단</dt><dd>대한예수교 장로회 재건총회</dd></div>
-          <div class="mk"><dt>문의</dt><dd>c566123927@daum.net</dd></div>
-        </dl>
+          <p class="first-claim"><b>성경 지리학의 설계도·원전은 유세비우스가 최초</b> — 이 표현은 같은 저자의 <b>『오노마스티콘』(약 313–325년)</b>, 곧 현존하는 최초의 체계적 성경 지리서·지명 사전을 가리킵니다. 현존하는 가장 오래된 실물 그림 성경 지도는 6세기 「마다바 모자이크 지도」(542–614년경)이며, 이 지도도 『오노마스티콘』을 기반으로 삼았습니다. <b>이 별관 1의 『복음서 카논 표』(4세기 초)는 지리서가 아니라</b>, 같은 저자가 사복음서의 병행 단락을 열 개의 표로 묶어 각 복음서의 본문과 순서를 그대로 둔 채 서로 오가게 만든 상호 참조 체계입니다. 편지에서 유세비우스는 알렉산드리아의 암모니우스가 먼저 마태 곁에 다른 복음서의 해당 단락을 나란히 놓았으나 다른 세 복음서의 순서가 무너졌다고 전하며, 자신은 열 개의 표로 그것을 바로잡았다고 밝힙니다. 오늘날 사복음서의 병행 구절을 ‘하이퍼링크’처럼 오가게 한 고대 교회 최초의 체계적 상호 참조 장치가 이 카논 표입니다.</p>
+          <p class="src-line">원전: <a href="https://www.tertullian.org/fathers/eusebius_letter_to_carpianus.htm" target="_blank" rel="noopener noreferrer">Eusebius, Letter to Carpianus, trans. M. DelCogliano (2004)</a> · <a href="https://www.tertullian.org/fathers/eusebius_canon_tables_01.htm" target="_blank" rel="noopener noreferrer">Eusebius, The Gospel Canon Tables (K. P. Edgecomb 전사)</a> · <a href="https://github.com/adamb924/eusebian-canons" target="_blank" rel="noopener noreferrer">eusebian-canons (SBLGNT 정렬본)</a> · 퍼블릭 도메인 · 2026-12-24 내려받아 1:1 대조</p>
+          </div>
+          <div class="hero-side">
+          <a class="hero-home" href="./성경지도서고.html" target="_blank" rel="noopener noreferrer">← 성경지도서고(書庫) 대문으로</a>
+          <a class="hero-back5" href="./성경지도서고_제5관_복음의땅.html" target="_blank" rel="noopener noreferrer">↩ 제5관 「복음의 땅」으로 복귀</a>
+          </div>
+        </div>
       </div>
     </div>
+
 
     <section class="hall-system" id="hallSystem" aria-label="성경지도서고 전체 서고 체계">
       <div class="hs-head">
         <h2>성경지도서고(書庫) — 전체 서고 체계</h2>
-        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1·2까지 — 여덟 곳이 모두 <span class="hs-cur">완성</span>되어 열렸습니다. 지금 보시는 곳은 <b>별관 1</b>이며, 다른 곳 옆의 <b>새 창 열기 ↗</b>를 누르면 새 창에서 열립니다.</p>
+        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1~4까지 — 열 곳이 모두 <span class="hs-cur">완성</span>되어 열렸습니다. 지금 보시는 곳은 <b>별관 1</b>이며, 다른 곳 옆의 <b>새 창 열기 ↗</b>를 누르면 새 창에서 열립니다.</p>
       </div>
       <ol class="hs-list" id="hallSystemList"></ol>
     </section>
@@ -1213,17 +1241,23 @@ window.__CANON_GALLERY__ = {"_note": "PD 도판 미리보기 16점 — 위키미
       src: '유세비우스 『오노마스티콘』 (약 313–325년) — 사무엘상·하 ~ 역대기·선지서',
       desc: '사무엘~선지서 지명 267항목 전수 · 확정 45·유력 127 핀 172곳 · 미상·논란 추정 권역 21곳 · 2차 참고 도서관' },
     { no: '제5관', name: '복음의 땅', state: 'done', href: './성경지도서고_제5관_복음의땅.html',
-      src: '유세비우스 『오노마스티콘』 (약 313–325년) — 사복음서',
-      desc: '사복음서 지명 23항목 전수(마태 13·누가 4·요한 6, 교차 수록 5) · 확정 10·유력 12 핀 22곳 · 미상·논란 추정 권역 1곳 · 2차 참고 도서관 · 병행 구절은 별관 1 복음서 카논 표로 연결' },
+      src: '유세비우스 『오노마스티콘』 (약 313–325년) — 사복음서(마태·마가·누가·요한)',
+      desc: '사복음서 지명 23항목 전수 · 확정 10·유력 12 핀 22곳 · 미상·논란 추정 권역 1곳 · 2차 참고 도서관 · 병행 구절은 별관 1 복음서 카논 표로 연결' },
     { no: '제6관', name: '초대교회와 순교의 땅', state: 'done', href: './성경지도서고_제6관_초대교회순교.html',
       src: '유세비우스 『팔레스타인 순교사』 (311년 장편본 · 313–316년 축약본)',
-      desc: '303–311년 대박해 순교자·사건 55항목 · 연표 37건 · 지명 17핀 + 10권역 · 2차 참고 도서관' },
+      desc: '303–311년 대박해 순교자·사건 55항목 · 연표 37건 · 확정 15·유력 2 핀 17곳 · 미상·논란 10개 추정 권역 · 2차 참고 도서관' },
     { no: '별관 1', name: '복음서 카논 표', state: 'current',
       src: '유세비우스 『복음서 카논 표』 I–X + 「카르피아누스에게 보낸 편지」',
       desc: '카논 표 I–X 650행 · 사복음서 단락 1,170 · 4컬럼 병렬 비교 · 구절 검색 · 제5관 지명 23곳 연결 · 2차 참고 도서관 25건 · PD 카논 표 도판 16점' },
     { no: '별관 2', name: '세계 도서관 고지도·사본실', state: 'done', href: './성경지도서고_별관2_고지도사본실.html',
       src: '퍼블릭 도메인 고지도 · 세계 도서관 사본 (본관 제1~6관 통합)',
-      desc: '통합 카드 102건 · PD 미리보기 83점 · 뷰어 바로 열기 23건 · 별관 특별 도판 5점(6세기 마다바 모자이크 지도 · 헤리퍼드 마파 문디)' }
+      desc: '통합 카드 102건 · PD 미리보기 83점 · 뷰어 바로 열기 23건 · 별관 특별 도판 5점(6세기 마다바 모자이크 지도 · 헤리퍼드 마파 문디)' },
+    { no: '별관 3', name: '후계 연대기·고대 기독교 지리관', state: 'done', href: './성경지도서고_별관3_후계연대기_기독교지리.html',
+      src: '히에로니무스 『연대기』 · 에데사의 야곱 『계속 연대기』 · 세비야의 이시도루스 『연대기』 · 코스마스 『그리스도교 지리서』 (tertullian.org)',
+      desc: '1차 원전 4종 문헌별 탭 · 통합 연표 비교 19행 · 지도 핀 38곳 + 점선 권역 8곳 · PD 도판 21점 · 도서관·간행본 레코드 16건' },
+    { no: '별관 4', name: '고대 동방·로마 연대기실', state: 'done', href: './성경지도서고_별관4_동방로마연대기.html',
+      src: '4~8세기 로마·동방 연대기 7종 + 예루살렘 함락 특집 2종 (tertullian.org 퍼블릭 도메인 원전 9종)',
+      desc: '통합 연표 94건 · 예루살렘 함락 특집 26건 · 지명 32핀 + 6권역 · 2차 참고 도서관 33건 · PD/CC0 도판 22점' }
   ];
 
   function hallLink(h) {
@@ -1263,11 +1297,26 @@ window.__CANON_GALLERY__ = {"_note": "PD 도판 미리보기 16점 — 위키미
   };
   function showTab(id) {
     if (TABS.indexOf(id) === -1) id = 'overview';
+    placeTabs(id);
     qa('section.tab').forEach(function (s) { s.hidden = (s.id !== 'tab-' + id); });
     qa('.tab-btn').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === id ? 'true' : 'false'); });
     closeDrawer();
     try { history.replaceState(null, '', '#' + id); } catch (e) {}
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  /* 탭 줄: 대문에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24) */
+  var _tabsNav = document.querySelector('.hero .tabs');
+  function placeTabs(id) {
+    var nav = _tabsNav;
+    if (!nav) return;
+    var top = document.querySelector('.hero-top');
+    var bar = document.querySelector('.topbar-inner');
+    if (!top || !bar) return;
+    if (id === 'overview') {
+      if (nav.parentNode !== top) top.appendChild(nav);
+    } else {
+      if (nav.parentNode !== bar) bar.appendChild(nav);
+    }
   }
   qa('.tab-btn').forEach(function (b) { b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); }); });
 
