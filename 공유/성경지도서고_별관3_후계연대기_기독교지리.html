@@ -1556,14 +1556,14 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
   <div id="drawerNav"></div>
   <h3>원전 4종 바로 가기</h3>
   <div id="drawerDocs"></div>
-  <h3>성경지도서고 전체 서고 체계</h3>
+  <h3>성경지도서고 다른 관 바로 가기</h3>
   <div id="drawerHalls"></div>
 </aside>
 
 <div class="wrap">
 
-  <!-- ================= 대문 ================= -->
-  <section class="tab" id="tab-overview" role="region" aria-label="대문">
+  <!-- ================= 문헌별 탭 (데이터로 렌더) ================= -->
+  <section class="tab" id="tab-doc-jerome" role="region" aria-label="히에로니무스 연대기">
         <div class="hero">
       <div class="hero-main">
         <div class="hero-top">
@@ -1572,8 +1572,7 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
             <h1>후계 연대기 · 고대 기독교 지리관</h1>
           </div>
           <nav class="tabs" aria-label="화면 전환">
-      <button type="button" class="tab-btn" data-tab="overview" aria-selected="true">대문</button>
-      <button type="button" class="tab-btn" data-tab="doc-jerome" aria-selected="false">히에로니무스</button>
+      <button type="button" class="tab-btn" data-tab="doc-jerome" aria-selected="true">히에로니무스</button>
       <button type="button" class="tab-btn" data-tab="doc-james" aria-selected="false">야곱</button>
       <button type="button" class="tab-btn" data-tab="doc-isidore" aria-selected="false">이시도루스</button>
       <button type="button" class="tab-btn" data-tab="doc-cosmas" aria-selected="false">코스마스</button>
@@ -1604,14 +1603,7 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
       </div>
     </div>
 
-
-    <section class="hall-system" id="hallSystem" aria-label="성경지도서고 전체 서고 체계">
-      <div class="hs-head">
-        <h2>성경지도서고(書庫) — 전체 서고 체계</h2>
-        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1~4까지 — 열 곳이 모두 <span class="hs-cur">완성</span>되어 열렸습니다. 지금 보시는 곳은 <b>별관 3</b>이며, 다른 곳 옆의 <b>새 창 열기 ↗</b>를 누르면 새 창에서 열립니다.</p>
-      </div>
-      <ol class="hs-list" id="hallSystemList"></ol>
-    </section>
+<div class="doc-root" id="doc-jerome"></div>
 
     <section class="maker-story" id="makerStory" aria-label="만든 이야기">
       <h2>만든 이야기</h2>
@@ -1689,9 +1681,6 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
       </div>
     </div>
   </section>
-
-  <!-- ================= 문헌별 탭 (데이터로 렌더) ================= -->
-  <section class="tab" id="tab-doc-jerome" role="region" aria-label="히에로니무스 연대기" hidden><div class="doc-root" id="doc-jerome"></div></section>
   <section class="tab" id="tab-doc-james" role="region" aria-label="에데사의 야곱 계속 연대기" hidden><div class="doc-root" id="doc-james"></div></section>
   <section class="tab" id="tab-doc-isidore" role="region" aria-label="세비야의 이시도루스 연대기" hidden><div class="doc-root" id="doc-isidore"></div></section>
   <section class="tab" id="tab-doc-cosmas" role="region" aria-label="코스마스 그리스도교 지리서" hidden><div class="doc-root" id="doc-cosmas"></div></section>
@@ -5269,9 +5258,9 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
   }
 
   /* ---------- tabs ---------- */
-  var TABS = ['overview', 'doc-jerome', 'doc-james', 'doc-isidore', 'doc-cosmas', 'timeline', 'map', 'library', 'sources'];
+  var TABS = ['doc-jerome', 'doc-james', 'doc-isidore', 'doc-cosmas', 'timeline', 'map', 'library', 'sources'];
   var TAB_LABEL = {
-    overview: '대문', 'doc-jerome': '히에로니무스 『연대기』', 'doc-james': '에데사의 야곱 『계속 연대기』',
+    'doc-jerome': '히에로니무스 『연대기』', 'doc-james': '에데사의 야곱 『계속 연대기』',
     'doc-isidore': '세비야의 이시도루스 『연대기』', 'doc-cosmas': '코스마스 『그리스도교 지리서』',
     timeline: '통합 연표 비교', map: '항해·거점 지도', library: '2차 자료·도판', sources: '원전 검증'
   };
@@ -5282,7 +5271,7 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
     if (nb) nb.disabled = (histIdx >= tabStack.length - 1);
   }
   function showTab(id, fromHistory) {
-    if (TABS.indexOf(id) === -1) id = 'overview';
+    if (TABS.indexOf(id) === -1) id = TABS[0];
     if (!fromHistory) {
       if (curTab === null) {
         tabStack = [id]; histIdx = 0;
@@ -5334,7 +5323,7 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
       return;
     }
     var h = (location.hash || '').replace('#', '');
-    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : 'overview');
+    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : TABS[0]);
     var f = tabStack.indexOf(id);
     if (f !== -1) histIdx = f; else { tabStack = [id]; histIdx = 0; }
     showTab(id, true);
@@ -5366,7 +5355,7 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
   window.addEventListener('load', syncBadgeReserve);
   window.addEventListener('resize', syncBadgeReserve);
   [150, 400, 800, 1500, 2600, 4000].forEach(function (t) { setTimeout(syncBadgeReserve, t); });
-    /* 탭 줄: 대문에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24) */
+    /* 탭 줄: 첫 핵심 탭에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24, 대문 탭 제거) */
   var _tabsNav = document.querySelector('.hero .tabs');
   function placeTabs(id) {
     var nav = _tabsNav;
@@ -5374,7 +5363,7 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
     var top = document.querySelector('.hero-top');
     var bar = document.querySelector('.topbar-inner');
     if (!top || !bar) return;
-    if (id === 'overview') {
+    if (id === TABS[0]) {
       if (nav.parentNode !== top) top.appendChild(nav);
     } else {
       if (nav.parentNode !== bar) bar.appendChild(nav);
@@ -6048,7 +6037,7 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
   renderSources();
 
   var h = (location.hash || '').replace('#', '');
-  showTab(TABS.indexOf(h) !== -1 ? h : 'overview');
+  showTab(TABS.indexOf(h) !== -1 ? h : TABS[0]);
 })();
 
 </script>

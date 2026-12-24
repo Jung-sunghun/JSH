@@ -748,14 +748,14 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
   <div id="drawerNav"></div>
   <h3>기관별 빠른 찾기</h3>
   <div id="drawerInsts"></div>
-  <h3>성경지도서고 전체 서고 체계</h3>
+  <h3>성경지도서고 다른 관 바로 가기</h3>
   <div id="drawerHalls"></div>
 </aside>
 
 <div class="wrap">
 
-  <!-- ================= 대문 ================= -->
-  <section class="tab" id="tab-overview" role="region" aria-label="대문">
+  <!-- ================= 통합 아카이브 ================= -->
+  <section class="tab" id="tab-archive" role="region" aria-label="통합 아카이브">
         <div class="hero">
       <div class="hero-main">
         <div class="hero-top">
@@ -764,8 +764,7 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
             <h1>세계 도서관 고지도·사본실</h1>
           </div>
           <nav class="tabs" aria-label="화면 전환">
-      <button type="button" class="tab-btn" data-tab="overview" aria-selected="true">대문</button>
-      <button type="button" class="tab-btn" data-tab="archive" aria-selected="false">통합 아카이브</button>
+      <button type="button" class="tab-btn" data-tab="archive" aria-selected="true">통합 아카이브</button>
       <button type="button" class="tab-btn" data-tab="special" aria-selected="false">별관 특별 도판</button>
       <button type="button" class="tab-btn" data-tab="stats" aria-selected="false">통계·출처</button>
     </nav>
@@ -790,14 +789,17 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
       </div>
     </div>
 
-
-    <section class="hall-system" id="hallSystem" aria-label="성경지도서고 전체 서고 체계">
-      <div class="hs-head">
-        <h2>성경지도서고(書庫) — 전체 서고 체계</h2>
-        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1~4까지 — 열 곳이 모두 <span class="hs-cur">완성</span>되어 열렸습니다. 지금 보시는 곳은 <b>별관 2</b>이며, 다른 곳 옆의 <b>새 창 열기 ↗</b>를 누르면 새 창에서 열립니다.</p>
-      </div>
-      <ol class="hs-list" id="hallSystemList"></ol>
-    </section>
+    <h2>통합 아카이브 — 세계 도서관 고지도·사본 <span id="archTitleCount">102건</span></h2>
+    <div class="map-note"><span class="tag s">2차 참고</span> <b>본관 제1~6관에 흩어져 있던 2차 참고 자료를 중복 없이 한곳에 모은 통합 아카이브입니다.</b> 카드마다 <b>출처 관 배지</b>(제1관~제6관 · 별관 특별 도판)와 그 관으로 바로 가는 링크, 기관명 · 자료명(사본번호) · 연대 · 라이선스 · 열람 방식 · 원본 주소 · <b>뷰어 바로 열기</b>(가능한 자료)를 붙였습니다. 미리보기 그림을 누르면 <b>확대 라이트박스</b>가 열립니다(빨간 <b>×</b> · 바깥 클릭 · <b>Esc</b> 닫기).
+      <br><b>바티칸 사도 도서관(DigiVatLib) 소장 사본은 All rights reserved이므로 이미지를 넣지 않았고</b>, 한글 상세 설명과 「뷰어 바로 열기」 직결 링크만 두었습니다.</div>
+    <div class="arch-tools">
+      <input type="search" id="archSearch" placeholder="자료명 · 사본번호 · 연대 · 주제 · 기관 검색 (예: 마다바, Codex, 1865, 바티칸, 프랑스)" aria-label="통합 아카이브 검색">
+      <div class="arch-filter-group"><span class="ft-lbl">기관별</span><div class="pill-row" id="instPills" role="group" aria-label="기관별 필터"></div></div>
+      <div class="arch-filter-group"><span class="ft-lbl">출처 관별</span><div class="pill-row" id="hallPills" role="group" aria-label="출처 관별 필터"></div></div>
+      <div class="arch-filter-group"><span class="ft-lbl">열람 방식</span><div class="pill-row" id="accessPills" role="group" aria-label="열람 방식 필터"></div></div>
+      <div class="tbl-sub" id="archCount"></div>
+    </div>
+    <div id="archCards" class="arch-grid"></div>
 
     <section class="maker-story" id="makerStory" aria-label="만든 이야기">
       <h2>만든 이야기</h2>
@@ -881,21 +883,6 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
         </ul>
       </div>
     </div>
-  </section>
-
-  <!-- ================= 통합 아카이브 ================= -->
-  <section class="tab" id="tab-archive" role="region" aria-label="통합 아카이브" hidden>
-    <h2>통합 아카이브 — 세계 도서관 고지도·사본 <span id="archTitleCount">102건</span></h2>
-    <div class="map-note"><span class="tag s">2차 참고</span> <b>본관 제1~6관에 흩어져 있던 2차 참고 자료를 중복 없이 한곳에 모은 통합 아카이브입니다.</b> 카드마다 <b>출처 관 배지</b>(제1관~제6관 · 별관 특별 도판)와 그 관으로 바로 가는 링크, 기관명 · 자료명(사본번호) · 연대 · 라이선스 · 열람 방식 · 원본 주소 · <b>뷰어 바로 열기</b>(가능한 자료)를 붙였습니다. 미리보기 그림을 누르면 <b>확대 라이트박스</b>가 열립니다(빨간 <b>×</b> · 바깥 클릭 · <b>Esc</b> 닫기).
-      <br><b>바티칸 사도 도서관(DigiVatLib) 소장 사본은 All rights reserved이므로 이미지를 넣지 않았고</b>, 한글 상세 설명과 「뷰어 바로 열기」 직결 링크만 두었습니다.</div>
-    <div class="arch-tools">
-      <input type="search" id="archSearch" placeholder="자료명 · 사본번호 · 연대 · 주제 · 기관 검색 (예: 마다바, Codex, 1865, 바티칸, 프랑스)" aria-label="통합 아카이브 검색">
-      <div class="arch-filter-group"><span class="ft-lbl">기관별</span><div class="pill-row" id="instPills" role="group" aria-label="기관별 필터"></div></div>
-      <div class="arch-filter-group"><span class="ft-lbl">출처 관별</span><div class="pill-row" id="hallPills" role="group" aria-label="출처 관별 필터"></div></div>
-      <div class="arch-filter-group"><span class="ft-lbl">열람 방식</span><div class="pill-row" id="accessPills" role="group" aria-label="열람 방식 필터"></div></div>
-      <div class="tbl-sub" id="archCount"></div>
-    </div>
-    <div id="archCards" class="arch-grid"></div>
   </section>
 
   <!-- ================= 별관 특별 도판 ================= -->
@@ -1111,8 +1098,8 @@ window.__ANNEX2_GALLERY__ = {"_note":"별관 2 PD 미리보기 — 본관 제1~6
   }
 
   /* ---------- tabs ---------- */
-  var TABS = ['overview', 'archive', 'special', 'stats'];
-  var TAB_LABEL = { overview: '대문', archive: '통합 아카이브', special: '별관 특별 도판', stats: '통계·출처' };
+  var TABS = ['archive', 'special', 'stats'];
+  var TAB_LABEL = { archive: '통합 아카이브', special: '별관 특별 도판', stats: '통계·출처' };
   var tabStack = [], histIdx = -1, curTab = null, prevTab = null, histOk = true;
   function updateTabNavBtns() {
     var pb = q('#prevTabBtn'), nb = q('#nextTabBtn');
@@ -1120,7 +1107,7 @@ window.__ANNEX2_GALLERY__ = {"_note":"별관 2 PD 미리보기 — 본관 제1~6
     if (nb) nb.disabled = (histIdx >= tabStack.length - 1);
   }
   function showTab(id, fromHistory) {
-    if (TABS.indexOf(id) === -1) id = 'overview';
+    if (TABS.indexOf(id) === -1) id = TABS[0];
     if (!fromHistory) {
       if (curTab === null) {
         tabStack = [id]; histIdx = 0;
@@ -1172,7 +1159,7 @@ window.__ANNEX2_GALLERY__ = {"_note":"별관 2 PD 미리보기 — 본관 제1~6
       return;
     }
     var h = (location.hash || '').replace('#', '');
-    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : 'overview');
+    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : TABS[0]);
     var f = tabStack.indexOf(id);
     if (f !== -1) histIdx = f; else { tabStack = [id]; histIdx = 0; }
     showTab(id, true);
@@ -1204,7 +1191,7 @@ window.__ANNEX2_GALLERY__ = {"_note":"별관 2 PD 미리보기 — 본관 제1~6
   window.addEventListener('load', syncBadgeReserve);
   window.addEventListener('resize', syncBadgeReserve);
   [150, 400, 800, 1500, 2600, 4000].forEach(function (t) { setTimeout(syncBadgeReserve, t); });
-    /* 탭 줄: 대문에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24) */
+    /* 탭 줄: 첫 핵심 탭에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24, 대문 탭 제거) */
   var _tabsNav = document.querySelector('.hero .tabs');
   function placeTabs(id) {
     var nav = _tabsNav;
@@ -1212,7 +1199,7 @@ window.__ANNEX2_GALLERY__ = {"_note":"별관 2 PD 미리보기 — 본관 제1~6
     var top = document.querySelector('.hero-top');
     var bar = document.querySelector('.topbar-inner');
     if (!top || !bar) return;
-    if (id === 'overview') {
+    if (id === TABS[0]) {
       if (nav.parentNode !== top) top.appendChild(nav);
     } else {
       if (nav.parentNode !== bar) bar.appendChild(nav);
@@ -1642,7 +1629,7 @@ window.__ANNEX2_GALLERY__ = {"_note":"별관 2 PD 미리보기 — 본관 제1~6
   renderStats();
 
   var h = (location.hash || '').replace('#', '');
-  showTab(TABS.indexOf(h) !== -1 ? h : 'overview');
+  showTab(TABS.indexOf(h) !== -1 ? h : TABS[0]);
 })();
 
 </script>

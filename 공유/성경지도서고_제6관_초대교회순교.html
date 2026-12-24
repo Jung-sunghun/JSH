@@ -1389,14 +1389,14 @@ body.lb-open{overflow:hidden}
   <div id="drawerNav"></div>
   <h3>박해 연차별 (제1년~제8년)</h3>
   <div id="drawerYears"></div>
-  <h3>성경지도서고 전체 서고 체계</h3>
+  <h3>성경지도서고 다른 관 바로 가기</h3>
   <div id="drawerHalls"></div>
 </aside>
 
 <div class="wrap">
 
-  <!-- ================= 대문 ================= -->
-  <section class="tab" id="tab-overview" role="region" aria-label="대문">
+  <!-- ================= 연표 ================= -->
+  <section class="tab" id="tab-timeline" role="region" aria-label="연표">
         <div class="hero">
       <div class="hero-main">
         <div class="hero-top">
@@ -1405,8 +1405,7 @@ body.lb-open{overflow:hidden}
             <h1>초대교회와 순교의 땅</h1>
           </div>
           <nav class="tabs" aria-label="화면 전환">
-      <button type="button" class="tab-btn" data-tab="overview" aria-selected="true">대문</button>
-      <button type="button" class="tab-btn" data-tab="timeline" aria-selected="false">연표</button>
+      <button type="button" class="tab-btn" data-tab="timeline" aria-selected="true">연표</button>
       <button type="button" class="tab-btn" data-tab="martyrs" aria-selected="false">순교자·사건</button>
       <button type="button" class="tab-btn" data-tab="map" aria-selected="false">순교의 땅 지도</button>
       <button type="button" class="tab-btn" data-tab="zones" aria-selected="false">미상·논란 권역</button>
@@ -1434,14 +1433,13 @@ body.lb-open{overflow:hidden}
       </div>
     </div>
 
-
-    <section class="hall-system" id="hallSystem" aria-label="성경지도서고 전체 서고 체계">
-      <div class="hs-head">
-        <h2>성경지도서고(書庫) — 전체 서고 체계</h2>
-        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1~4까지 — 열 곳이 모두 <span class="hs-cur">완성</span>되어 열렸습니다. 지금 보시는 곳은 <b>제6관</b>이며, 다른 곳 옆의 <b>새 창 열기 ↗</b>를 누르면 새 창에서 열립니다.</p>
-      </div>
-      <ol class="hs-list" id="hallSystemList"></ol>
-    </section>
+    <h2>연표 — 대박해 제1년~제8년 (303–311년)</h2>
+    <p class="tbl-sub">원전의 박해 연차(제1년~제8년) 순서로 칙령·순교·정황 사건 37건을 담았습니다. 연도 단추로 한 해씩 볼 수 있습니다.</p>
+    <div class="entry-tools">
+      <div class="pill-row" id="tlYearPills" role="group" aria-label="박해 연차 필터"></div>
+      <span id="tlCount" class="tbl-sub"></span>
+    </div>
+    <div id="timelineBody"></div>
 
     <section class="maker-story" id="makerStory" aria-label="만든 이야기">
       <h2>만든 이야기</h2>
@@ -1544,17 +1542,6 @@ body.lb-open{overflow:hidden}
         <li>바티칸 사도 도서관(DigiVatLib) 소장 Vat.gr.399·Vat.sir.160은 저작권 보호 대상(All rights reserved)이므로 이미지를 복사·삽입하지 않고, 기관 레코드와 「뷰어 바로 열기」 직결 링크만 두었습니다. 영국도서관 Add MS 12150은 카탈로그 레코드만 연결했습니다.</li>
       </ul>
     </div>
-  </section>
-
-  <!-- ================= 연표 ================= -->
-  <section class="tab" id="tab-timeline" role="region" aria-label="연표" hidden>
-    <h2>연표 — 대박해 제1년~제8년 (303–311년)</h2>
-    <p class="tbl-sub">원전의 박해 연차(제1년~제8년) 순서로 칙령·순교·정황 사건 37건을 담았습니다. 연도 단추로 한 해씩 볼 수 있습니다.</p>
-    <div class="entry-tools">
-      <div class="pill-row" id="tlYearPills" role="group" aria-label="박해 연차 필터"></div>
-      <span id="tlCount" class="tbl-sub"></span>
-    </div>
-    <div id="timelineBody"></div>
   </section>
 
   <!-- ================= 순교자·사건 ================= -->
@@ -1783,9 +1770,9 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
   }
 
   /* ---------- tabs ---------- */
-  var TABS = ['overview', 'timeline', 'martyrs', 'map', 'zones', 'library', 'sources'];
+  var TABS = ['timeline', 'martyrs', 'map', 'zones', 'library', 'sources'];
   var TAB_LABEL = {
-    overview: '대문', timeline: '연표 (제1–8년)', martyrs: '순교자·사건', map: '순교의 땅 지도',
+    timeline: '연표 (제1–8년)', martyrs: '순교자·사건', map: '순교의 땅 지도',
     zones: '미상·논란 권역', library: '2차 참고 · 도서관', sources: '원전 검증'
   };
   var tabStack = [], histIdx = -1, curTab = null, prevTab = null, histOk = true;
@@ -1795,7 +1782,7 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
     if (nb) nb.disabled = (histIdx >= tabStack.length - 1);
   }
   function showTab(id, fromHistory) {
-    if (TABS.indexOf(id) === -1) id = 'overview';
+    if (TABS.indexOf(id) === -1) id = TABS[0];
     if (!fromHistory) {
       if (curTab === null) {
         tabStack = [id]; histIdx = 0;
@@ -1847,7 +1834,7 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
       return;
     }
     var h = (location.hash || '').replace('#', '');
-    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : 'overview');
+    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : TABS[0]);
     var f = tabStack.indexOf(id);
     if (f !== -1) histIdx = f; else { tabStack = [id]; histIdx = 0; }
     showTab(id, true);
@@ -1879,7 +1866,7 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
   window.addEventListener('load', syncBadgeReserve);
   window.addEventListener('resize', syncBadgeReserve);
   [150, 400, 800, 1500, 2600, 4000].forEach(function (t) { setTimeout(syncBadgeReserve, t); });
-    /* 탭 줄: 대문에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24) */
+    /* 탭 줄: 첫 핵심 탭에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24, 대문 탭 제거) */
   var _tabsNav = document.querySelector('.hero .tabs');
   function placeTabs(id) {
     var nav = _tabsNav;
@@ -1887,7 +1874,7 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
     var top = document.querySelector('.hero-top');
     var bar = document.querySelector('.topbar-inner');
     if (!top || !bar) return;
-    if (id === 'overview') {
+    if (id === TABS[0]) {
       if (nav.parentNode !== top) top.appendChild(nav);
     } else {
       if (nav.parentNode !== bar) bar.appendChild(nav);
@@ -2584,7 +2571,7 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
   renderSources();
 
   var h = (location.hash || '').replace('#', '');
-  showTab(TABS.indexOf(h) !== -1 ? h : 'overview');
+  showTab(TABS.indexOf(h) !== -1 ? h : TABS[0]);
 })();
 
 </script>

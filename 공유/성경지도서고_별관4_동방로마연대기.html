@@ -1428,14 +1428,14 @@ body.lb-open{overflow:hidden}
   <div id="drawerNav"></div>
   <h3>세기별 (통합 연표)</h3>
   <div id="drawerEras"></div>
-  <h3>성경지도서고 전체 서고 체계</h3>
+  <h3>성경지도서고 다른 관 바로 가기</h3>
   <div id="drawerHalls"></div>
 </aside>
 
 <div class="wrap">
 
-  <!-- ================= 대문 ================= -->
-  <section class="tab" id="tab-overview" role="region" aria-label="대문">
+  <!-- ================= 통합 연표 ================= -->
+  <section class="tab" id="tab-timeline" role="region" aria-label="통합 연표">
         <div class="hero">
       <div class="hero-main">
         <div class="hero-top">
@@ -1444,8 +1444,7 @@ body.lb-open{overflow:hidden}
             <h1>고대 동방·로마 연대기실</h1>
           </div>
           <nav class="tabs" aria-label="화면 전환">
-      <button type="button" class="tab-btn" data-tab="overview" aria-selected="true">대문</button>
-      <button type="button" class="tab-btn" data-tab="timeline" aria-selected="false">통합 연표</button>
+      <button type="button" class="tab-btn" data-tab="timeline" aria-selected="true">통합 연표</button>
       <button type="button" class="tab-btn" data-tab="docs" aria-selected="false">문헌 7종</button>
       <button type="button" class="tab-btn" data-tab="jerusalem" aria-selected="false">예루살렘 함락 특집</button>
       <button type="button" class="tab-btn" data-tab="map" aria-selected="false">연대기 지도</button>
@@ -1473,14 +1472,15 @@ body.lb-open{overflow:hidden}
       </div>
     </div>
 
-
-    <section class="hall-system" id="hallSystem" aria-label="성경지도서고 전체 서고 체계">
-      <div class="hs-head">
-        <h2>성경지도서고(書庫) — 전체 서고 체계</h2>
-        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1~4까지 — 열 곳이 모두 <span class="hs-cur">완성</span>되어 열렸습니다. 지금 보시는 곳은 <b>별관 4</b>이며, 다른 곳 옆의 <b>새 창 열기 ↗</b>를 누르면 새 창에서 열립니다.</p>
-      </div>
-      <ol class="hs-list" id="hallSystemList"></ol>
-    </section>
+    <h2>통합 연표 — 4~8세기 로마·동방 연대기 비교</h2>
+    <p class="tbl-sub">7종 원전에서 뽑은 사건 94건을 한 연표에 세웠습니다. 세기와 문헌을 고르거나 검색어로 걸러 볼 수 있습니다. 사건마다 원문 발췌와 우리말 옮김, 출처 장·조 번호를 함께 실었습니다.</p>
+    <div class="entry-tools">
+      <div class="pill-row" id="tlEraPills" role="group" aria-label="세기 필터"></div>
+      <div class="pill-row" id="tlDocPills" role="group" aria-label="문헌 필터"></div>
+      <input type="search" id="tlSearch" placeholder="사건·지명·인명 검색 (예: 아미다, 지진, 니케아, 762)" aria-label="연표 검색">
+      <span id="tlCount" class="tbl-sub"></span>
+    </div>
+    <div id="timelineBody"></div>
 
     <section class="maker-story" id="makerStory" aria-label="만든 이야기">
       <h2>만든 이야기</h2>
@@ -1567,19 +1567,6 @@ body.lb-open{overflow:hidden}
         <li>퍼블릭 도메인(PD/CC0)으로 공개된 도판 22점(위키미디어 공용)은 긴 변 940px·JPEG 품질 72%의 미리보기로 이 파일 안에 담았고, 이미지마다 기관명·자료명·제작자/연대·라이선스·원본 URL을 표기했습니다.</li>
       </ul>
     </div>
-  </section>
-
-  <!-- ================= 통합 연표 ================= -->
-  <section class="tab" id="tab-timeline" role="region" aria-label="통합 연표" hidden>
-    <h2>통합 연표 — 4~8세기 로마·동방 연대기 비교</h2>
-    <p class="tbl-sub">7종 원전에서 뽑은 사건 94건을 한 연표에 세웠습니다. 세기와 문헌을 고르거나 검색어로 걸러 볼 수 있습니다. 사건마다 원문 발췌와 우리말 옮김, 출처 장·조 번호를 함께 실었습니다.</p>
-    <div class="entry-tools">
-      <div class="pill-row" id="tlEraPills" role="group" aria-label="세기 필터"></div>
-      <div class="pill-row" id="tlDocPills" role="group" aria-label="문헌 필터"></div>
-      <input type="search" id="tlSearch" placeholder="사건·지명·인명 검색 (예: 아미다, 지진, 니케아, 762)" aria-label="연표 검색">
-      <span id="tlCount" class="tbl-sub"></span>
-    </div>
-    <div id="timelineBody"></div>
   </section>
 
   <!-- ================= 문헌 7종 ================= -->
@@ -1807,9 +1794,9 @@ window.__MAP_GALLERY__ = {"_note": "Wikimedia Commons PD/CC0 도판 미리보기
   }
 
   /* ---------- tabs ---------- */
-  var TABS = ['overview', 'timeline', 'docs', 'jerusalem', 'map', 'library', 'sources'];
+  var TABS = ['timeline', 'docs', 'jerusalem', 'map', 'library', 'sources'];
   var TAB_LABEL = {
-    overview: '대문', timeline: '통합 연표 (4~8세기)', docs: '개별 문헌 7종', jerusalem: '예루살렘 함락 특집 (70·614년)',
+    timeline: '통합 연표 (4~8세기)', docs: '개별 문헌 7종', jerusalem: '예루살렘 함락 특집 (70·614년)',
     map: '연대기 지도', library: '2차 참고 · 도서관', sources: '원전 검증'
   };
   var tabStack = [], histIdx = -1, curTab = null, prevTab = null, histOk = true;
@@ -1819,7 +1806,7 @@ window.__MAP_GALLERY__ = {"_note": "Wikimedia Commons PD/CC0 도판 미리보기
     if (nb) nb.disabled = (histIdx >= tabStack.length - 1);
   }
   function showTab(id, fromHistory) {
-    if (TABS.indexOf(id) === -1) id = 'overview';
+    if (TABS.indexOf(id) === -1) id = TABS[0];
     if (!fromHistory) {
       if (curTab === null) {
         tabStack = [id]; histIdx = 0;
@@ -1871,7 +1858,7 @@ window.__MAP_GALLERY__ = {"_note": "Wikimedia Commons PD/CC0 도판 미리보기
       return;
     }
     var h = (location.hash || '').replace('#', '');
-    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : 'overview');
+    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : TABS[0]);
     var f = tabStack.indexOf(id);
     if (f !== -1) histIdx = f; else { tabStack = [id]; histIdx = 0; }
     showTab(id, true);
@@ -1903,7 +1890,7 @@ window.__MAP_GALLERY__ = {"_note": "Wikimedia Commons PD/CC0 도판 미리보기
   window.addEventListener('load', syncBadgeReserve);
   window.addEventListener('resize', syncBadgeReserve);
   [150, 400, 800, 1500, 2600, 4000].forEach(function (t) { setTimeout(syncBadgeReserve, t); });
-    /* 탭 줄: 대문에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24) */
+    /* 탭 줄: 첫 핵심 탭에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24, 대문 탭 제거) */
   var _tabsNav = document.querySelector('.hero .tabs');
   function placeTabs(id) {
     var nav = _tabsNav;
@@ -1911,7 +1898,7 @@ window.__MAP_GALLERY__ = {"_note": "Wikimedia Commons PD/CC0 도판 미리보기
     var top = document.querySelector('.hero-top');
     var bar = document.querySelector('.topbar-inner');
     if (!top || !bar) return;
-    if (id === 'overview') {
+    if (id === TABS[0]) {
       if (nav.parentNode !== top) top.appendChild(nav);
     } else {
       if (nav.parentNode !== bar) bar.appendChild(nav);
@@ -2584,7 +2571,7 @@ window.__MAP_GALLERY__ = {"_note": "Wikimedia Commons PD/CC0 도판 미리보기
   renderSources();
 
   var h = (location.hash || '').replace('#', '');
-  showTab(TABS.indexOf(h) !== -1 ? h : 'overview');
+  showTab(TABS.indexOf(h) !== -1 ? h : TABS[0]);
 })();
 
 </script>

@@ -891,14 +891,14 @@ body.dm-open{overflow:hidden}
   <div id="drawerNav"></div>
   <h3>카논 표 I–X</h3>
   <div id="drawerCanons"></div>
-  <h3>성경지도서고 전체 서고 체계</h3>
+  <h3>성경지도서고 다른 관 바로 가기</h3>
   <div id="drawerHalls"></div>
 </aside>
 
 <div class="wrap">
 
-  <!-- ================= 대문 ================= -->
-  <section class="tab" id="tab-overview" role="region" aria-label="대문">
+  <!-- ================= 카논 표 ================= -->
+  <section class="tab" id="tab-canon" role="region" aria-label="카논 표">
         <div class="hero">
       <div class="hero-main">
         <div class="hero-top">
@@ -907,8 +907,7 @@ body.dm-open{overflow:hidden}
             <h1>복음서 카논 표</h1>
           </div>
           <nav class="tabs" aria-label="화면 전환">
-      <button type="button" class="tab-btn" data-tab="overview" aria-selected="true">대문</button>
-      <button type="button" class="tab-btn" data-tab="canon" aria-selected="false">카논 표</button>
+      <button type="button" class="tab-btn" data-tab="canon" aria-selected="true">카논 표</button>
       <button type="button" class="tab-btn" data-tab="search" aria-selected="false">구절 검색</button>
       <button type="button" class="tab-btn" data-tab="sections" aria-selected="false">섹션 일람</button>
       <button type="button" class="tab-btn" data-tab="places" aria-selected="false">제5관 지명</button>
@@ -938,14 +937,19 @@ body.dm-open{overflow:hidden}
       </div>
     </div>
 
-
-    <section class="hall-system" id="hallSystem" aria-label="성경지도서고 전체 서고 체계">
-      <div class="hs-head">
-        <h2>성경지도서고(書庫) — 전체 서고 체계</h2>
-        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1~4까지 — 열 곳이 모두 <span class="hs-cur">완성</span>되어 열렸습니다. 지금 보시는 곳은 <b>별관 1</b>이며, 다른 곳 옆의 <b>새 창 열기 ↗</b>를 누르면 새 창에서 열립니다.</p>
-      </div>
-      <ol class="hs-list" id="hallSystemList"></ol>
-    </section>
+    <h2>카논 표 — 열 개의 표 (I–X)</h2>
+    <p class="tbl-sub">표를 고르면 마태·마가·누가·요한 네 열이 나란히 놓입니다. 칸마다 단락 번호(큰 숫자)와 절 범위(작은 글씨)가 있습니다. 어느 칸을 눌러도 상세 모달이 열립니다.</p>
+    <div class="entry-tools">
+      <div class="pill-row" id="canonPills" role="group" aria-label="카논 선택"></div>
+      <div class="pill-row" id="canonSubPills" role="group" aria-label="카논 X 소표 선택"></div>
+      <span id="canonCount" class="tbl-sub"></span>
+    </div>
+    <div class="canon-desc" id="canonDesc"></div>
+    <div class="ct-tools">
+      <label class="ct-check"><input type="checkbox" id="ctShowRef" checked> 절 범위 표시</label>
+      <span class="tbl-sub" id="ctLegend">마태 · 마가 · 누가 · 요한 — 네 열. 칸을 누르면 상세 모달.</span>
+    </div>
+    <div class="ct-wrap" id="canonTable" aria-live="polite"></div>
 
     <section class="maker-story" id="makerStory" aria-label="만든 이야기">
       <h2>만든 이야기</h2>
@@ -1040,23 +1044,6 @@ body.dm-open{overflow:hidden}
         <li>위키미디어 공용의 퍼블릭 도메인(PD/PD-Art) 카논 표 도판 16점은 가로 900px(세로 최대 1200px)·JPEG 품질 72%의 미리보기로 이 파일 안에 담았고, 도판마다 기관명·자료명·제작자/연대·라이선스·원본 URL을 표기했습니다.</li>
       </ul>
     </div>
-  </section>
-
-  <!-- ================= 카논 표 ================= -->
-  <section class="tab" id="tab-canon" role="region" aria-label="카논 표" hidden>
-    <h2>카논 표 — 열 개의 표 (I–X)</h2>
-    <p class="tbl-sub">표를 고르면 마태·마가·누가·요한 네 열이 나란히 놓입니다. 칸마다 단락 번호(큰 숫자)와 절 범위(작은 글씨)가 있습니다. 어느 칸을 눌러도 상세 모달이 열립니다.</p>
-    <div class="entry-tools">
-      <div class="pill-row" id="canonPills" role="group" aria-label="카논 선택"></div>
-      <div class="pill-row" id="canonSubPills" role="group" aria-label="카논 X 소표 선택"></div>
-      <span id="canonCount" class="tbl-sub"></span>
-    </div>
-    <div class="canon-desc" id="canonDesc"></div>
-    <div class="ct-tools">
-      <label class="ct-check"><input type="checkbox" id="ctShowRef" checked> 절 범위 표시</label>
-      <span class="tbl-sub" id="ctLegend">마태 · 마가 · 누가 · 요한 — 네 열. 칸을 누르면 상세 모달.</span>
-    </div>
-    <div class="ct-wrap" id="canonTable" aria-live="polite"></div>
   </section>
 
   <!-- ================= 구절 검색 ================= -->
@@ -1336,9 +1323,9 @@ window.__CANON_GALLERY__ = {"_note": "PD 도판 미리보기 16점 — 위키미
   }
 
   /* ---------- tabs ---------- */
-  var TABS = ['overview', 'canon', 'search', 'sections', 'places', 'library', 'sources'];
+  var TABS = ['canon', 'search', 'sections', 'places', 'library', 'sources'];
   var TAB_LABEL = {
-    overview: '대문', canon: '카논 표 (I–X)', search: '구절 · 섹션 검색', sections: '복음서 단락 일람',
+    canon: '카논 표 (I–X)', search: '구절 · 섹션 검색', sections: '복음서 단락 일람',
     places: '제5관 지명 연결', library: '2차 참고 · 도서관', sources: '원전 검증'
   };
   var tabStack = [], histIdx = -1, curTab = null, prevTab = null, histOk = true;
@@ -1348,7 +1335,7 @@ window.__CANON_GALLERY__ = {"_note": "PD 도판 미리보기 16점 — 위키미
     if (nb) nb.disabled = (histIdx >= tabStack.length - 1);
   }
   function showTab(id, fromHistory) {
-    if (TABS.indexOf(id) === -1) id = 'overview';
+    if (TABS.indexOf(id) === -1) id = TABS[0];
     if (!fromHistory) {
       if (curTab === null) {
         tabStack = [id]; histIdx = 0;
@@ -1400,7 +1387,7 @@ window.__CANON_GALLERY__ = {"_note": "PD 도판 미리보기 16점 — 위키미
       return;
     }
     var h = (location.hash || '').replace('#', '');
-    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : 'overview');
+    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : TABS[0]);
     var f = tabStack.indexOf(id);
     if (f !== -1) histIdx = f; else { tabStack = [id]; histIdx = 0; }
     showTab(id, true);
@@ -1432,7 +1419,7 @@ window.__CANON_GALLERY__ = {"_note": "PD 도판 미리보기 16점 — 위키미
   window.addEventListener('load', syncBadgeReserve);
   window.addEventListener('resize', syncBadgeReserve);
   [150, 400, 800, 1500, 2600, 4000].forEach(function (t) { setTimeout(syncBadgeReserve, t); });
-    /* 탭 줄: 대문에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24) */
+    /* 탭 줄: 첫 핵심 탭에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24, 대문 탭 제거) */
   var _tabsNav = document.querySelector('.hero .tabs');
   function placeTabs(id) {
     var nav = _tabsNav;
@@ -1440,7 +1427,7 @@ window.__CANON_GALLERY__ = {"_note": "PD 도판 미리보기 16점 — 위키미
     var top = document.querySelector('.hero-top');
     var bar = document.querySelector('.topbar-inner');
     if (!top || !bar) return;
-    if (id === 'overview') {
+    if (id === TABS[0]) {
       if (nav.parentNode !== top) top.appendChild(nav);
     } else {
       if (nav.parentNode !== bar) bar.appendChild(nav);
@@ -2174,7 +2161,7 @@ window.__CANON_GALLERY__ = {"_note": "PD 도판 미리보기 16점 — 위키미
   renderSources();
 
   var h = (location.hash || '').replace('#', '');
-  showTab(TABS.indexOf(h) !== -1 ? h : 'overview');
+  showTab(TABS.indexOf(h) !== -1 ? h : TABS[0]);
 })();
 
 </script>

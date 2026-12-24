@@ -1325,14 +1325,14 @@ body.lb-open{overflow:hidden}
   <div id="drawerNav"></div>
   <h3>성경권별 지명 (130항목)</h3>
   <div id="drawerBooks"></div>
-  <h3>성경지도서고 전체 서고 체계</h3>
+  <h3>성경지도서고 다른 관 바로 가기</h3>
   <div id="drawerHalls"></div>
 </aside>
 
 <div class="wrap">
 
-  <!-- ================= 대문 ================= -->
-  <section class="tab" id="tab-overview" role="region" aria-label="대문">
+  <!-- ================= 지명 항목 ================= -->
+  <section class="tab" id="tab-entries" role="region" aria-label="지명 항목">
         <div class="hero">
       <div class="hero-main">
         <div class="hero-top">
@@ -1341,8 +1341,7 @@ body.lb-open{overflow:hidden}
         <h1>족장·출애굽의 땅</h1>
           </div>
           <nav class="tabs" aria-label="화면 전환">
-      <button type="button" class="tab-btn" data-tab="overview" aria-selected="true">대문</button>
-      <button type="button" class="tab-btn" data-tab="entries" aria-selected="false">지명 항목</button>
+      <button type="button" class="tab-btn" data-tab="entries" aria-selected="true">지명 항목</button>
       <button type="button" class="tab-btn" data-tab="map" aria-selected="false">지명 지도</button>
       <button type="button" class="tab-btn" data-tab="unknown" aria-selected="false">미상·논란 권역</button>
       <button type="button" class="tab-btn" data-tab="library" aria-selected="false">2차 참고 · 도서관</button>
@@ -1368,14 +1367,18 @@ body.lb-open{overflow:hidden}
       </div>
     </div>
 
-
-    <section class="hall-system" id="hallSystem" aria-label="성경지도서고 전체 서고 체계">
-      <div class="hs-head">
-        <h2>성경지도서고(書庫) — 전체 서고 체계</h2>
-        <p class="hs-sub">제1관부터 제6관, 그리고 별관 1~4까지 — 열 곳이 모두 <span class="hs-cur">완성</span>되어 열렸습니다. 지금 보시는 곳은 <b>제2관</b>이며, 다른 곳 옆의 <b>새 창 열기 ↗</b>를 누르면 새 창에서 열립니다.</p>
-      </div>
-      <ol class="hs-list" id="hallSystemList"></ol>
-    </section>
+    <h2>지명 항목 — 『오노마스티콘』 창세기·출애굽기 130항목</h2>
+    <p class="tbl-sub">성경권(창세기 → 출애굽기 → 연관) 안에서 원전 각주 번호 순으로 보여 줍니다. 왼쪽에서 항목을 고르면 오른쪽에 원전 요약과 현대 비정이 열립니다.</p>
+    <div class="entry-tools">
+      <input type="search" id="entrySearch" placeholder="지명·현대지명·구절·번호 검색 (예: 헤브론, 191, Exodus 1:11)" aria-label="지명 항목 검색">
+      <div class="pill-row" id="bookPills" role="group" aria-label="성경권 필터"></div>
+      <div class="pill-row" id="statusPills" role="group" aria-label="비정 상태 필터"></div>
+      <span id="entryCount" class="tbl-sub"></span>
+    </div>
+    <div class="entries-layout">
+      <aside class="entry-list" id="entryList" aria-label="지명 항목 목록"></aside>
+      <article class="entry-detail" id="entryDetail" aria-live="polite"></article>
+    </div>
 
     <section class="maker-story" id="makerStory" aria-label="만든 이야기">
       <h2>만든 이야기</h2>
@@ -1465,22 +1468,6 @@ body.lb-open{overflow:hidden}
         <li>퍼블릭 도메인(PD/CC0)으로 공개된 고지도·사본 도판 13점(미국 의회도서관 3 · 위키미디어 공용 10)은 가로 900px(타불라 포이팅게리아나만 1920px)·JPEG 품질 72%의 미리보기로 이 파일 안에 담았고, 이미지마다 기관명·자료명·제작자/연대·라이선스·원본 URL을 표기했습니다.</li>
         <li>바티칸 사도 도서관(DigiVatLib) 소장 Vat.gr.1456은 저작권 보호 대상(All rights reserved)이므로 이미지를 복사·삽입하지 않고, 기관 레코드와 「뷰어 바로 열기」 직결 링크만 두었습니다.</li>
       </ul>
-    </div>
-  </section>
-
-  <!-- ================= 지명 항목 ================= -->
-  <section class="tab" id="tab-entries" role="region" aria-label="지명 항목" hidden>
-    <h2>지명 항목 — 『오노마스티콘』 창세기·출애굽기 130항목</h2>
-    <p class="tbl-sub">성경권(창세기 → 출애굽기 → 연관) 안에서 원전 각주 번호 순으로 보여 줍니다. 왼쪽에서 항목을 고르면 오른쪽에 원전 요약과 현대 비정이 열립니다.</p>
-    <div class="entry-tools">
-      <input type="search" id="entrySearch" placeholder="지명·현대지명·구절·번호 검색 (예: 헤브론, 191, Exodus 1:11)" aria-label="지명 항목 검색">
-      <div class="pill-row" id="bookPills" role="group" aria-label="성경권 필터"></div>
-      <div class="pill-row" id="statusPills" role="group" aria-label="비정 상태 필터"></div>
-      <span id="entryCount" class="tbl-sub"></span>
-    </div>
-    <div class="entries-layout">
-      <aside class="entry-list" id="entryList" aria-label="지명 항목 목록"></aside>
-      <article class="entry-detail" id="entryDetail" aria-live="polite"></article>
     </div>
   </section>
 
@@ -1704,9 +1691,9 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 — 가로 90
   function bookLabel(g) { return g === 'genesis' ? '창세기' : (g === 'exodus' ? '출애굽기' : '연관'); }
 
   /* ---------- tabs ---------- */
-  var TABS = ['overview', 'entries', 'map', 'unknown', 'library', 'sources'];
+  var TABS = ['entries', 'map', 'unknown', 'library', 'sources'];
   var TAB_LABEL = {
-    overview: '대문', entries: '지명 항목', map: '지명 지도', unknown: '미상·논란 권역',
+    entries: '지명 항목', map: '지명 지도', unknown: '미상·논란 권역',
     library: '2차 참고 · 도서관', sources: '원전 검증'
   };
   var tabStack = [], histIdx = -1, curTab = null, prevTab = null, histOk = true;
@@ -1716,7 +1703,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 — 가로 90
     if (nb) nb.disabled = (histIdx >= tabStack.length - 1);
   }
   function showTab(id, fromHistory) {
-    if (TABS.indexOf(id) === -1) id = 'overview';
+    if (TABS.indexOf(id) === -1) id = TABS[0];
     if (!fromHistory) {
       if (curTab === null) {
         tabStack = [id]; histIdx = 0;
@@ -1768,7 +1755,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 — 가로 90
       return;
     }
     var h = (location.hash || '').replace('#', '');
-    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : 'overview');
+    var id = TABS.indexOf(h) !== -1 ? h : (tabStack.length ? tabStack[0] : TABS[0]);
     var f = tabStack.indexOf(id);
     if (f !== -1) histIdx = f; else { tabStack = [id]; histIdx = 0; }
     showTab(id, true);
@@ -1800,7 +1787,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 — 가로 90
   window.addEventListener('load', syncBadgeReserve);
   window.addEventListener('resize', syncBadgeReserve);
   [150, 400, 800, 1500, 2600, 4000].forEach(function (t) { setTimeout(syncBadgeReserve, t); });
-    /* 탭 줄: 대문에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24) */
+    /* 탭 줄: 첫 핵심 탭에서는 히어로 제목 옆, 다른 화면에서는 상단바에 머문다 (2026-12-24, 대문 탭 제거) */
   var _tabsNav = document.querySelector('.hero .tabs');
   function placeTabs(id) {
     var nav = _tabsNav;
@@ -1808,7 +1795,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 — 가로 90
     var top = document.querySelector('.hero-top');
     var bar = document.querySelector('.topbar-inner');
     if (!top || !bar) return;
-    if (id === 'overview') {
+    if (id === TABS[0]) {
       if (nav.parentNode !== top) top.appendChild(nav);
     } else {
       if (nav.parentNode !== bar) bar.appendChild(nav);
@@ -2456,7 +2443,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 — 가로 90
   renderSources();
 
   var h = (location.hash || '').replace('#', '');
-  showTab(TABS.indexOf(h) !== -1 ? h : 'overview');
+  showTab(TABS.indexOf(h) !== -1 ? h : TABS[0]);
 })();
 
 </script>
