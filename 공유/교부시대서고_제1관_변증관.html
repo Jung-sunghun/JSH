@@ -261,6 +261,8 @@ footer.foot{max-width:1500px; margin:1.5rem auto 0; padding:1rem .9rem 2rem; bor
 }
 @media (max-width:820px){
   body{font-size:16px}
+  /* 공용 배지(👁️·글쓰기, z-index 최상위)가 서랍의 × 닫기 버튼을 가리지 않도록 서랍 머리를 아래로 내린다 */
+  .drawer{padding-top:56px}
   .topbar-inner{padding:.4rem var(--mhb-reserve, 190px) .4rem .6rem; gap:.4rem}
   .brand{font-size:.92rem; line-height:1.25; white-space:normal; align-items:flex-start}
   .brand .seal{width:1.75rem; height:1.75rem; font-size:.58rem}
