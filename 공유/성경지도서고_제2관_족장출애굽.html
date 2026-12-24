@@ -1873,7 +1873,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 — 가로 90
     h += '<dl class="ed-meta">' +
       '<dt>성경 구절</dt><dd><b>' + esc(e.verseKo) + '</b> <span class="name-en">(' + esc(e.verseEn) + ')</span></dd>' +
       '<dt>K / L 참조</dt><dd>' + esc(e.kRef || '—') + '</dd>' +
-      '<dt>원전 수록 절</dt><dd>' + esc(e.sectionKo) + ' · ' + esc(bookLabel(e.group)) + (e.group === 'related' ? ' (연관)' : '') + '</dd>' +
+      '<dt>원전 수록 절</dt><dd>' + esc(e.sectionKo) + ' · ' + esc(bookLabel(e.group)) + (e.group === 'related' ? ' (연계 지명)' : '') + '</dd>' +
       '<dt>현대 위치</dt><dd>' + esc(e.modern) + '</dd>' +
       '</dl>';
     h += '<div class="ed-block"><h3>원전 기록 (Wolf 영역 요약)</h3><div class="ed-summary">' + esc(e.summary) + '</div></div>';
