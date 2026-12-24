@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>교부시대서고(書庫) · Reformed Faith Library</title>
+<meta name="description" content="교부시대서고(書庫) — 2~5세기 핵심 · 중세 이슬람 대화 · 개혁주의 시각으로 읽는 고대 교부 1차 원전. 제1관 변증관, 제2관 요한 크리소스토무스관, 제3관 카파도키아·서방 교부 설교관, 제4관 동방·시리아 교부 설교관. 전권 통번역이 아닌 선별 대역 — 핵심 단락만 영문 원전과 1:1 한글 대역 + 원전 직결 링크.">
+<style>
+:root{
+  --fs:17px;
+  --bg:#F6F8FA; --card:#FFFFFF; --ink:#14202E; --muted:#4A5A6E;
+  --line:#D9E2EB; --line2:#EAF0F6;
+  --navy:#2B4162; --navy-d:#1C2E49; --navy-2:#3B577E;
+  --gold:#C8963E; --gold-l:#FBF4E6; --gold-d:#8E6520;
+  --done:#1D6B3F; --done-l:#E9F5EE;
+  --amber:#B0812A; --amber-l:#FCF5E2;
+  --red:#9B2C2C; --red-l:#FDECEC; --red-b:#EFC7C7;
+  --shadow:0 10px 28px rgba(20,32,50,.09);
+  --shadow-lift:0 18px 40px rgba(20,32,50,.16);
+  --mhb-reserve:232px;
+}
+html[data-theme="dark"]{
+  --bg:#0F151D; --card:#18212C; --ink:#E9F0F7; --muted:#A9B8C8;
+  --line:#2C3A4B; --line2:#22303D;
+  --navy:#A9C4E3; --navy-d:#C6D9EF; --navy-2:#8CADD4;
+  --gold:#E0B45E; --gold-l:#2A2417; --gold-d:#EFCB86;
+  --done:#7FD3A0; --done-l:#12251A;
+  --amber:#DEB25F; --amber-l:#2A2411;
+  --red:#F0A8A8; --red-l:#3B1D1D; --red-b:#5E2E2E;
+  --shadow:0 10px 28px rgba(0,0,0,.34);
+  --shadow-lift:0 18px 40px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:var(--fs);line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,li,figure,blockquote{margin:0;padding:0}
+a{color:var(--navy-2);text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+/* ── 홈 화면 바로가기 안내 띠 ─────────────────────────────── */
+#hpguideBar{display:flex;justify-content:center;align-items:center;gap:8px;
+  background:var(--navy-d);padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.14)}
+#hpguideBar>button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 16px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+  color:#fff;font-size:.82em;font-weight:800;letter-spacing:.01em;cursor:pointer}
+#hpguideBar>button:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.78)}
+html[data-theme="dark"] #hpguideBar{background:#17263A}
+@media (max-width:700px){
+  #hpguideBar{padding:7px 190px 7px 8px;justify-content:flex-start;gap:6px}
+  #hpguideBar>button{min-height:32px;padding:5px 12px;font-size:.76em;white-space:nowrap}
+}
+
+/* ── 상단 단추 줄 ────────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  max-width:100vw;
+  padding:8px var(--mhb-reserve, 232px) 8px 12px;background:rgba(247,249,251,.94);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto;-webkit-overflow-scrolling:touch}
+html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
+.topbar::-webkit-scrollbar{display:none}
+.topbar button{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.topbar button:hover{border-color:var(--navy-2);color:var(--navy)}
+.topbar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.topbar .grow{flex:1 1 auto}
+.topbar .upbtn{background:var(--gold);border-color:#B9852E;color:#211603}
+.topbar .upbtn:hover{background:#B9852E;color:#211603}
+.topbar .tblink{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:.82em;font-weight:800;
+  padding:.42em .78em;border-radius:9px;text-decoration:none;white-space:nowrap;
+  background:#2B4162;border:1px solid #1C2E49;color:#fff}
+.topbar .tblink:hover{background:#1C2E49;color:#fff}
+@media (max-width:700px){
+  .topbar{padding:7px 190px 7px 8px;gap:5px}
+  .topbar button{font-size:.78em;padding:.36em .62em}
+  .topbar .tblink{font-size:.78em;padding:.36em .62em}
+}
+
+/* ── 머리 ────────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;
+  background:linear-gradient(158deg,#1E3049 0%,#2B4162 54%,#34506F 100%);
+  color:#fff;padding:32px 0 26px;border-bottom:4px solid var(--gold)}
+.hero .wrap{position:relative;z-index:2}
+.hero .kick{display:inline-block;font-size:.72em;letter-spacing:.22em;font-weight:800;color:#F0D196}
+.hero h1{margin-top:8px;font-size:2.02em;line-height:1.22;letter-spacing:-.035em;font-weight:800}
+.hero h1 .hanja{font-size:.66em;font-weight:700;letter-spacing:0;color:#EBD9AE;margin-left:2px}
+.hero .sub{margin-top:8px;color:#CBDCEC;font-size:.94em;font-weight:700;letter-spacing:.01em}
+.hero .sub b{color:#F6DFAE}
+.hero .lede{margin-top:16px;max-width:60em;color:#E6EEF7;font-size:.95em;line-height:1.85}
+.hero .lede b{color:#fff}
+.firstcallout{margin-top:16px;display:flex;gap:10px;align-items:flex-start;
+  background:rgba(246,223,174,.14);border:1px solid rgba(246,223,174,.55);border-left:5px solid var(--gold);
+  border-radius:10px;padding:11px 14px;font-size:.92em;line-height:1.78;color:#F3ECDC}
+.firstcallout .fstamp{flex:none;margin-top:2px;padding:2px 10px;border-radius:999px;
+  background:#F6DFAE;color:#3A2A0C;font-weight:800;font-size:.8em;letter-spacing:.05em;white-space:nowrap}
+.firstcallout b{color:#fff}
+.firstcallout .fkw{color:#F6DFAE;border-bottom:2px solid rgba(246,223,174,.65)}
+@media (max-width:640px){.firstcallout{flex-direction:column;gap:6px}}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;
+  padding:11px 13px;text-align:center}
+.stat b{display:block;font-size:1.26em;line-height:1.2;font-weight:800;color:#F6DFAE;letter-spacing:-.02em}
+.stat span{display:block;font-size:.72em;color:#D5E2F0;font-weight:700;margin-top:3px;line-height:1.5}
+
+/* ── 절 머리 ─────────────────────────────────────────────── */
+.sect{margin-top:40px;scroll-margin-top:66px}
+.sect>h2{font-size:1.16em;font-weight:800;letter-spacing:-.02em;color:var(--navy);
+  display:flex;align-items:center;gap:9px}
+.sect>h2::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--gold)}
+.sect .hnote{margin-top:6px;font-size:.85em;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
+  box-shadow:var(--shadow);margin-top:14px}
+
+/* ── 네 관 카드 ──────────────────────────────────────────── */
+.halls{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+@media (min-width:1100px){.halls{grid-template-columns:repeat(4,1fr)}}
+.hcard{position:relative;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  padding:16px 16px 15px;box-shadow:var(--shadow);color:inherit;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.hcard.soon{background:linear-gradient(180deg,var(--card),var(--bg));border-color:#DECFA9}
+.hcard.soon:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--gold)}
+.hcard.live{background:linear-gradient(180deg,var(--card),var(--gold-l));border-color:#C6B07A}
+.hcard.live:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--gold)}
+.hcard:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hcard-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hno{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  padding:2px 10px;border-radius:9px;background:var(--navy);color:#fff;font-size:.78em;font-weight:800;
+  letter-spacing:0;white-space:nowrap}
+html[data-theme="dark"] .hno{color:#0F151D}
+.hbadge{font-size:.7em;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:3px 10px;border:1px solid transparent;white-space:nowrap}
+.hbadge.build{background:var(--amber-l);color:#8A6A18;border-color:#E4D0A2}
+.hbadge.open{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
+html[data-theme="dark"] .hbadge.open{border-color:#2C5540}
+.hcard-top .hopen{margin-left:auto;font-size:.72em;font-weight:800;color:var(--gold-d)}
+html[data-theme="dark"] .hbadge.build{border-color:#574922;color:var(--amber)}
+.hcard-top .hgo{margin-left:auto;font-size:.72em;font-weight:800;color:var(--gold-d)}
+.hcard h3{margin-top:10px;font-size:1.02em;font-weight:800;letter-spacing:-.04em;line-height:1.35;color:var(--ink)}
+.hcard h3 .subname{display:block;margin-top:4px;font-size:.78em;font-weight:700;color:var(--muted);letter-spacing:-.01em;line-height:1.5}
+.hcard .hsrc{margin-top:8px;font-size:.78em;line-height:1.6;color:var(--navy-2);font-weight:700}
+.hcard .hline{margin-top:6px;font-size:.8em;line-height:1.65;color:var(--muted)}
+.hcard .pdtag{margin-top:9px;font-size:.74em;font-weight:700;color:var(--gold-d);border-left:3px solid var(--gold);padding:2px 0 2px 8px;line-height:1.55}
+.hcard .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.hcard .chips span{font-size:.69em;font-weight:800;border-radius:7px;padding:2px 8px;
+  background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.hcard .soonbtn{margin-top:auto;padding-top:12px;font-size:.82em;font-weight:800;color:var(--gold-d);
+  display:inline-flex;align-items:center;gap:6px}
+.hcard:hover .soonbtn{color:var(--gold)}
+.hcard .openbtn{margin-top:auto;padding-top:12px;font-size:.82em;font-weight:800;color:var(--gold-d);display:inline-flex;align-items:center;gap:6px}
+.hcard.live:hover .openbtn{color:var(--gold)}
+@media (max-width:760px){ .halls{grid-template-columns:1fr} }
+
+/* ── 번역 원칙 ───────────────────────────────────────────── */
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.prin{background:var(--gold-l);border:1px solid #E8D3A4;border-radius:13px;padding:14px 16px}
+html[data-theme="dark"] .prin{border-color:#4A3D22}
+.prin .pn{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;
+  border-radius:50%;background:var(--navy);color:#fff;font-size:.82em;font-weight:800;margin-right:6px;vertical-align:1px}
+html[data-theme="dark"] .prin .pn{color:#0F151D}
+.prin b{font-size:.95em;font-weight:800;letter-spacing:-.02em}
+.prin p{margin-top:6px;font-size:.86em;line-height:1.72}
+.prinenote{margin-top:12px;font-size:.86em;color:var(--muted);line-height:1.75}
+.prinenote b{color:var(--navy-2);font-weight:800}
+@media (max-width:640px){ .principles{grid-template-columns:1fr} }
+
+/* ── 관별 문헌 목록 ──────────────────────────────────────── */
+.hallblock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
+  box-shadow:var(--shadow);margin-top:16px;scroll-margin-top:66px}
+.hb-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hb-head .hno{font-size:.82em;padding:3px 11px}
+.hb-head h3{font-size:1.12em;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+.hb-head h3 .hb-sub{display:block;margin-top:2px;font-size:.68em;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.hb-note{margin-top:8px;font-size:.84em;color:var(--muted);line-height:1.7}
+.hb-foot{margin-top:10px;font-size:.78em;color:var(--muted);line-height:1.65;background:var(--bg);
+  border:1px solid var(--line2);border-radius:9px;padding:8px 11px}
+.docgroup{margin-top:16px}
+.dgt{display:flex;align-items:center;gap:8px;font-size:.9em;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.dgt::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--gold);flex:none}
+.dgn{font-size:.78em;font-weight:800;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 8px;font-weight:700}
+.doclist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:9px}
+.docitem{display:flex;align-items:flex-start;gap:11px;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:11px 13px}
+html[data-theme="dark"] .docitem{background:#141C26}
+.docnum{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:2px 7px;border-radius:8px;
+  background:var(--navy);color:#fff;font-size:.74em;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums;margin-top:1px}
+html[data-theme="dark"] .docnum{color:#0F151D}
+.docmain{flex:1 1 auto;min-width:0}
+.doctitle{font-size:.95em;font-weight:800;line-height:1.5;letter-spacing:-.02em}
+.doctitle .docen{display:block;margin-top:2px;font-size:.76em;font-weight:600;color:var(--muted);letter-spacing:0;line-height:1.45}
+.docmeta{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin-top:6px;font-size:.82em;line-height:1.4}
+.docauthor{font-weight:800;color:var(--navy-2)}
+.tag{font-size:.82em;font-weight:800;border-radius:999px;padding:1px 9px;border:1px solid transparent;white-space:nowrap}
+.tag.attack{background:var(--red-l);color:var(--red);border-color:var(--red-b)}
+.tag.defense{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
+.tag.dialog{background:var(--gold-l);color:var(--gold-d);border-color:#E8D3A4}
+.tag.ref{background:var(--amber-l);color:#8A6A18;border-color:#E4D0A2}
+html[data-theme="dark"] .tag.defense{border-color:#2C5540}
+html[data-theme="dark"] .tag.dialog{border-color:#4A3D22}
+html[data-theme="dark"] .tag.ref{border-color:#574922;color:var(--amber)}
+.doclinks{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.doclink{display:inline-flex;align-items:center;gap:4px;font-size:.8em;font-weight:800;padding:5px 11px;border-radius:9px;
+  border:1px solid var(--navy);color:var(--navy);background:var(--card);white-space:nowrap}
+.doclink:hover{background:var(--navy);color:#fff}
+html[data-theme="dark"] .doclink{border-color:#4C6A8C;color:var(--navy-d)}
+html[data-theme="dark"] .doclink:hover{background:#3B577E;color:#fff}
+.doclink:focus-visible,.docalt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.docalt{font-size:.76em;font-weight:700;color:var(--gold-d);white-space:nowrap}
+.docalt:hover{color:var(--gold)}
+
+/* 외부 PD 보강 소주제 */
+.pdgroup{margin-top:16px;border:1px dashed #C9B27E;border-radius:12px;padding:12px 14px;background:var(--gold-l)}
+html[data-theme="dark"] .pdgroup{border-color:#4A3D22}
+.pdhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px}
+.pdbadge{font-size:.74em;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--card);color:var(--gold-d);border:1px solid #E4CB98}
+.pdnote{font-size:.76em;font-weight:700;color:var(--muted)}
+.pdsubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px}
+.pdsub{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.pdsub h5{font-size:.84em;font-weight:800;color:var(--navy);line-height:1.45}
+.pdsub p{margin-top:4px;font-size:.82em;line-height:1.65}
+.pdsrc{display:block;margin-top:3px;font-size:.92em;font-weight:700;color:var(--muted)}
+.pdsrc.pdxref{display:inline-block;margin-top:2px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:.88em}
+.pdlinks{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px}
+
+/* ── 볼거리 안내·특징 ─────────────────────────────────────── */
+.steps{list-style:none;display:flex;flex-direction:column;gap:14px}
+.steps li{display:flex;gap:13px;align-items:flex-start}
+.steps .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:.85em;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+html[data-theme="dark"] .steps .n{color:#0F151D}
+.steps .tx{font-size:.92em;line-height:1.72}
+.steps .tx b{font-weight:800}
+.steps .tx .go{font-weight:800;color:var(--gold-d);border-bottom:1px solid #E4CB98}
+.feats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.feat{background:var(--bg);border:1px solid var(--line2);border-radius:13px;padding:13px 14px}
+.feat b{display:block;font-size:.86em;font-weight:800;line-height:1.35}
+.feat span{display:block;margin-top:4px;font-size:.78em;color:var(--muted);line-height:1.6}
+html[data-theme="dark"] .feat{background:#141C26}
+@media (max-width:940px){ .feats{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:640px){ .feats{grid-template-columns:repeat(2,1fr)} }
+
+/* ── 만든 이야기 ─────────────────────────────────────────── */
+.storyhead{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.storyhead>div:first-child{flex:1 1 300px;min-width:0}
+.storyhead .k{font-size:.74em;letter-spacing:.14em;font-weight:800;color:var(--gold-d)}
+.storyhead h3{font-size:1.1em;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.makerbox{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);min-width:236px}
+.mk-row{display:flex;gap:8px;font-size:.82em;line-height:1.7}
+.mk-row .mk-k{color:var(--muted);min-width:2.9em}
+.mk-row .mk-v{font-weight:700}
+.storybody{margin-top:16px;font-size:.93em;line-height:1.9}
+.storybody p+p{margin-top:12px}
+.storybody b{font-weight:800}
+.verse{display:block;margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);
+  background:var(--gold-l);border-radius:0 10px 10px 0;font-size:.92em;line-height:1.8}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;color:var(--gold-d);font-size:.86em}
+.corecallout{margin-top:18px;background:var(--gold-l);border:1px solid #E8D3A4;border-radius:14px;padding:16px 18px}
+html[data-theme="dark"] .corecallout{border-color:#4A3D22}
+.corecallout .cct{font-size:.72em;letter-spacing:.12em;font-weight:800;color:var(--gold-d)}
+.corecallout h4{font-size:1em;font-weight:800;margin-top:4px}
+.corecallout p{margin-top:7px;font-size:.89em;line-height:1.78}
+.firstbox{margin-top:14px;background:var(--gold-l);border:1px solid #E8D3A4;border-left:5px solid var(--gold);
+  border-radius:0 12px 12px 0;padding:12px 16px}
+.firstbox p{margin:0}
+html[data-theme="dark"] .firstbox{border-color:#4A3D22}
+.firstbox .fkw,.corecallout .fkw{color:var(--gold-d);border-bottom:2px solid rgba(200,150,62,.55)}
+
+/* ── 꼬리 ────────────────────────────────────────────────── */
+.jh-foot{margin-top:44px;background:#1C2E49;color:#DBE6F2;padding:26px 0 30px;
+  border-top:4px solid var(--gold)}
+html[data-theme="dark"] .jh-foot{background:#0B1219}
+.jh-foot .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:flex-start}
+.jh-foot .fbrand{font-size:1.02em;font-weight:800;color:#fff}
+.jh-foot .fbrand span{display:block;font-size:.72em;letter-spacing:.1em;color:#F0D196;font-weight:700;margin-top:2px}
+.jh-foot .fmeta{font-size:.84em;line-height:1.9;color:#C6D6E6}
+.jh-foot .fmeta b{color:#fff;font-weight:800}
+.jh-foot .fnote{flex:1 1 100%;margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:.78em;color:#B7C8DA;line-height:1.8}
+
+/* ── ↑·↓ 캡슐 (서고 공통) ────────────────────────────────── */
+.gopair{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;width:50px;
+  margin:0;padding:0;overflow:hidden;border-radius:26px;border:1.5px solid #dfcba2;
+  background:var(--gold-l);box-shadow:0 10px 26px rgba(139,97,19,.26)}
+.gopair .gobtn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;padding:0;
+  border:0;border-radius:0;background:transparent;color:var(--gold-d);cursor:pointer;font-size:0;line-height:0}
+.gopair .gobtn.up{border-bottom:1px solid #dfcba2}
+.gopair .gobtn:hover{background:#f4e6c2}
+html[data-theme="dark"] .gopair{background:#1a1410;border-color:#3a2a1c}
+html[data-theme="dark"] .gopair .gobtn{color:#f5e3c0}
+.gopair .ticon{display:block;width:24px;height:24px;overflow:visible}
+.gopair .ticon path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 홈 화면 안내 겹창 ───────────────────────────────────── */
+#hpguideModal{display:none;position:fixed;inset:0;z-index:2147483000}
+#hpguideModal.on{display:block}
+.hpguide-veil{position:absolute;inset:0;background:rgba(10,18,30,.62)}
+.hpguide-scroll{position:absolute;inset:0;overflow-y:auto;padding:24px 14px;display:flex;justify-content:center;align-items:flex-start}
+.hpguide-box{position:relative;width:100%;max-width:540px;margin:auto;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34)}
+.hpguide-box h2{font-size:1.06em;margin:0 38px 12px 0;line-height:1.45}
+.hpguide-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;
+  background:#dc2626;border:1px solid #b91c1c;color:#fff;font-size:1.15em;font-weight:800;line-height:1;cursor:pointer}
+.hpguide-x:hover{background:#b91c1c;border-color:#991b1b}
+.hpguide-tip{font-size:.82em;background:var(--gold-l);border:1px solid var(--gold);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.hpguide-step{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.hpguide-step h3{display:flex;gap:8px;align-items:center;font-size:.94em}
+.hpguide-step .num{flex:none;width:21px;height:21px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:.72em;font-weight:800;display:flex;align-items:center;justify-content:center}
+html[data-theme="dark"] .hpguide-step .num{color:#0F151D}
+.hpguide-step .path{margin-top:6px;font-size:.86em;line-height:1.75}
+.hpguide-step .sub{margin-top:4px;font-size:.78em;color:var(--muted)}
+.hpguide-rec{margin-top:7px;font-size:.8em;font-weight:800;color:var(--gold-d)}
+.hpguide-done{margin-top:14px;font-size:.88em;font-weight:800;color:var(--navy)}
+.hpguide-actions{margin-top:16px;text-align:right}
+.hpguide-ok{padding:9px 22px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);
+  color:#fff;font-weight:800;font-size:.9em;cursor:pointer}
+html[data-theme="dark"] .hpguide-ok{color:#0F151D}
+
+/* ── 화면 크기별 ─────────────────────────────────────────── */
+@media (max-width:940px){
+  .hero h1{font-size:1.72em}
+}
+@media (max-width:640px){
+  .wrap{padding:0 15px}
+  .hero{padding:28px 0 26px}
+  .hero h1{font-size:1.5em}
+  .hero .lede{font-size:.9em}
+  .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat b{font-size:1.14em}
+  .panel,.hallblock{padding:18px 16px}
+  .makerbox{width:100%}
+  .docitem{flex-wrap:wrap}
+  .doclinks{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:center;margin-left:59px}
+  #goMain{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:34px;border-radius:18px}
+  #goMain .gobtn{height:34px}
+  #goMain .ticon{width:16px;height:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hcard,.gobtn{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- [홈 화면 바로가기 안내] 상단 띠 ───────────────────────────── -->
+<div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
+  <button type="button" id="hpguideOpen" aria-haspopup="dialog" aria-controls="hpguideModal">📱 홈 화면 바로가기 안내</button>
+</div>
+
+<!-- 상단 단추 줄 -->
+<div class="topbar" role="group" aria-label="화면 도구">
+  <button type="button" id="guideBtn" aria-controls="guideTitle">사용안내</button>
+  <button type="button" id="storyBtn">만든 이야기</button>
+  <span class="grow"></span>
+  <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
+  <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
+  <button type="button" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
+  <button type="button" class="upbtn" id="upBtn" title="맨 위로">↑ UP</button>
+</div>
+
+<!-- 머리 -->
+<header class="hero">
+  <div class="wrap">
+    <span class="kick">REFORMED FAITH LIBRARY</span>
+    <h1>교부시대서고<span class="hanja">(書庫)</span></h1>
+    <p class="sub">2~5세기 핵심 · 중세 이슬람 대화 · <b>개혁주의 시각</b>으로 읽는 고대 교부 1차 원전</p>
+    <p class="lede">2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 <b>1차 원전</b>으로 읽는 서고입니다. 전권을 통째로 옮기지 않고 ① 각 설교·논고의 제목과 직결된 핵심 단락, ② 이단·반대 진영을 비판·논박한 핵심 단락만 영문 원전과 1:1 한글 대역으로 옮겨, 제1관 변증관 · 제2관 요한 크리소스토무스관 · 제3관 카파도키아·서방 교부 설교관 · 제4관 동방·시리아 교부 설교관, 네 관에 차례로 채워 갑니다.</p>
+    <div class="firstcallout" role="note"><span class="fstamp">번역 원칙</span><span><b>전권 통번역이 아닌 <span class="fkw">선별 대역</span></b> — ① 각 설교·논고의 제목과 직결된 핵심 단락 + ② 이단·반대 진영을 비판·논박한 핵심 단락만 <b>영문 원전과 1:1 한글 대역</b> + <b>원전 직결 링크</b>.</span></div>
+    <div class="statrow">
+      <div class="stat"><b>4개 관</b><span>제1관 변증관 ~ 제4관 동방·시리아</span></div>
+      <div class="stat"><b>원전 30편</b><span>tertullian.org 확정 목록 (#27 교차 포함)</span></div>
+      <div class="stat"><b>외부 PD 14소주제</b><span>ANF/NPNF · CCEL · New Advent · Internet Archive</span></div>
+      <div class="stat"><b>선별 대역</b><span>핵심 단락만 영문 원전과 1:1</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 네 관 카드 -->
+  <section class="sect" aria-labelledby="gateTitle" style="margin-top:34px">
+    <h2 id="gateTitle">전체 서고 체계 — 네 관</h2>
+    <p class="hnote">제1관~제4관입니다. <b>제1관 변증관</b>은 완성되어 열려 있고, 제2~4관에는 <b>뼈대 준비</b> 배지가 붙어 있습니다. 제1관 카드를 누르면 변증관 서고가 새 창으로 열리고, 제2~4관 카드를 누르면 그 관의 <b>수록 예정 문헌 목록</b>으로 내려갑니다.</p>
+    <div class="halls">
+      <a class="hcard live" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" aria-label="제1관 변증관 — 열기">
+        <div class="hcard-top"><span class="hno">제1관</span><span class="hbadge open">완성</span><span class="hopen">새 창 ↗</span></div>
+        <h3>변증관<span class="subname">반-기독교 공격 ↔ 교부 반박 + 이슬람 대화</span></h3>
+        <p class="hsrc">tertullian.org 원전 12편 · 외부 PD 보강 6문헌 · 선별 대역 37단락</p>
+        <p class="hline">포르피리오스·율리아누스의 공격 ↔ 키릴로스·에우세비우스의 반박, 그리고 칼리프와의 대화</p>
+        <p class="pdtag">외부 PD — 로마 오해·박해 변호 · 유대교·헬라 철학 대화 · 역사와 섭리 변증 · 순교자 유스틴 『제1변증서』</p>
+        <div class="chips"><span>맞대결 10판</span><span>원전 12편</span><span>외부 PD 6문헌</span></div>
+        <p class="openbtn">제1관 변증관 열기 →</p>
+      </a>
+      <a class="hcard soon" href="#hall2" aria-label="제2관 요한 크리소스토무스관 — 수록 예정 문헌 목록 보기">
+        <div class="hcard-top"><span class="hno">제2관</span><span class="hbadge build">뼈대 준비</span><span class="hgo">목록 보기 ↓</span></div>
+        <h3>요한 크리소스토무스관<span class="subname">‘황금의 입’ 단독</span></h3>
+        <p class="hsrc">tertullian.org 원전 7편 · 외부 PD 보강 4소주제</p>
+        <p class="hline">부자와 나사로 설교 4편 · 유대인 반박(1–8편) · 첫 설교 · 칼렌다이 · 극장 반대 · 탄생 설교 2 · 지진 후에</p>
+        <p class="pdtag">외부 PD — 성경 강해 설교 · 재물·구제 윤리 · 동상 사건 위로 · 사제직에 관하여</p>
+        <div class="chips"><span>원전 7편</span><span>‘황금의 입’</span><span>외부 PD 4소주제</span></div>
+        <p class="soonbtn">수록 예정 문헌 목록 보기 →</p>
+      </a>
+      <a class="hcard soon" href="#hall3" aria-label="제3관 카파도키아·서방 교부 설교관 — 수록 예정 문헌 목록 보기">
+        <div class="hcard-top"><span class="hno">제3관</span><span class="hbadge build">뼈대 준비</span><span class="hgo">목록 보기 ↓</span></div>
+        <h3>카파도키아·서방 교부 설교관<span class="subname">카파도키아 교부와 서방 교부의 설교</span></h3>
+        <p class="hsrc">tertullian.org 원전 5편 · 외부 PD 보강 3소주제</p>
+        <p class="hline">대 바실리오스 · 나지안주스의 그레고리오스 · 기적자 그레고리오스 · 아마세아의 아스테리오스 · 아퀼레이아의 크로마티우스</p>
+        <p class="pdtag">외부 PD — 헥사에메론 · 성령론·신학 연설 5편 · 아우구스티누스 강해·대 레오 성탄 설교</p>
+        <div class="chips"><span>원전 5편</span><span>설교 5편</span><span>외부 PD 3소주제</span></div>
+        <p class="soonbtn">수록 예정 문헌 목록 보기 →</p>
+      </a>
+      <a class="hcard soon" href="#hall4" aria-label="제4관 동방·시리아 교부 설교관 — 수록 예정 문헌 목록 보기">
+        <div class="hcard-top"><span class="hno">제4관</span><span class="hbadge build">뼈대 준비</span><span class="hgo">목록 보기 ↓</span></div>
+        <h3>동방·시리아 교부 설교관<span class="subname">에메사·세베리아노스·세루그의 야곱 등</span></h3>
+        <p class="hsrc">tertullian.org 원전 5편 + 교차 #27 · 외부 PD 보강 3소주제</p>
+        <p class="hline">에메사의 에우세비우스 · 가발라의 세베리아노스 · 세루그의 야곱 · [비교 참고] 필록세누스 · 안티오키아의 세베루스</p>
+        <p class="pdtag">외부 PD — 에프렘 찬가 · 아프라하트 『증명서』(#27 교차) · 동방 교회 절기 설교</p>
+        <div class="chips"><span>원전 5편 + #27</span><span>비교 참고 2편</span><span>외부 PD 3소주제</span></div>
+        <p class="soonbtn">수록 예정 문헌 목록 보기 →</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- 번역·수록 원칙 -->
+  <section class="sect" aria-labelledby="principleTitle">
+    <h2 id="principleTitle">번역·수록 원칙 — 선별 대역</h2>
+    <p class="hnote">전권 통번역이 아닙니다. 아래 두 갈래의 핵심 단락만 골라 영문 원전과 1:1 한글 대역으로 옮기고, 원전 직결 링크를 함께 답니다.</p>
+    <div class="panel">
+      <div class="principles" id="coreFeature">
+        <div class="prin"><span class="pn">①</span><b>제목과 직결된 핵심 단락</b><p>각 설교·논고의 제목이 가리키는 핵심 내용 — 그 글에서 꼭 읽어야 할 대목을 영문 원전과 1:1 한글 대역으로 옮깁니다.</p></div>
+        <div class="prin"><span class="pn">②</span><b>이단·반대 진영 비판·논박 단락</b><p>이단이나 반대 진영을 비판·논박한 내용 — 공격과 반박이 맞서는 대목을 그대로 대역에 담습니다.</p></div>
+      </div>
+      <p class="prinenote">모든 대역은 영문 원전과 1:1 대조합니다. 문헌마다 tertullian.org 원전으로 바로 가는 <b>새 창 링크(원전 보기 ↗)</b>를 답니다. 각 관에는 외부 퍼블릭 도메인 판본에서 보강할 <b>외부 PD 보강 소주제</b>를 따로 묶어 두었습니다.</p>
+    </div>
+  </section>
+
+  <!-- 관별 수록 예정 문헌 목록 -->
+  <section class="sect" aria-labelledby="listsTitle">
+    <h2 id="listsTitle">관별 수록 예정 문헌 목록</h2>
+    <p class="hnote">tertullian.org 색인의 번호·제목·저자를 그대로 옮겼고, 각 관마다 <b>외부 PD 보강 소주제</b>를 따로 묶어 두었습니다. <b>원전 보기 ↗</b>는 새 창에서 열립니다.</p>
+    <div class="hallblock" id="hall1">
+    <div class="hb-head"><span class="hno">제1관</span><h3>변증관<span class="hb-sub">반-기독교 공격 ↔ 교부 반박 + 이슬람 대화</span></h3></div>
+    <p class="hb-note">tertullian.org 원전 12편입니다. 반-기독교 공격 2편(#145·#158), 교부의 맞대결 반박·변증 8편(#67·#14·#15·#21·#22·#3·#26·#36), 이슬람 대화 2편(#117·#182)입니다. 번호·저자·제목은 tertullian.org 색인 표기를 그대로 따랐습니다.</p>
+    <div class="docgroup">
+      <h4 class="dgt">반-기독교 공격 원전 <span class="dgn">2편</span></h4>
+      <ul class="doclist">
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #145">#145</span><div class="docmain"><div class="doctitle">『그리스도교도 반박』<span class="docen">Against the Christians</span></div><div class="docmeta"><span class="docauthor">포르피리오스</span><span class="tag attack">반-기독교 공격</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/porphyry_against_christians_02_fragments.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #158">#158</span><div class="docmain"><div class="doctitle">『갈릴리인들(그리스도교도) 반박』<span class="docen">Against the Galileans</span></div><div class="docmeta"><span class="docauthor">배교자 율리아누스</span><span class="tag attack">반-기독교 공격</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/julian_apostate_galileans_0_intro.htm" target="_blank" rel="noopener noreferrer">서론 ↗</a></div></li>
+      </ul>
+    </div>
+    <div class="docgroup">
+      <h4 class="dgt">교부 맞대결 반박 · 변증 <span class="dgn">8편</span></h4>
+      <ul class="doclist">
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #67">#67</span><div class="docmain"><div class="doctitle">『율리아누스 반박』<span class="docen">Against Julian</span></div><div class="docmeta"><span class="docauthor">알렉산드리아의 키릴로스</span><span class="tag defense">교부 반박</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/cyril_against_julian_02_book2.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/cyril_against_julian_00_address.htm" target="_blank" rel="noopener noreferrer">머리말 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #14">#14</span><div class="docmain"><div class="doctitle">『히에로클레스 반박』<span class="docen">Contra Hieroclem (Against Hierocles)</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_against_hierocles.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #15">#15</span><div class="docmain"><div class="doctitle">『복음의 증거』<span class="docen">Demonstratio Evangelica (The Proof of the Gospel)</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_de_03_book1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #21">#21</span><div class="docmain"><div class="doctitle">『복음의 준비』<span class="docen">Praeparatio Evangelica (The Preparation of the Gospel)</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_pe_01_book1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #22">#22</span><div class="docmain"><div class="doctitle">『테오파니아 (신현)』<span class="docen">Theophania</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_theophania_02book1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #3">#3</span><div class="docmain"><div class="doctitle">『변증서』<span class="docen">The Apology</span></div><div class="docmeta"><span class="docauthor">철학자 아리스티데스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/aristides_02_trans.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #26">#26</span><div class="docmain"><div class="doctitle">『성 에프렘의 산문 반박서: 마니·마르키온·바르다이산 반박 (대영박물관 필림프세스트 Add. 14623에서 옮김, 故 C. W. 미첼 편)』<span class="docen">St. Ephraim&#x27;s Prose Refutations of Mani, Marcion and Bardaisan. Transcribed from the Palimpsest B.M. Add. 14623 by the late C. W. MITCHELL, M.A., C.F.</span></div><div class="docmeta"><span class="docauthor">시리아의 에프렘 (에프렘 시루스)</span><span class="tag defense">이단 반박</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/ephraim2_7_mani.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/ephraim2_2_marcion1.htm" target="_blank" rel="noopener noreferrer">마르키온 반박 I ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #36">#36</span><div class="docmain"><div class="doctitle">『아포크리티코스 (응답서)』<span class="docen">Apocriticus</span></div><div class="docmeta"><span class="docauthor">마카리오스 마그네스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/macarius_apocriticus.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+      </ul>
+    </div>
+    <div class="docgroup">
+      <h4 class="dgt">이슬람 대화 <span class="dgn">2편</span></h4>
+      <ul class="doclist">
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #117">#117</span><div class="docmain"><div class="doctitle">『그리스도교 변증서 — 칼리프 알-마흐디에게』<span class="docen">Apology for Christianity, to the Caliph Al-Mahdi</span></div><div class="docmeta"><span class="docauthor">티모테오스 1세 (동방 총대주교)</span><span class="tag dialog">이슬람 대화</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/timothy_i_apology_01_text.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #182">#182</span><div class="docmain"><div class="doctitle">『학식 있는 무슬림과의 대화 — 제7대화 1–18장』<span class="docen">Manuel Paleologus, Dialogues with a learned Moslem. Dialogue 7, chapters 1-18.</span></div><div class="docmeta"><span class="docauthor">마누엘 2세 팔레올로고스</span><span class="tag dialog">이슬람 대화</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/manuel_paleologus_dialogue7_trans.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+      </ul>
+    </div>
+    <p class="hb-foot">※ #28은 tertullian.org 색인에서 유스틴이 아닌 키지코스의 에우노미오스(아리우스파) 『제1변증서』로 표기되어 있어, 정통 교부 변증 목록에서 제외했습니다. 순교자 유스틴의 『제1변증서』는 아래 외부 PD 보강(ANF 제1권)에 두었습니다.</p>
+    <div class="pdgroup">
+      <div class="pdhead"><span class="pdbadge">외부 PD 보강 소주제</span><span class="pdnote">ANF 제1권 · CCEL · New Advent · Early Christian Writings</span></div>
+      <div class="pdsubs"><div class="pdsub"><h5>로마 오해·박해에 대한 변호</h5><p>테르툴리아누스 『변증론』 · 아테나고라스 『청원서』</p></div><div class="pdsub"><h5>유대교·헬라 철학과의 대화</h5><p>유스틴 『트리포와의 대화』 · 오리게네스 『켈수스 반박』</p></div><div class="pdsub"><h5>역사와 섭리 변증</h5><p>아우구스티누스 『신국론』</p></div><div class="pdsub"><h5>초기 변증가 — 순교자 유스틴</h5><p>순교자 유스틴 『제1변증서』 <span class="pdsrc">(ANF 제1권 · New Advent / CCEL)</span></p></div></div>
+    </div>
+  </div>
+
+  <div class="hallblock" id="hall2">
+    <div class="hb-head"><span class="hno">제2관</span><h3>요한 크리소스토무스관<span class="hb-sub">‘황금의 입’ 단독</span></h3></div>
+    <p class="hb-note">tertullian.org 색인에 실제로 있는 요한 크리소스토무스 저작 7편(#44·#175·#176·#177·#178·#179·#180)을 모두 실었습니다.</p>
+    <div class="docgroup">
+      <h4 class="dgt">크리소스토무스 설교 · 논박 <span class="dgn">7편</span></h4>
+      <ul class="doclist">
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #44">#44</span><div class="docmain"><div class="doctitle">『네 편의 설교 — 주로 부자와 나사로의 비유에 관하여』<span class="docen">Four Discourses, chiefly on the parable of the rich man and Lazarus</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_four_discourses_01_discourse1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #175">#175</span><div class="docmain"><div class="doctitle">『유대인 반박 (설교 1–8편)』<span class="docen">Against the Jews</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_adversus_judaeos_01_homily1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #176">#176</span><div class="docmain"><div class="doctitle">『크리소스토무스의 첫 설교』<span class="docen">Chrysostom&#x27;s First Sermon</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_first_sermon.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #177">#177</span><div class="docmain"><div class="doctitle">『1월의 칼렌다이에 관하여』<span class="docen">On the kalends of January (In kalendas)</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_in_kalendas.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #178">#178</span><div class="docmain"><div class="doctitle">『극장과 서커스를 반대하여』<span class="docen">Against the circuses and theatres (Contra ludos et theatra)</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_against_theatres_and_circuses.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #179">#179</span><div class="docmain"><div class="doctitle">『구세주 예수 그리스도의 탄생에 관한 설교 2』<span class="docen">Homily 2 on the birthday of our Savior, Jesus Christ (In Salvatoris Nostri Jesu Christi Nativitatem)</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_homily_2_on_christmas.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #180">#180</span><div class="docmain"><div class="doctitle">『지진 후에』<span class="docen">After the Earthquake (De terrae motu)</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_on_the_earthquake.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+      </ul>
+    </div>
+    <div class="pdgroup">
+      <div class="pdhead"><span class="pdbadge">외부 PD 보강 소주제</span><span class="pdnote">NPNF I-9~14 · New Advent · CCEL</span></div>
+      <div class="pdsubs"><div class="pdsub"><h5>성경 강해 설교(핵심)</h5><p>NPNF I-10~14 마태·요한·로마·고린도·에베소·빌립보서 강해</p></div><div class="pdsub"><h5>재물·구제·청지기 윤리</h5><p>가난한 자를 향한 설교 · 부자 경고 시리즈</p></div><div class="pdsub"><h5>위기 속의 위로 설교</h5><p>『동상 사건 설교』</p></div><div class="pdsub"><h5>목회·설교론 고전</h5><p>『사제직에 관하여』</p></div></div>
+    </div>
+  </div>
+
+  <div class="hallblock" id="hall3">
+    <div class="hb-head"><span class="hno">제3관</span><h3>카파도키아·서방 교부 설교관<span class="hb-sub">카파도키아 교부와 서방 교부의 설교</span></h3></div>
+    <p class="hb-note">tertullian.org 색인에서 확정한 5편(#30·#32·#33·#37·#38)입니다.</p>
+    <div class="docgroup">
+      <h4 class="dgt">교부 설교 선별 <span class="dgn">5편</span></h4>
+      <ul class="doclist">
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #30">#30</span><div class="docmain"><div class="doctitle">『설교 13: 거룩한 세례에 관하여』<span class="docen">Sermon 13: On holy baptism</span></div><div class="docmeta"><span class="docauthor">대 바실리오스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/basil_sermon_13_baptism_02_trans.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #32">#32</span><div class="docmain"><div class="doctitle">『연설집』<span class="docen">Orations</span></div><div class="docmeta"><span class="docauthor">나지안주스의 그레고리오스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/gregory_nazianzen_2_oration4.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #33">#33</span><div class="docmain"><div class="doctitle">『설교집』<span class="docen">Sermons</span></div><div class="docmeta"><span class="docauthor">기적자 그레고리오스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/gregory_thaumaturgus_homily.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #37">#37</span><div class="docmain"><div class="doctitle">『설교집』<span class="docen">Sermons</span></div><div class="docmeta"><span class="docauthor">아마세아의 아스테리오스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/asterius_01_sermon1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #38">#38</span><div class="docmain"><div class="doctitle">『마태오 복음 설교』<span class="docen">Sermons on Matthew</span></div><div class="docmeta"><span class="docauthor">아퀼레이아의 크로마티우스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chromatius_prologue_matthew_01.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+      </ul>
+    </div>
+    <div class="pdgroup">
+      <div class="pdhead"><span class="pdbadge">외부 PD 보강 소주제</span><span class="pdnote">NPNF II-7·8 · New Advent · CCEL</span></div>
+      <div class="pdsubs"><div class="pdsub"><h5>창조 6일 강해</h5><p>대 바실리오스 『헥사에메론』</p></div><div class="pdsub"><h5>삼위일체·성령론 논박</h5><p>바실리오스 『성령론』 · 나지안주스 『신학 연설 5편』</p></div><div class="pdsub"><h5>서방 대표 설교 보강</h5><p>아우구스티누스 시편·요한복음 강해 · 대 레오 성탄 설교</p></div></div>
+    </div>
+  </div>
+
+  <div class="hallblock" id="hall4">
+    <div class="hb-head"><span class="hno">제4관</span><h3>동방·시리아 교부 설교관<span class="hb-sub">에메사·세베리아노스·세루그의 야곱 등</span></h3></div>
+    <p class="hb-note">tertullian.org 원전 5편(#25·#45·#77·#83·#89)입니다. #83 히에라폴리스의 필록세누스와 #89 안티오키아의 세베루스는 [비교 참고]로 표시했습니다.</p>
+    <div class="docgroup">
+      <h4 class="dgt">동방·시리아 교부 설교 <span class="dgn">5편</span></h4>
+      <ul class="doclist">
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #25">#25</span><div class="docmain"><div class="doctitle">『설교집』<span class="docen">Homilies</span></div><div class="docmeta"><span class="docauthor">에메사의 에우세비우스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_of_emesa_sermon_on_passion_02_trans.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #45">#45</span><div class="docmain"><div class="doctitle">『창세기 설교』<span class="docen">Sermons on Genesis</span></div><div class="docmeta"><span class="docauthor">가발라의 세베리아노스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/severian_of_gabala_genesis_01.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #77">#77</span><div class="docmain"><div class="doctitle">『설교집 (호밀리아)』<span class="docen">Homilies</span></div><div class="docmeta"><span class="docauthor">세루그의 야곱</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/jacob_serugh_homily_extracts.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #83">#83</span><div class="docmain"><div class="doctitle">『수도(금욕) 설교 13편』<span class="docen">13 Ascetic Discourses</span></div><div class="docmeta"><span class="docauthor">히에라폴리스의 필록세누스</span><span class="tag ref">비교 참고</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/philoxenus_discourse01.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #89">#89</span><div class="docmain"><div class="doctitle">『설교집』<span class="docen">Sermons</span></div><div class="docmeta"><span class="docauthor">안티오키아의 세베루스</span><span class="tag ref">비교 참고</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/severus_sermon_52.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+      </ul>
+    </div>
+    <div class="pdgroup">
+      <div class="pdhead"><span class="pdbadge">외부 PD 보강 소주제</span><span class="pdnote">Internet Archive 19세기~20세기 초 만료본 · tertullian.org #27 교차</span></div>
+      <div class="pdsubs"><div class="pdsub"><h5>구속사적 시·찬가</h5><p>시리아의 에프렘 『천국 찬가』 · 『니시비스 찬가』</p></div><div class="pdsub"><h5>페르시아 박해·유대교 대화</h5><p>아프라하트 『증명서』<span class="pdsrc pdxref">tertullian.org #27 교차 · 『증거집 (데몬스트라티오네스)』</span><span class="pdlinks"><a class="docalt" href="https://www.tertullian.org/fathers/aphrahat_dem2.htm" target="_blank" rel="noopener noreferrer">증거집 2: 사랑에 관하여 ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/aphrahat_dem7.htm" target="_blank" rel="noopener noreferrer">증거집 7: 회개하는 자들에 관하여 ↗</a></span></p></div><div class="pdsub"><h5>동방 교회 절기 설교</h5><p>성탄·주현·부활·성령강림 강해 모음</p></div></div>
+    </div>
+  </div>
+  </section>
+
+  <!-- 어느 관부터 -->
+  <section class="sect" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">어느 관부터 여시면 좋을까</h2>
+    <p class="hnote">네 관의 이름과 원전을 보고 여실 자리를 고르십시오. 관 카드를 눌러도 그 관의 목록으로 바로 내려갑니다.</p>
+    <div class="panel">
+      <ol class="steps">
+        <li><span class="n">1</span><span class="tx"><b>반대 진영의 공격과 교부의 반박을 맞대어 보시려면</b> — <span class="go">제1관 변증관</span>. #145 포르피리오스 『그리스도교도 반박』, #158 배교자 율리아누스 『갈릴리인들 반박』의 공격에 #67 알렉산드리아의 키릴로스, #14·15·21·22 카이사레아의 에우세비우스가 맞섭니다. #117 티모테오스 1세와 #182 마누엘 2세 팔레올로고스의 이슬람 대화도 이 관에 있습니다.</span></li>
+        <li><span class="n">2</span><span class="tx"><b>‘황금의 입’ 요한 크리소스토무스의 설교만 모아 보시려면</b> — <span class="go">제2관 요한 크리소스토무스관</span>. 네 편의 설교(부자와 나사로) · 유대인 반박(설교 1–8편) · 첫 설교 · 1월의 칼렌다이에 관하여 · 극장과 서커스를 반대하여 · 탄생 설교 2 · 지진 후에, 7편입니다.</span></li>
+        <li><span class="n">3</span><span class="tx"><b>카파도키아와 서방 교부의 설교를 보시려면</b> — <span class="go">제3관 카파도키아·서방 교부 설교관</span>. 대 바실리오스 · 나지안주스의 그레고리오스 · 기적자 그레고리오스 · 아마세아의 아스테리오스 · 아퀼레이아의 크로마티우스입니다. 외부 PD 보강으로 『헥사에메론』 · 『성령론』 · 『신학 연설 5편』 · 대 레오 성탄 설교가 예정되어 있습니다.</span></li>
+        <li><span class="n">4</span><span class="tx"><b>동방·시리아 교부의 설교를 보시려면</b> — <span class="go">제4관 동방·시리아 교부 설교관</span>. 에메사의 에우세비우스 · 가발라의 세베리아노스 · 세루그의 야곱이며, 히에라폴리스의 필록세누스(#83)와 안티오키아의 세베루스(#89)는 <b>[비교 참고]</b>로 표시했습니다. 외부 PD 보강으로 시리아의 에프렘 『천국 찬가』·『니시비스 찬가』와 아프라하트 『증명서』(#27 교차), 동방 교회 절기 설교가 예정되어 있습니다.</span></li>
+        <li><span class="n">5</span><span class="tx"><b>문헌의 원문을 바로 확인하시려면</b> — 각 문헌 오른쪽 <b>원전 보기 ↗</b>를 누르면 tertullian.org 원문이 새 창으로 열립니다. 본문 대역은 이 원문과 1:1로 대조해 차례로 채워 갑니다.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 함께 갖춘 것 -->
+  <section class="sect" aria-labelledby="featTitle">
+    <h2 id="featTitle">이 대문에 함께 갖춘 것</h2>
+    <div class="panel">
+      <div class="feats">
+        <div class="feat"><b>🏛️ 네 관 안내</b><span>제1관 변증관 ~ 제4관 동방·시리아 교부 설교관의 이름과 원전, 수록 예정 tertullian.org 원전 30편(#27 교차 포함)을 한눈에.</span></div>
+        <div class="feat"><b>📖 선별 대역 원칙</b><span>전권 통번역이 아닌 제목 직결 단락·이단 논박 단락만 1:1 대역.</span></div>
+        <div class="feat"><b>🔗 원전 직결 링크</b><span>문헌마다 tertullian.org 원문이 새 창으로 열립니다.</span></div>
+        <div class="feat"><b>A− A+ · ◐ 다크</b><span>글자를 키우고 줄입니다. 고른 크기와 밝게·어둡게는 다음에 열 때도 남습니다.</span></div>
+        <div class="feat"><b>↑↓ 캡슐 · ↑ UP</b><span>오른쪽 아래 캡슐로 본문 위아래를, 위쪽 <b>↑ UP</b>으로 맨 위를 오갑니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 만든 이야기 -->
+  <section class="sect" aria-labelledby="storyTitle">
+    <h2 id="storyTitle">만든 이야기</h2>
+    <div class="panel">
+      <div class="storyhead">
+        <div>
+          <p class="k">만든 이야기</p>
+          <h3>교부들의 설교와 변증을 원전과 나란히 읽다</h3>
+        </div>
+        <div class="makerbox" id="makerBox" aria-label="만든이 안내">
+          <div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>
+          <div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>
+          <div class="mk-row"><span class="mk-k">교단</span><span class="mk-v">대한예수교 장로회 재건총회</span></div>
+          <div class="mk-row"><span class="mk-k">문의</span><span class="mk-v">c566123927@daum.net</span></div>
+        </div>
+      </div>
+
+      <div class="storybody">
+        <p>『교부시대서고(書庫)』는 2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 <b>1차 원전</b>으로 읽기 위해 짓는 서고입니다. 교부들의 글은 성경 본문을 놓고 설교하고, 이교의 공격과 이단의 주장에 맞서 논박한 현장의 기록입니다. 이 서고는 그 기록을 오늘의 눈높이에서 <b>개혁주의 시각</b>으로 읽습니다.</p>
+
+        <div class="firstbox">
+          <p><b>번역은 <span class="fkw">선별 대역</span>입니다.</b> 전권을 통째로 옮기는 대신 <b>① 각 설교·논고의 제목과 직결된 핵심 단락</b>, <b>② 이단·반대 진영을 비판·논박한 핵심 단락</b>만 골라 <b>영문 원전과 1:1 한글 대역</b>으로 옮기고, 원전 직결 링크를 함께 답니다. 여러 날에 걸쳐 천천히 채워 갑니다.</p>
+        </div>
+
+        <p>서고는 네 관으로 짓습니다. <b>제1관 변증관</b>(반-기독교 공격 ↔ 교부 반박 + 이슬람 대화), <b>제2관 요한 크리소스토무스관</b>(‘황금의 입’ 단독), <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>입니다. 각 관에는 tertullian.org 색인에서 확정한 1차 원전과 함께, ANF/NPNF · CCEL · New Advent · Internet Archive의 만료 저작에서 보강할 <b>외부 PD 보강 소주제</b>를 따로 묶어 두었습니다.</p>
+
+        <p><b>제1관 변증관</b>이 완성되어 열려 있습니다. 제2~4관은 대문 뼈대를 지어 둔 단계로, 각 관의 카드에 <b>뼈대 준비</b> 배지를 달았고 수록 예정 문헌 목록과 원전 직결 링크를 먼저 올려 두었습니다. 본문 대역은 차례로 채워 갑니다.</p>
+
+        <blockquote class="verse">사랑하는 자들아 우리가 일반으로 받은 구원에 관하여 내가 너희에게 편지하려는 생각이 간절하던 차에 성도에게 단번에 주신 믿음의 도를 위하여 힘써 싸우라는 편지로 너희를 권하여야 할 필요를 느꼈노니<cite>유다서 1:3 (개역개정)</cite></blockquote>
+
+        <div class="corecallout">
+          <p class="cct">이 서고의 핵심</p>
+          <h4>단번에 주신 믿음의 도를 원전에서 읽다</h4>
+          <p>교부들의 설교와 논박은 성경을 선포하고 이단에 맞선 현장의 기록입니다. 성경을 최종 권위로 두고 원전을 1:1 대조해 읽을 때, 교부의 설교는 오늘의 강단으로 이어집니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="jh-foot" aria-label="만든이 안내">
+  <div class="wrap">
+    <div class="fbrand">교부시대서고(書庫)<span>PATRISTIC ERA LIBRARY · REFORMED FAITH LIBRARY</span></div>
+    <div class="fmeta">
+      <b>만든이</b> 정성헌 목사 · <b>교회</b> 대구선교교회<br>
+      <b>교단</b> 대한예수교 장로회 재건총회 · <b>문의</b> c566123927@daum.net
+    </div>
+    <p class="fnote">성경 인용은 개역개정을 따랐습니다. 1차 원전은 tertullian.org에 공개된 퍼블릭 도메인 영문 원전이며, 외부 PD 보강은 ANF/NPNF · CCEL · New Advent · Early Christian Writings · Internet Archive의 만료 저작을 바탕으로 합니다.</p>
+  </div>
+</footer>
+
+<!-- ↑·↓ 캡슐 -->
+<nav class="gopair" id="goMain" aria-label="본문 위아래 이동">
+  <button type="button" class="gobtn up" aria-label="본문 맨 위로" title="본문 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button>
+  <button type="button" class="gobtn dn" aria-label="본문 맨 아래로" title="본문 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button>
+</nav>
+
+<!-- 홈 화면 바로가기 안내 겹창 -->
+<div id="hpguideModal" role="dialog" aria-modal="true" aria-labelledby="hpguideTitle" aria-hidden="true">
+  <div class="hpguide-veil" data-hpguide-close="1"></div>
+  <div class="hpguide-scroll"><div class="hpguide-box">
+    <button type="button" class="hpguide-x" data-hpguide-close="1" aria-label="안내 창 닫기">✕</button>
+    <h2 id="hpguideTitle">📱 휴대폰 홈 화면에 바로가기 만들기</h2>
+    <p class="hpguide-tip">카카오톡에서 링크를 여셨다면 먼저 <b>오른쪽 위 ⋮ → 다른 브라우저로 열기</b>(또는 <b>Chrome으로 열기</b>)를 눌러 주세요.</p>
+    <div class="hpguide-step"><h3><span class="num">1</span>크롬(Chrome)</h3>
+      <p class="path">오른쪽 위 <b>⋮</b> → <b>설치 및 바로가기 만들기</b> → <b>바로가기 만들기</b> → 이름 확인 후 <b>추가</b></p>
+      <p class="sub">구버전 크롬에서는 ‘홈 화면에 추가’로 보입니다.</p>
+      <p class="hpguide-rec">💡 카카오톡으로 보내려면 크롬을 홈 화면에 추가하는 것을 권합니다.</p></div>
+    <div class="hpguide-step"><h3><span class="num">2</span>삼성 인터넷</h3>
+      <p class="path">오른쪽 아래 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b> → 이름 확인 후 <b>추가</b></p></div>
+    <div class="hpguide-step"><h3><span class="num">3</span>아이폰(Safari)</h3>
+      <p class="path">아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 이름 확인 후 <b>추가</b></p></div>
+    <p class="hpguide-done">이제 바탕화면에 생긴 아이콘을 누르면 앱처럼 바로 열립니다.</p>
+    <div class="hpguide-actions"><button type="button" class="hpguide-ok" data-hpguide-close="1">닫기</button></div>
+  </div></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var html = document.documentElement;
+
+  /* ── 글자 크기 · 밝게/어둡게 ─────────────────────────── */
+  var FS_KEY = 'patristic_fs', TH_KEY = 'patristic_theme';
+  function applyFs(v) {
+    v = Math.min(21, Math.max(15, v));
+    html.style.setProperty('--fs', v + 'px');
+    try { localStorage.setItem(FS_KEY, v); } catch (e) {}
+  }
+  try { var sv = localStorage.getItem(FS_KEY); if (sv) applyFs(parseInt(sv, 10)); } catch (e) {}
+  $$('[data-fs]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cur = parseInt(getComputedStyle(html).getPropertyValue('--fs'), 10) || 17;
+      applyFs(cur + parseInt(b.getAttribute('data-fs'), 10));
+    });
+  });
+  var themeBtn = $('#themeBtn');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    if (themeBtn) themeBtn.textContent = (t === 'dark') ? '☀ 밝게' : '◐ 다크';
+    try { localStorage.setItem(TH_KEY, t); } catch (e) {}
+  }
+  try { var st = localStorage.getItem(TH_KEY); if (st) applyTheme(st); } catch (e) {}
+  if (themeBtn) themeBtn.addEventListener('click', function () {
+    applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ── 맨 위로 · ↑·↓ 캡슐 ─────────────────────────────── */
+  var upBtn = $('#upBtn');
+  if (upBtn) upBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  function docBottom() {
+    return Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+  }
+  var gup = $('#goMain .up'), gdn = $('#goMain .dn');
+  if (gup) gup.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (gdn) gdn.addEventListener('click', function () { window.scrollTo({ top: Math.max(0, docBottom()), behavior: 'smooth' }); });
+
+  /* ── 사용안내 · 만든 이야기로 바로 가기 ───────────────── */
+  function jumpTo(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var sect = el.closest('.sect') || el;
+    sect.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  var guideBtn = $('#guideBtn');
+  if (guideBtn) guideBtn.addEventListener('click', function () { jumpTo('guideTitle'); });
+  var storyBtn = $('#storyBtn');
+  if (storyBtn) storyBtn.addEventListener('click', function () { jumpTo('storyTitle'); });
+
+  /* ── 홈 화면 바로가기 안내 겹창 ──────────────────────── */
+  var hpModal = $('#hpguideModal'), hpOpen = $('#hpguideOpen'), hpLast = null;
+  function hpOpenFn() {
+    if (!hpModal) return;
+    hpLast = document.activeElement;
+    hpModal.classList.add('on');
+    hpModal.setAttribute('aria-hidden', 'false');
+    var x = hpModal.querySelector('.hpguide-x');
+    if (x) x.focus();
+  }
+  function hpCloseFn() {
+    if (!hpModal) return;
+    hpModal.classList.remove('on');
+    hpModal.setAttribute('aria-hidden', 'true');
+    if (hpLast && hpLast.focus) hpLast.focus();
+  }
+  if (hpOpen) hpOpen.addEventListener('click', hpOpenFn);
+  if (hpModal) {
+    $$('[data-hpguide-close]', hpModal).forEach(function (b) { b.addEventListener('click', hpCloseFn); });
+    var scroller = hpModal.querySelector('.hpguide-scroll');
+    if (scroller) scroller.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.hpguide-box')) return;
+      hpCloseFn();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && hpModal.classList.contains('on')) hpCloseFn();
+    });
+  }
+
+  /* 상단 오른쪽 공용 배지(👁️·글쓰기) 너비를 실측해 상단 단추 줄 오른쪽 여백(--mhb-reserve)을 잡는다 */
+  function syncBadgeReserve() {
+    var bar = document.getElementById('mhbBar');
+    if (!bar) { document.documentElement.style.setProperty('--mhb-reserve', '232px'); return; }
+    var r = bar.getBoundingClientRect();
+    var edge = Math.max(0, window.innerWidth - r.right);
+    document.documentElement.style.setProperty('--mhb-reserve', Math.ceil(r.width + edge + 14) + 'px');
+    if (!syncBadgeReserve._ro && window.ResizeObserver) {
+      syncBadgeReserve._ro = new ResizeObserver(function () { syncBadgeReserve(); });
+      syncBadgeReserve._ro.observe(bar);
+    }
+  }
+  syncBadgeReserve();
+  document.addEventListener('DOMContentLoaded', syncBadgeReserve);
+  window.addEventListener('load', syncBadgeReserve);
+  window.addEventListener('resize', syncBadgeReserve);
+  [150, 400, 800, 1500, 2600, 4000].forEach(function (t) { setTimeout(syncBadgeReserve, t); });
+})();
+</script>
+<script src="./js/krv-pop.js?v=20261212e" defer></script>
+<script src="./js/mokhoe-board.js?v=20261224a" defer></script>
+</body>
+</html>
