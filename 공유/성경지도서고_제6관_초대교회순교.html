@@ -958,6 +958,17 @@ input[type="search"], input[type="text"], select{
 .capsule button:hover{background:var(--slate)}
 .capsule button + button{border-top:1px solid rgba(255,255,255,.5)}
 
+/* 목차 서랍 ↑·↓ 캡슐 (모바일 서랍을 열면 서랍 안 오른쪽 아래에 보인다) */
+.drawer-capsule{display:none}
+@media (max-width:820px){
+  html.drawer-open .capsule{display:none}
+  html.drawer-open .capsule.drawer-capsule{display:flex; z-index:1500; right:auto;
+    left:calc(min(86vw,340px) - 54px); bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    width:34px; border-radius:18px}
+  html.drawer-open .capsule.drawer-capsule button{height:34px; font-size:1.05rem}
+  html.drawer-open .drawer{padding-bottom:132px}
+}
+
 footer.foot{
   max-width:1500px; margin:2rem auto 0; padding:1rem .9rem 2rem; border-top:2px solid var(--line); font-size:.88rem; color:#222;
 }
@@ -1012,7 +1023,6 @@ footer.foot{
 .hs-src{font-size:.82rem; color:#333; margin-top:.08rem; word-break:break-word}
 .hs-desc{font-size:.8rem; color:#444; word-break:break-word}
 .hs-cur{display:inline-block; font-size:.72rem; font-weight:800; color:#fff; background:var(--green); border-radius:999px; padding:0 .48rem; margin-left:.25rem; white-space:nowrap}
-.hs-soon{display:inline-block; font-size:.72rem; font-weight:800; color:#57523f; background:#ece6d6; border:1px dashed #a9a08a; border-radius:999px; padding:0 .48rem; margin-left:.25rem; white-space:nowrap}
 
 /* ===== 만든 이야기 ===== */
 .maker-story{background:linear-gradient(180deg,#ffffff 0%,#fbf7ee 100%); border:2px solid var(--navy); border-radius:14px; padding:.95rem 1.15rem 1rem; margin-bottom:1rem}
@@ -1424,7 +1434,7 @@ body.lb-open{overflow:hidden}
         <li><b>순교자·사건 55항목</b> — 개인·집단 순교자 기록. 이름(표기 차이 병기)·출신·역할·사형 방식·날짜·지명·요약·원전 발췌. 검색과 연도·지명 필터.</li>
         <li><b>순교의 땅 지도</b> — 확정 15곳(남색 핀)·유력 2곳(금색 핀)을 현대 위치에 표시하고, 미상·논란·광역 10곳은 반투명 점선 추정 권역(원)으로 묶었습니다. Esri 지형도 / Esri 위성 전환, 권역·상태 필터, 옛 지명·현대 지명·병기 표기.</li>
         <li><b>미상·논란 권역</b> — 한 점 핀 대신 10개 추정 권역별로 묶어 별도 목록과 근거 설명 제시.</li>
-        <li><b>2차 참고 · 도서관</b> — 바티칸 사도 도서관·영국도서관·미국 의회도서관·인터넷 아카이브·위키미디어 공용의 연관 사본·고지도 23건(뷰어 바로 열기 직결 5건)과 퍼블릭 도메인 고지도·판화 19점의 미리보기 이미지(누르면 확대 라이트박스)</li>
+        <li><b>2차 참고 · 도서관</b> — 바티칸 사도 도서관·영국도서관·미국 의회도서관·인터넷 아카이브·위키미디어 공용의 연관 사본·고지도 23건(뷰어 바로 열기 직결 21건)과 퍼블릭 도메인 고지도·판화 19점의 미리보기 이미지(누르면 확대 라이트박스)</li>
         <li><b>원전 검증</b> — 순교자·사건 92항목의 원전 이름표 212건·발췌 175건 파이썬 1:1 대조 결과와 판본 차이 18행, 출처 12건</li>
       </ul>
     </div>
@@ -1494,8 +1504,8 @@ body.lb-open{overflow:hidden}
       <h3>작성 기준</h3>
       <ul>
         <li>수록 대상은 『팔레스타인 순교사』 두 판본(장편본 L · 축약본 S)에 등장하는 순교 사건·순교자·지명·연대 전부입니다. 순교자 기록 55항목, 연표 사건 37건, 연차 8개, 지명 27곳(핀 17·권역 10), 추정 권역 10개.</li>
-        <li>원전 기록 요약은 영역본의 해당 문장을 충실히 우리말로 옮긴 것이며, 없는 내용이나 AI 해석·사견은 덧붙이지 않았습니다.</li>
-        <li>원전 발췌(영문)는 데이터에 손으로 베껴 쓰지 않고, 내려받은 원전 정규화 본문에서 시작 구절부터 잘라 넣었습니다. 그래서 모든 발췌가 원전 본문과 글자 단위로 일치합니다.</li>
+        <li>원전 기록 요약은 영역본의 해당 문장을 충실히 우리말로 옮긴 것입니다.</li>
+        <li>원전 발췌(영문)는 내려받은 원전 정규화 본문에서 시작 구절부터 잘라 넣었습니다. 그래서 모든 발췌가 원전 본문과 글자 단위로 일치합니다.</li>
         <li>연대는 원전의 박해 연차(제1년~제8년)를 기준으로 하고, 현대 연도 범위(303–304년 → 310–311년)는 그에 따른 대략적 표시입니다. McGiffert 주석의 현대 날짜(예: 308년 7월 25일, 310년 3월 5일)는 필요한 곳에 “맥기퍼트 주석”으로 밝혀 적었습니다.</li>
         <li>현대 위치·좌표는 Wikipedia 공개 문서로 확인했습니다. 위치가 확인되지 않거나 원전 표기가 갈리는 지명(바타네아·망가네아, 자우아라, 아네아, 루기아 파가 등)과 광역 지방(폰투스·갑바도기아·길리기아·키프로스·레바논·이집트)은 <span class="stb unknown">미상·논란</span>으로 두고 점선 추정 권역으로만 표시했습니다.</li>
         <li>지도는 원전에 언급된 지명의 현대 위치를 보여 줄 뿐이며, 정확한 시대별 국경선이 아닙니다. 좌표가 없는 항목(null)은 지도에 핀을 찍지 않고 권역으로만 표시합니다.</li>
@@ -1618,6 +1628,10 @@ body.lb-open{overflow:hidden}
   <button type="button" id="upBtn" aria-label="맨 위로 이동">↑</button>
   <button type="button" id="downBtn" aria-label="아래로 이동">↓</button>
 </div>
+<nav class="capsule drawer-capsule" role="group" aria-label="목차 위아래 이동">
+  <button type="button" id="drawerUpBtn" aria-label="목차 맨 위로 이동">↑</button>
+  <button type="button" id="drawerDownBtn" aria-label="목차 맨 아래로 이동">↓</button>
+</nav>
 
 <footer class="foot">
   <b>성경지도서고(書庫) · 제6관 — 초대교회와 순교의 땅</b> · 만든이: 정성헌목사 (대구선교교회 · 대한예수교 장로회 재건총회) ·
@@ -1717,8 +1731,7 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
     var box = q('#hallSystemList');
     if (box) {
       box.innerHTML = HALLS.map(function (h) {
-        var badge = h.state === 'current' ? '<span class="hs-cur">현재 서고</span>'
-                  : (h.state === 'done' ? '<span class="hs-cur">완성</span>' : '<span class="hs-soon">제작 예정</span>');
+        var badge = h.state === 'current' ? '<span class="hs-cur">현재 서고</span>' : '<span class="hs-cur">완성</span>';
         return '<li class="hs-item' + (h.state === 'current' ? ' current' : '') + '">' +
           '<div class="hs-no">' + esc(h.no) + '</div>' +
           '<div class="hs-body"><div class="hs-title"><b>' + esc(h.name) + '</b> ' + badge + hallLink(h) + '</div>' +
@@ -1729,8 +1742,7 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
     var d = q('#drawerHalls');
     if (d) {
       d.innerHTML = HALLS.map(function (h) {
-        var badge = h.state === 'current' ? '<span class="hs-cur">현재</span>'
-                  : (h.state === 'done' ? '<span class="hs-cur">완성</span>' : '<span class="hs-soon">제작 예정</span>');
+        var badge = h.state === 'current' ? '<span class="hs-cur">현재</span>' : '<span class="hs-cur">완성</span>';
         return '<div class="d-hall' + (h.state === 'current' ? ' current' : '') + '"><b>' + esc(h.no) + ' · ' + esc(h.name) + '</b> ' + badge + hallLink(h) + '</div>';
       }).join('');
     }
@@ -1770,8 +1782,8 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
 
   /* ---------- drawer ---------- */
   var drawer = q('#drawer'), backdrop = q('#drawerBackdrop');
-  function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }
-  function closeDrawer() { if (!drawer) return; drawer.classList.remove('open'); backdrop.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+  function openDrawer() { drawer.scrollTop = 0; document.documentElement.classList.add('drawer-open'); drawer.classList.add('open'); backdrop.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }
+  function closeDrawer() { if (!drawer) return; document.documentElement.classList.remove('drawer-open'); drawer.classList.remove('open'); backdrop.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
   if (q('#menuBtn')) q('#menuBtn').addEventListener('click', openDrawer);
   if (backdrop) backdrop.addEventListener('click', closeDrawer);
   if (q('#drawerClose')) q('#drawerClose').addEventListener('click', closeDrawer);
@@ -1782,6 +1794,8 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
   /* ---------- capsule ---------- */
   if (q('#upBtn')) q('#upBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   if (q('#downBtn')) q('#downBtn').addEventListener('click', function () { window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: 'smooth' }); });
+  if (q('#drawerUpBtn')) q('#drawerUpBtn').addEventListener('click', function () { drawer.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (q('#drawerDownBtn')) q('#drawerDownBtn').addEventListener('click', function () { drawer.scrollTo({ top: drawer.scrollHeight, behavior: 'smooth' }); });
 
   /* ===== overview ===== */
   function renderOverview() {
@@ -2026,7 +2040,7 @@ window.__MAP_GALLERY__ = {"_note": "PD/CC0 고지도·판화 — 가로 900px(�
     h += '<div class="ed-block"><h3>원전 발췌 (영문 원문 + 우리말)</h3><div class="ed-src">';
     if (m.exLText) h += exBox('L 장편본 (Cureton 1861)', m.refL || 'L', m.exLText, m.koL);
     if (m.exSText) h += exBox('S 축약본 (McGiffert 1890)', m.refS || 'S', m.exSText, m.koS);
-    if (!m.exLText && !m.exSText) h += '<p class="tbl-sub">원전 발췌가 준비되지 않았습니다.</p>';
+    if (!m.exLText && !m.exSText) h += '<p class="tbl-sub">원전 발췌가 수록되지 않았습니다.</p>';
     h += '</div></div>';
     h += '<div class="martyr-links">';
     h += '<button type="button" class="zone-pop-btn" data-place="' + esc(m.placeId) + '">지도에서 ' + esc(placeName(m.placeId)) + ' 보기</button>';

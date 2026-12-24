@@ -958,6 +958,17 @@ input[type="search"], input[type="text"], select{
 .capsule button:hover{background:var(--slate)}
 .capsule button + button{border-top:1px solid rgba(255,255,255,.5)}
 
+/* 목차 서랍 ↑·↓ 캡슐 (모바일 서랍을 열면 서랍 안 오른쪽 아래에 보인다) */
+.drawer-capsule{display:none}
+@media (max-width:820px){
+  html.drawer-open .capsule{display:none}
+  html.drawer-open .capsule.drawer-capsule{display:flex; z-index:1500; right:auto;
+    left:calc(min(86vw,340px) - 54px); bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    width:34px; border-radius:18px}
+  html.drawer-open .capsule.drawer-capsule button{height:34px; font-size:1.05rem}
+  html.drawer-open .drawer{padding-bottom:132px}
+}
+
 footer.foot{
   max-width:1500px; margin:2rem auto 0; padding:1rem .9rem 2rem; border-top:2px solid var(--line); font-size:.88rem; color:#222;
 }
@@ -1012,7 +1023,6 @@ footer.foot{
 .hs-src{font-size:.82rem; color:#333; margin-top:.08rem; word-break:break-word}
 .hs-desc{font-size:.8rem; color:#444; word-break:break-word}
 .hs-cur{display:inline-block; font-size:.72rem; font-weight:800; color:#fff; background:var(--green); border-radius:999px; padding:0 .48rem; margin-left:.25rem; white-space:nowrap}
-.hs-soon{display:inline-block; font-size:.72rem; font-weight:800; color:#57523f; background:#ece6d6; border:1px dashed #a9a08a; border-radius:999px; padding:0 .48rem; margin-left:.25rem; white-space:nowrap}
 
 /* ===== 만든 이야기 ===== */
 .maker-story{background:linear-gradient(180deg,#ffffff 0%,#fbf7ee 100%); border:2px solid var(--navy); border-radius:14px; padding:.95rem 1.15rem 1rem; margin-bottom:1rem}
@@ -1427,14 +1437,13 @@ body.lb-open{overflow:hidden}
       <ul>
         <li>수록 지명은 『오노마스티콘』에서 주석 구절이 사복음서(마태·마가·누가·요한)인 항목 전수입니다. 「THE GOSPELS」 절이 있는 철자 8개(A·B·G·D·E·I·N·T)의 18항목과, KINGS 절에 실렸으나 구절이 복음서인 5항목(교차 수록)을 합쳐 23항목입니다(마태복음 13 · 누가복음 4 · 요한복음 6).</li>
         <li>『오노마스티콘』에는 마가복음 구절로 머리글이 붙은 항목이 0건이며(실측), 사도행전·서신서·요한계시록 등 다른 신약 구절 항목도 0건입니다. 722 Magedan 본문에서 “마가도 마게단을 언급한다”고 전하고, 616 Kedrōn(사무엘상 15:23) 본문이 요한복음을 언급하나 구절이 구약이므로 제5관 총계에 넣지 않았습니다. 자세한 내용은 「원전 검증」 탭에 있습니다.</li>
-        <li>원전 기록 요약은 Wolf 영역본의 해당 항목 문장을 충실히 우리말로 옮긴 것이며, 없는 내용이나 AI 해석·사견은 덧붙이지 않았습니다. 괄호 [ ] 부분(히에로니무스 라틴어판 보충·결손 보완)은 따로 구분해 표시했습니다.</li>
+        <li>원전 기록 요약은 Wolf 영역본의 해당 항목 문장을 충실히 우리말로 옮긴 것입니다. 괄호 [ ] 부분(히에로니무스 라틴어판 보충·결손 보완)은 따로 구분해 표시했습니다.</li>
         <li>현대 위치·좌표는 Wikipedia와 OpenBible.info 등 공개 출처로 교차 확인했으며, 확인되지 않았거나 학자 간 이견이 있는 지명은 <span class="stb unknown">미상·논란</span>으로 표시하고 후보지만 소개했습니다.</li>
         <li>미상·논란 지명은 억지로 한 점에 핀을 꽂지 않고, 반투명 점선의 추정 권역(원)으로 보여 주며 「미상·논란 권역」 화면에 따로 모아 두었습니다.</li>
         <li>지도는 원전에 언급된 지명의 현대 위치를 보여 줄 뿐이며, 정확한 시대별 국경선이 아닙니다. 좌표가 없는 항목(null)은 지도에 핀을 찍지 않고 권역으로만 표시합니다.</li>
         <li>2차 참고 자료는 각 기관의 공식 레코드·공개 도메인 자료로 연결하며, 디지털 뷰어가 공개된 자료(바티칸 DigiVatLib 2건·미국 의회도서관 4건)는 「목록 보기」 옆에 「뷰어 바로 열기」 직결 링크를 두었습니다.</li>
         <li>퍼블릭 도메인(PD/CC0)으로 공개된 고지도 17점(미국 의회도서관 4 · 위키미디어 공용 13)은 가로 900px(세로 최대 1200px)·JPEG 품질 72%의 미리보기로 이 파일 안에 담았고, 이미지마다 기관명·자료명·제작자/연대·라이선스·원본 URL을 표기했습니다.</li>
         <li>바티칸 사도 도서관(DigiVatLib) 소장 Vat.gr.1209·Vat.gr.1456은 저작권 보호 대상(All rights reserved)이므로 이미지를 복사·삽입하지 않고, 기관 레코드와 「뷰어 바로 열기」 직결 링크만 두었습니다.</li>
-        <li>사복음서 병행 구절 대조는 별관 1 「복음서 카논 표」와 양방향으로 연결합니다.</li>
       </ul>
     </div>
   </section>
@@ -1462,7 +1471,7 @@ body.lb-open{overflow:hidden}
   <!-- ================= 지명 지도 ================= -->
   <section class="tab" id="tab-map" role="region" aria-label="지명 지도" hidden>
     <h2>지명 지도 — 복음의 땅</h2>
-    <div class="map-note"><b>원전 언급 지명 표시 (정확한 시대별 국경선 아님)</b> — 『오노마스티콘』 사복음서 23항목 가운데 <b>확정 10곳(남색 핀)</b>·<b>유력 12곳(금색 핀)</b>을 현대 위치에 표시했고, <b>미상·논란 1곳</b>은 한 점 핀 대신 <b>반투명 점선 추정 권역(원)</b>으로 표시했습니다. 좌표는 Wikipedia 문서 좌표·OpenBible.info·LOC 등에서 확인한 현대 위치입니다. 사복음서 병행 구절 대조는 별관 1 「복음서 카논 표」로 이어집니다.</div>
+    <div class="map-note"><b>원전 언급 지명 표시 (정확한 시대별 국경선 아님)</b> — 『오노마스티콘』 사복음서 23항목 가운데 <b>확정 10곳(남색 핀)</b>·<b>유력 12곳(금색 핀)</b>을 현대 위치에 표시했고, <b>미상·논란 1곳</b>은 한 점 핀 대신 <b>반투명 점선 추정 권역(원)</b>으로 표시했습니다. 좌표는 Wikipedia 문서 좌표·OpenBible.info·LOC 등에서 확인한 현대 위치입니다.</div>
     <div class="map-tools">
       <span class="tbl-sub"><b>배경:</b></span>
       <button type="button" class="pill" id="layerTopo" aria-pressed="true">Esri 지형도</button>
@@ -1544,6 +1553,10 @@ body.lb-open{overflow:hidden}
   <button type="button" id="upBtn" aria-label="맨 위로 이동">↑</button>
   <button type="button" id="downBtn" aria-label="아래로 이동">↓</button>
 </div>
+<nav class="capsule drawer-capsule" role="group" aria-label="목차 위아래 이동">
+  <button type="button" id="drawerUpBtn" aria-label="목차 맨 위로 이동">↑</button>
+  <button type="button" id="drawerDownBtn" aria-label="목차 맨 아래로 이동">↓</button>
+</nav>
 
 <footer class="foot">
   <b>성경지도서고(書庫) · 제5관 — 복음의 땅</b> · 만든이: 정성헌목사 (대구선교교회 · 대한예수교 장로회 재건총회) ·
@@ -1637,8 +1650,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·도판 — 가로 900px(세
     var box = q('#hallSystemList');
     if (box) {
       box.innerHTML = HALLS.map(function (h) {
-        var badge = h.state === 'current' ? '<span class="hs-cur">현재 서고</span>'
-                  : (h.state === 'done' ? '<span class="hs-cur">완성</span>' : '<span class="hs-soon">제작 예정</span>');
+        var badge = h.state === 'current' ? '<span class="hs-cur">현재 서고</span>' : '<span class="hs-cur">완성</span>';
         return '<li class="hs-item' + (h.state === 'current' ? ' current' : '') + '">' +
           '<div class="hs-no">' + esc(h.no) + '</div>' +
           '<div class="hs-body"><div class="hs-title"><b>' + esc(h.name) + '</b> ' + badge + hallLink(h) + '</div>' +
@@ -1649,8 +1661,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·도판 — 가로 900px(세
     var d = q('#drawerHalls');
     if (d) {
       d.innerHTML = HALLS.map(function (h) {
-        var badge = h.state === 'current' ? '<span class="hs-cur">현재</span>'
-                  : (h.state === 'done' ? '<span class="hs-cur">완성</span>' : '<span class="hs-soon">제작 예정</span>');
+        var badge = h.state === 'current' ? '<span class="hs-cur">현재</span>' : '<span class="hs-cur">완성</span>';
         return '<div class="d-hall' + (h.state === 'current' ? ' current' : '') + '"><b>' + esc(h.no) + ' · ' + esc(h.name) + '</b> ' + badge + hallLink(h) + '</div>';
       }).join('');
     }
@@ -1721,8 +1732,8 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·도판 — 가로 900px(세
 
   /* ---------- drawer ---------- */
   var drawer = q('#drawer'), backdrop = q('#drawerBackdrop');
-  function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }
-  function closeDrawer() { if (!drawer) return; drawer.classList.remove('open'); backdrop.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+  function openDrawer() { drawer.scrollTop = 0; document.documentElement.classList.add('drawer-open'); drawer.classList.add('open'); backdrop.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }
+  function closeDrawer() { if (!drawer) return; document.documentElement.classList.remove('drawer-open'); drawer.classList.remove('open'); backdrop.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
   if (q('#menuBtn')) q('#menuBtn').addEventListener('click', openDrawer);
   if (backdrop) backdrop.addEventListener('click', closeDrawer);
   if (q('#drawerClose')) q('#drawerClose').addEventListener('click', closeDrawer);
@@ -1736,6 +1747,8 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·도판 — 가로 900px(세
   /* ---------- UP/DOWN capsule ---------- */
   if (q('#upBtn')) q('#upBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   if (q('#downBtn')) q('#downBtn').addEventListener('click', function () { window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: 'smooth' }); });
+  if (q('#drawerUpBtn')) q('#drawerUpBtn').addEventListener('click', function () { drawer.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (q('#drawerDownBtn')) q('#drawerDownBtn').addEventListener('click', function () { drawer.scrollTo({ top: drawer.scrollHeight, behavior: 'smooth' }); });
 
   /* ===== overview ===== */
   function renderOverview() {

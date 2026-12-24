@@ -958,6 +958,17 @@ input[type="search"], input[type="text"], select{
 .capsule button:hover{background:var(--slate)}
 .capsule button + button{border-top:1px solid rgba(255,255,255,.5)}
 
+/* 목차 서랍 ↑·↓ 캡슐 (모바일 서랍을 열면 서랍 안 오른쪽 아래에 보인다) */
+.drawer-capsule{display:none}
+@media (max-width:820px){
+  html.drawer-open .capsule{display:none}
+  html.drawer-open .capsule.drawer-capsule{display:flex; z-index:1500; right:auto;
+    left:calc(min(86vw,340px) - 54px); bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    width:34px; border-radius:18px}
+  html.drawer-open .capsule.drawer-capsule button{height:34px; font-size:1.05rem}
+  html.drawer-open .drawer{padding-bottom:132px}
+}
+
 footer.foot{
   max-width:1500px; margin:2rem auto 0; padding:1rem .9rem 2rem; border-top:2px solid var(--line); font-size:.88rem; color:#222;
 }
@@ -1012,7 +1023,6 @@ footer.foot{
 .hs-src{font-size:.82rem; color:#333; margin-top:.08rem; word-break:break-word}
 .hs-desc{font-size:.8rem; color:#444; word-break:break-word}
 .hs-cur{display:inline-block; font-size:.72rem; font-weight:800; color:#fff; background:var(--green); border-radius:999px; padding:0 .48rem; margin-left:.25rem; white-space:nowrap}
-.hs-soon{display:inline-block; font-size:.72rem; font-weight:800; color:#57523f; background:#ece6d6; border:1px dashed #a9a08a; border-radius:999px; padding:0 .48rem; margin-left:.25rem; white-space:nowrap}
 
 /* ===== 만든 이야기 ===== */
 .maker-story{background:linear-gradient(180deg,#ffffff 0%,#fbf7ee 100%); border:2px solid var(--navy); border-radius:14px; padding:.95rem 1.15rem 1rem; margin-bottom:1rem}
@@ -1398,7 +1408,7 @@ body.lb-open{overflow:hidden}
           <li><b>( … )</b> — 라틴어판이 그리스어 본문과 조금 다른 부분.</li>
           <li><b>K. / L.</b> — Klostermann, <i>Das Onomasticon der biblischen Ortsnamen</i>(1904)과 Lagarde, <i>Onomastica Sacra</i>(1966)의 쪽:줄 참조(원전 주석 표기).</li>
           <li><span class="stb confirmed">확정</span> <span class="stb likely">유력</span> <span class="stb unknown">미상·논란</span> — 확정·유력은 핀, 미상·논란은 점선 추정 권역으로 표시했습니다.</li>
-          <li><span class="cross-badge">교차 수록</span> — 원전에 실린 철자 절의 책과 주석의 성경 구절 책이 다른 항목. 기본 소속은 성경 구절의 책으로 두고 중복 수록하지 않았습니다.</li>
+          <li><span class="cross-badge">교차 수록</span> — 원전에 실린 철자 절의 책과 주석의 성경 구절 책이 다른 항목. 기본 소속은 성경 구절의 책으로 두었습니다.</li>
         </ul>
       </div>
     </div>
@@ -1407,7 +1417,7 @@ body.lb-open{overflow:hidden}
       <h3>작성 기준</h3>
       <ul>
         <li>수록 지명은 『오노마스티콘』 주석의 성경 구절이 민수기·신명기·여호수아·사사기인 항목 594개 전부(누락 0)와, 원전이 여호수아·사사기 절에 실었으나 주석의 구절이 그 밖의 책(사무엘상·욥기·열왕기하·이사야·호세아·열왕기상)인 항목 7개(막마스·오프라·우스·도펫·다니스·다브네스·브누엘)를 합하여 601항목입니다. 레위기 절은 원전에 없습니다. 원전에 실린 절과 구절의 책이 다른 항목은 모두 55개이며 <span class="cross-badge">교차 수록</span> 배지로 표시했습니다.</li>
-        <li>원전 기록 요약은 Wolf 영역본의 해당 항목 문장을 충실히 우리말로 옮긴 것이며, 없는 내용이나 AI 해석·사견은 덧붙이지 않았습니다. 괄호 [ ] 부분(히에로니무스 라틴어판 보충·결손 보완)은 따로 구분해 표시했습니다.</li>
+        <li>원전 기록 요약은 Wolf 영역본의 해당 항목 문장을 충실히 우리말로 옮긴 것입니다. 괄호 [ ] 부분(히에로니무스 라틴어판 보충·결손 보완)은 따로 구분해 표시했습니다.</li>
         <li>현대 위치·좌표는 OpenBible.info(Bible Geocoding, CC BY 4.0)의 구절별 지명 비정 후보를 대조해, 학계 통설로 굳어진 45곳을 <span class="stb confirmed">확정</span>, 후보가 있으나 확정되지 않은 285곳을 <span class="stb likely">유력</span>, 후보가 없는 271곳을 <span class="stb unknown">미상·논란</span>으로 나눴습니다.</li>
         <li>미상·논란 지명은 억지로 한 점에 핀을 꽂지 않고, 반투명 점선의 추정 권역(원) 25곳으로 묶어 「미상·논란 권역」 화면에 따로 모아 두었습니다.</li>
         <li>지도는 원전에 언급된 지명의 현대 위치를 보여 줄 뿐이며, 정확한 시대별 국경선·지파 경계선이 아닙니다. 좌표가 없는 항목(null)은 지도에 핀을 찍지 않고 권역으로만 표시합니다.</li>
@@ -1519,6 +1529,10 @@ body.lb-open{overflow:hidden}
   <button type="button" id="upBtn" aria-label="맨 위로 이동">↑</button>
   <button type="button" id="downBtn" aria-label="아래로 이동">↓</button>
 </div>
+<nav class="capsule drawer-capsule" role="group" aria-label="목차 위아래 이동">
+  <button type="button" id="drawerUpBtn" aria-label="목차 맨 위로 이동">↑</button>
+  <button type="button" id="drawerDownBtn" aria-label="목차 맨 아래로 이동">↓</button>
+</nav>
 
 <footer class="foot">
   <b>성경지도서고(書庫) · 제3관 — 정복과 12지파의 땅</b> · 만든이: 정성헌목사 (대구선교교회 · 대한예수교 장로회 재건총회) ·
@@ -1594,8 +1608,7 @@ window.__MAP_GALLERY__ = {"_note":"PD 고지도 미리보기 — 가로 900px·J
     var box = q('#hallSystemList');
     if (box) {
       box.innerHTML = HALLS.map(function (h) {
-        var badge = h.state === 'current' ? '<span class="hs-cur">현재 서고</span>'
-                  : (h.state === 'done' ? '<span class="hs-cur">완성</span>' : '<span class="hs-soon">제작 예정</span>');
+        var badge = h.state === 'current' ? '<span class="hs-cur">현재 서고</span>' : '<span class="hs-cur">완성</span>';
         return '<li class="hs-item' + (h.state === 'current' ? ' current' : '') + '">' +
           '<div class="hs-no">' + esc(h.no) + '</div>' +
           '<div class="hs-body"><div class="hs-title"><b>' + esc(h.name) + '</b> ' + badge + hallLink(h) + '</div>' +
@@ -1606,8 +1619,7 @@ window.__MAP_GALLERY__ = {"_note":"PD 고지도 미리보기 — 가로 900px·J
     var d = q('#drawerHalls');
     if (d) {
       d.innerHTML = HALLS.map(function (h) {
-        var badge = h.state === 'current' ? '<span class="hs-cur">현재</span>'
-                  : (h.state === 'done' ? '<span class="hs-cur">완성</span>' : '<span class="hs-soon">제작 예정</span>');
+        var badge = h.state === 'current' ? '<span class="hs-cur">현재</span>' : '<span class="hs-cur">완성</span>';
         return '<div class="d-hall' + (h.state === 'current' ? ' current' : '') + '"><b>' + esc(h.no) + ' · ' + esc(h.name) + '</b> ' + badge + hallLink(h) + '</div>';
       }).join('');
     }
@@ -1689,8 +1701,8 @@ window.__MAP_GALLERY__ = {"_note":"PD 고지도 미리보기 — 가로 900px·J
 
   /* ---------- drawer ---------- */
   var drawer = q('#drawer'), backdrop = q('#drawerBackdrop');
-  function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }
-  function closeDrawer() { if (!drawer) return; drawer.classList.remove('open'); backdrop.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+  function openDrawer() { drawer.scrollTop = 0; document.documentElement.classList.add('drawer-open'); drawer.classList.add('open'); backdrop.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }
+  function closeDrawer() { if (!drawer) return; document.documentElement.classList.remove('drawer-open'); drawer.classList.remove('open'); backdrop.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
   if (q('#menuBtn')) q('#menuBtn').addEventListener('click', openDrawer);
   if (backdrop) backdrop.addEventListener('click', closeDrawer);
   if (q('#drawerClose')) q('#drawerClose').addEventListener('click', closeDrawer);
@@ -1704,6 +1716,8 @@ window.__MAP_GALLERY__ = {"_note":"PD 고지도 미리보기 — 가로 900px·J
   /* ---------- UP/DOWN capsule ---------- */
   if (q('#upBtn')) q('#upBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   if (q('#downBtn')) q('#downBtn').addEventListener('click', function () { window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: 'smooth' }); });
+  if (q('#drawerUpBtn')) q('#drawerUpBtn').addEventListener('click', function () { drawer.scrollTo({ top: 0, behavior: 'smooth' }); });
+  if (q('#drawerDownBtn')) q('#drawerDownBtn').addEventListener('click', function () { drawer.scrollTo({ top: drawer.scrollHeight, behavior: 'smooth' }); });
 
   /* ===== overview ===== */
   function renderOverview() {
