@@ -436,8 +436,10 @@ footer.foot{max-width:1500px; margin:1.5rem auto 0; padding:1rem .9rem 2rem; bor
   </footer>
 </div>
 
-<button type="button" class="capsule capsule-updown" id="upBtn" aria-label="맨 위로" title="맨 위로">↑</button>
-<button type="button" class="capsule capsule-updown" id="downBtn" aria-label="아래로" title="아래로" style="margin-top:52px">↓</button>
+<div class="capsule capsule-updown" role="group" aria-label="위아래 이동">
+  <button type="button" id="upBtn" aria-label="맨 위로" title="맨 위로">↑</button>
+  <button type="button" id="downBtn" aria-label="아래로" title="아래로">↓</button>
+</div>
 
 <script>
 (function () {
