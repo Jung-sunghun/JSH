@@ -184,6 +184,27 @@ html[data-theme="dark"] .corecallout{border-color:#4A3D22}
 .crossbtn em{margin-top:7px;font-style:normal;font-size:.85em;font-weight:800;color:var(--gold-d)}
 @media (max-width:760px){ .crossnav{grid-template-columns:1fr} }
 
+/* ── 다른 서고로 가는 단추 세 개 (어느 서고에서나 같은 선명한 주황) ── */
+.extlead{margin-top:20px;font-size:.88em;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.extlead::before{content:"";width:8px;height:8px;border-radius:50%;background:#ee6608;flex:none}
+.extlead span{font-size:.9em;font-weight:700;color:var(--muted)}
+.extnav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.extbtn{display:flex;flex-direction:column;gap:2px;min-width:0;text-decoration:none;
+  padding:14px 18px 15px;border-radius:14px;
+  background:linear-gradient(160deg,#ff8a1e 0%,#ee6608 100%);border:1px solid #ffc98a;color:#1c0e02;
+  box-shadow:0 4px 12px rgba(8,18,32,.34),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.extbtn:hover{filter:brightness(1.05) saturate(1.06);border-color:#ffe4c4;transform:translateY(-2px);
+  box-shadow:0 0 0 2px rgba(255,201,138,.45),0 10px 22px rgba(8,18,32,.42)}
+.extbtn:focus-visible{outline:3px solid #1C2E49;outline-offset:3px}
+html[data-theme="dark"] .extbtn:focus-visible{outline-color:#F6DFAE}
+.extbtn .ek{font-size:.7em;font-weight:800;letter-spacing:.1em;color:#3a1d05}
+.extbtn .eb{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:1.08em;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#1c0e02}
+.extbtn .eb em{font-style:normal;font-size:.74em;font-weight:700;letter-spacing:0;color:#2e1603}
+.extbtn .ego{margin-top:6px;font-size:.82em;font-weight:800;color:#3a1d05}
+@media (max-width:760px){ .extnav{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .extbtn{transition:none} }
+
 /* ── 꼬리 ────────────────────────────────────────────────── */
 .jh-foot{margin-top:44px;background:#1C2E49;color:#DBE6F2;padding:26px 0 30px;
   border-top:4px solid var(--gold)}
@@ -410,6 +431,25 @@ html[data-theme="dark"] .firstbox{border-color:#4A3D22}
         <p class="hline">통합 연표 94건 · 예루살렘 함락 특집 26건 · 지명 32핀 + 6권역 · 2차 참고 도서관 33건 · PD/CC0 도판 22점</p>
         <div class="chips"><span>연대기 7종</span><span>통합 연표 94건</span><span>도판 22점</span></div>
         <p class="openbtn">별관 4 열기 →</p>
+      </a>
+    </div>
+
+    <p class="extlead">다른 서고로 <span>누르면 새 창에서 그 대문이 열립니다.</span></p>
+    <div class="extnav" role="group" aria-label="다른 서고로 이동">
+      <a class="extbtn" href="./구약역사서고.html" target="_blank" rel="noopener noreferrer" aria-label="구약역사서고 대문 — 새 창으로 열기">
+        <span class="ek">구약 · OLD TESTAMENT HISTORY</span>
+        <span class="eb">📜 구약역사서고<em>舊約歷史書庫</em></span>
+        <span class="ego">대문 열기 ↗</span>
+      </a>
+      <a class="extbtn" href="./신약역사서고.html" target="_blank" rel="noopener noreferrer" aria-label="신약역사서고 대문 — 새 창으로 열기">
+        <span class="ek">신약 · NEW TESTAMENT HISTORY</span>
+        <span class="eb">🕊️ 신약역사서고<em>新約歷史書庫</em></span>
+        <span class="ego">대문 열기 ↗</span>
+      </a>
+      <a class="extbtn" href="./index.html" target="_blank" rel="noopener noreferrer" aria-label="목회서고 대문 — 새 창으로 열기">
+        <span class="ek">대문 · MOKHOE LIBRARY</span>
+        <span class="eb">🏛️ 목회서고<em>牧會書庫 대문</em></span>
+        <span class="ego">대문 열기 ↗</span>
       </a>
     </div>
   </section>
