@@ -98,7 +98,7 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .firstcallout b{color:#fff}
 .firstcallout .fkw{color:#F6DFAE;border-bottom:2px solid rgba(246,223,174,.65)}
 @media (max-width:640px){.firstcallout{flex-direction:column;gap:6px}}
-.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+.statrow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
 .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;
   padding:11px 13px;text-align:center}
 .stat b{display:block;font-size:1.26em;line-height:1.2;font-weight:800;color:#F6DFAE;letter-spacing:-.02em}
@@ -341,6 +341,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 /* ── 화면 크기별 ─────────────────────────────────────────── */
 @media (max-width:940px){
   .hero h1{font-size:1.72em}
+  .statrow{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:640px){
   .wrap{padding:0 15px}
@@ -394,7 +395,8 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
       <div class="stat"><b>원전 30편</b><span>tertullian.org 확정 목록 (#27 교차 포함)</span></div>
       <div class="stat"><b>외부 PD 보강 30문헌</b><span>14소주제 · ANF/NPNF · CCEL · New Advent · Internet Archive</span></div>
       <div class="stat"><b>선별 대역 171단락</b><span>핵심 단락만 영문 원전과 1:1</span></div>
-      <div class="stat"><b>정밀 대역 17편</b><span>제1관 1~17번 · 322,387단어 · 평균 90.9%</span></div>
+      <div class="stat"><b>제1관 정밀 대역 17편</b><span>1~17번 · 322,387단어 · 평균 90.9%</span></div>
+      <div class="stat"><b>제2관 정밀 대역 1편</b><span>1번 『부자와 나사로』 · 31,837단어 · 92.81%</span></div>
     </div>
   </div>
 </header>
@@ -404,7 +406,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   <!-- 네 관 카드 -->
   <section class="sect" aria-labelledby="gateTitle" style="margin-top:34px">
     <h2 id="gateTitle">전체 서고 체계 — 네 관</h2>
-    <p class="hnote">제1관~제4관입니다. <b>네 관이 모두 완성</b>되어 열려 있습니다 — <b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다. <b>제1관 변증관</b>은 1~17번 문헌 70%+ 정밀 대역 17편(평균 90.9%, 322,387단어)으로 이어집니다.</p>
+    <p class="hnote">제1관~제4관입니다. <b>네 관이 모두 완성</b>되어 열려 있습니다 — <b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다. <b>제1관 변증관</b>은 1~17번 문헌 70%+ 정밀 대역 17편(평균 90.9%, 322,387단어)으로 이어지고, <b>제2관 요한 크리소스토무스관</b>은 1번 『부자와 나사로』 70%+ 정밀 대역 1편(92.81%, 31,837단어)으로 이어집니다.</p>
     <div class="halls">
       <a class="hcard live" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" aria-label="제1관 변증관 — 열기">
         <div class="hcard-top"><span class="hno">제1관</span><span class="hbadge open">완성</span><span class="hopen">새 창 ↗</span></div>
@@ -418,10 +420,10 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
       <a class="hcard live" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" aria-label="제2관 요한 크리소스토무스관 — 열기">
         <div class="hcard-top"><span class="hno">제2관</span><span class="hbadge open">완성</span><span class="hopen">새 창 ↗</span></div>
         <h3>요한 크리소스토무스관<span class="subname">‘황금의 입’ 단독</span></h3>
-        <p class="hsrc">tertullian.org 원전 7편 · 외부 PD 보강 10문헌 · 선별 대역 39단락</p>
-        <p class="hline">부자와 나사로 설교 4편 · 유대인 반박(1–8편) · 첫 설교 · 칼렌다이 · 극장 반대 · 탄생 설교 2 · 지진 후에</p>
+        <p class="hsrc">tertullian.org 원전 7편 · 외부 PD 보강 10문헌 · 선별 대역 39단락 · 1번 『부자와 나사로』 70%+ 정밀 대역 1편(92.8%, 31,837단어)</p>
+        <p class="hline">1번 부자와 나사로 설교 4편(본문 전체, 92.8% 정밀 대역) · 유대인 반박(1–8편) · 첫 설교 · 칼렌다이 · 극장 반대 · 탄생 설교 2 · 지진 후에</p>
         <p class="pdtag">외부 PD — 성경 강해 설교 · 재물·구제 윤리 · 동상 사건 위로 · 사제직에 관하여</p>
-        <div class="chips"><span>설교 대조 6판</span><span>원전 17문헌</span><span>선별 대역 39단락</span></div>
+        <div class="chips"><span>설교 대조 6판</span><span>원전 17문헌</span><span>선별 대역 39단락</span><span>정밀 대역 1편 92.8%</span></div>
         <p class="openbtn">제2관 요한 크리소스토무스관 열기 →</p>
       </a>
       <a class="hcard live" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" aria-label="제3관 카파도키아·서방 교부 설교관 — 열기">
@@ -507,11 +509,11 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
   <div class="hallblock" id="hall2">
     <div class="hb-head"><span class="hno">제2관</span><h3>요한 크리소스토무스관<span class="hb-sub">‘황금의 입’ 단독</span></h3></div>
-    <p class="hb-note">tertullian.org 색인에 실제로 있는 요한 크리소스토무스 저작 7편(#44·#175·#176·#177·#178·#179·#180)을 모두 실었습니다.</p>
+    <p class="hb-note">tertullian.org 색인에 실제로 있는 요한 크리소스토무스 저작 7편(#44·#175·#176·#177·#178·#179·#180)을 모두 실었습니다. 그중 1번 #44 『부자와 나사로』는 <b>70%+ 정밀 대역 1편(92.81%, 31,837단어)</b> 완료 — <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_부자와나사로_70번역.html" target="_blank" rel="noopener noreferrer">1번 『부자와 나사로』 정밀 대역 92.8% ↗</a></p>
     <div class="docgroup">
       <h4 class="dgt">크리소스토무스 설교 · 논박 <span class="dgn">7편</span></h4>
       <ul class="doclist">
-        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #44">#44</span><div class="docmain"><div class="doctitle">『네 편의 설교 — 주로 부자와 나사로의 비유에 관하여』<span class="docen">Four Discourses, chiefly on the parable of the rich man and Lazarus</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_four_discourses_01_discourse1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #44">#44</span><div class="docmain"><div class="doctitle">『네 편의 설교 — 주로 부자와 나사로의 비유에 관하여』<span class="docen">Four Discourses, chiefly on the parable of the rich man and Lazarus</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_four_discourses_01_discourse1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_부자와나사로_70번역.html" target="_blank" rel="noopener noreferrer">1번 『부자와 나사로』 정밀 대역 92.8% ↗</a></div></li>
         <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #175">#175</span><div class="docmain"><div class="doctitle">『유대인 반박 (설교 1–8편)』<span class="docen">Against the Jews</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_adversus_judaeos_01_homily1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
         <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #176">#176</span><div class="docmain"><div class="doctitle">『크리소스토무스의 첫 설교』<span class="docen">Chrysostom&#x27;s First Sermon</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_first_sermon.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
         <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #177">#177</span><div class="docmain"><div class="doctitle">『1월의 칼렌다이에 관하여』<span class="docen">On the kalends of January (In kalendas)</span></div><div class="docmeta"><span class="docauthor">요한 크리소스토무스</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/chrysostom_in_kalendas.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
@@ -572,7 +574,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <div class="panel">
       <ol class="steps">
         <li><span class="n">1</span><span class="tx"><b>반대 진영의 공격과 교부의 반박을 맞대어 보시려면</b> — <span class="go">제1관 변증관</span>. #145 포르피리오스 『그리스도교도 반박』, #158 배교자 율리아누스 『갈릴리인들 반박』의 공격에 #67 알렉산드리아의 키릴로스, #14·15·21·22 카이사레아의 에우세비우스가 맞섭니다. #117 티모테오스 1세와 #182 마누엘 2세 팔레올로고스의 이슬람 대화도 이 관에 있습니다.</span></li>
-        <li><span class="n">2</span><span class="tx"><b>‘황금의 입’ 요한 크리소스토무스의 설교만 모아 보시려면</b> — <span class="go">제2관 요한 크리소스토무스관</span>. 네 편의 설교(부자와 나사로) · 유대인 반박(설교 1–8편) · 첫 설교 · 1월의 칼렌다이에 관하여 · 극장과 서커스를 반대하여 · 탄생 설교 2 · 지진 후에, 7편입니다.</span></li>
+        <li><span class="n">2</span><span class="tx"><b>‘황금의 입’ 요한 크리소스토무스의 설교만 모아 보시려면</b> — <span class="go">제2관 요한 크리소스토무스관</span>. 네 편의 설교(부자와 나사로) · 유대인 반박(설교 1–8편) · 첫 설교 · 1월의 칼렌다이에 관하여 · 극장과 서커스를 반대하여 · 탄생 설교 2 · 지진 후에, 7편입니다. 이 가운데 1번 『부자와 나사로』는 설교 1~4편 본문 전체를 <b>70%+ 정밀 대역(92.81%)</b>으로 옮긴 전문이 연결돼 있습니다.</span></li>
         <li><span class="n">3</span><span class="tx"><b>카파도키아와 서방 교부의 설교를 보시려면</b> — <span class="go">제3관 카파도키아·서방 교부 설교관</span>. 대 바실리오스 · 나지안주스의 그레고리오스 · 기적자 그레고리오스 · 아마세아의 아스테리오스 · 아퀼레이아의 크로마티우스의 설교 5편입니다. 외부 PD 보강으로 『헥사에메론』 · 『성령론』 · 『신학 연설 29–31』 · 아우구스티누스 『시편 강해 85편』·『요한복음 강해 26편』 · 대 레오 『성탄 설교 21·22』 6문헌이 함께 있습니다.</span></li>
         <li><span class="n">4</span><span class="tx"><b>동방·시리아 교부의 설교를 보시려면</b> — <span class="go">제4관 동방·시리아 교부 설교관</span>. 에메사의 에우세비우스 · 가발라의 세베리아노스 · 세루그의 야곱이며, 히에라폴리스의 필록세누스(#83)와 안티오키아의 세베루스(#89)는 <b>[비교 참고]</b>로 표시했습니다. 외부 PD 보강으로 시리아의 에프렘의 『천국 찬가』·『니시비스 찬가』·『성탄 찬가』·『주현절 찬가』와 아프라하트 『증명서』(1·2·7·21편) 8문헌이 함께 있습니다.</span></li>
         <li><span class="n">5</span><span class="tx"><b>문헌의 원문을 바로 확인하시려면</b> — 각 문헌 오른쪽 <b>원전 보기 ↗</b>를 누르면 tertullian.org 원문이 새 창으로 열립니다. 본문 대역은 이 원문과 1:1로 대조해 실었습니다.</span></li>
@@ -620,7 +622,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
         <p>서고는 네 관으로 나뉩니다. <b>제1관 변증관</b>(반-기독교 공격 ↔ 교부 반박 + 이슬람 대화), <b>제2관 요한 크리소스토무스관</b>(‘황금의 입’ 단독), <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>입니다. 각 관에는 tertullian.org 색인에서 확정한 1차 원전과 함께, ANF/NPNF · CCEL · New Advent · Internet Archive의 만료 저작에서 보강할 <b>외부 PD 보강 소주제</b>를 따로 묶어 두었습니다.</p>
 
-        <p><b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b> — 네 관이 모두 완성되어 열려 있습니다. 각 관에는 tertullian.org 원전과 외부 PD 보강 문헌의 선별 대역, 원전 직결 링크와 원전 검증 결과를 함께 실었습니다.</p>
+        <p><b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b> — 네 관이 모두 완성되어 열려 있습니다. 각 관에는 tertullian.org 원전과 외부 PD 보강 문헌의 선별 대역, 원전 직결 링크와 원전 검증 결과를 함께 실었습니다. 그 가운데 <b>제1관</b>은 1~17번 문헌 17편, <b>제2관</b>은 1번 『부자와 나사로』 1편이 70%+ 정밀 대역으로 이어집니다.</p>
 
         <blockquote class="verse">사랑하는 자들아 우리가 일반으로 받은 구원에 관하여 내가 너희에게 편지하려는 생각이 간절하던 차에 성도에게 단번에 주신 믿음의 도를 위하여 힘써 싸우라는 편지로 너희를 권하여야 할 필요를 느꼈노니<cite>유다서 1:3 (개역개정)</cite></blockquote>
 
