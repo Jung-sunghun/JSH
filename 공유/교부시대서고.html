@@ -86,6 +86,15 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .hero .kick{display:inline-block;font-size:.72em;letter-spacing:.22em;font-weight:800;color:#F0D196}
 .hero h1{margin-top:8px;font-size:2.02em;line-height:1.22;letter-spacing:-.035em;font-weight:800}
 .hero h1 .hanja{font-size:.66em;font-weight:700;letter-spacing:0;color:#EBD9AE;margin-left:2px}
+/* ── 대문 「🚧 공사 중입니다」 표지 ───────────────────────── */
+.titleline{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:8px}
+.titleline h1{margin-top:0}
+.wipsign{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;
+  padding:.3em .86em .34em;border-radius:13px;text-align:center;line-height:1.16;color:#1E1403;
+  background:linear-gradient(180deg,#FFD75E 0%,#FFB000 100%);
+  border:3px solid #2A1C02;box-shadow:0 0 0 2px #FFE9A6,0 8px 22px rgba(0,0,0,.34)}
+.wipsign b{display:block;font-size:1.85em;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.wipsign small{display:block;margin-top:2px;font-size:.74em;font-weight:800;letter-spacing:.01em;color:#3A2504;white-space:nowrap}
 .hero .sub{margin-top:8px;color:#CBDCEC;font-size:.94em;font-weight:700;letter-spacing:.01em}
 .hero .sub b{color:#F6DFAE}
 .hero .lede{margin-top:16px;max-width:60em;color:#E6EEF7;font-size:.95em;line-height:1.85}
@@ -347,6 +356,10 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   .wrap{padding:0 15px}
   .hero{padding:28px 0 26px}
   .hero h1{font-size:1.5em}
+  .titleline{gap:8px 14px}
+  .wipsign{padding:.26em .74em .3em}
+  .wipsign b{font-size:1.58em}
+  .wipsign small{font-size:.72em}
   .hero .lede{font-size:.9em}
   .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
   .stat b{font-size:1.14em}
@@ -386,7 +399,10 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 <header class="hero">
   <div class="wrap">
     <span class="kick">REFORMED FAITH LIBRARY</span>
-    <h1>교부시대서고<span class="hanja">(書庫)</span></h1>
+    <div class="titleline">
+      <h1>교부시대서고<span class="hanja">(書庫)</span></h1>
+      <div class="wipsign" role="note" aria-label="공사 중 안내: 원전 70%+ 정밀 대역 보강 중"><b>🚧 공사 중입니다</b><small>원전 70%+ 정밀 대역 보강 중</small></div>
+    </div>
     <p class="sub">2~5세기 핵심 · 중세 이슬람 대화 · <b>개혁주의 시각</b>으로 읽는 고대 교부 1차 원전</p>
     <p class="lede">2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 <b>1차 원전</b>으로 읽는 서고입니다. 전권을 통째로 옮기지 않고 ① 각 설교·논고의 제목과 직결된 핵심 단락, ② 이단·반대 진영을 비판·논박한 핵심 단락만 영문 원전과 1:1 한글 대역으로 옮겨, 제1관 변증관 · 제2관 요한 크리소스토무스관 · 제3관 카파도키아·서방 교부 설교관 · 제4관 동방·시리아 교부 설교관, 네 관에 모두 실었습니다.</p>
     <div class="firstcallout" role="note"><span class="fstamp">번역 원칙</span><span><b>전권 통번역이 아닌 <span class="fkw">선별 대역</span></b> — ① 각 설교·논고의 제목과 직결된 핵심 단락 + ② 이단·반대 진영을 비판·논박한 핵심 단락만 <b>영문 원전과 1:1 한글 대역</b> + <b>원전 직결 링크</b>.</span></div>
