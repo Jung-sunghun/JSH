@@ -98,7 +98,7 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .firstcallout b{color:#fff}
 .firstcallout .fkw{color:#F6DFAE;border-bottom:2px solid rgba(246,223,174,.65)}
 @media (max-width:640px){.firstcallout{flex-direction:column;gap:6px}}
-.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
 .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;
   padding:11px 13px;text-align:center}
 .stat b{display:block;font-size:1.26em;line-height:1.2;font-weight:800;color:#F6DFAE;letter-spacing:-.02em}
@@ -207,6 +207,28 @@ html[data-theme="dark"] .doclink:hover{background:#3B577E;color:#fff}
 .doclink:focus-visible,.docalt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .docalt{font-size:.76em;font-weight:700;color:var(--gold-d);white-space:nowrap}
 .docalt:hover{color:var(--gold)}
+
+/* 정밀 대역 링크 + 다른 서고로 가는 아래 세 단추(선명한 주황색 한 색) */
+.doc-70{color:#c4510e !important; font-weight:800}
+.doc-70:hover{color:#9a3c06 !important}
+html[data-theme="dark"] .doc-70{color:#ffb071 !important}
+.hall-ext-lb{margin-top:18px; font-size:.85em; font-weight:800; color:var(--gold-d); letter-spacing:.01em}
+.hall-ext{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px}
+.extbtn{display:flex; align-items:center; gap:10px; text-decoration:none; color:#1c0e02 !important;
+  background:linear-gradient(160deg,#ff8a1e 0%,#ee6608 100%); border:1px solid #ffc98a; border-radius:13px;
+  padding:12px 14px; box-shadow:0 4px 12px rgba(8,18,32,.34), inset 0 1px 0 rgba(255,255,255,.5);
+  transition:filter .15s ease, box-shadow .15s ease, transform .15s ease}
+.extbtn:hover{filter:brightness(1.05) saturate(1.06); border-color:#ffe4c4; box-shadow:0 0 0 2px rgba(255,201,138,.45), 0 10px 22px rgba(8,18,32,.42)}
+.extbtn:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.extico{flex:none; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.55); color:#1c0e02; font-size:.92em; line-height:1}
+.exttxt{display:flex; flex-direction:column; min-width:0}
+.exttxt b{font-size:.98em; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:#1c0e02}
+.exttxt small{font-size:.74em; font-weight:700; line-height:1.4; color:#2e1603}
+.extcar{margin-left:auto; flex:none; font-size:1.05em; font-weight:800; color:#3a1d05}
+@media (max-width:640px){
+  .hall-ext{grid-template-columns:1fr}
+  .extbtn{padding:10px 12px}
+}
 
 /* 외부 PD 보강 소주제 */
 .pdgroup{margin-top:16px;border:1px dashed #C9B27E;border-radius:12px;padding:12px 14px;background:var(--gold-l)}
@@ -372,6 +394,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
       <div class="stat"><b>원전 30편</b><span>tertullian.org 확정 목록 (#27 교차 포함)</span></div>
       <div class="stat"><b>외부 PD 보강 30문헌</b><span>14소주제 · ANF/NPNF · CCEL · New Advent · Internet Archive</span></div>
       <div class="stat"><b>선별 대역 171단락</b><span>핵심 단락만 영문 원전과 1:1</span></div>
+      <div class="stat"><b>정밀 대역 6편</b><span>제1관 1~6번 · 99,554단어 · 평균 91.8%</span></div>
     </div>
   </div>
 </header>
@@ -381,15 +404,15 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   <!-- 네 관 카드 -->
   <section class="sect" aria-labelledby="gateTitle" style="margin-top:34px">
     <h2 id="gateTitle">전체 서고 체계 — 네 관</h2>
-    <p class="hnote">제1관~제4관입니다. <b>네 관이 모두 완성</b>되어 열려 있습니다 — <b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다.</p>
+    <p class="hnote">제1관~제4관입니다. <b>네 관이 모두 완성</b>되어 열려 있습니다 — <b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다. <b>제1관 변증관</b>은 1~6번 문헌 70%+ 정밀 대역 6편(평균 91.8%, 99,554단어)으로 이어집니다.</p>
     <div class="halls">
       <a class="hcard live" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" aria-label="제1관 변증관 — 열기">
         <div class="hcard-top"><span class="hno">제1관</span><span class="hbadge open">완성</span><span class="hopen">새 창 ↗</span></div>
         <h3>변증관<span class="subname">반-기독교 공격 ↔ 교부 반박 + 이슬람 대화</span></h3>
-        <p class="hsrc">tertullian.org 원전 12편 · 외부 PD 보강 6문헌 · 선별 대역 37단락</p>
-        <p class="hline">포르피리오스·율리아누스의 공격 ↔ 키릴로스·에우세비우스의 반박, 그리고 칼리프와의 대화</p>
+        <p class="hsrc">tertullian.org 원전 12편 · 외부 PD 보강 6문헌 · 선별 대역 37단락 · 1~6번 70%+ 정밀 대역 6편(평균 91.8%)</p>
+        <p class="hline">포르피리오스·율리아누스의 공격 ↔ 키릴로스·에우세비우스의 반박, 그리고 칼리프와의 대화 — 1~6번 문헌은 70%+ 정밀 대역(99,554단어, 평균 91.8%)으로 연결</p>
         <p class="pdtag">외부 PD — 로마 오해·박해 변호 · 유대교·헬라 철학 대화 · 역사와 섭리 변증 · 순교자 유스틴 『제1변증서』</p>
-        <div class="chips"><span>맞대결 10판</span><span>원전 12편</span><span>외부 PD 6문헌</span></div>
+        <div class="chips"><span>맞대결 10판</span><span>원전 12편</span><span>외부 PD 6문헌</span><span>정밀 대역 6편 91.8%</span></div>
         <p class="openbtn">제1관 변증관 열기 →</p>
       </a>
       <a class="hcard live" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" aria-label="제2관 요한 크리소스토무스관 — 열기">
@@ -420,6 +443,12 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
         <p class="openbtn">제4관 동방·시리아 교부 설교관 열기 →</p>
       </a>
     </div>
+    <p class="hall-ext-lb">다른 서고로 이어 보기</p>
+    <div class="hall-ext" aria-label="다른 서고로 이동">
+      <a class="extbtn" href="./구약역사서고.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">📜</span><span class="exttxt"><b>구약역사서고</b><small>舊約歷史書庫</small></span><span class="extcar" aria-hidden="true">↗</span></a>
+      <a class="extbtn" href="./신약역사서고.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">🕊️</span><span class="exttxt"><b>신약역사서고</b><small>新約歷史書庫</small></span><span class="extcar" aria-hidden="true">↗</span></a>
+      <a class="extbtn" href="./index.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">🏛️</span><span class="exttxt"><b>목회서고</b><small>牧會書庫 대문</small></span><span class="extcar" aria-hidden="true">↗</span></a>
+    </div>
   </section>
 
   <!-- 번역·수록 원칙 -->
@@ -445,17 +474,17 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <div class="docgroup">
       <h4 class="dgt">반-기독교 공격 원전 <span class="dgn">2편</span></h4>
       <ul class="doclist">
-        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #145">#145</span><div class="docmain"><div class="doctitle">『그리스도교도 반박』<span class="docen">Against the Christians</span></div><div class="docmeta"><span class="docauthor">포르피리오스</span><span class="tag attack">반-기독교 공격</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/porphyry_against_christians_02_fragments.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
-        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #158">#158</span><div class="docmain"><div class="doctitle">『갈릴리인들(그리스도교도) 반박』<span class="docen">Against the Galileans</span></div><div class="docmeta"><span class="docauthor">배교자 율리아누스</span><span class="tag attack">반-기독교 공격</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/julian_apostate_galileans_0_intro.htm" target="_blank" rel="noopener noreferrer">서론 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #145">#145</span><div class="docmain"><div class="doctitle">『그리스도교도 반박』<span class="docen">Against the Christians</span></div><div class="docmeta"><span class="docauthor">포르피리오스</span><span class="tag attack">반-기독교 공격</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/porphyry_against_christians_02_fragments.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt doc-70" href="./교부시대서고_제1관_포르피리오스_70번역.html" target="_blank" rel="noopener noreferrer">정밀 대역 82.7% ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #158">#158</span><div class="docmain"><div class="doctitle">『갈릴리인들(그리스도교도) 반박』<span class="docen">Against the Galileans</span></div><div class="docmeta"><span class="docauthor">배교자 율리아누스</span><span class="tag attack">반-기독교 공격</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt doc-70" href="./교부시대서고_제1관_율리아누스_70번역.html" target="_blank" rel="noopener noreferrer">정밀 대역 81.4% ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/julian_apostate_galileans_0_intro.htm" target="_blank" rel="noopener noreferrer">서론 ↗</a></div></li>
       </ul>
     </div>
     <div class="docgroup">
       <h4 class="dgt">교부 맞대결 반박 · 변증 <span class="dgn">8편</span></h4>
       <ul class="doclist">
-        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #67">#67</span><div class="docmain"><div class="doctitle">『율리아누스 반박』<span class="docen">Against Julian</span></div><div class="docmeta"><span class="docauthor">알렉산드리아의 키릴로스</span><span class="tag defense">교부 반박</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/cyril_against_julian_02_book2.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/cyril_against_julian_00_address.htm" target="_blank" rel="noopener noreferrer">머리말 ↗</a></div></li>
-        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #14">#14</span><div class="docmain"><div class="doctitle">『히에로클레스 반박』<span class="docen">Contra Hieroclem (Against Hierocles)</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_against_hierocles.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
-        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #15">#15</span><div class="docmain"><div class="doctitle">『복음의 증거』<span class="docen">Demonstratio Evangelica (The Proof of the Gospel)</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_de_03_book1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
-        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #21">#21</span><div class="docmain"><div class="doctitle">『복음의 준비』<span class="docen">Praeparatio Evangelica (The Preparation of the Gospel)</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_pe_01_book1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #67">#67</span><div class="docmain"><div class="doctitle">『율리아누스 반박』<span class="docen">Against Julian</span></div><div class="docmeta"><span class="docauthor">알렉산드리아의 키릴로스</span><span class="tag defense">교부 반박</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/cyril_against_julian_02_book2.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt doc-70" href="./교부시대서고_제1관_키릴로스_70번역.html" target="_blank" rel="noopener noreferrer">정밀 대역 99.4% ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/cyril_against_julian_00_address.htm" target="_blank" rel="noopener noreferrer">머리말 ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #14">#14</span><div class="docmain"><div class="doctitle">『히에로클레스 반박』<span class="docen">Contra Hieroclem (Against Hierocles)</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_against_hierocles.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt doc-70" href="./교부시대서고_제1관_히에로클레스반박_70번역.html" target="_blank" rel="noopener noreferrer">정밀 대역 99.3% ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #15">#15</span><div class="docmain"><div class="doctitle">『복음의 증거』<span class="docen">Demonstratio Evangelica (The Proof of the Gospel)</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_de_03_book1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt doc-70" href="./교부시대서고_제1관_복음의증거1권_70번역.html" target="_blank" rel="noopener noreferrer">정밀 대역 96.9% ↗</a></div></li>
+        <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #21">#21</span><div class="docmain"><div class="doctitle">『복음의 준비』<span class="docen">Praeparatio Evangelica (The Preparation of the Gospel)</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_pe_01_book1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt doc-70" href="./교부시대서고_제1관_복음의준비1권_70번역.html" target="_blank" rel="noopener noreferrer">정밀 대역 97.4% ↗</a></div></li>
         <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #22">#22</span><div class="docmain"><div class="doctitle">『테오파니아 (신현)』<span class="docen">Theophania</span></div><div class="docmeta"><span class="docauthor">카이사레아의 에우세비우스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/eusebius_theophania_02book1.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
         <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #3">#3</span><div class="docmain"><div class="doctitle">『변증서』<span class="docen">The Apology</span></div><div class="docmeta"><span class="docauthor">철학자 아리스티데스</span><span class="tag defense">교부 변증</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/aristides_02_trans.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a></div></li>
         <li class="docitem"><span class="docnum" title="tertullian.org 색인 번호 #26">#26</span><div class="docmain"><div class="doctitle">『성 에프렘의 산문 반박서: 마니·마르키온·바르다이산 반박 (대영박물관 필림프세스트 Add. 14623에서 옮김, 故 C. W. 미첼 편)』<span class="docen">St. Ephraim&#x27;s Prose Refutations of Mani, Marcion and Bardaisan. Transcribed from the Palimpsest B.M. Add. 14623 by the late C. W. MITCHELL, M.A., C.F.</span></div><div class="docmeta"><span class="docauthor">시리아의 에프렘 (에프렘 시루스)</span><span class="tag defense">이단 반박</span></div></div><div class="doclinks"><a class="doclink" href="https://www.tertullian.org/fathers/ephraim2_7_mani.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 원문 · 새 창">원전 보기 ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/ephraim2_2_marcion1.htm" target="_blank" rel="noopener noreferrer">마르키온 반박 I ↗</a></div></li>
