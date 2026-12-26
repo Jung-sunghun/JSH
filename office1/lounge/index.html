@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>사무실1 회의실</title>
-<meta name="description" content="사무실1 회의실 — 사장님(정성헌 목사) · 피클 · 뮤즈가 카톡처럼 이야기하는 공용 대화방">
+<title>회의실</title>
+<meta name="description" content="회의실 — 사장님(정성헌 목사) · 피클 · 뮤즈가 카톡처럼 이야기하는 공용 대화방">
 <meta name="theme-color" content="#122F36">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="사무실1">
+<meta name="apple-mobile-web-app-title" content="회의실">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -239,7 +239,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
       <button class="tbtn gold" id="btnSummary" type="button" aria-expanded="false" aria-controls="summaryPanel">≡ 협의 정리</button>
     </div>
     <div class="roomhead">
-      <h1>사무실1 회의실</h1>
+      <h1>회의실</h1>
       <div class="members" aria-label="참여자 3명 — 사장님, 피클, 뮤즈">
         <span class="mb mb-me"><i class="dot"></i>사장님</span>
         <span class="mb mb-pk"><i class="dot"></i>피클</span>
@@ -497,7 +497,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     } catch (e) { return false; }
   }
   function shareText(m) {
-    return '[사무실1 회의실] ' + m.from + ' → ' + (m.to === '전체' ? '전체' : '@' + m.to) + ' (' + m.tag + ')\n' + m.text;
+    return '[회의실] ' + m.from + ' → ' + (m.to === '전체' ? '전체' : '@' + m.to) + ' (' + m.tag + ')\n' + m.text;
   }
 
   /* ── 그리기 ─────────────────────────────── */
@@ -900,7 +900,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   });
   shareNative.addEventListener('click', function () {
     if (!state.lastLocalMsg || !navigator.share) return;
-    navigator.share({ title: '사무실1 회의실', text: shareText(state.lastLocalMsg) }).catch(function () {});
+    navigator.share({ title: '회의실', text: shareText(state.lastLocalMsg) }).catch(function () {});
   });
   shareGear.addEventListener('click', function () { openSettings(); });
 
