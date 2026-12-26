@@ -246,7 +246,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
         <span class="mb mb-mu"><i class="dot"></i>뮤즈</span>
         <span class="cnt">참여자 3</span>
       </div>
-      <span class="live" id="live" title="30초마다 저절로 새 소식을 확인합니다">● 확인 중…</span>
+      <span class="live" id="live" title="15초마다 저절로 새 소식을 확인합니다">● 확인 중…</span>
     </div>
   </header>
 
@@ -354,9 +354,11 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   var REPO = 'Jung-sunghun/JSH';
   var FILE_PATH = 'office1/lounge/messages.json';
   var API_URL = 'https://api.github.com/repos/' + REPO + '/contents/' + FILE_PATH;
+  var API_RAW_URL = API_URL + '?ref=main';
+  var RAW_URL = 'https://raw.githubusercontent.com/' + REPO + '/main/' + FILE_PATH;
   var TOKEN_KEY = 'office1_lounge_gh_pat';
   var PENDING_KEY = 'office1_lounge_local';
-  var REFRESH_MS = 30000;
+  var REFRESH_MS = 15000;
 
   var TAGS = ['지시', '진행', '완료', '메모'];
   var FROM_CLASS = { '사장님': 'me', '피클': 'pk', '뮤즈': 'mu' };
@@ -410,6 +412,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     lastCount: 0,
     loadedOnce: false,
     online: false,
+    tokenExpired: false,
     drawerOpen: false,
     atBottom: true,
     newCount: 0,
@@ -525,7 +528,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   function msgHtml(m) {
     var cls = FROM_CLASS[m.from];
     var isMe = cls === 'me';
-    var avChar = isMe ? '정' : (cls === 'pk' ? 'ㅎ' : 'M');
+    var avChar = isMe ? '정' : (cls === 'pk' ? 'P' : 'M');
     var avCls = isMe ? 'av-me' : (cls === 'pk' ? 'av-pk' : 'av-mu');
     var h = '<div class="msg ' + cls + (m.local ? ' is-local' : '') + '">';
     h += '<div class="avatar ' + avCls + '" aria-hidden="true">' + avChar + '</div>';
@@ -617,8 +620,19 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   function updateSendNote(errText) {
     if (errText) { sendNote.textContent = errText; sendNote.classList.add('err'); return; }
     sendNote.classList.remove('err');
-    if (getToken()) sendNote.textContent = '✅ GitHub에 올라가는 모드 — 보내면 PC · 휴대폰 · 뮤즈가 함께 봅니다.';
+    if (getToken() && state.tokenExpired) {
+      sendNote.textContent = '⚠ 토큰이 만료되었거나 올바르지 않습니다(401). ⚙ 설정에서 다시 넣어 주세요. — 새 글 읽기는 계속됩니다.';
+      sendNote.classList.add('err');
+    } else if (getToken()) sendNote.textContent = '✅ GitHub에 올라가는 모드 — 보내면 PC · 휴대폰 · 뮤즈가 함께 봅니다.';
     else sendNote.textContent = '🔓 토큰 없음 — 보내면 이 기기에만 보이고 글은 클립보드에 복사됩니다. ⚙ 설정에서 토큰을 넣으면 모든 기기에 올라갑니다.';
+  }
+
+  /* 1순위(토큰) 읽기가 401을 돌려주면: 토큰 만료 안내를 한 번 띄우고, 읽기는 2·3순위로 계속한다. */
+  function noteTokenExpired() {
+    if (state.tokenExpired) return;
+    state.tokenExpired = true;
+    updateSendNote();
+    toast('토큰이 만료되었거나 올바르지 않습니다(401). ⚙ 설정에서 다시 넣어 주세요. — 새 글 읽기는 계속됩니다.');
   }
 
   function renderAll() {
@@ -627,16 +641,54 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     updateSendNote();
   }
 
-  /* ── 불러오기(30초 자동 새로고침) ────────── */
+  /* ── 불러오기(15초 자동 새로고침) ────────── */
   var loadSeq = 0;
+  function readMessagesJson(r) {
+    if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+    return r.text().then(function (t) {
+      var j;
+      try { j = JSON.parse(t); } catch (err) { throw new Error('형식 오류'); }
+      if (!j || !Array.isArray(j.messages)) throw new Error('형식 오류');
+      return j;
+    });
+  }
+
+  /* 1순위(토큰 있을 때): GitHub Contents API(raw) — Pages 재빌드를 기다리지 않고 방금 올라간 글을 바로 읽는다.
+     2순위(토큰 없음 · 1순위 실패): raw.githubusercontent.com — 주소에 t= 를 붙여 CDN 캐시를 비켜 간다.
+     3순위(2순위도 실패): GitHub Pages 의 ./messages.json */
+  function fetchLatestMessages() {
+    var token = getToken();
+    var first = token
+      ? fetch(API_RAW_URL, {
+          headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github.raw+json' },
+          cache: 'no-store'
+        }).then(readMessagesJson).catch(function (err) {
+          if (err && err.status === 401) noteTokenExpired();
+          return null;
+        })
+      : Promise.resolve(null);
+    return first.then(function (j) {
+      if (j) return { json: j, via: 'api' };
+      return fetch(RAW_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(readMessagesJson)
+        .then(function (j2) { return { json: j2, via: 'raw' }; })
+        .catch(function () {
+          return fetch('./messages.json?t=' + Date.now(), { cache: 'no-store' })
+            .then(readMessagesJson)
+            .then(function (j3) { return { json: j3, via: 'pages' }; });
+        });
+    });
+  }
+
   function load(silent) {
     if (typeof fetch !== 'function') { setLive(false); return Promise.resolve(false); }
     var my = ++loadSeq;
-    return fetch('messages.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (j) {
+    return fetchLatestMessages()
+      .then(function (res) {
         if (my !== loadSeq) return state.online;
-        if (!j || !Array.isArray(j.messages)) throw new Error('형식 오류');
+        var j = res.json;
+        /* 1순위(토큰) 읽기가 다시 성공하면 토큰 만료 표시를 거둔다 */
+        if (res.via === 'api' && state.tokenExpired) { state.tokenExpired = false; updateSendNote(); }
         var last = j.messages.length ? j.messages[j.messages.length - 1] : null;
         var sig = JSON.stringify([j.meta && j.meta.updated, j.messages.length, last && last.id]);
         var changed = sig !== state.lastSig;
@@ -679,8 +731,8 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     });
   });
 
-  setInterval(function () { if (!document.hidden) load(true); }, REFRESH_MS);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(true); });
+  setInterval(function () { if (document.visibilityState === 'visible') load(true); }, REFRESH_MS);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') load(true); });
   window.addEventListener('online', function () { load(true); });
 
   /* ── 걸러보기 ───────────────────────────── */
@@ -895,10 +947,14 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   /* ── 설정(GitHub 토큰) 창 ───────────────── */
   function updateTokState() {
     var has = !!getToken();
-    tokState.textContent = has
-      ? '지금 상태: GitHub 토큰이 이 기기에 저장되어 있습니다 — 보내면 모든 기기에 올라갑니다.'
-      : '지금 상태: 토큰 없음 — 보내면 이 기기에만 보이고 글이 클립보드로 복사됩니다.';
-    tokState.classList.toggle('on', has);
+    if (has && state.tokenExpired) {
+      tokState.textContent = '지금 상태: 토큰이 만료되었거나 올바르지 않습니다(401) — ⚙ 설정에서 새 토큰을 넣어 주세요. 그동안에도 새 글은 토큰 없이 읽어 옵니다.';
+    } else {
+      tokState.textContent = has
+        ? '지금 상태: GitHub 토큰이 이 기기에 저장되어 있습니다 — 보내면 모든 기기에 올라갑니다.'
+        : '지금 상태: 토큰 없음 — 보내면 이 기기에만 보이고 글이 클립보드로 복사됩니다.';
+    }
+    tokState.classList.toggle('on', has && !state.tokenExpired);
     tokInput.placeholder = has ? '새 토큰을 붙여넣으면 바꿉니다' : 'github_pat_… 또는 ghp_…';
     updateSendNote();
   }
@@ -939,6 +995,8 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
       tokSave.disabled = false; tokSave.textContent = t0;
       if (res.status === 'bad') { tokMsg.textContent = res.message; tokMsg.hidden = false; return; }
       setToken(v);
+      state.tokenExpired = false;
+      if (res.status === 'ok') shareBar.hidden = true; /* 예전에 뜬 「토큰이 없어 이 기기에만 보임」 안내 띠 닫기 */
       tokInput.value = ''; tokMsg.hidden = true;
       updateTokState(); renderMessages(false);
       toast(res.status === 'ok' ? '토큰을 이 기기에만 저장했습니다.' : '토큰을 저장했습니다. (지금 연결이 안 되어 확인은 나중에)');
@@ -946,6 +1004,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   });
   tokDel.addEventListener('click', function () {
     setToken('');
+    state.tokenExpired = false;
     tokInput.value = ''; tokMsg.hidden = true;
     updateTokState(); renderMessages(false);
     toast('이 기기에서 토큰을 지웠습니다.');
