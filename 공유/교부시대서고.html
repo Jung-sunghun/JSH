@@ -134,18 +134,25 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .hcard.live{background:linear-gradient(180deg,var(--card),var(--gold-l));border-color:#C6B07A}
 .hcard.live:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--gold)}
 .hcard:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.hcard-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hcard-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .hno{display:inline-flex;align-items:center;justify-content:center;flex:none;
   padding:2px 10px;border-radius:9px;background:var(--navy);color:#fff;font-size:.78em;font-weight:800;
   letter-spacing:0;white-space:nowrap}
 html[data-theme="dark"] .hno{color:#0F151D}
-.hbadge{font-size:.7em;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:3px 10px;border:1px solid transparent;white-space:nowrap}
-.hbadge.build{background:var(--amber-l);color:#8A6A18;border-color:#E4D0A2}
-.hbadge.open{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
-html[data-theme="dark"] .hbadge.open{border-color:#2C5540}
-.hcard-top .hopen{margin-left:auto;font-size:.72em;font-weight:800;color:var(--gold-d)}
-html[data-theme="dark"] .hbadge.build{border-color:#574922;color:var(--amber)}
-.hcard-top .hgo{margin-left:auto;font-size:.72em;font-weight:800;color:var(--gold-d)}
+/* 관 카드 단일 「○○관 열기」 버튼 — 짙은 청록(딥틸) 바탕 + 흰 글씨, 외부 서고 주황 버튼과 구분 */
+.hcard-top .hopend{position:static;display:inline-flex;align-items:center;justify-content:center;min-width:0;
+  padding:3px 10px;border-radius:9px;font-size:.76em;font-weight:800;letter-spacing:-.02em;line-height:1.35;
+  white-space:nowrap;color:#fff !important;background:linear-gradient(160deg,#0C6E7D 0%,#075564 100%);
+  border:1px solid #06434F;box-shadow:0 2px 6px rgba(6,67,79,.28);
+  transition:box-shadow .15s ease,border-color .15s ease}
+.hcard-top .hopend::after{content:"";position:absolute;inset:0;z-index:1}
+.hcard:hover .hopend,.hcard-top .hopend:hover{background:linear-gradient(160deg,#0D7686 0%,#095F6F 100%);
+  border-color:#0A5A69;box-shadow:0 4px 10px rgba(6,67,79,.38),0 0 0 2px rgba(111,211,227,.45)}
+.hcard-top .hopend:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html[data-theme="dark"] .hcard-top .hopend{background:linear-gradient(160deg,#0E7C8C 0%,#0F7686 100%);border-color:#6FD3E3;
+  box-shadow:0 0 0 1px rgba(111,211,227,.22),0 4px 12px rgba(0,0,0,.45)}
+html[data-theme="dark"] .hcard:hover .hopend,html[data-theme="dark"] .hcard-top .hopend:hover{background:linear-gradient(160deg,#0E7C8C 0%,#0F7686 100%);border-color:#B8EFF8;
+  box-shadow:0 0 0 2px rgba(111,211,227,.55),0 4px 12px rgba(0,0,0,.5)}
 .hcard h3{margin-top:10px;font-size:1.02em;font-weight:800;letter-spacing:-.04em;line-height:1.35;color:var(--ink)}
 .hcard h3 .subname{display:block;margin-top:4px;font-size:.78em;font-weight:700;color:var(--muted);letter-spacing:-.01em;line-height:1.5}
 .hcard .hsrc{margin-top:8px;font-size:.78em;line-height:1.6;color:var(--navy-2);font-weight:700}
@@ -157,8 +164,6 @@ html[data-theme="dark"] .hbadge.build{border-color:#574922;color:var(--amber)}
 .hcard .soonbtn{margin-top:auto;padding-top:12px;font-size:.82em;font-weight:800;color:var(--gold-d);
   display:inline-flex;align-items:center;gap:6px}
 .hcard:hover .soonbtn{color:var(--gold)}
-.hcard .openbtn{margin-top:auto;padding-top:12px;font-size:.82em;font-weight:800;color:var(--gold-d);display:inline-flex;align-items:center;gap:6px}
-.hcard.live:hover .openbtn{color:var(--gold)}
 @media (max-width:760px){ .halls{grid-template-columns:1fr} }
 
 /* ── 번역 원칙 ───────────────────────────────────────────── */
@@ -424,42 +429,38 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <h2 id="gateTitle">전체 서고 체계 — 네 관</h2>
     <p class="hnote">제1관~제4관입니다. <b>네 관이 모두 완성</b>되어 열려 있습니다 — <b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다. <b>제1관 변증관</b>은 1~18번 문헌 70%+ 정밀 대역 18편(평균 91.3%, 343,507단어)으로 완결되었고, <b>제2관 요한 크리소스토무스관</b>은 1번 『부자와 나사로』(92.81%, 31,837단어), 2번 『유대인 반박』 1부(94.00%, 29,957단어)·2부(98.38%, 38,230단어), 3번 『첫 설교』(94.55%, 3,592단어), 4번 『칼렌다이』(97.91%, 5,850단어), 5번 『극장과 서커스』(96.89%, 3,207단어), 6번 『탄생 설교 2』(89.65%, 4,211단어), 9번 『요한 복음 설교』 제1편(93.00%, 2,908단어)의 70%+ 정밀 대역 8편(7문헌, 119,792단어)으로 이어집니다.</p>
     <div class="halls">
-      <a class="hcard live" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" aria-label="제1관 변증관 — 열기">
-        <div class="hcard-top"><span class="hno">제1관</span><span class="hbadge open">완성</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제1관</span><a class="hopend" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" aria-label="제1관 변증관 — 새 창으로 열기">변증관 열기</a></div>
         <h3>변증관<span class="subname">반-기독교 공격 ↔ 교부 반박 + 이슬람 대화</span></h3>
         <p class="hsrc">tertullian.org 원전 12편 · 외부 PD 보강 6문헌 · 선별 대역 37단락 · 1~18번 70%+ 정밀 대역 18편 완결(평균 91.3%)</p>
         <p class="hline">포르피리오스·율리아누스의 공격 ↔ 키릴로스·에우세비우스의 반박, 그리고 칼리프와의 대화 — 1~18번 문헌은 70%+ 정밀 대역 완결(343,507단어, 평균 91.3%)</p>
         <p class="pdtag">외부 PD — 로마 오해·박해 변호 · 유대교·헬라 철학 대화 · 역사와 섭리 변증 · 순교자 유스틴 『제1변증서』</p>
         <div class="chips"><span>맞대결 10판</span><span>원전 12편</span><span>외부 PD 6문헌</span><span>정밀 대역 18편 완결 91.3%</span></div>
-        <p class="openbtn">제1관 변증관 열기 →</p>
-      </a>
-      <a class="hcard live" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" aria-label="제2관 요한 크리소스토무스관 — 열기">
-        <div class="hcard-top"><span class="hno">제2관</span><span class="hbadge open">완성</span><span class="hopen">새 창 ↗</span></div>
+      </div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제2관</span><a class="hopend" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" aria-label="제2관 요한 크리소스토무스관 — 새 창으로 열기">크리소스토무스관 열기</a></div>
         <h3>요한 크리소스토무스관<span class="subname">‘황금의 입’ 단독</span></h3>
         <p class="hsrc">tertullian.org 원전 7편 · 외부 PD 보강 10문헌 · 선별 대역 39단락 · 1번 『부자와 나사로』·2번 『유대인 반박』 1·2부·3번 『첫 설교』·4번 『칼렌다이』·5번 『극장과 서커스』·6번 『탄생 설교 2』·9번 『요한 복음 설교』 제1편 70%+ 정밀 대역 8편(7문헌, 92.8%·94.0%·98.4%·94.6%·97.9%·96.9%·89.7%·93.0%, 119,792단어)</p>
         <p class="hline">1번 부자와 나사로 설교 4편(본문 전체, 92.8% 정밀 대역) · 유대인 반박(1–8편) 중 2번 1부 1–4편+결손 보완(94.0% 정밀 대역)·2부 5–8편(98.4% 정밀 대역) · 3번 첫 설교(94.6% 정밀 대역) · 4번 칼렌다이(97.9% 정밀 대역) · 5번 극장과 서커스(96.9% 정밀 대역) · 6번 탄생 설교 2(89.7% 정밀 대역) · 9번 요한 복음 설교 1(93.0% 정밀 대역) · 지진 후에</p>
         <p class="pdtag">외부 PD — 성경 강해 설교 · 재물·구제 윤리 · 동상 사건 위로 · 사제직에 관하여</p>
         <div class="chips"><span>설교 대조 6판</span><span>원전 17문헌</span><span>선별 대역 39단락</span><span>정밀 대역 8편 92.8%·94.0%·98.4%·94.6%·97.9%·96.9%·89.7%·93.0%</span></div>
-        <p class="openbtn">제2관 요한 크리소스토무스관 열기 →</p>
-      </a>
-      <a class="hcard live" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" aria-label="제3관 카파도키아·서방 교부 설교관 — 열기">
-        <div class="hcard-top"><span class="hno">제3관</span><span class="hbadge open">완성</span><span class="hopen">새 창 ↗</span></div>
+      </div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제3관</span><a class="hopend" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" aria-label="제3관 카파도키아·서방 교부 설교관 — 새 창으로 열기">카파도키아·서방관 열기</a></div>
         <h3>카파도키아·서방 교부 설교관<span class="subname">삼위일체·창조·성탄 — 카파도키아 교부와 서방 교부의 설교</span></h3>
         <p class="hsrc">tertullian.org 원전 5편 · 외부 PD 보강 6문헌 · 선별 대역 44단락</p>
         <p class="hline">대 바실리오스 · 나지안주스의 그레고리오스 · 기적자 그레고리오스 · 아마세아의 아스테리오스 · 아퀼레이아의 크로마티우스</p>
         <p class="pdtag">외부 PD — 헥사에메론 · 성령론 · 신학 연설 29–31 · 시편 강해 85편 · 요한복음 강해 26편 · 대 레오 성탄 설교 21·22</p>
         <div class="chips"><span>이단 논박 대조 6판</span><span>원전 11문헌</span><span>선별 대역 44단락</span></div>
-        <p class="openbtn">제3관 카파도키아·서방 교부 설교관 열기 →</p>
-      </a>
-      <a class="hcard live" href="./교부시대서고_제4관_동방_시리아교부관.html" target="_blank" rel="noopener noreferrer" aria-label="제4관 동방·시리아 교부 설교관 — 열기">
-        <div class="hcard-top"><span class="hno">제4관</span><span class="hbadge open">완성</span><span class="hopen">새 창 ↗</span></div>
+      </div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제4관</span><a class="hopend" href="./교부시대서고_제4관_동방_시리아교부관.html" target="_blank" rel="noopener noreferrer" aria-label="제4관 동방·시리아 교부 설교관 — 새 창으로 열기">동방·시리아관 열기</a></div>
         <h3>동방·시리아 교부 설교관<span class="subname">에데사·니시비스·세루그 — 에메사·세베리아노스·세루그의 야곱 등</span></h3>
         <p class="hsrc">tertullian.org 원전 5편 + 교차 #27 · 외부 PD 보강 8문헌 · 선별 대역 51단락</p>
         <p class="hline">에메사의 에우세비우스 · 가발라의 세베리아노스 · 세루그의 야곱 · [비교 참고] 필록세누스 · 안티오키아의 세베루스</p>
         <p class="pdtag">외부 PD — 시리아의 에프렘 『천국 찬가』·『니시비스 찬가』·『성탄 찬가』·『주현절 찬가』 · 아프라하트 『증명서』(1·2·7·21편)</p>
         <div class="chips"><span>핵심 대조 6판</span><span>원전 13문헌</span><span>선별 대역 51단락</span></div>
-        <p class="openbtn">제4관 동방·시리아 교부 설교관 열기 →</p>
-      </a>
+      </div>
     </div>
     <p class="hall-ext-lb">다른 서고로 이어 보기</p>
     <div class="hall-ext" aria-label="다른 서고로 이동">
