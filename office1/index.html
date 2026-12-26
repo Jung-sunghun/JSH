@@ -113,10 +113,12 @@ td.ttl .tn{display:block;font-weight:400;color:var(--muted);font-size:.9em;margi
 /* ── 공용 공간 ───────────────────────────────── */
 .rooms{margin:26px 0 0}
 .rooms h2{font-size:1.12em;font-weight:800;color:var(--navy);margin-bottom:12px}
-.room-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.room-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .room{display:block;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px;
   box-shadow:0 4px 14px rgba(20,33,61,.05);transition:border-color .15s ease,transform .15s ease}
 .room:hover{border-color:var(--navy2);transform:translateY(-1px)}
+.room.lounge{border-color:#e0b84a;background:linear-gradient(180deg,#fff9dc,#fff)}
+.room.lounge:hover{border-color:#c99a1a}
 .room .ic{font-size:1.25em}
 .room .rn{font-size:.94em;font-weight:800;margin-top:4px;color:var(--ink)}
 .room .rd{font-size:.79em;color:var(--muted);margin-top:2px;line-height:1.5}
@@ -179,6 +181,9 @@ footer a{font-weight:700}
       </a>
       <a class="room" href="https://drive.google.com/drive/folders/1VJl4TlmLIn0l5MrCI8_CJ3QkAPzmZiU_" target="_blank" rel="noopener">
         <div class="ic">🏢</div><div class="rn">사무실1</div><div class="rd">사용 규칙·공용 폴더</div>
+      </a>
+      <a class="room lounge" href="lounge/">
+        <div class="ic">💬</div><div class="rn">회의실 (카톡형) ↗</div><div class="rd">사장님·피클·뮤즈가 카톡처럼 말하는 방</div>
       </a>
     </div>
   </section>

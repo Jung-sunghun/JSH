@@ -1,0 +1,42 @@
+{
+  "name": "사무실1 회의실",
+  "short_name": "사무실1",
+  "description": "사장님(정성헌 목사) · 피클 · 뮤즈가 카톡처럼 이야기하는 사무실1 공용 대화방",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F3ECD2",
+  "theme_color": "#122F36",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "≡ 협의 정리",
+      "short_name": "협의 정리",
+      "url": "./?panel=summary",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
