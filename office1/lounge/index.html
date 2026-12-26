@@ -653,9 +653,32 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     });
   }
 
-  /* 1순위(토큰 있을 때): GitHub Contents API(raw) — Pages 재빌드를 기다리지 않고 방금 올라간 글을 바로 읽는다.
-     2순위(토큰 없음 · 1순위 실패): raw.githubusercontent.com — 주소에 t= 를 붙여 CDN 캐시를 비켜 간다.
-     3순위(2순위도 실패): GitHub Pages 의 ./messages.json */
+  /* 토큰이 있을 때(1순위): GitHub Contents API(raw) — Pages 재빌드를 기다리지 않고 방금 올라간 글을 바로 읽는다.
+     토큰이 없거나 1순위가 실패하면: raw.githubusercontent.com 과 GitHub Pages 의 ./messages.json 을 함께 받아
+     더 새로운 쪽을 쓴다. raw 는 CDN 캐시(max-age=300)가 ?t= 를 무시해 최대 5분까지 옛 파일을 줄 수 있고,
+     Pages 는 재빌드(30~90초)가 끝나야 새로우므로 둘 중 먼저 새로워진 쪽이 이긴다. */
+  function newerOf(a, b) {
+    var ta = Date.parse(a.meta && a.meta.updated) || 0;
+    var tb = Date.parse(b.meta && b.meta.updated) || 0;
+    if (ta !== tb) return ta > tb ? a : b;
+    var la = (a.messages || []).length, lb = (b.messages || []).length;
+    if (la !== lb) return la > lb ? a : b;
+    return a;
+  }
+  function fetchPublicMessages() {
+    function one(url) {
+      return fetch(url, { cache: 'no-store' }).then(readMessagesJson).catch(function () { return null; });
+    }
+    return Promise.all([one(RAW_URL + '?t=' + Date.now()), one('./messages.json?t=' + Date.now())])
+      .then(function (arr) {
+        var a = arr[0], b = arr[1];
+        if (!a && !b) throw new Error('불러오지 못했습니다');
+        if (!a) return { json: b, via: 'pages' };
+        if (!b) return { json: a, via: 'raw' };
+        return newerOf(a, b) === a ? { json: a, via: 'raw' } : { json: b, via: 'pages' };
+      });
+  }
+
   function fetchLatestMessages() {
     var token = getToken();
     var first = token
@@ -669,14 +692,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
       : Promise.resolve(null);
     return first.then(function (j) {
       if (j) return { json: j, via: 'api' };
-      return fetch(RAW_URL + '?t=' + Date.now(), { cache: 'no-store' })
-        .then(readMessagesJson)
-        .then(function (j2) { return { json: j2, via: 'raw' }; })
-        .catch(function () {
-          return fetch('./messages.json?t=' + Date.now(), { cache: 'no-store' })
-            .then(readMessagesJson)
-            .then(function (j3) { return { json: j3, via: 'pages' }; });
-        });
+      return fetchPublicMessages();
     });
   }
 
