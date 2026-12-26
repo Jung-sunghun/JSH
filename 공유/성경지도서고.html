@@ -102,7 +102,8 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 @media (min-width:1100px){.halls{grid-template-columns:repeat(4,1fr)}}
 .hcard{position:relative;display:flex;flex-direction:column;
   background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
-  padding:16px 16px 15px;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+  padding:16px 16px 15px;box-shadow:var(--shadow);color:inherit;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .hcard.live{border-color:#C6B07A;background:linear-gradient(180deg,var(--card),var(--gold-l))}
 .hcard.live:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
 .hcard:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -112,13 +113,20 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
   letter-spacing:0;white-space:nowrap}
 html[data-theme="dark"] .hno{color:#0F151D}
 .hcard.soon .hno{background:var(--muted);opacity:.75}
-.hbadge{font-size:.7em;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:3px 10px;border:1px solid transparent;white-space:nowrap}
-.hbadge.open{background:var(--done-l);color:var(--done);border-color:#BCE0C9}
-.hbadge.making{background:var(--amber-l);color:#8A6A18;border-color:#E4D0A2}
-.hbadge.ready{background:var(--bg);color:var(--muted);border-color:var(--line)}
-html[data-theme="dark"] .hbadge.open{border-color:#2C5540}
-html[data-theme="dark"] .hbadge.making{border-color:#574922;color:var(--amber)}
-.hcard-top .hopen{margin-left:auto;font-size:.72em;font-weight:800;color:var(--gold-d)}
+/* 관 카드 단일 「○○관 열기」 버튼 — 짙은 청록(딥틸) 바탕 + 흰 글씨, 외부 서고 주황 버튼과 구분 */
+.hcard-top .hopend{position:static;display:inline-flex;align-items:center;justify-content:center;min-width:0;
+  padding:3px 10px;border-radius:9px;font-size:.76em;font-weight:800;letter-spacing:-.02em;line-height:1.35;
+  white-space:nowrap;color:#fff !important;background:linear-gradient(160deg,#0C6E7D 0%,#075564 100%);
+  border:1px solid #06434F;box-shadow:0 2px 6px rgba(6,67,79,.28);
+  transition:box-shadow .15s ease,border-color .15s ease}
+.hcard-top .hopend::after{content:"";position:absolute;inset:0;z-index:1}
+.hcard:hover .hopend,.hcard-top .hopend:hover{background:linear-gradient(160deg,#0D7686 0%,#095F6F 100%);
+  border-color:#0A5A69;box-shadow:0 4px 10px rgba(6,67,79,.38),0 0 0 2px rgba(111,211,227,.45)}
+.hcard-top .hopend:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html[data-theme="dark"] .hcard-top .hopend{background:linear-gradient(160deg,#0E7C8C 0%,#0F7686 100%);border-color:#6FD3E3;
+  box-shadow:0 0 0 1px rgba(111,211,227,.22),0 4px 12px rgba(0,0,0,.45)}
+html[data-theme="dark"] .hcard:hover .hopend,html[data-theme="dark"] .hcard-top .hopend:hover{background:linear-gradient(160deg,#0E7C8C 0%,#0F7686 100%);border-color:#B8EFF8;
+  box-shadow:0 0 0 2px rgba(111,211,227,.55),0 4px 12px rgba(0,0,0,.5)}
 .hcard h3{margin-top:10px;font-size:1.04em;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
 .hcard h3 .subname{display:block;margin-top:3px;font-size:.78em;font-weight:700;color:var(--muted);letter-spacing:-.01em}
 .hcard .hsrc{margin-top:7px;font-size:.82em;line-height:1.65;color:var(--navy-2);font-weight:700}
@@ -126,9 +134,6 @@ html[data-theme="dark"] .hbadge.making{border-color:#574922;color:var(--amber)}
 .hcard .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
 .hcard .chips span{font-size:.7em;font-weight:800;border-radius:7px;padding:2px 8px;
   background:var(--bg);border:1px solid var(--line);color:var(--muted)}
-.hcard .openbtn{margin-top:auto;padding-top:12px;font-size:.86em;font-weight:800;color:var(--gold-d);
-  display:inline-flex;align-items:center;gap:6px}
-.hcard.live:hover .openbtn{color:var(--gold)}
 .hcard .soonmsg{margin-top:auto;padding-top:12px;font-size:.83em;font-weight:800;color:#8A6A18;line-height:1.55}
 html[data-theme="dark"] .hcard .soonmsg{color:var(--amber)}
 .hcard.soon{background:linear-gradient(180deg,var(--card),var(--bg))}
@@ -343,95 +348,85 @@ html[data-theme="dark"] .firstbox{border-color:#4A3D22}
     <h2 id="gateTitle">전체 서고 체계 — 여섯 관과 네 별관</h2>
     <p class="hnote">제1관~제6관, 그리고 별관 1~4입니다. 본관 여섯 관(<b>제1~6관</b>)과 별관 1~4까지 열 곳이 모두 완성되어 열려 있습니다(완성 10 · 전체 개관). 카드를 누르면 새 창에서 열립니다.</p>
     <div class="halls">
-      <a class="hcard live" href="./성경지도서고_제1관_크로니콘_연대제국지도.html" target="_blank" rel="noopener noreferrer" aria-label="제1관 고대 제국과 연대 — 열기">
-        <div class="hcard-top"><span class="hno">제1관</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제1관</span><a class="hopend" href="./성경지도서고_제1관_크로니콘_연대제국지도.html" target="_blank" rel="noopener noreferrer" aria-label="제1관 고대 제국과 연대 — 새 창으로 열기">연대제국관 열기</a></div>
         <h3>고대 제국과 연대<span class="subname">크로니콘 연대·제국 지도</span></h3>
         <p class="hsrc">유세비우스 『크로니콘』 제1권 (325년경까지 수록 · 히에로니무스 라틴어판 약 380년)</p>
         <p class="hline">민족별 연대기 9개 민족 · 비교 연표 · 올림피아드 249회 · 중심지 41곳 지도 · 2차 참고 도서관</p>
         <div class="chips"><span>약 325년경</span><span>히에로니무스판 약 380년</span><span>9개 민족</span><span>249회</span></div>
-        <p class="openbtn">제1관 열기 →</p>
-      </a>
+      </div>
 
-      <a class="hcard live" href="./성경지도서고_제2관_족장출애굽.html" target="_blank" rel="noopener noreferrer" aria-label="제2관 족장·출애굽의 땅 — 열기">
-        <div class="hcard-top"><span class="hno">제2관</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제2관</span><a class="hopend" href="./성경지도서고_제2관_족장출애굽.html" target="_blank" rel="noopener noreferrer" aria-label="제2관 족장·출애굽의 땅 — 새 창으로 열기">족장출애굽관 열기</a></div>
         <h3>족장·출애굽의 땅<span class="subname">오노마스티콘 지명 지도</span></h3>
         <p class="hsrc">유세비우스 『오노마스티콘』 (약 313–325년) — 창세기·출애굽기</p>
         <p class="hline">창세기·출애굽기 지명 130항목 전수 · 확정/유력 핀 70곳 · 미상·논란 추정 권역 28곳 · 2차 참고 도서관</p>
         <div class="chips"><span>약 313–325년</span><span>창세기·출애굽기</span><span>지명 130항목</span></div>
-        <p class="openbtn">제2관 열기 →</p>
-      </a>
+      </div>
 
-      <a class="hcard live" href="./성경지도서고_제3관_정복12지파.html" target="_blank" rel="noopener noreferrer" aria-label="제3관 정복과 12지파의 땅 — 열기">
-        <div class="hcard-top"><span class="hno">제3관</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제3관</span><a class="hopend" href="./성경지도서고_제3관_정복12지파.html" target="_blank" rel="noopener noreferrer" aria-label="제3관 정복과 12지파의 땅 — 새 창으로 열기">정복12지파관 열기</a></div>
         <h3>정복과 12지파의 땅<span class="subname">오노마스티콘 지명 지도</span></h3>
         <p class="hsrc">유세비우스 『오노마스티콘』 (약 313–325년) — 민수기·신명기·여호수아·사사기</p>
         <p class="hline">민수기~사사기 지명 601항목 전수 · 확정/유력 핀 330곳 · 미상·논란 추정 권역 25곳 · 2차 참고 도서관</p>
         <div class="chips"><span>약 313–325년</span><span>민수기~사사기</span><span>지명 601항목</span></div>
-        <p class="openbtn">제3관 열기 →</p>
-      </a>
+      </div>
 
-      <a class="hcard live" href="./성경지도서고_제4관_왕국선지자.html" target="_blank" rel="noopener noreferrer" aria-label="제4관 왕국과 선지자의 땅 — 열기">
-        <div class="hcard-top"><span class="hno">제4관</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제4관</span><a class="hopend" href="./성경지도서고_제4관_왕국선지자.html" target="_blank" rel="noopener noreferrer" aria-label="제4관 왕국과 선지자의 땅 — 새 창으로 열기">왕국선지자관 열기</a></div>
         <h3>왕국과 선지자의 땅<span class="subname">오노마스티콘 지명 지도</span></h3>
         <p class="hsrc">유세비우스 『오노마스티콘』 (약 313–325년) — 사무엘상·하 ~ 역대기·선지서</p>
         <p class="hline">사무엘~선지서 지명 267항목 전수 · 확정/유력 핀 172곳 · 미상·논란 추정 권역 21곳 · 2차 참고 도서관</p>
         <div class="chips"><span>약 313–325년</span><span>사무엘~선지서</span><span>지명 267항목</span></div>
-        <p class="openbtn">제4관 열기 →</p>
-      </a>
+      </div>
 
-      <a class="hcard live" href="./성경지도서고_제5관_복음의땅.html" target="_blank" rel="noopener noreferrer" aria-label="제5관 복음의 땅 — 열기">
-        <div class="hcard-top"><span class="hno">제5관</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제5관</span><a class="hopend" href="./성경지도서고_제5관_복음의땅.html" target="_blank" rel="noopener noreferrer" aria-label="제5관 복음의 땅 — 새 창으로 열기">복음의땅관 열기</a></div>
         <h3>복음의 땅<span class="subname">오노마스티콘 지명 지도</span></h3>
         <p class="hsrc">유세비우스 『오노마스티콘』 (약 313–325년) — 사복음서(마태·마가·누가·요한)</p>
         <p class="hline">사복음서 지명 23항목 전수 · 확정 10·유력 12 핀 22곳 · 미상·논란 추정 권역 1곳 · 2차 참고 도서관</p>
         <div class="chips"><span>약 313–325년</span><span>사복음서</span><span>지명 23항목</span></div>
-        <p class="openbtn">제5관 열기 →</p>
-      </a>
+      </div>
 
-      <a class="hcard live" href="./성경지도서고_제6관_초대교회순교.html" target="_blank" rel="noopener noreferrer" aria-label="제6관 초대교회와 순교의 땅 — 열기">
-        <div class="hcard-top"><span class="hno">제6관</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제6관</span><a class="hopend" href="./성경지도서고_제6관_초대교회순교.html" target="_blank" rel="noopener noreferrer" aria-label="제6관 초대교회와 순교의 땅 — 새 창으로 열기">초대교회순교관 열기</a></div>
         <h3>초대교회와 순교의 땅<span class="subname">팔레스타인 순교사</span></h3>
         <p class="hsrc">유세비우스 『팔레스타인 순교사』 (311년 장편본 · 313–316년 축약본)</p>
         <p class="hline">303–311년 대박해 순교자·사건 55항목 · 연표 37건 · 확정 15·유력 2 핀 17곳 · 미상·논란 10개 추정 권역 · 2차 참고 도서관</p>
         <div class="chips"><span>303–311년</span><span>순교자·사건 55항목</span><span>지명 17곳</span></div>
-        <p class="openbtn">제6관 열기 →</p>
-      </a>
+      </div>
 
-      <a class="hcard live" href="./성경지도서고_별관1_복음서카논표.html" target="_blank" rel="noopener noreferrer" aria-label="별관 1 복음서 카논 표 — 열기">
-        <div class="hcard-top"><span class="hno">별관 1</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">별관 1</span><a class="hopend" href="./성경지도서고_별관1_복음서카논표.html" target="_blank" rel="noopener noreferrer" aria-label="별관 1 복음서 카논 표 — 새 창으로 열기">복음서카논관 열기</a></div>
         <h3>복음서 카논 표<span class="subname">사복음서 병행 구절 대조</span></h3>
         <p class="hsrc">유세비우스 『복음서 카논 표』 I–X + 「카르피아누스에게 보낸 편지」</p>
         <p class="hline">카논 표 I–X 650행 · 사복음서 단락 1,170 · 4컬럼 병렬 비교 · 구절 검색 · 제5관 지명 23곳 연결 · PD 카논 표 도판 16점</p>
         <div class="chips"><span>카논 I–X 650행</span><span>단락 1,170</span><span>도판 16점</span></div>
-        <p class="openbtn">별관 1 열기 →</p>
-      </a>
+      </div>
 
-      <a class="hcard live" href="./성경지도서고_별관2_고지도사본실.html" target="_blank" rel="noopener noreferrer" aria-label="별관 2 세계 도서관 고지도·사본실 — 열기">
-        <div class="hcard-top"><span class="hno">별관 2</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">별관 2</span><a class="hopend" href="./성경지도서고_별관2_고지도사본실.html" target="_blank" rel="noopener noreferrer" aria-label="별관 2 세계 도서관 고지도·사본실 — 새 창으로 열기">고지도사본관 열기</a></div>
         <h3>세계 도서관 고지도·사본실<span class="subname">퍼블릭 도메인 고지도 · 사본</span></h3>
         <p class="hsrc">퍼블릭 도메인 고지도 · 세계 주요 도서관 사본 (본관 제1~6관 통합)</p>
         <p class="hline">통합 카드 102건 · PD 미리보기 83점 · 뷰어 바로 열기 23건 · 별관 특별 도판 5점(마다바 모자이크 지도 · 헤리퍼드 마파 문디)</p>
         <div class="chips"><span>통합 102건</span><span>미리보기 83점</span><span>특별 도판 5점</span></div>
-        <p class="openbtn">별관 2 열기 →</p>
-      </a>
+      </div>
 
-      <a class="hcard live" href="./성경지도서고_별관3_후계연대기_기독교지리.html" target="_blank" rel="noopener noreferrer" aria-label="별관 3 후계 연대기·고대 기독교 지리관 — 열기">
-        <div class="hcard-top"><span class="hno">별관 3</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">별관 3</span><a class="hopend" href="./성경지도서고_별관3_후계연대기_기독교지리.html" target="_blank" rel="noopener noreferrer" aria-label="별관 3 후계 연대기·고대 기독교 지리관 — 새 창으로 열기">후계연대기관 열기</a></div>
         <h3>후계 연대기·고대 기독교 지리관<span class="subname">유세비우스 이후의 직계 후계 연대기와 6세기 기독교 지리</span></h3>
         <p class="hsrc">히에로니무스 『연대기』 · 에데사의 야곱 『계속 연대기』 · 세비야의 이시도루스 『연대기』 · 코스마스 『그리스도교 지리서』 (tertullian.org)</p>
         <p class="hline">1차 원전 4종 문헌별 탭 · 통합 연표 비교 19행 · 지도 핀 38곳 + 점선 권역 8곳 · PD 도판 21점 · 도서관·간행본 레코드 16건</p>
         <div class="chips"><span>원전 4종</span><span>핀 38곳</span><span>도판 21점</span></div>
-        <p class="openbtn">별관 3 열기 →</p>
-      </a>
+      </div>
 
-      <a class="hcard live" href="./성경지도서고_별관4_동방로마연대기.html" target="_blank" rel="noopener noreferrer" aria-label="별관 4 고대 동방·로마 연대기실 — 열기">
-        <div class="hcard-top"><span class="hno">별관 4</span><span class="hbadge open">열기</span><span class="hopen">새 창 ↗</span></div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">별관 4</span><a class="hopend" href="./성경지도서고_별관4_동방로마연대기.html" target="_blank" rel="noopener noreferrer" aria-label="별관 4 고대 동방·로마 연대기실 — 새 창으로 열기">동방로마연대기관 열기</a></div>
         <h3>고대 동방·로마 연대기실<span class="subname">4~8세기 로마·동방 연대기와 예루살렘 함락 증언</span></h3>
         <p class="hsrc">4~8세기 로마·동방 연대기 7종 + 예루살렘 함락 특집 2종 (tertullian.org 퍼블릭 도메인 원전 9종)</p>
         <p class="hline">통합 연표 94건 · 예루살렘 함락 특집 26건 · 지명 32핀 + 6권역 · 2차 참고 도서관 33건 · PD/CC0 도판 22점</p>
         <div class="chips"><span>연대기 7종</span><span>통합 연표 94건</span><span>도판 22점</span></div>
-        <p class="openbtn">별관 4 열기 →</p>
-      </a>
+      </div>
     </div>
 
     <p class="extlead">다른 서고로 <span>누르면 새 창에서 그 대문이 열립니다.</span></p>
