@@ -211,20 +211,43 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   padding:10px 16px;border-radius:12px;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:560px){
-  body{font-size:16.5px}
-  .roomhead h1{font-size:1.28em}
+/* ── 휴대폰(≤640px): 머리말·입력창 압축, 필터 칩 한 줄 ── */
+@media (max-width:640px){
+  body{font-size:16px}
+  /* 머리말 — ① 도구 줄 ② 제목·연결 상태 줄 (참여자 칩은 아래 필터 칩과 겹치므로 숨김) */
+  .top{padding:calc(5px + var(--safe-top)) 8px 5px;border-bottom-width:2px}
+  .topbar{gap:4px;flex-wrap:nowrap}
+  .tbtn{min-height:36px;padding:4px 8px;border-radius:9px;font-size:.82em;gap:4px;line-height:1.1}
+  .tbtn.icon{min-width:36px;padding:4px 6px;font-size:1.02em}
+  .roomhead{margin-top:4px;gap:2px 8px;flex-wrap:nowrap;align-items:center}
+  .roomhead h1{font-size:1.08em;line-height:1.2}
+  .members{display:none}
+  .live{font-size:.72em;margin-left:auto}
+  /* 걸러보기 — 다섯 칩이 390px 안에 한 줄로 */
+  .filters{gap:4px;padding:5px 8px;justify-content:space-between;overflow-x:auto}
+  .fchip{font-size:.78em;min-height:34px;padding:3px 7px;gap:4px}
+  .fchip .n{font-size:.8em;min-width:16px;padding:0 4px}
+  /* 입력창 — 받는 사람·태그 한 줄 + 입력칸·보내기 + 짧은 안내 한 줄 */
+  .composer{padding:6px 8px calc(6px + var(--safe-bot));gap:6px}
+  .crow{gap:6px;flex-wrap:nowrap}
+  .clabel{font-size:.72em}
+  .seg{border-radius:9px}
+  .seg button{min-height:36px;padding:3px 8px;font-size:.8em}
+  .tagsel{font-size:.74em;gap:4px;margin-left:auto}
+  .tagsel select{min-height:36px;padding:2px 4px;border-radius:9px}
+  .crow2{gap:6px;align-items:center}
+  #text{min-height:40px;max-height:110px;padding:7px 11px;border-radius:11px;font-size:.95em;line-height:1.45}
+  .send{min-height:40px;padding:6px 14px;border-radius:11px;font-size:.95em}
+  .sendnote{font-size:.7em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toast{top:calc(84px + var(--safe-top))}
+  /* 대화 말풍선 */
   .msg .col{max-width:calc(100% - 50px)}
   .avatar{width:38px;height:38px;font-size:1.02em}
-  .tagsel{margin-left:0}
-  .send{padding:8px 16px}
-  .tbtn{padding:6px 10px}
-  .filters{gap:6px;padding:8px 10px}
-  .fchip{padding:4px 9px;font-size:.84em}
-  .fchip .n{min-width:18px;padding:0 5px}
 }
 @media (max-width:370px){
-  .mb{font-size:.72em;padding:1px 8px}
+  .filters{gap:3px;padding:5px 6px}
+  .fchip{font-size:.74em;padding:3px 5px}
+  .clabel{display:none}
 }
 </style>
 </head>
@@ -623,14 +646,37 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     }
   }
 
+  var narrowMQ = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+  function isNarrow() { return !!(narrowMQ && narrowMQ.matches); }
+
   function updateSendNote(errText) {
-    if (errText) { sendNote.textContent = errText; sendNote.classList.add('err'); return; }
+    if (errText) { sendNote.textContent = errText; sendNote.title = errText; sendNote.classList.add('err'); return; }
     sendNote.classList.remove('err');
+    var msg;
     if (getToken() && state.tokenExpired) {
-      sendNote.textContent = '⚠ 토큰이 만료되었거나 올바르지 않습니다(401). ⚙ 설정에서 다시 넣어 주세요. — 새 글 읽기는 계속됩니다.';
+      msg = isNarrow()
+        ? '⚠ 토큰 만료(401) — ⚙ 설정에서 다시 넣어 주세요.'
+        : '⚠ 토큰이 만료되었거나 올바르지 않습니다(401). ⚙ 설정에서 다시 넣어 주세요. — 새 글 읽기는 계속됩니다.';
+      sendNote.textContent = msg; sendNote.title = msg;
       sendNote.classList.add('err');
-    } else if (getToken()) sendNote.textContent = '✅ GitHub에 올라가는 모드 — 보내면 PC · 휴대폰 · AI들이 함께 봅니다.';
-    else sendNote.textContent = '🔓 토큰 없음 — 보내면 이 기기에만 보이고 글은 클립보드에 복사됩니다. ⚙ 설정에서 토큰을 넣으면 모든 기기에 올라갑니다.';
+    } else if (getToken()) {
+      msg = isNarrow()
+        ? '✅ GitHub 실시간 공유'
+        : '✅ GitHub에 올라가는 모드 — 보내면 PC · 휴대폰 · AI들이 함께 봅니다.';
+      sendNote.textContent = msg;
+      sendNote.title = '✅ GitHub에 올라가는 모드 — 보내면 PC · 휴대폰 · AI들이 함께 봅니다.';
+    } else {
+      msg = isNarrow()
+        ? '🔓 토큰 없음 — 이 기기에만 보임 · ⚙에서 토큰 넣기'
+        : '🔓 토큰 없음 — 보내면 이 기기에만 보이고 글은 클립보드에 복사됩니다. ⚙ 설정에서 토큰을 넣으면 모든 기기에 올라갑니다.';
+      sendNote.textContent = msg;
+      sendNote.title = '🔓 토큰 없음 — 보내면 이 기기에만 보이고 글은 클립보드에 복사됩니다. ⚙ 설정에서 토큰을 넣으면 모든 기기에 올라갑니다.';
+    }
+  }
+  if (narrowMQ) {
+    var onNarrowChange = function () { updateSendNote(); };
+    if (narrowMQ.addEventListener) narrowMQ.addEventListener('change', onNarrowChange);
+    else if (narrowMQ.addListener) narrowMQ.addListener(onNarrowChange);
   }
 
   /* 1순위(토큰) 읽기가 401을 돌려주면: 토큰 만료 안내를 한 번 띄우고, 읽기는 2·3순위로 계속한다. */
