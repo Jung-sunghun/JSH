@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>회의실</title>
-<meta name="description" content="회의실 — 사장님(정성헌 목사) · 피클 · 뮤즈가 카톡처럼 이야기하는 공용 대화방">
+<meta name="description" content="회의실 — 사장님(정성헌 목사) · 피클 · 뮤즈 · 버드가 카톡처럼 이야기하는 공용 대화방">
 <meta name="theme-color" content="#122F36">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,6 +23,7 @@
   --card:#FFFFFF; --line:#E0D7BA; --line2:#EDE6CE;
   --pk:#2563A8; --pk-ink:#17477C;
   --mu1:#B9A7FF; --mu2:#86E0CD;
+  --bd:#EA580C; --bd-ink:#B94506;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bot: env(safe-area-inset-bottom, 0px);
 }
@@ -60,7 +61,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
 .mb{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
   border-radius:999px;padding:1px 10px;font-size:.78em;font-weight:800;color:#EAF2EE;white-space:nowrap}
 .mb .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-.mb-me .dot{background:var(--gold)} .mb-pk .dot{background:#69A9EA} .mb-mu .dot{background:#9FE4D0}
+.mb-me .dot{background:var(--gold)} .mb-pk .dot{background:#69A9EA} .mb-mu .dot{background:#9FE4D0} .mb-bd .dot{background:#FB923C}
 .cnt{font-size:.78em;font-weight:800;color:#FFD86B;white-space:nowrap}
 .live{font-size:.75em;font-weight:700;color:#BFE8CF;white-space:nowrap}
 .live.off{color:#FFC9A3}
@@ -89,6 +90,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   font-weight:900;font-size:1.15em;border:2px solid #fff;box-shadow:0 2px 6px rgba(40,40,10,.2);margin-top:2px}
 .av-pk{background:var(--pk);color:#fff}
 .av-mu{background:linear-gradient(135deg,var(--mu1),var(--mu2));color:#2B2457}
+.av-bd{background:var(--bd);color:#fff}
 .av-me{background:var(--gold);color:#3A2F00;border-color:#FFF7B8}
 .msg .col{display:flex;flex-direction:column;min-width:0;max-width:min(700px, calc(100% - 54px))}
 .msg.me .col{align-items:flex-end}
@@ -96,6 +98,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
 .meta .nm{font-weight:900}
 .msg.pk .meta .nm{color:var(--pk-ink)}
 .msg.mu .meta .nm{color:#5A3E9E}
+.msg.bd .meta .nm{color:var(--bd-ink)}
 .msg.me .meta .nm{color:#6A5400}
 .tag{display:inline-block;border-radius:999px;padding:0 8px;font-size:.95em;font-weight:800;line-height:1.55;border:1px solid transparent}
 .tag-지시{background:#FFE7A3;color:#6B4700;border-color:#E8C55A}
@@ -109,7 +112,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
 .bubble{padding:9px 13px 10px;border-radius:16px;font-size:1.03em;line-height:1.62;white-space:pre-wrap;
   overflow-wrap:anywhere;box-shadow:0 1px 3px rgba(70,60,20,.16);max-width:100%}
 .msg.me .bubble{background:var(--gold);color:var(--gold-ink);border-top-right-radius:4px}
-.msg.pk .bubble,.msg.mu .bubble{background:#fff;color:var(--ink);border-top-left-radius:4px;border:1px solid #EFE8D0}
+.msg.pk .bubble,.msg.mu .bubble,.msg.bd .bubble{background:#fff;color:var(--ink);border-top-left-radius:4px;border:1px solid #EFE8D0}
 .msg.is-local .bubble{box-shadow:0 0 0 2px #E0A93B inset, 0 1px 3px rgba(70,60,20,.16)}
 .time{flex:0 0 auto;font-size:.72em;color:#6A6A55;font-weight:700;white-space:nowrap;padding-bottom:2px}
 .bubble a.lnk{color:#133E7A;font-weight:800;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
@@ -240,11 +243,12 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     </div>
     <div class="roomhead">
       <h1>회의실</h1>
-      <div class="members" aria-label="참여자 3명 — 사장님, 피클, 뮤즈">
+      <div class="members" aria-label="참여자 4명 — 사장님, 피클, 뮤즈, 버드">
         <span class="mb mb-me"><i class="dot"></i>사장님</span>
         <span class="mb mb-pk"><i class="dot"></i>피클</span>
         <span class="mb mb-mu"><i class="dot"></i>뮤즈</span>
-        <span class="cnt">참여자 3</span>
+        <span class="mb mb-bd"><i class="dot"></i>버드</span>
+        <span class="cnt">참여자 4</span>
       </div>
       <span class="live" id="live" title="15초마다 저절로 새 소식을 확인합니다">● 확인 중…</span>
     </div>
@@ -255,6 +259,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     <button class="fchip" type="button" data-f="사장님">사장님<span class="n" id="f-me">0</span></button>
     <button class="fchip" type="button" data-f="피클">피클<span class="n" id="f-pk">0</span></button>
     <button class="fchip" type="button" data-f="뮤즈">뮤즈<span class="n" id="f-mu">0</span></button>
+    <button class="fchip" type="button" data-f="버드">버드<span class="n" id="f-bd">0</span></button>
   </nav>
 
   <main class="msgs" id="msgs" aria-label="대화 내용">
@@ -277,6 +282,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
         <button type="button" data-to="전체" class="on">전체</button>
         <button type="button" data-to="피클">@피클</button>
         <button type="button" data-to="뮤즈">@뮤즈</button>
+        <button type="button" data-to="버드">@버드</button>
       </div>
       <label class="tagsel">태그
         <select id="tagSel" aria-label="태그">
@@ -361,8 +367,8 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   var REFRESH_MS = 15000;
 
   var TAGS = ['지시', '진행', '완료', '메모'];
-  var FROM_CLASS = { '사장님': 'me', '피클': 'pk', '뮤즈': 'mu' };
-  var FILTER_ID = { '전체': 'all', '사장님': 'me', '피클': 'pk', '뮤즈': 'mu' };
+  var FROM_CLASS = { '사장님': 'me', '피클': 'pk', '뮤즈': 'mu', '버드': 'bd' };
+  var FILTER_ID = { '전체': 'all', '사장님': 'me', '피클': 'pk', '뮤즈': 'mu', '버드': 'bd' };
   var TYPES = [
     { k: '합의', icon: '✅', label: '합의 사항' },
     { k: '진행', icon: '🔄', label: '진행 중인 일' },
@@ -509,7 +515,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     return {
       id: m.id || ('x-' + t),
       from: from,
-      to: (m.to === '피클' || m.to === '뮤즈') ? m.to : '전체',
+      to: (m.to === '피클' || m.to === '뮤즈' || m.to === '버드') ? m.to : '전체',
       tag: TAGS.indexOf(m.tag) >= 0 ? m.tag : '메모',
       time: m.time || '',
       ts: t,
@@ -528,8 +534,8 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   function msgHtml(m) {
     var cls = FROM_CLASS[m.from];
     var isMe = cls === 'me';
-    var avChar = isMe ? '정' : (cls === 'pk' ? 'P' : 'M');
-    var avCls = isMe ? 'av-me' : (cls === 'pk' ? 'av-pk' : 'av-mu');
+    var avChar = isMe ? '정' : (cls === 'pk' ? 'P' : (cls === 'mu' ? 'M' : 'B'));
+    var avCls = isMe ? 'av-me' : (cls === 'pk' ? 'av-pk' : (cls === 'mu' ? 'av-mu' : 'av-bd'));
     var h = '<div class="msg ' + cls + (m.local ? ' is-local' : '') + '">';
     h += '<div class="avatar ' + avCls + '" aria-hidden="true">' + avChar + '</div>';
     h += '<div class="col">';
@@ -551,7 +557,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
 
   function renderMessages(forceBottom) {
     var list = allMessages();
-    var counts = { '전체': list.length, '사장님': 0, '피클': 0, '뮤즈': 0 };
+    var counts = { '전체': list.length, '사장님': 0, '피클': 0, '뮤즈': 0, '버드': 0 };
     list.forEach(function (m) { counts[m.from]++; });
     Object.keys(counts).forEach(function (k) {
       var el = document.getElementById('f-' + FILTER_ID[k]);
@@ -623,7 +629,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     if (getToken() && state.tokenExpired) {
       sendNote.textContent = '⚠ 토큰이 만료되었거나 올바르지 않습니다(401). ⚙ 설정에서 다시 넣어 주세요. — 새 글 읽기는 계속됩니다.';
       sendNote.classList.add('err');
-    } else if (getToken()) sendNote.textContent = '✅ GitHub에 올라가는 모드 — 보내면 PC · 휴대폰 · 뮤즈가 함께 봅니다.';
+    } else if (getToken()) sendNote.textContent = '✅ GitHub에 올라가는 모드 — 보내면 PC · 휴대폰 · AI들이 함께 봅니다.';
     else sendNote.textContent = '🔓 토큰 없음 — 보내면 이 기기에만 보이고 글은 클립보드에 복사됩니다. ⚙ 설정에서 토큰을 넣으면 모든 기기에 올라갑니다.';
   }
 
