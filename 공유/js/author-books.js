@@ -6,7 +6,7 @@
 
    붙이는 법 — 서고 HTML 끝에 한 줄:
 
-     <script src="./js/author-books.js?v=20261228a"
+     <script src="./js/author-books.js?v=20261228b"
              data-host="header.hero .wrap" data-stop=".statrow" defer></script>
 
    · data-host      카드를 넣을 머리(제목) 상자 — 이 상자 안의 앞쪽 자식들이
@@ -268,6 +268,7 @@
 #hpBookModal .hbk-covers figure{margin:0;min-width:0}
 #hpBookModal .hbk-covers img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #eee3d0;background:#fff;box-shadow:0 8px 20px rgba(60,25,20,.16)}
 #hpBookModal .hbk-covers figcaption{margin:6px 0 0;text-align:center;font-size:.68em;font-weight:800;letter-spacing:.08em;color:#9a8467}
+#hpBookModal .hbk-covers.hbk-covers-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:660px}
 #hpBookModal .hbk-quote{margin:0 0 4px;padding:13px 18px;border-left:4px solid #c1912f;border-radius:0 10px 10px 0;
   background:#fdf7ea;font-size:.9em;font-weight:800;line-height:1.75;color:#5e1220}
 #hpBookModal .hbk-volt{margin:4px 0 0;font-size:1.16em;font-weight:900;letter-spacing:-.03em;line-height:1.38;color:#4a0f1b}
@@ -486,10 +487,24 @@
           <h3 class="hbk-h3">하나님의 시간표가 무너진 집을 다시 세우다</h3>
           <p class="hbk-h3sub">룻기 4장, 단 85절을 65편의 설교로 풀어냈습니다. 『룻기 강해』 전 3권의 권별 소개 · 레위기 강해 완간 후 순차 출간</p>
           <p class="hbk-quote">룻기 4장, 단 85절을 65편의 설교로 풀어냈습니다. 하나님의 시간표는 흉년에도 멈추지 않았습니다. 율법이 포기한 자리에 복음이 값을 치렀습니다. 과부의 눈물이 왕의 족보가 되었습니다.</p>
+          <div class="hbk-covers hbk-covers-3">
+            <figure>
+              <img src="{{BASE}}img/books/r3v1f.webp" width="440" height="624" loading="lazy" decoding="async" alt="룻기 강해 1권 — 바욤하제 하나님의 시간표 (앞표지)">
+              <figcaption>제1권</figcaption>
+            </figure>
+            <figure>
+              <img src="{{BASE}}img/books/r3v2f.webp" width="440" height="624" loading="lazy" decoding="async" alt="룻기 강해 2권 — 어머니의 하나님이 나의 하나님 (앞표지)">
+              <figcaption>제2권</figcaption>
+            </figure>
+            <figure>
+              <img src="{{BASE}}img/books/r3v3f.webp" width="440" height="624" loading="lazy" decoding="async" alt="룻기 강해 3권 — 과부의 눈물이 왕의 족보가 되기까지 (앞표지)">
+              <figcaption>제3권</figcaption>
+            </figure>
+          </div>
 
           <article class="hbk-vol">
             <p class="hbk-kick">룻기 강해 · 제1권</p>
-            <h4 class="hbk-volt">바욤하제 하나님의 시간표(בַּיּוֹם הַזֶּה)</h4>
+            <h4 class="hbk-volt">바욤하제 하나님의 시간표</h4>
             <p class="hbk-vols">사사시대의 영적흉년과 고엘의 서막</p>
             <p class="hbk-vhook">빵을 찾아 떠난 남자는 무덤을 얻었고, 빈손으로 돌아온 여인에게는 하나님의 시간표가 열렸습니다.</p>
             <p class="hbk-vold">룻기는 사사들이 치리하던 때에 그 땅에 흉년이 들었다는 한 문장으로 시작합니다. 흉년은 밭에서 시작된 재앙이 아니었습니다. 참 왕을 버린 시대였고, 사람마다 자기 소견에 옳은 대로 행하던 사백 년이었습니다. 떡 집이라는 뜻을 가진 베들레헴에서 태어난 엘리멜렉은 그 이름이 하나님은 나의 왕이시라는 고백인데도, 빵 때문에 약속의 땅을 떠나 모압에 거류하였고, 모압에 머문 지 십 년쯤에 두 아들까지 죽어 남은 것은 아내와 며느리뿐이었습니다. 저주받은 땅에서 돌아온 것은 마라 같은 쓴 인생을 안은 나오미와, 그 여인을 붙든 이방 여인 룻이었습니다.</p>
