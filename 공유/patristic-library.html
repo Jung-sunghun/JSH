@@ -391,8 +391,8 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 table{display:block;max-height:62vh;overflow:auto}
 .hcard{cursor:pointer}.hcard a{padding:.6rem .8rem;display:inline-block}
 .doclink,.docalt{padding:.55rem .75rem;display:inline-block}
-</style></head>
-<body><nav class="pat-crumb" aria-label="현재 위치"><span aria-current="page">교부시대서고 대문</span></nav><nav class="pat-cat" aria-label="카테고리"><a href="#hall1">들어가기</a><a href="#listsTitle">이야기</a><a href="#listsTitle">만남</a><a href="#listsTitle">표와 지도</a><a href="#guideTitle">출처와 검증</a></nav>
+</style><style>.topbar .pat-cat{display:flex;flex-wrap:nowrap;gap:6px;margin:0;flex:none}.topbar .pat-cat a{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;border:1px solid #1C2E49;background:#2B4162;color:#fff;white-space:nowrap;text-decoration:none}.topbar .pat-cat a:hover{background:#1C2E49;color:#fff}</style></head>
+<body>
 
 <!-- [홈 화면 바로가기 안내] 상단 띠 ───────────────────────────── -->
 <div id="hpguideBar" role="region" aria-label="홈 화면 바로가기 안내">
@@ -402,7 +402,7 @@ table{display:block;max-height:62vh;overflow:auto}
 <!-- 상단 단추 줄 -->
 <div class="topbar" role="group" aria-label="화면 도구">
   <button type="button" id="guideBtn" aria-controls="guideTitle">사용안내</button>
-  <button type="button" id="storyBtn">만든 이야기</button>
+  <button type="button" id="storyBtn">만든 이야기</button><nav class="pat-cat" aria-label="카테고리"><a href="#gateTitle">들어가기</a><a href="#storyTitle">이야기</a><a href="#listsTitle">표와 지도</a><a href="#makerBox">출처와 검증</a></nav>
   <span class="grow"></span>
   <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
   <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>

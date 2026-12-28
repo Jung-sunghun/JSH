@@ -370,7 +370,7 @@ table{display:block;max-height:62vh;overflow:auto}
             
             <h1>동방·시리아 교부 설교관<span class="hanja">에데사·니시비스·세루그</span></h1>
           </div>
-          <nav class="tabs" id="tabsNav" aria-label="화면 전환"><button type="button" class="tab-btn" data-tab="duel" aria-selected="true">핵심 대조</button><button type="button" class="tab-btn" data-tab="tert" aria-selected="false">동방·시리아 원전</button><button type="button" class="tab-btn" data-tab="pd" aria-selected="false">2차 참고·도서관</button><button type="button" class="tab-btn" data-tab="timeline" aria-selected="false">연표</button><button type="button" class="tab-btn" data-tab="verify" aria-selected="false">원전 검증</button></nav><nav class="pat-cat" aria-label="카테고리"><button type="button" data-goto-tab="duel">들어가기</button><button type="button" data-goto-tab="tert">이야기</button><button type="button" data-goto-tab="duel">만남</button><button type="button" data-goto-tab="timeline">표와 지도</button><button type="button" data-goto-tab="verify">출처와 검증</button></nav>
+          <nav class="tabs" id="tabsNav" aria-label="화면 전환"><button type="button" class="tab-btn" data-tab="duel" aria-selected="true">핵심 대조</button><button type="button" class="tab-btn" data-tab="tert" aria-selected="false">동방·시리아 원전</button><button type="button" class="tab-btn" data-tab="pd" aria-selected="false">2차 참고·도서관</button><button type="button" class="tab-btn" data-tab="timeline" aria-selected="false">연표</button><button type="button" class="tab-btn" data-tab="verify" aria-selected="false">원전 검증</button></nav><nav class="pat-cat" aria-label="카테고리"><button type="button" data-goto-tab="__top">들어가기</button><button type="button" data-goto-tab="tert">이야기</button><button type="button" data-goto-tab="duel">만남</button><button type="button" data-goto-tab="timeline">표와 지도</button><button type="button" data-goto-tab="verify">출처와 검증</button></nav>
         </div>
         <div class="hero-grid">
           <div class="hero-copy">
@@ -1027,7 +1027,7 @@ table{display:block;max-height:62vh;overflow:auto}
 <script id="pat-unify-js">
 document.addEventListener('click',function(e){
  var c=e.target.closest('.pat-cat [data-goto-tab]');
- if(c){var b=document.querySelector('.tab-btn[data-tab="'+c.getAttribute('data-goto-tab')+'"]');if(b){b.click();window.scrollTo({top:0});}return;}
+ if(c){var g=c.getAttribute('data-goto-tab');if(g==='__top'){window.scrollTo({top:0,behavior:'smooth'});return;}var b=document.querySelector('.tab-btn[data-tab="'+g+'"]');if(b){b.click();window.scrollTo({top:0});}return;}
  var card=e.target.closest('.hcard');
  if(card&&!e.target.closest('a')){var a=card.querySelector('a[href]');if(a)window.open(a.href,'_blank','noopener');}
 });
