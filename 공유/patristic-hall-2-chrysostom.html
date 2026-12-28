@@ -313,16 +313,15 @@ footer.foot{max-width:1500px; margin:1.5rem auto 0; padding:1rem .9rem 2rem; bor
 <style id="pat-unify-css">
 .pat-crumb{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:1rem auto;max-width:1180px;padding:.7rem 1rem;font-size:.95rem}
 .pat-crumb a{padding:.45rem .7rem;border:1px solid var(--line,#ccc);border-radius:999px;text-decoration:none}
-.pat-cat{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
-.pat-cat button,.pat-cat a{padding:.55rem .85rem;border-radius:999px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;cursor:pointer;text-decoration:none;font:inherit}
 .pat-find{display:flex;gap:.4rem;flex-wrap:wrap}.pat-find input{padding:.5rem .7rem;border-radius:999px;border:1px solid var(--line,#ccc);font:inherit}
 table{display:block;max-height:62vh;overflow:auto}
 .hcard{cursor:pointer}.hcard a{padding:.6rem .8rem;display:inline-block}
 .doclink,.docalt{padding:.55rem .75rem;display:inline-block}
-</style><style>/* 카테고리 버튼 통일: 같은 위치·모양·컬러·사이즈 */
-body .pat-cat{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex:none;align-items:center}
-body .pat-cat a,body .pat-cat button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;box-sizing:border-box;font-size:.82rem;font-weight:800;line-height:1;padding:.42rem .78rem;border-radius:9px;border:1px solid #1C2E49;background:#2B4162;color:#fff;white-space:nowrap;text-decoration:none;cursor:pointer;font-family:inherit}
-body .pat-cat a:hover,body .pat-cat button:hover{background:#1C2E49;color:#fff}
+</style><style>/* 카테고리 버튼 통일 확정: 파일마다 1세트, 상단 막대 오른쪽, 같은 모양·컬러·사이즈 */
+.topbar .pat-cat{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;margin:0 0 0 auto!important;flex:none!important;align-items:center!important}
+.topbar .pat-cat a,.topbar .pat-cat button{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;min-height:36px!important;box-sizing:border-box!important;font-size:.82rem!important;font-weight:800!important;line-height:1!important;padding:.42rem .78rem!important;border-radius:9px!important;border:1px solid #1C2E49!important;background:#2B4162!important;color:#fff!important;white-space:nowrap!important;text-decoration:none!important;cursor:pointer!important;font-family:inherit!important}
+.topbar .pat-cat a:hover,.topbar .pat-cat button:hover{background:#1C2E49!important;color:#fff!important}
+@media(max-width:900px){.topbar .pat-cat{flex-wrap:wrap!important;margin-left:0!important}}
 </style></head>
 <body>
 
