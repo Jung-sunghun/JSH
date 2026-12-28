@@ -731,18 +731,30 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
   :root{ --cap-right:10px; --cap-w:44px; --cap-btnh:40px; --cap-bottom:calc(20px + env(safe-area-inset-bottom, 0px)); --cap-gap:8px; }
 }
 </style>
+<style>
+/* bible-map-head v2 : unified head */
+.bm-crumb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;font-size:13px;margin-bottom:10px}
+.bm-crumb a{color:inherit;text-decoration:none;font-weight:700}
+.bm-crumb a:hover{text-decoration:underline}
+.bm-prevnext{font-size:12.5px;white-space:nowrap}
+.bm-search input{border-radius:999px;border:1px solid #c9d4e2;padding:4px 11px;font-size:13px;max-width:170px}
+.bm-search button,.bm-menu-btn{border-radius:999px;border:1px solid #c9d4e2;background:#fff;padding:4px 11px;cursor:pointer;font-size:13px}
+.bm-cats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.bm-cats button{border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:inherit;padding:5px 12px;cursor:pointer;font-size:13px;font-weight:700}
+.bm-cats button:hover{background:rgba(255,255,255,.3)}
+.bm-halls{font-size:12px;margin-top:8px;opacity:.95}
+.bm-halls a{color:inherit}
+.hero{min-height:0}
+.table-wrap,.oly-table-wrap{max-height:62vh;overflow:auto}
+table td,table th{line-height:1.55}
+p{line-height:1.75}
+.bm-story{border:1px solid #e3d3ae;background:#fffaf0;border-radius:12px;padding:16px 18px;margin:18px 0}
+.bm-story h2{margin:0 0 8px}
+@media(max-width:640px){.bm-prevnext{white-space:normal}.bm-search input{max-width:120px}}
+</style>
 </head>
-<body><!-- bible-map-nav v1 -->
-<style>.bm-nav{position:sticky;top:0;z-index:9999;background:#173a5e;color:#fff;padding:8px 14px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.25)}.bm-nav a{color:#ffd98a;text-decoration:none}.bm-nav a:hover{text-decoration:underline}.bm-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}.bm-cats{font-size:12px;opacity:.95}.bm-search input{border-radius:999px;border:1px solid #ccc;padding:3px 10px;font-size:13px}.bm-search button{border-radius:999px;border:0;padding:4px 10px;cursor:pointer}</style>
-<div class="bm-nav"><div class="bm-row"><span><a href="./bible-map-library.html">성경지도서고 대문</a> &gt; <b>별관2 세계 도서관 고지도·사본실</b></span><span class="bm-search"><input id="bmQ" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기"><button type="button" onclick="var q=document.getElementById('bmQ').value;if(q)window.find(q)">찾기</button></span></div><div class="bm-row bm-cats"><span>들어가기 · 이야기 · 만남 · 표와 지도 · 출처와 검증 &nbsp;|&nbsp; <a href="./bible-map-hall-1-chronicon.html">제1관</a> · <a href="./bible-map-hall-2-patriarchs-exodus.html">제2관</a> · <a href="./bible-map-hall-3-conquest-tribes.html">제3관</a> · <a href="./bible-map-hall-4-kingdom-prophets.html">제4관</a> · <a href="./bible-map-hall-5-gospel-land.html">제5관</a> · <a href="./bible-map-hall-6-early-church-martyrs.html">제6관</a> · <a href="./bible-map-annex-1-gospel-canon.html">별관1</a> · <a href="./bible-map-annex-2-old-maps.html">별관2</a> · <a href="./bible-map-annex-3-later-chronicles.html">별관3</a> · <a href="./bible-map-annex-4-east-rome-chronicles.html">별관4</a></span><span><a href="./bible-map-annex-1-gospel-canon.html">← 이전: 별관1 복음서 카논 표</a> &nbsp; <a href="./bible-map-annex-3-later-chronicles.html">다음: 별관3 후계 연대기·기독교 지리 →</a></span></div></div>
+<body>
 
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand"><span class="seal">書庫</span><span title="성경지도서고(書庫) · 별관 2 세계 도서관 고지도·사본실">성경지도서고(書庫) · 별관 2 고지도·사본실</span></div>
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="목차 열기">☰ 목차</button>
-  </div>
-</header>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="목차 서랍">
@@ -756,11 +768,8 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
 </aside>
 
 <div class="wrap">
-
-  <!-- ================= 통합 아카이브 ================= -->
-  <section class="tab" id="tab-archive" role="region" aria-label="통합 아카이브">
-        <div class="hero">
-      <div class="hero-main">
+<div class="hero">
+      <div class="hero-main"><div class="bm-crumb"><span><button type="button" class="bm-menu-btn" id="menuBtn" aria-label="목차 열기">☰ 목차</button> <a href="./bible-map-library.html">성경지도서고 대문</a> &gt; <b>별관2 세계 도서관 고지도·사본실</b></span><span class="bm-search"><input id="bmQ" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기"><button type="button" id="bmQBtn">찾기</button></span><span class="bm-prevnext"><a href="./bible-map-annex-1-gospel-canon.html">← 이전: 별관1</a> &nbsp; <a href="./bible-map-annex-3-later-chronicles.html">다음: 별관3 후계 연대기 →</a></span></div>
         <div class="hero-top">
           <div class="hero-titles">
             <p class="kicker">성경지도서고(書庫) · 별관 2 — 세계 도서관에 남은 고지도와 사본을 한곳에서</p>
@@ -777,7 +786,6 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
           <p class="sub">본관 제1~6관의 2차 참고 자료(사본 · PD 고지도)를 중복 없이 한데 모으고, 현존하는 가장 오래된 실물 그림 성경 지도 「마다바 모자이크 지도」(6세기)를 별관 특별 도판으로 펼친 서고</p>
           <div class="badges">
           <span class="badge primary">2차 참고 · 본관 제1~6관 통합</span>
-          <span class="badge secondary">바티칸 · 영국도서관 · 미국 의회도서관 · 인터넷 아카이브 · 위키미디어 공용</span>
           <span class="badge soft">PD 미리보기 83점</span>
           <span class="badge soft">바티칸 이미지 0장 · 뷰어 링크만</span>
           <span class="badge first-badge">성경 지리학의 설계도·원전은 유세비우스가 최초</span>
@@ -785,12 +793,14 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
           <p class="first-claim"><b>성경 지리학의 설계도·원전은 유세비우스가 최초</b> — 『오노마스티콘』(약 313–325년)은 현존하는 <b>최초의 체계적 성경 지리서·지명 사전</b>입니다. 유세비우스가 서문에서 말한 12지파 지도와 예루살렘·성전 도면의 원본 도면은 현존하지 않으며, <b>현존하는 가장 오래된 실물 그림 성경 지도</b>는 6세기 요단의 <b>「마다바 모자이크 지도」(542–614년경)</b>입니다. 이 지도의 지명·12지파 표기 상당수가 바로 『오노마스티콘』을 직접 기반으로 삼았습니다. 별관 2는 본관 제1~6관에 흩어져 있던 세계 도서관 자료를 한곳에 모으고, 이 마다바 모자이크 지도를 <b>별관 특별 도판</b>으로 직접 펼쳐 보입니다.</p>
           <p class="src-line">별관 특별 도판: 6세기 「마다바 모자이크 지도」 · 헤리퍼드 마파 문디(c.1300) · <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> PD · 본관 제1~6관 2차 참고 자료 122건 통합</p>
           </div>
-          <div class="hero-side">
-          <a class="hero-home" href="./bible-map-library.html" target="_blank" rel="noopener noreferrer">← 성경지도서고(書庫) 대문으로</a>
-          </div>
+          
         </div>
-      </div>
-    </div>
+      <nav class="bm-cats" aria-label="카테고리"><button type="button" data-gotab="archive">들어가기</button><button type="button" data-gotab="__story">이야기</button><button type="button" data-gotab="special">만남</button><button type="button" data-gotab="archive">표와 지도</button><button type="button" data-gotab="stats">출처와 검증</button></nav><div class="bm-halls">다른 관: <a href="./bible-map-hall-1-chronicon.html">제1관</a> · <a href="./bible-map-hall-2-patriarchs-exodus.html">제2관</a> · <a href="./bible-map-hall-3-conquest-tribes.html">제3관</a> · <a href="./bible-map-hall-4-kingdom-prophets.html">제4관</a> · <a href="./bible-map-hall-5-gospel-land.html">제5관</a> · <a href="./bible-map-hall-6-early-church-martyrs.html">제6관</a> · <a href="./bible-map-annex-1-gospel-canon.html">별관1</a> · <a href="./bible-map-annex-3-later-chronicles.html">별관3</a> · <a href="./bible-map-annex-4-east-rome-chronicles.html">별관4</a></div></div></div>
+
+
+  <!-- ================= 통합 아카이브 ================= -->
+  <section class="tab" id="tab-archive" role="region" aria-label="통합 아카이브">
+        
 
     <h2>통합 아카이브 — 세계 도서관 고지도·사본 <span id="archTitleCount">102건</span></h2>
     <div class="map-note"><span class="tag s">2차 참고</span> <b>본관 제1~6관에 흩어져 있던 2차 참고 자료를 중복 없이 한곳에 모은 통합 아카이브입니다.</b> 카드마다 <b>출처 관 배지</b>(제1관~제6관 · 별관 특별 도판)와 그 관으로 바로 가는 링크, 기관명 · 자료명(사본번호) · 연대 · 라이선스 · 열람 방식 · 원본 주소 · <b>뷰어 바로 열기</b>(가능한 자료)를 붙였습니다. 미리보기 그림을 누르면 <b>확대 라이트박스</b>가 열립니다(빨간 <b>×</b> · 바깥 클릭 · <b>Esc</b> 닫기).
@@ -1634,5 +1644,22 @@ window.__ANNEX2_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 미리보�
 
 <script src="./js/krv-pop.js?v=20261212e" defer></script>
 <script src="./js/mokhoe-board.js?v=20261223b" defer></script>
+
+<script>
+(function(){
+ document.querySelectorAll('.bm-cats button[data-gotab]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var t=b.getAttribute('data-gotab');
+   if(t==='__story'){var el=document.getElementById('makerStory')||document.getElementById('storyTitle');if(el){el.scrollIntoView({behavior:'smooth'});return;}}
+   var btn=document.querySelector('.tab-btn[data-tab="'+t+'"]');
+   if(btn){btn.click();window.scrollTo({top:0,behavior:'smooth'});}
+  });
+ });
+ var q=document.getElementById('bmQ'),qb=document.getElementById('bmQBtn');
+ function find(){if(q&&q.value)window.find(q.value);}
+ if(qb)qb.addEventListener('click',find);
+ if(q)q.addEventListener('keydown',function(e){if(e.key==='Enter')find();});
+})();
+</script>
 </body>
 </html>
