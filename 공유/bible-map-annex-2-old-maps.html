@@ -574,7 +574,7 @@ body.lb-open{overflow:hidden}
   #makerBox dl .mk{white-space:normal}
 }
 /* ===== 완성된 관 새 창 링크 ===== */
-.hs-go{display:inline-block; margin-left:.35rem; font-size:.82rem; font-weight:800; color:var(--navy); border-bottom:1px solid var(--gold); text-decoration:none; white-space:nowrap}
+.hs-go{display:inline-block; margin-left:.35rem; padding:.35rem .55rem; font-size:.9rem; font-weight:800; color:var(--navy); border-bottom:1px solid var(--gold); text-decoration:none; white-space:nowrap}
 .hs-go:hover{color:var(--slate); border-bottom-color:var(--slate)}
 .d-hall .hs-go{margin-left:.25rem; font-size:.8rem}
 
@@ -815,7 +815,7 @@ svg.timeline{width:100%;min-width:0;max-width:100%;height:auto}
           </div>
           
         </div>
-      <nav class="bm-cats" aria-label="카테고리"><button type="button" data-gotab="archive">들어가기</button><button type="button" data-gotab="__story">이야기</button><button type="button" data-gotab="special">만남</button><button type="button" data-gotab="archive">표와 지도</button><button type="button" data-gotab="stats">출처와 검증</button></nav><div class="bm-halls">다른 관: <a href="./bible-map-hall-1-chronicon.html">제1관</a> · <a href="./bible-map-hall-2-patriarchs-exodus.html">제2관</a> · <a href="./bible-map-hall-3-conquest-tribes.html">제3관</a> · <a href="./bible-map-hall-4-kingdom-prophets.html">제4관</a> · <a href="./bible-map-hall-5-gospel-land.html">제5관</a> · <a href="./bible-map-hall-6-early-church-martyrs.html">제6관</a> · <a href="./bible-map-annex-1-gospel-canon.html">별관1</a> · <a href="./bible-map-annex-3-later-chronicles.html">별관3</a> · <a href="./bible-map-annex-4-east-rome-chronicles.html">별관4</a></div></div></div>
+      <nav class="bm-cats" aria-label="카테고리"><button type="button" data-gotab="archive">들어가기</button><button type="button" data-gotab="__story">이야기</button><button type="button" data-gotab="special">만남</button><button type="button" data-gotab="archive">표와 지도</button><button type="button" data-gotab="stats">출처와 검증</button></nav><div class="bm-halls">다른 관: <a href="./bible-map-hall-1-chronicon.html" target="_blank" rel="noopener">제1관</a> · <a href="./bible-map-hall-2-patriarchs-exodus.html" target="_blank" rel="noopener">제2관</a> · <a href="./bible-map-hall-3-conquest-tribes.html" target="_blank" rel="noopener">제3관</a> · <a href="./bible-map-hall-4-kingdom-prophets.html" target="_blank" rel="noopener">제4관</a> · <a href="./bible-map-hall-5-gospel-land.html" target="_blank" rel="noopener">제5관</a> · <a href="./bible-map-hall-6-early-church-martyrs.html" target="_blank" rel="noopener">제6관</a> · <a href="./bible-map-annex-1-gospel-canon.html" target="_blank" rel="noopener">별관1</a> · <a href="./bible-map-annex-3-later-chronicles.html" target="_blank" rel="noopener">별관3</a> · <a href="./bible-map-annex-4-east-rome-chronicles.html" target="_blank" rel="noopener">별관4</a></div></div></div>
 
 
   <!-- ================= 통합 아카이브 ================= -->
@@ -1112,7 +1112,7 @@ window.__ANNEX2_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 미리보�
         var badge = h.state === 'current' ? '<span class="hs-cur">현재 서고</span>' : '';
         return '<li class="hs-item' + (h.state === 'current' ? ' current' : '') + '">' +
           '<div class="hs-no">' + esc(h.no) + '</div>' +
-          '<div class="hs-body"><div class="hs-title"><b>' + esc(h.name) + '</b> ' + badge + hallLink(h) + '</div>' +
+          '<div class="hs-body"><div class="hs-title"><b>' + (h.state === 'done' && h.href ? '<a href="' + esc(h.href) + '" target="_blank" rel="noopener noreferrer">' + esc(h.name) + '</a>' : esc(h.name)) + '</b> ' + badge + hallLink(h) + '</div>' +
           '<div class="hs-src">' + esc(h.src) + '</div>' +
           '<div class="hs-desc">' + esc(h.desc) + '</div></div></li>';
       }).join('');
