@@ -376,7 +376,11 @@ html[data-theme="dark"] .h5-hall{color:#A9C4E3}
 table{display:block;max-height:62vh;overflow:auto}
 .hcard{cursor:pointer}.hcard a{padding:.6rem .8rem;display:inline-block}
 .doclink,.docalt{padding:.55rem .75rem;display:inline-block}
-</style><style>.topbar-inner .pat-cat{display:flex;flex-wrap:wrap;gap:.4rem;margin:0}.topbar-inner .pat-cat a{flex:none;font-size:.82rem;font-weight:800;padding:.38rem .7rem;border-radius:9px;border:1px solid #B9852E;background:#C9A227;color:#211603;white-space:nowrap;text-decoration:none}.topbar-inner .pat-cat a:hover{background:#B9852E;color:#211603}</style></head>
+</style><style>/* 카테고리 버튼 통일: 같은 위치·모양·컬러·사이즈 */
+body .pat-cat{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex:none;align-items:center}
+body .pat-cat a,body .pat-cat button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;box-sizing:border-box;font-size:.82rem;font-weight:800;line-height:1;padding:.42rem .78rem;border-radius:9px;border:1px solid #1C2E49;background:#2B4162;color:#fff;white-space:nowrap;text-decoration:none;cursor:pointer;font-family:inherit}
+body .pat-cat a:hover,body .pat-cat button:hover{background:#1C2E49;color:#fff}
+</style></head>
 <body data-visit-key="patristic-h5-watchtower"><nav class="pat-crumb" aria-label="현재 위치"><a href="./patristic-library.html" target="_blank" rel="noopener noreferrer">교부시대서고 대문</a><span>›</span><span aria-current="page">제5관 파수관</span></nav>
 
 <header class="topbar">

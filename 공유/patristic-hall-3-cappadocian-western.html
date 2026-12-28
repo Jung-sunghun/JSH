@@ -321,13 +321,17 @@ footer.foot{max-width:1500px; margin:1.5rem auto 0; padding:1rem .9rem 2rem; bor
 table{display:block;max-height:62vh;overflow:auto}
 .hcard{cursor:pointer}.hcard a{padding:.6rem .8rem;display:inline-block}
 .doclink,.docalt{padding:.55rem .75rem;display:inline-block}
+</style><style>/* 카테고리 버튼 통일: 같은 위치·모양·컬러·사이즈 */
+body .pat-cat{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex:none;align-items:center}
+body .pat-cat a,body .pat-cat button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;box-sizing:border-box;font-size:.82rem;font-weight:800;line-height:1;padding:.42rem .78rem;border-radius:9px;border:1px solid #1C2E49;background:#2B4162;color:#fff;white-space:nowrap;text-decoration:none;cursor:pointer;font-family:inherit}
+body .pat-cat a:hover,body .pat-cat button:hover{background:#1C2E49;color:#fff}
 </style></head>
 <body data-mhb="patristic-hall3">
 
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand"><span class="seal">書庫</span><span>교부시대서고(書庫) · 제3관 카파도키아·서방 교부 설교관</span></div>
-    <span class="grow"></span>
+    <span class="grow"></span><nav class="pat-cat" aria-label="카테고리"><button type="button" data-goto-tab="__top">들어가기</button><button type="button" data-goto-tab="tert">이야기</button><button type="button" data-goto-tab="duel">만남</button><button type="button" data-goto-tab="timeline">표와 지도</button><button type="button" data-goto-tab="verify">출처와 검증</button></nav>
     <div class="topbar-tools" role="group" aria-label="화면 도구">
       <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
       <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
@@ -356,7 +360,7 @@ table{display:block;max-height:62vh;overflow:auto}
             
             <h1>카파도키아·서방 교부 설교관<span class="hanja">삼위일체·창조·성탄</span></h1>
           </div>
-          <nav class="tabs" id="tabsNav" aria-label="화면 전환"><button type="button" class="tab-btn" data-tab="duel" aria-selected="true">이단 논박 ↔ 정통 대조</button><button type="button" class="tab-btn" data-tab="tert" aria-selected="false">tertullian.org 원전</button><button type="button" class="tab-btn" data-tab="pd" aria-selected="false">2차 참고·도서관</button><button type="button" class="tab-btn" data-tab="timeline" aria-selected="false">연표</button><button type="button" class="tab-btn" data-tab="verify" aria-selected="false">원전 검증</button></nav><nav class="pat-cat" aria-label="카테고리"><button type="button" data-goto-tab="__top">들어가기</button><button type="button" data-goto-tab="tert">이야기</button><button type="button" data-goto-tab="duel">만남</button><button type="button" data-goto-tab="timeline">표와 지도</button><button type="button" data-goto-tab="verify">출처와 검증</button></nav>
+          <nav class="tabs" id="tabsNav" aria-label="화면 전환"><button type="button" class="tab-btn" data-tab="duel" aria-selected="true">이단 논박 ↔ 정통 대조</button><button type="button" class="tab-btn" data-tab="tert" aria-selected="false">tertullian.org 원전</button><button type="button" class="tab-btn" data-tab="pd" aria-selected="false">2차 참고·도서관</button><button type="button" class="tab-btn" data-tab="timeline" aria-selected="false">연표</button><button type="button" class="tab-btn" data-tab="verify" aria-selected="false">원전 검증</button></nav>
         </div>
         <div class="hero-grid">
           <div class="hero-copy">

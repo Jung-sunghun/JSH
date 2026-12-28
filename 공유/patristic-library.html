@@ -391,7 +391,11 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 table{display:block;max-height:62vh;overflow:auto}
 .hcard{cursor:pointer}.hcard a{padding:.6rem .8rem;display:inline-block}
 .doclink,.docalt{padding:.55rem .75rem;display:inline-block}
-</style><style>.topbar .pat-cat{display:flex;flex-wrap:nowrap;gap:6px;margin:0;flex:none}.topbar .pat-cat a{flex:none;font-size:.82em;font-weight:800;padding:.42em .78em;border-radius:9px;border:1px solid #1C2E49;background:#2B4162;color:#fff;white-space:nowrap;text-decoration:none}.topbar .pat-cat a:hover{background:#1C2E49;color:#fff}</style></head>
+</style><style>/* 카테고리 버튼 통일: 같은 위치·모양·컬러·사이즈 */
+body .pat-cat{display:flex;flex-wrap:wrap;gap:6px;margin:0;flex:none;align-items:center}
+body .pat-cat a,body .pat-cat button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;box-sizing:border-box;font-size:.82rem;font-weight:800;line-height:1;padding:.42rem .78rem;border-radius:9px;border:1px solid #1C2E49;background:#2B4162;color:#fff;white-space:nowrap;text-decoration:none;cursor:pointer;font-family:inherit}
+body .pat-cat a:hover,body .pat-cat button:hover{background:#1C2E49;color:#fff}
+</style></head>
 <body>
 
 <!-- [홈 화면 바로가기 안내] 상단 띠 ───────────────────────────── -->
@@ -402,8 +406,8 @@ table{display:block;max-height:62vh;overflow:auto}
 <!-- 상단 단추 줄 -->
 <div class="topbar" role="group" aria-label="화면 도구">
   <button type="button" id="guideBtn" aria-controls="guideTitle">사용안내</button>
-  <button type="button" id="storyBtn">만든 이야기</button><nav class="pat-cat" aria-label="카테고리"><a href="#gateTitle">들어가기</a><a href="#storyTitle">이야기</a><a href="#listsTitle">표와 지도</a><a href="#makerBox">출처와 검증</a></nav>
-  <span class="grow"></span>
+  <button type="button" id="storyBtn">만든 이야기</button>
+  <span class="grow"></span><nav class="pat-cat" aria-label="카테고리"><a href="#gateTitle">들어가기</a><a href="#storyTitle">이야기</a><a href="#listsTitle">표와 지도</a><a href="#makerBox">출처와 검증</a></nav>
   <button type="button" data-fs="-1" title="글자 작게" aria-label="글자 작게">A−</button>
   <button type="button" data-fs="1" title="글자 크게" aria-label="글자 크게">A+</button>
   <button type="button" id="themeBtn" title="밝게 · 어둡게">◐ 다크</button>
