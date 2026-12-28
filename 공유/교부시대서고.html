@@ -102,14 +102,16 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .statrow a.stat:nth-child(-n+4){grid-column:span 3}
 .statrow a.stat:nth-child(n+5){grid-column:span 4}
 .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;
-  padding:13px 26px 13px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:128px}
-.stat .stag{display:block;font-size:.72em;line-height:1.35;font-weight:800;color:#C9DBEE;letter-spacing:.03em}
-.stat .sttl{display:block;margin-top:1px;font-size:.88em;line-height:1.35;font-weight:800;color:#FFFFFF;letter-spacing:-.03em;word-break:keep-all}
-.stat .snum{display:block;margin-top:6px;font-size:1.82em;line-height:1.05;font-weight:900;color:#F6DFAE;letter-spacing:-.02em}
-.stat .snum small{font-size:.6em;font-weight:800;margin-left:1px;letter-spacing:0}
-.stat .snum em{font-size:.36em;font-style:normal;font-weight:700;color:#D5E2F0;margin-left:3px;vertical-align:middle;letter-spacing:0}
-.stat .ssub{display:block;margin-top:3px;font-size:.69em;color:#D5E2F0;font-weight:700;line-height:1.45}
-.statrow a.stat{display:flex;text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
+  padding:13px 26px 13px 12px;text-align:center;display:grid;align-items:stretch;justify-items:center;min-height:128px;
+  font-size:clamp(15px,1.4vw,19px)}
+.statrow a.stat:nth-child(-n+4){grid-template-rows:1fr auto}
+.statrow a.stat:nth-child(n+5){grid-template-rows:auto auto 1fr}
+.stat .sttl{display:block;font-size:1em;line-height:1.3;font-weight:800;color:#F8DB86;letter-spacing:-.03em;word-break:keep-all}
+.stat .snum{display:block;font-size:max(12.5px,.82em);line-height:1.15;font-weight:800;color:#FFFFFF;letter-spacing:-.01em}
+.stat .snum small{font-size:max(10px,.74em);font-weight:800;margin-left:1px;letter-spacing:0;color:inherit}
+.stat .snum em{font-size:max(10px,.74em);font-style:normal;font-weight:700;color:rgba(255,255,255,.82);margin-left:4px;letter-spacing:0}
+.stat .ssub{display:block;margin-top:3px;font-size:max(11.5px,.6em);color:rgba(255,255,255,.78);font-weight:700;line-height:1.45}
+.statrow a.stat{display:grid;text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
 .statrow a.stat:hover,.statrow a.stat:focus-visible{background:rgba(255,255,255,.17);border-color:#F6DFAE;box-shadow:0 6px 16px rgba(0,0,0,.22);transform:translateY(-2px)}
 .statrow a.stat:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .statrow a.stat{position:relative}
@@ -364,10 +366,8 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
   .statrow a.stat:nth-child(n){grid-column:auto}
   .statrow a.stat:last-child{grid-column:1 / -1}
-  .stat{padding:11px 14px 11px 9px;min-height:118px}
-  .stat .sttl{font-size:.76em}
-  .stat .snum{font-size:1.58em}
-  .stat .ssub{font-size:.66em}
+  .stat{padding:11px 26px 11px 10px;min-height:118px;font-size:14.5px}
+  .stat .ssub{font-size:10px;line-height:1.4}
   .panel,.hallblock{padding:18px 16px}
   .makerbox{width:100%}
   .docitem{flex-wrap:wrap}
@@ -409,13 +409,13 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <p class="sub">2~5세기 핵심 · 중세 이슬람 대화 · <b>개혁주의 시각</b>으로 읽는 고대 교부 1차 원전</p>
     <p class="lede">2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 1차 원전으로 읽는 서고입니다. 네 관에 걸쳐 61편(59문헌) · 총 816,907단어(원전 분량의 70% 이상)를 한글·영문 대역으로 실었으며, 각 문헌의 <strong>‘원전 전문 보기 ↗’</strong> 버튼을 누르면 원전 전문으로 바로 연결됩니다.</p>
     <div class="statrow">
-      <a class="stat" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" title="제1관 변증관 — 새 창으로 열기"><span class="stag">제1관</span><span class="sttl">변증관</span><span class="snum">18<small>편</small></span></a>
-      <a class="stat" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" title="제2관 크리소스토무스관 — 새 창으로 열기"><span class="stag">제2관</span><span class="sttl">크리소스토무스관</span><span class="snum">19<small>편</small><em>(17문헌)</em></span></a>
-      <a class="stat" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" title="제3관 카파도키아·서방 교부관 — 새 창으로 열기"><span class="stag">제3관</span><span class="sttl">카파도키아<br>서방 교부관</span><span class="snum">11<small>편</small></span></a>
-      <a class="stat" href="./교부시대서고_제4관_동방_시리아교부관.html" target="_blank" rel="noopener noreferrer" title="제4관 동방·시리아 교부관 — 새 창으로 열기"><span class="stag">제4관</span><span class="sttl">동방·시리아 교부관</span><span class="snum">13<small>편</small></span></a>
-      <a class="stat" href="https://www.tertullian.org/fathers/index.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 교부 문헌 색인 — 새 창으로 열기"><span class="stag">원전</span><span class="snum">30<small>편</small></span><span class="ssub">tertullian.org</span></a>
-      <a class="stat" href="https://www.newadvent.org/fathers/" target="_blank" rel="noopener noreferrer" title="New Advent 교부 문헌 (ANF·NPNF) — 새 창으로 열기"><span class="stag">외부 문헌</span><span class="snum">30<small>문헌</small></span><span class="ssub">ANF/NPNF · CCEL<br>New Advent · Internet Archive</span></a>
-      <a class="stat" href="#listsTitle" title="관별 수록 문헌 목록으로 이동"><span class="stag">핵심 단락</span><span class="snum">171<small>단락</small></span><span class="ssub">한글·영문 대역</span></a>
+      <a class="stat" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" title="제1관 변증관 — 새 창으로 열기"><span class="sttl">제1관 변증관</span><span class="snum">18<small>편</small></span></a>
+      <a class="stat" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" title="제2관 크리소스토무스관 — 새 창으로 열기"><span class="sttl">제2관 크리소스토무스관</span><span class="snum">19<small>편</small><em>(17문헌)</em></span></a>
+      <a class="stat" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" title="제3관 카파도키아·서방 교부관 — 새 창으로 열기"><span class="sttl">제3관 카파도키아<br>서방 교부관</span><span class="snum">11<small>편</small></span></a>
+      <a class="stat" href="./교부시대서고_제4관_동방_시리아교부관.html" target="_blank" rel="noopener noreferrer" title="제4관 동방·시리아 교부관 — 새 창으로 열기"><span class="sttl">제4관 동방·시리아 교부관</span><span class="snum">13<small>편</small></span></a>
+      <a class="stat" href="https://www.tertullian.org/fathers/index.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 교부 문헌 색인 — 새 창으로 열기"><span class="sttl">원전</span><span class="snum">30<small>편</small></span><span class="ssub">tertullian.org</span></a>
+      <a class="stat" href="https://www.newadvent.org/fathers/" target="_blank" rel="noopener noreferrer" title="New Advent 교부 문헌 (ANF·NPNF) — 새 창으로 열기"><span class="sttl">외부 문헌</span><span class="snum">30<small>문헌</small></span><span class="ssub">ANF/NPNF · CCEL<br>New Advent · Internet Archive</span></a>
+      <a class="stat" href="#listsTitle" title="관별 수록 문헌 목록으로 이동"><span class="sttl">핵심 단락</span><span class="snum">171<small>단락</small></span><span class="ssub">한글·영문 대역</span></a>
     </div>
   </div>
 </header>
