@@ -1298,18 +1298,30 @@ body.lb-open{overflow:hidden}
   :root{ --cap-right:10px; --cap-w:44px; --cap-btnh:40px; --cap-bottom:calc(20px + env(safe-area-inset-bottom, 0px)); --cap-gap:8px; }
 }
 </style>
+<style>
+/* bible-map-head v2 : unified head */
+.bm-crumb{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;font-size:13px;margin-bottom:10px}
+.bm-crumb a{color:inherit;text-decoration:none;font-weight:700}
+.bm-crumb a:hover{text-decoration:underline}
+.bm-prevnext{font-size:12.5px;white-space:nowrap}
+.bm-search input{border-radius:999px;border:1px solid #c9d4e2;padding:4px 11px;font-size:13px;max-width:170px}
+.bm-search button,.bm-menu-btn{border-radius:999px;border:1px solid #c9d4e2;background:#fff;padding:4px 11px;cursor:pointer;font-size:13px}
+.bm-cats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.bm-cats button{border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:inherit;padding:5px 12px;cursor:pointer;font-size:13px;font-weight:700}
+.bm-cats button:hover{background:rgba(255,255,255,.3)}
+.bm-halls{font-size:12px;margin-top:8px;opacity:.95}
+.bm-halls a{color:inherit}
+.hero{min-height:0}
+.table-wrap,.oly-table-wrap{max-height:62vh;overflow:auto}
+table td,table th{line-height:1.55}
+p{line-height:1.75}
+.bm-story{border:1px solid #e3d3ae;background:#fffaf0;border-radius:12px;padding:16px 18px;margin:18px 0}
+.bm-story h2{margin:0 0 8px}
+@media(max-width:640px){.bm-prevnext{white-space:normal}.bm-search input{max-width:120px}}
+</style>
 </head>
-<body><!-- bible-map-nav v1 -->
-<style>.bm-nav{position:sticky;top:0;z-index:9999;background:#173a5e;color:#fff;padding:8px 14px;font-size:13px;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.25)}.bm-nav a{color:#ffd98a;text-decoration:none}.bm-nav a:hover{text-decoration:underline}.bm-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}.bm-cats{font-size:12px;opacity:.95}.bm-search input{border-radius:999px;border:1px solid #ccc;padding:3px 10px;font-size:13px}.bm-search button{border-radius:999px;border:0;padding:4px 10px;cursor:pointer}</style>
-<div class="bm-nav"><div class="bm-row"><span><a href="./bible-map-library.html">성경지도서고 대문</a> &gt; <b>제3관 정복과 12지파의 땅</b></span><span class="bm-search"><input id="bmQ" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기"><button type="button" onclick="var q=document.getElementById('bmQ').value;if(q)window.find(q)">찾기</button></span></div><div class="bm-row bm-cats"><span>들어가기 · 이야기 · 만남 · 표와 지도 · 출처와 검증 &nbsp;|&nbsp; <a href="./bible-map-hall-1-chronicon.html">제1관</a> · <a href="./bible-map-hall-2-patriarchs-exodus.html">제2관</a> · <a href="./bible-map-hall-3-conquest-tribes.html">제3관</a> · <a href="./bible-map-hall-4-kingdom-prophets.html">제4관</a> · <a href="./bible-map-hall-5-gospel-land.html">제5관</a> · <a href="./bible-map-hall-6-early-church-martyrs.html">제6관</a> · <a href="./bible-map-annex-1-gospel-canon.html">별관1</a> · <a href="./bible-map-annex-2-old-maps.html">별관2</a> · <a href="./bible-map-annex-3-later-chronicles.html">별관3</a> · <a href="./bible-map-annex-4-east-rome-chronicles.html">별관4</a></span><span><a href="./bible-map-hall-2-patriarchs-exodus.html">← 이전: 제2관 족장·출애굽의 땅</a> &nbsp; <a href="./bible-map-hall-4-kingdom-prophets.html">다음: 제4관 왕국과 선지자의 땅 →</a></span></div></div>
+<body>
 
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand"><span class="seal">書庫</span><span>성경지도서고(書庫) · 제3관 정복과 12지파의 땅</span></div>
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="목차 열기">☰ 목차</button>
-  </div>
-</header>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="목차 서랍">
@@ -1323,11 +1335,8 @@ body.lb-open{overflow:hidden}
 </aside>
 
 <div class="wrap">
-
-  <!-- ================= 지명 항목 ================= -->
-  <section class="tab" id="tab-entries" role="region" aria-label="지명 항목">
-        <div class="hero">
-      <div class="hero-main">
+<div class="hero">
+      <div class="hero-main"><div class="bm-crumb"><span><button type="button" class="bm-menu-btn" id="menuBtn" aria-label="목차 열기">☰ 목차</button> <a href="./bible-map-library.html">성경지도서고 대문</a> &gt; <b>제3관 정복과 12지파의 땅</b></span><span class="bm-search"><input id="bmQ" type="search" placeholder="이 페이지에서 찾기" aria-label="이 페이지에서 찾기"><button type="button" id="bmQBtn">찾기</button></span><span class="bm-prevnext"><a href="./bible-map-hall-2-patriarchs-exodus.html">← 이전: 제2관</a> &nbsp; <a href="./bible-map-hall-4-kingdom-prophets.html">다음: 제4관 왕국과 선지자의 땅 →</a></span></div>
         <div class="hero-top">
           <div class="hero-titles">
             <p class="kicker">성경지도서고(書庫) · 제3관</p>
@@ -1346,8 +1355,6 @@ body.lb-open{overflow:hidden}
           <p class="sub">유세비우스 『오노마스티콘』 (약 313–325년) — 민수기·신명기·여호수아·사사기 지명 전수</p>
           <div class="badges">
           <span class="badge primary">최초 · 현존하는 가장 오래된 체계적 성경 지리서 · 오노마스티콘</span>
-          <span class="badge secondary">1차 원전 · 에우세비우스 오노마스티콘</span>
-          <span class="badge secondary">2차 참고 · 도서관 사본/고지도</span>
           <span class="badge soft">C. Umhau Wolf 영역·주석 (1971)</span>
           <span class="badge soft">K. Klostermann · L. Lagarde 쪽수 참조</span>
           <span class="badge soft">Reformed Faith Library</span>
@@ -1355,12 +1362,14 @@ body.lb-open{overflow:hidden}
           <p class="lead-first"><b>최초 —</b> 유세비우스 『오노마스티콘』(약 313–325년)은 <b>현존하는 가장 오래된 체계적 성경 지리서·지명 사전</b>입니다. 유세비우스는 서문에서 고대 유대의 12지파 지도와 예루살렘·성전 도면을 먼저 작성했다고 밝혔습니다. <b>성경 지리학의 설계도·원전은 유세비우스가 최초</b>입니다. (그가 그린 원본 도면은 현존하지 않으며, 현존하는 가장 오래된 실물 그림 성경 지도는 6세기 「마다바 모자이크 지도」(542–614년경)로, 이 지도의 지명·12지파 표기 상당수가 『오노마스티콘』을 직접 기반으로 삼았습니다.)</p>
           <p class="src-line">원전: <a href="https://www.tertullian.org/fathers/eusebius_onomasticon_02_trans.htm" target="_blank" rel="noopener noreferrer">Eusebius of Caesarea, Onomasticon, trans. C. Umhau Wolf (tertullian.org)</a> · 퍼블릭 도메인</p>
           </div>
-          <div class="hero-side">
-          <a class="hero-home" href="./bible-map-library.html" target="_blank" rel="noopener noreferrer">← 성경지도서고(書庫) 대문으로</a>
-          </div>
+          
         </div>
-      </div>
-    </div>
+      <nav class="bm-cats" aria-label="카테고리"><button type="button" data-gotab="entries">들어가기</button><button type="button" data-gotab="__story">이야기</button><button type="button" data-gotab="map">만남</button><button type="button" data-gotab="map">표와 지도</button><button type="button" data-gotab="sources">출처와 검증</button></nav><div class="bm-halls">다른 관: <a href="./bible-map-hall-1-chronicon.html">제1관</a> · <a href="./bible-map-hall-2-patriarchs-exodus.html">제2관</a> · <a href="./bible-map-hall-4-kingdom-prophets.html">제4관</a> · <a href="./bible-map-hall-5-gospel-land.html">제5관</a> · <a href="./bible-map-hall-6-early-church-martyrs.html">제6관</a> · <a href="./bible-map-annex-1-gospel-canon.html">별관1</a> · <a href="./bible-map-annex-2-old-maps.html">별관2</a> · <a href="./bible-map-annex-3-later-chronicles.html">별관3</a> · <a href="./bible-map-annex-4-east-rome-chronicles.html">별관4</a></div></div></div>
+
+
+  <!-- ================= 지명 항목 ================= -->
+  <section class="tab" id="tab-entries" role="region" aria-label="지명 항목">
+        
 
     <h2>지명 항목 — 『오노마스티콘』 민수기·신명기·여호수아·사사기 601항목</h2>
     <p class="tbl-sub">성경권(민수기 → 신명기 → 여호수아 → 사사기) 안에서 원전 각주 번호 순으로 보여 줍니다. 왼쪽에서 항목을 고르면 오른쪽에 원전 요약과 현대 비정이 열립니다.</p>
@@ -2431,5 +2440,22 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 미리보기 
 </script>
 <script src="./js/krv-pop.js?v=20261212e" defer></script>
 <script src="./js/mokhoe-board.js?v=20261223b" defer></script>
+
+<script>
+(function(){
+ document.querySelectorAll('.bm-cats button[data-gotab]').forEach(function(b){
+  b.addEventListener('click',function(){
+   var t=b.getAttribute('data-gotab');
+   if(t==='__story'){var el=document.getElementById('makerStory')||document.getElementById('storyTitle');if(el){el.scrollIntoView({behavior:'smooth'});return;}}
+   var btn=document.querySelector('.tab-btn[data-tab="'+t+'"]');
+   if(btn){btn.click();window.scrollTo({top:0,behavior:'smooth'});}
+  });
+ });
+ var q=document.getElementById('bmQ'),qb=document.getElementById('bmQBtn');
+ function find(){if(q&&q.value)window.find(q.value);}
+ if(qb)qb.addEventListener('click',find);
+ if(q)q.addEventListener('keydown',function(e){if(e.key==='Enter')find();});
+})();
+</script>
 </body>
 </html>
