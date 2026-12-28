@@ -1320,6 +1320,25 @@ p{line-height:1.75}
 .bm-story h2{margin:0 0 8px}
 @media(max-width:640px){.bm-prevnext{white-space:normal}.bm-search input{max-width:120px}}
 </style>
+
+<style id="bible-map-bar-fit">
+/* 비교 연표 막대: 화면 폭 안에 이름표·막대·연수가 한 줄로 들어가게 */
+html,body{overflow-x:hidden}
+.wrap{width:100%;max-width:1500px;box-sizing:border-box}
+.tab,.chart-box{max-width:100%;min-width:0;box-sizing:border-box}
+.chart-box{overflow-x:hidden}
+.bar-row{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr) 88px;gap:.5rem;align-items:center;width:100%;max-width:100%;box-sizing:border-box}
+.bar-label{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.bar-track{min-width:0;max-width:100%;overflow:hidden}
+.bar-fill{max-width:100%}
+.bar-val{min-width:0;white-space:nowrap;text-align:right}
+svg.timeline{width:100%;min-width:0;max-width:100%;height:auto}
+@media (max-width:820px){
+  .bar-row{grid-template-columns:minmax(0,1fr) 84px}
+  .bar-track{grid-column:1 / -1;order:3}
+  .bar-val{text-align:right}
+}
+</style>
 </head>
 <body>
 
@@ -2469,6 +2488,45 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 미리보기 
  function find(){if(q&&q.value)window.find(q.value);}
  if(qb)qb.addEventListener('click',find);
  if(q)q.addEventListener('keydown',function(e){if(e.key==='Enter')find();});
+})();
+</script>
+
+<script id="bible-map-drawer-click-fix">
+/* 왼쪽 목차 클릭 보장: 항목별 핸들러와 별도로 문서 캡처 단계에서 위임 처리 */
+(function(){
+  function closeDrawer(){
+    document.documentElement.classList.remove('drawer-open');
+    var d=document.getElementById('drawer'), b=document.getElementById('drawerBackdrop');
+    if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}
+    if(b){b.classList.remove('open');}
+  }
+  document.addEventListener('click',function(e){
+    var item=e.target.closest ? e.target.closest('#drawer .ditem') : null;
+    if(!item) return;
+    var tab=item.getAttribute('data-drawer-tab');
+    var nid=item.getAttribute('data-nid');
+    if(tab){
+      e.preventDefault(); e.stopPropagation();
+      var btn=document.querySelector('.tab-btn[data-tab="'+tab+'"]');
+      if(btn) btn.click();
+      closeDrawer();
+      var sec=document.getElementById('tab-'+tab);
+      if(sec) setTimeout(function(){sec.scrollIntoView({block:'start'});},0);
+      return;
+    }
+    if(nid){
+      var nb=document.querySelector('.nation-btn[data-nid="'+nid+'"]');
+      if(nb){
+        e.preventDefault(); e.stopPropagation();
+        var tb=document.querySelector('.tab-btn[data-tab="chronology"]');
+        if(tb) tb.click();
+        nb.click();
+        closeDrawer();
+        var nd=document.getElementById('nationDetail');
+        if(nd) setTimeout(function(){nd.scrollIntoView({block:'start'});},0);
+      }
+    }
+  },true);
 })();
 </script>
 </body>
