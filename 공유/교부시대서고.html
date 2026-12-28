@@ -89,7 +89,7 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .hero .sub{margin-top:8px;color:#CBDCEC;font-size:.94em;font-weight:700;letter-spacing:.01em}
 .hero .sub b{color:#F6DFAE}
 .hero .lede{margin-top:16px;max-width:60em;color:#E6EEF7;font-size:.95em;line-height:1.85}
-.hero .lede b{color:#fff}
+.hero .lede b,.hero .lede strong{color:#fff}
 .firstcallout{margin-top:16px;display:flex;gap:10px;align-items:flex-start;
   background:rgba(246,223,174,.14);border:1px solid rgba(246,223,174,.55);border-left:5px solid var(--gold);
   border-radius:10px;padding:11px 14px;font-size:.92em;line-height:1.78;color:#F3ECDC}
@@ -98,16 +98,22 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .firstcallout b{color:#fff}
 .firstcallout .fkw{color:#F6DFAE;border-bottom:2px solid rgba(246,223,174,.65)}
 @media (max-width:640px){.firstcallout{flex-direction:column;gap:6px}}
-.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.statrow{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:22px}
+.statrow a.stat:nth-child(-n+4){grid-column:span 3}
+.statrow a.stat:nth-child(n+5){grid-column:span 4}
 .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;
-  padding:11px 13px;text-align:center}
-.stat b{display:block;font-size:1.26em;line-height:1.2;font-weight:800;color:#F6DFAE;letter-spacing:-.02em}
-.stat span{display:block;font-size:.72em;color:#D5E2F0;font-weight:700;margin-top:3px;line-height:1.5}
-.statrow a.stat{display:block;text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
+  padding:13px 26px 13px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:128px}
+.stat .stag{display:block;font-size:.72em;line-height:1.35;font-weight:800;color:#C9DBEE;letter-spacing:.03em}
+.stat .sttl{display:block;margin-top:1px;font-size:.88em;line-height:1.35;font-weight:800;color:#FFFFFF;letter-spacing:-.03em;word-break:keep-all}
+.stat .snum{display:block;margin-top:6px;font-size:1.82em;line-height:1.05;font-weight:900;color:#F6DFAE;letter-spacing:-.02em}
+.stat .snum small{font-size:.6em;font-weight:800;margin-left:1px;letter-spacing:0}
+.stat .snum em{font-size:.36em;font-style:normal;font-weight:700;color:#D5E2F0;margin-left:3px;vertical-align:middle;letter-spacing:0}
+.stat .ssub{display:block;margin-top:3px;font-size:.69em;color:#D5E2F0;font-weight:700;line-height:1.45}
+.statrow a.stat{display:flex;text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
 .statrow a.stat:hover,.statrow a.stat:focus-visible{background:rgba(255,255,255,.17);border-color:#F6DFAE;box-shadow:0 6px 16px rgba(0,0,0,.22);transform:translateY(-2px)}
 .statrow a.stat:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .statrow a.stat{position:relative}
-.statrow a.stat::after{content:"↗";position:absolute;top:6px;right:9px;font-size:.78em;font-weight:800;line-height:1;color:#F6DFAE;opacity:.85}
+.statrow a.stat::after{content:"↗";position:absolute;top:9px;right:10px;font-size:.82em;font-weight:800;line-height:1;color:#F6DFAE;opacity:.85}
 .statrow a.stat[href^="#"]::after{content:"↓"}
 
 /* ── 절 머리 ─────────────────────────────────────────────── */
@@ -349,7 +355,6 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 /* ── 화면 크기별 ─────────────────────────────────────────── */
 @media (max-width:940px){
   .hero h1{font-size:1.72em}
-  .statrow{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
   .wrap{padding:0 15px}
@@ -357,7 +362,12 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   .hero h1{font-size:1.5em}
   .hero .lede{font-size:.9em}
   .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
-  .stat b{font-size:1.14em}
+  .statrow a.stat:nth-child(n){grid-column:auto}
+  .statrow a.stat:last-child{grid-column:1 / -1}
+  .stat{padding:11px 14px 11px 9px;min-height:118px}
+  .stat .sttl{font-size:.76em}
+  .stat .snum{font-size:1.58em}
+  .stat .ssub{font-size:.66em}
   .panel,.hallblock{padding:18px 16px}
   .makerbox{width:100%}
   .docitem{flex-wrap:wrap}
@@ -397,16 +407,15 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <span class="kick">REFORMED FAITH LIBRARY</span>
     <h1>교부시대서고<span class="hanja">(書庫)</span></h1>
     <p class="sub">2~5세기 핵심 · 중세 이슬람 대화 · <b>개혁주의 시각</b>으로 읽는 고대 교부 1차 원전</p>
-    <p class="lede">2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 <b>1차 원전</b>으로 읽는 서고입니다. 네 관에 걸쳐 <b>61편(59문헌) · 816,907단어</b>를 한글·영문 대역으로 실었습니다.</p>
+    <p class="lede">2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 1차 원전으로 읽는 서고입니다. 네 관에 걸쳐 61편(59문헌) · 총 816,907단어(원전 분량의 70% 이상)를 한글·영문 대역으로 실었으며, 각 문헌의 <strong>‘원전 전문 보기 ↗’</strong> 버튼을 누르면 원전 전문으로 바로 연결됩니다.</p>
     <div class="statrow">
-      <a class="stat" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" title="제1관 변증관 — 새 창으로 열기"><b>제1관 변증관</b><span>18편 · 343,507단어</span></a>
-      <a class="stat" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" title="제2관 크리소스토무스관 — 새 창으로 열기"><b>제2관 크리소스토무스관</b><span>19편(17문헌) · 213,279단어</span></a>
-      <a class="stat" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" title="제3관 카파도키아·서방 교부관 — 새 창으로 열기"><b>제3관 카파도키아·서방 교부관</b><span>11편(11문헌) · 130,992단어</span></a>
-      <a class="stat" href="./교부시대서고_제4관_동방_시리아교부관.html" target="_blank" rel="noopener noreferrer" title="제4관 동방·시리아 교부관 — 새 창으로 열기"><b>제4관 동방·시리아 교부관</b><span>13편(13문헌) · 129,129단어</span></a>
-      <a class="stat" href="#gateTitle" title="네 관 카드로 이동"><b>전 4관 61편</b><span>59문헌 · 816,907단어</span></a>
-      <a class="stat" href="https://www.tertullian.org/fathers/index.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 교부 문헌 색인 — 새 창으로 열기"><b>원전 30편</b><span>tertullian.org</span></a>
-      <a class="stat" href="https://www.newadvent.org/fathers/" target="_blank" rel="noopener noreferrer" title="New Advent 교부 문헌 (ANF·NPNF) — 새 창으로 열기"><b>외부 문헌 30문헌</b><span>ANF/NPNF · CCEL · New Advent · Internet Archive</span></a>
-      <a class="stat" href="#listsTitle" title="관별 수록 문헌 목록으로 이동"><b>핵심 단락 171단락</b><span>한글·영문 대역</span></a>
+      <a class="stat" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" title="제1관 변증관 — 새 창으로 열기"><span class="stag">제1관</span><span class="sttl">변증관</span><span class="snum">18<small>편</small></span></a>
+      <a class="stat" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" title="제2관 크리소스토무스관 — 새 창으로 열기"><span class="stag">제2관</span><span class="sttl">크리소스토무스관</span><span class="snum">19<small>편</small><em>(17문헌)</em></span></a>
+      <a class="stat" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" title="제3관 카파도키아·서방 교부관 — 새 창으로 열기"><span class="stag">제3관</span><span class="sttl">카파도키아<br>서방 교부관</span><span class="snum">11<small>편</small></span></a>
+      <a class="stat" href="./교부시대서고_제4관_동방_시리아교부관.html" target="_blank" rel="noopener noreferrer" title="제4관 동방·시리아 교부관 — 새 창으로 열기"><span class="stag">제4관</span><span class="sttl">동방·시리아 교부관</span><span class="snum">13<small>편</small></span></a>
+      <a class="stat" href="https://www.tertullian.org/fathers/index.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 교부 문헌 색인 — 새 창으로 열기"><span class="stag">원전</span><span class="snum">30<small>편</small></span><span class="ssub">tertullian.org</span></a>
+      <a class="stat" href="https://www.newadvent.org/fathers/" target="_blank" rel="noopener noreferrer" title="New Advent 교부 문헌 (ANF·NPNF) — 새 창으로 열기"><span class="stag">외부 문헌</span><span class="snum">30<small>문헌</small></span><span class="ssub">ANF/NPNF · CCEL<br>New Advent · Internet Archive</span></a>
+      <a class="stat" href="#listsTitle" title="관별 수록 문헌 목록으로 이동"><span class="stag">핵심 단락</span><span class="snum">171<small>단락</small></span><span class="ssub">한글·영문 대역</span></a>
     </div>
   </div>
 </header>
@@ -421,34 +430,34 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
       <div class="hcard live">
         <div class="hcard-top"><span class="hno">제1관</span><a class="hopend" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" aria-label="제1관 변증관 — 새 창으로 열기">변증관 열기</a></div>
         <h3>변증관<span class="subname">반-기독교 공격 ↔ 교부 반박 + 이슬람 대화</span></h3>
-        <p class="hsrc">18편(18문헌) · 343,507단어 — 원전 12편 · 외부 문헌 6문헌</p>
+        <p class="hsrc">18편(18문헌) — 원전 12편 · 외부 문헌 6문헌</p>
         <p class="hline">포르피리오스·율리아누스의 공격 ↔ 키릴로스·에우세비우스의 반박, 그리고 칼리프와의 대화</p>
         <p class="pdtag">외부 문헌 — 로마 오해·박해 변호 · 유대교·헬라 철학 대화 · 역사와 섭리 변증 · 순교자 유스틴 『제1변증서』</p>
-        <div class="chips"><span>맞대결 10판</span><span>18문헌</span><span>18편 · 343,507단어</span></div>
+        <div class="chips"><span>맞대결 10판</span><span>18문헌</span><span>18편</span></div>
       </div>
       <div class="hcard live">
         <div class="hcard-top"><span class="hno">제2관</span><a class="hopend" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" aria-label="제2관 요한 크리소스토무스관 — 새 창으로 열기">크리소스토무스관 열기</a></div>
         <h3>요한 크리소스토무스관<span class="subname">‘황금의 입’ 단독</span></h3>
-        <p class="hsrc">19편(17문헌) · 213,279단어 — 원전 7편 · 외부 문헌 10문헌</p>
+        <p class="hsrc">19편(17문헌) — 원전 7편 · 외부 문헌 10문헌</p>
         <p class="hline">『부자와 나사로』·『유대인 반박』 1·2부·『첫 설교』·『칼렌다이』·『극장과 서커스』·『탄생 설교 2』·『지진 후에』·성경 강해(마태·요한·로마·고린도전서·에베소·빌립보서)·『구제와 위선』·『성도를 위한 연보』·『동상 사건 설교』·『사제직에 관하여』 전 6권</p>
         <p class="pdtag">외부 문헌 — 성경 강해 설교 · 재물·구제 윤리 · 동상 사건 위로 · 사제직에 관하여</p>
-        <div class="chips"><span>설교 대조 6판</span><span>17문헌</span><span>19편 · 213,279단어</span></div>
+        <div class="chips"><span>설교 대조 6판</span><span>17문헌</span><span>19편</span></div>
       </div>
       <div class="hcard live">
         <div class="hcard-top"><span class="hno">제3관</span><a class="hopend" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" aria-label="제3관 카파도키아·서방 교부 설교관 — 새 창으로 열기">카파도키아·서방관 열기</a></div>
         <h3>카파도키아·서방 교부 설교관<span class="subname">삼위일체·창조·성탄 — 카파도키아 교부와 서방 교부의 설교</span></h3>
-        <p class="hsrc">11편(11문헌) · 130,992단어 — 원전 5편 · 외부 문헌 6문헌</p>
+        <p class="hsrc">11편(11문헌) — 원전 5편 · 외부 문헌 6문헌</p>
         <p class="hline">대 바실리오스 · 나지안주스의 그레고리오스 · 기적자 그레고리오스 · 아마세아의 아스테리오스 · 아퀼레이아의 크로마티우스 · 아우구스티누스 · 대 레오 — 삼위일체·창조·성탄 설교</p>
         <p class="pdtag">외부 문헌 — 헥사에메론 · 성령론 · 신학 연설 29–31 · 시편 강해 85편 · 요한복음 강해 26편 · 대 레오 성탄 설교 21·22</p>
-        <div class="chips"><span>이단 논박 대조 6판</span><span>11문헌</span><span>11편 · 130,992단어</span></div>
+        <div class="chips"><span>이단 논박 대조 6판</span><span>11문헌</span><span>11편</span></div>
       </div>
       <div class="hcard live">
         <div class="hcard-top"><span class="hno">제4관</span><a class="hopend" href="./교부시대서고_제4관_동방_시리아교부관.html" target="_blank" rel="noopener noreferrer" aria-label="제4관 동방·시리아 교부 설교관 — 새 창으로 열기">동방·시리아관 열기</a></div>
         <h3>동방·시리아 교부 설교관<span class="subname">에데사·니시비스·세루그 — 에메사·세베리아노스·세루그의 야곱 등</span></h3>
-        <p class="hsrc">13편(13문헌) · 129,129단어 — 원전 5편 + 교차 #27 · 외부 문헌 8문헌</p>
+        <p class="hsrc">13편(13문헌) — 원전 5편 + 교차 #27 · 외부 문헌 8문헌</p>
         <p class="hline">에메사의 에우세비우스 · 가발라의 세베리아노스 · 세루그의 야곱 · 시리아의 에프렘(천국·니시비스·성탄·주현절 찬가) · 아프라하트 『증명서』 · [비교 참고] 필록세누스 · 세베루스</p>
         <p class="pdtag">외부 문헌 — 시리아의 에프렘 『천국 찬가』·『니시비스 찬가』·『성탄 찬가』·『주현절 찬가』 · 아프라하트 『증명서』(1·2·7·21편)</p>
-        <div class="chips"><span>핵심 대조 6판</span><span>13문헌</span><span>13편 · 129,129단어</span></div>
+        <div class="chips"><span>핵심 대조 6판</span><span>13문헌</span><span>13편</span></div>
       </div>
     </div>
     <p class="hall-ext-lb">다른 서고로 이어 보기</p>
@@ -504,7 +513,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
   <div class="hallblock" id="hall2">
     <div class="hb-head"><span class="hno">제2관</span><h3>요한 크리소스토무스관<span class="hb-sub">‘황금의 입’ 단독</span></h3></div>
-    <p class="hb-note">tertullian.org 색인에 있는 요한 크리소스토무스 저작 7편(#44·#175·#176·#177·#178·#179·#180)과 외부 문헌 10문헌 — 19편(17문헌) · 213,279단어.</p>
+    <p class="hb-note">tertullian.org 색인에 있는 요한 크리소스토무스 저작 7편(#44·#175·#176·#177·#178·#179·#180)과 외부 문헌 10문헌 — 19편(17문헌).</p>
     <div class="docgroup">
       <h4 class="dgt">크리소스토무스 설교 · 논박 <span class="dgn">7편</span></h4>
       <ul class="doclist">
@@ -525,7 +534,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
   <div class="hallblock" id="hall3">
     <div class="hb-head"><span class="hno">제3관</span><h3>카파도키아·서방 교부 설교관<span class="hb-sub">카파도키아 교부와 서방 교부의 설교</span></h3></div>
-    <p class="hb-note">tertullian.org 색인에서 확정한 5편(#30·#32·#33·#37·#38)과 외부 문헌 6문헌 — 11편(11문헌) · 130,992단어.</p>
+    <p class="hb-note">tertullian.org 색인에서 확정한 5편(#30·#32·#33·#37·#38)과 외부 문헌 6문헌 — 11편(11문헌).</p>
     <div class="docgroup">
       <h4 class="dgt">교부 설교 선별 <span class="dgn">5편</span></h4>
       <ul class="doclist">
@@ -544,7 +553,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
   <div class="hallblock" id="hall4">
     <div class="hb-head"><span class="hno">제4관</span><h3>동방·시리아 교부 설교관<span class="hb-sub">에메사·세베리아노스·세루그의 야곱 등</span></h3></div>
-    <p class="hb-note">tertullian.org 원전 5편(#25·#45·#77·#83·#89)과 외부 문헌 8문헌 — 13편(13문헌) · 129,129단어. #83 필록세누스와 #89 세베루스는 비칼케돈(단성론) 계열, 8~11번 아프라하트는 칼케돈 공의회(451년) 이전의 동방 교회 스승이므로 [비교 참고]로 표시했습니다.</p>
+    <p class="hb-note">tertullian.org 원전 5편(#25·#45·#77·#83·#89)과 외부 문헌 8문헌 — 13편(13문헌). #83 필록세누스와 #89 세베루스는 비칼케돈(단성론) 계열, 8~11번 아프라하트는 칼케돈 공의회(451년) 이전의 동방 교회 스승이므로 [비교 참고]로 표시했습니다.</p>
     <div class="docgroup">
       <h4 class="dgt">동방·시리아 교부 설교 <span class="dgn">5편</span></h4>
       <ul class="doclist">
@@ -568,10 +577,10 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <p class="hnote">네 관의 이름과 원전을 보고 여실 자리를 고르십시오. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다.</p>
     <div class="panel">
       <ol class="steps">
-        <li><span class="n">1</span><span class="tx"><b>반대 진영의 공격과 교부의 반박을 맞대어 보시려면</b> — <span class="go">제1관 변증관</span>. 포르피리오스·율리아누스의 공격에 키릴로스·에우세비우스가 맞서고, 티모테오스 1세·마누엘 2세의 이슬람 대화가 함께 있습니다 — 18편(18문헌) · 343,507단어.</span></li>
-        <li><span class="n">2</span><span class="tx"><b>‘황금의 입’ 요한 크리소스토무스의 설교만 모아 보시려면</b> — <span class="go">제2관 요한 크리소스토무스관</span>. 『부자와 나사로』·『유대인 반박』 1·2부·『첫 설교』·『칼렌다이』·『극장과 서커스』·『탄생 설교 2』·『지진 후에』·성경 강해(마태·요한·로마·고린도전서·에베소·빌립보서)·『구제와 위선』·『성도를 위한 연보』·『동상 사건 설교』·『사제직에 관하여』 전 6권 — 19편(17문헌) · 213,279단어.</span></li>
-        <li><span class="n">3</span><span class="tx"><b>카파도키아와 서방 교부의 설교를 보시려면</b> — <span class="go">제3관 카파도키아·서방 교부 설교관</span>. 대 바실리오스·나지안주스의 그레고리오스·기적자 그레고리오스·아마세아의 아스테리오스·아퀼레이아의 크로마티우스, 그리고 아우구스티누스·대 레오의 설교까지 — 11편(11문헌) · 130,992단어.</span></li>
-        <li><span class="n">4</span><span class="tx"><b>동방·시리아 교부의 설교를 보시려면</b> — <span class="go">제4관 동방·시리아 교부 설교관</span>. 에메사의 에우세비우스·가발라의 세베리아노스·세루그의 야곱, 시리아의 에프렘의 천국·니시비스·성탄·주현절 찬가, 아프라하트 『증명서』까지 — 13편(13문헌) · 129,129단어. #83 필록세누스·#89 세베루스(비칼케돈 계열)와 8~11번 아프라하트(칼케돈 이전)는 <b>[비교 참고]</b>로 표시했습니다.</span></li>
+        <li><span class="n">1</span><span class="tx"><b>반대 진영의 공격과 교부의 반박을 맞대어 보시려면</b> — <span class="go">제1관 변증관</span>. 포르피리오스·율리아누스의 공격에 키릴로스·에우세비우스가 맞서고, 티모테오스 1세·마누엘 2세의 이슬람 대화가 함께 있습니다 — 18편(18문헌).</span></li>
+        <li><span class="n">2</span><span class="tx"><b>‘황금의 입’ 요한 크리소스토무스의 설교만 모아 보시려면</b> — <span class="go">제2관 요한 크리소스토무스관</span>. 『부자와 나사로』·『유대인 반박』 1·2부·『첫 설교』·『칼렌다이』·『극장과 서커스』·『탄생 설교 2』·『지진 후에』·성경 강해(마태·요한·로마·고린도전서·에베소·빌립보서)·『구제와 위선』·『성도를 위한 연보』·『동상 사건 설교』·『사제직에 관하여』 전 6권 — 19편(17문헌).</span></li>
+        <li><span class="n">3</span><span class="tx"><b>카파도키아와 서방 교부의 설교를 보시려면</b> — <span class="go">제3관 카파도키아·서방 교부 설교관</span>. 대 바실리오스·나지안주스의 그레고리오스·기적자 그레고리오스·아마세아의 아스테리오스·아퀼레이아의 크로마티우스, 그리고 아우구스티누스·대 레오의 설교까지 — 11편(11문헌).</span></li>
+        <li><span class="n">4</span><span class="tx"><b>동방·시리아 교부의 설교를 보시려면</b> — <span class="go">제4관 동방·시리아 교부 설교관</span>. 에메사의 에우세비우스·가발라의 세베리아노스·세루그의 야곱, 시리아의 에프렘의 천국·니시비스·성탄·주현절 찬가, 아프라하트 『증명서』까지 — 13편(13문헌). #83 필록세누스·#89 세베루스(비칼케돈 계열)와 8~11번 아프라하트(칼케돈 이전)는 <b>[비교 참고]</b>로 표시했습니다.</span></li>
         <li><span class="n">5</span><span class="tx"><b>문헌의 원문을 바로 확인하시려면</b> — 각 문헌 오른쪽 <b>원전 보기 ↗</b>를 누르면 tertullian.org 원문이 새 창으로 열립니다.</span></li>
       </ol>
     </div>
