@@ -668,6 +668,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		}
 	}
 
+.ditem[aria-current="true"]{background:#e8eef6;font-weight:800}
 </style>
 <style>
 /* ===== 성경지도서고(書庫) · 제1관 — 고대 제국과 연대 (크로니콘 제1권) ===== */
@@ -1640,7 +1641,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 미리보기 
     if (d) {
       d.innerHTML = HALLS.map(function (h) {
         var badge = h.state === 'current' ? '<span class="hs-cur">현재</span>' : '';
-        return '<div class="d-hall' + (h.state === 'current' ? ' current' : '') + '"><b>' + esc(h.no) + ' · ' + esc(h.name) + '</b> ' + badge + hallLink(h) + '</div>';
+        var title = esc(h.no) + ' · ' + esc(h.name); if (h.state === 'done' && h.href) title = '<a href="' + esc(h.href) + '" target="_blank" rel="noopener noreferrer">' + title + '</a>'; return '<div class="d-hall' + (h.state === 'current' ? ' current' : '') + '"><b>' + title + '</b> ' + badge + hallLink(h) + '</div>';
       }).join('');
     }
   }
@@ -1712,6 +1713,10 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 미리보기 
     qa('section.tab').forEach(function (s) { s.hidden = (s.id !== 'tab-' + id); });
     qa('.tab-btn').forEach(function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-tab') === id ? 'true' : 'false');
+    });
+    qa('#drawerNav .ditem').forEach(function (b) {
+      if (b.getAttribute('data-drawer-tab') === id) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
     });
     closeDrawer();
     updateTabNavBtns();
@@ -1835,18 +1840,13 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 미리보기 
         var n = g[0] === 'all' ? D.entries.length : D.entries.filter(function (e) { return e.group === g[0]; }).length;
         var b = el('button', 'pill', esc(g[1]) + ' <small>' + n + '</small>');
         b.type = 'button';
-        b.addEventListener('click', function () { entryState.book = g[0]; entryState.status = 'all'; entryState.term = ''; q('#entrySearch').value = ''; syncEntryPills(); renderEntryList(true); showTab('entries'); });
+        b.addEventListener('click', function () { entryState.book = g[0]; entryState.status = 'all'; entryState.term = ''; q('#entrySearch').value = ''; syncEntryPills(); renderEntryList(true); showTab('entries'); var sec = q('#entryList'); if (sec) setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 0); });
         box.appendChild(b);
       });
     }
     var d = q('#drawerNav');
     if (d) {
-      TABS.forEach(function (t) {
-        var b = el('button', 'ditem', esc(TAB_LABEL[t]));
-        b.type = 'button';
-        b.addEventListener('click', function () { showTab(t); });
-        d.appendChild(b);
-      });
+      qa('.tab-btn').forEach(function (tb) { var t = tb.getAttribute('data-tab'); var b = el('button', 'ditem', esc(tb.textContent.trim())); b.type = 'button'; b.setAttribute('data-drawer-tab', t); b.addEventListener('click', function () { showTab(t); var sec = q('#tab-' + t); if (sec) setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 0); }); d.appendChild(b); });
     }
     var db = q('#drawerBooks');
     if (db) {
@@ -1854,7 +1854,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 미리보기 
         var n = D.entries.filter(function (e) { return e.group === g[0]; }).length;
         var b = el('button', 'ditem', esc(g[1]) + ' <small>' + n + '</small>');
         b.type = 'button';
-        b.addEventListener('click', function () { entryState.book = g[0]; entryState.status = 'all'; entryState.term = ''; syncEntryPills(); renderEntryList(true); showTab('entries'); });
+        b.addEventListener('click', function () { entryState.book = g[0]; entryState.status = 'all'; entryState.term = ''; syncEntryPills(); renderEntryList(true); showTab('entries'); var sec = q('#entryList'); if (sec) setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 0); });
         db.appendChild(b);
       });
     }
