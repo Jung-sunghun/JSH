@@ -1538,6 +1538,7 @@ code{font-family:Consolas,'Courier New',monospace; font-size:.88em; background:#
 @media (max-width:820px){
   :root{ --cap-right:10px; --cap-w:44px; --cap-btnh:40px; --cap-bottom:calc(20px + env(safe-area-inset-bottom, 0px)); --cap-gap:8px; }
 }
+.ditem[aria-current="true"]{background:#e8eef6;font-weight:800}
 </style>
 <style>
 /* bible-map-head v2 : unified head */
@@ -5256,7 +5257,7 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
     if (d) {
       d.innerHTML = HALLS.map(function (h) {
         var badge = h.state === 'current' ? '<span class="hs-cur">현재</span>' : '';
-        return '<div class="d-hall' + (h.state === 'current' ? ' current' : '') + '"><b>' + esc(h.no) + ' · ' + esc(h.name) + '</b> ' + badge + hallLink(h) + '</div>';
+        var title = esc(h.no) + ' · ' + esc(h.name); if (h.state === 'done' && h.href) title = '<a href="' + esc(h.href) + '" target="_blank" rel="noopener noreferrer">' + title + '</a>'; return '<div class="d-hall' + (h.state === 'current' ? ' current' : '') + '"><b>' + title + '</b> ' + badge + hallLink(h) + '</div>';
       }).join('');
     }
   }
@@ -5291,6 +5292,10 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
     qa('section.tab').forEach(function (s) { s.hidden = (s.id !== 'tab-' + id); });
     qa('.tab-btn').forEach(function (b) {
       b.setAttribute('aria-selected', b.getAttribute('data-tab') === id ? 'true' : 'false');
+    });
+    qa('#drawerNav .ditem').forEach(function (b) {
+      if (b.getAttribute('data-drawer-tab') === id) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
     });
     closeDrawer();
     updateTabNavBtns();
@@ -5416,12 +5421,7 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
     var d = q('#drawerNav');
     if (d) {
       d.innerHTML = '';
-      TABS.forEach(function (t) {
-        var b = el('button', 'ditem', esc(TAB_LABEL[t]));
-        b.type = 'button';
-        b.addEventListener('click', function () { showTab(t); });
-        d.appendChild(b);
-      });
+      qa('.tab-btn').forEach(function (tb) { var t = tb.getAttribute('data-tab'); var b = el('button', 'ditem', esc(tb.textContent.trim())); b.type = 'button'; b.setAttribute('data-drawer-tab', t); b.addEventListener('click', function () { showTab(t); var sec = q('#tab-' + t); if (sec) setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 0); }); d.appendChild(b); });
     }
     var dd = q('#drawerDocs');
     if (dd) {
@@ -5430,7 +5430,7 @@ window.__ANNEX3_GALLERY__ = {"_note": "별관 3 PD 도판 미리보기 — Wikim
         var doc = D.docs[did];
         var b = el('button', 'ditem', esc(doc.navKo) + ' — ' + esc(doc.titleKo) + ' <small>' + esc(doc.no) + '</small>');
         b.type = 'button';
-        b.addEventListener('click', function () { showTab(doc.tab); });
+        b.addEventListener('click', function () { showTab(doc.tab); var sec = q('#tab-' + doc.tab); if (sec) setTimeout(function () { sec.scrollIntoView({ block: 'start' }); }, 0); });
         dd.appendChild(b);
       });
     }
