@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>교부시대서고(書庫) · Reformed Faith Library</title>
-<meta name="description" content="교부시대서고(書庫) — 2~5세기 교부의 설교와 변증, 중세 이슬람과의 대화를 개혁주의 시각으로 읽는 1차 원전 서고. 제1관 변증관, 제2관 요한 크리소스토무스관, 제3관 카파도키아·서방 교부 설교관, 제4관 동방·시리아 교부 설교관.">
+<meta name="description" content="교부시대서고(書庫) — 2~5세기 교부의 설교와 변증, 중세 이슬람과의 대화를 개혁주의 시각으로 읽는 1차 원전 서고. 제1관 변증관, 제2관 요한 크리소스토무스관, 제3관 카파도키아·서방 교부 설교관, 제4관 동방·시리아 교부 설교관, 제5관 파수관(교회 안의 거짓 가르침을 논박·경계한 15편 전용관).">
 <style>
 :root{
   --fs:17px;
@@ -98,15 +98,14 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .firstcallout b{color:#fff}
 .firstcallout .fkw{color:#F6DFAE;border-bottom:2px solid rgba(246,223,174,.65)}
 @media (max-width:640px){.firstcallout{flex-direction:column;gap:6px}}
-.statrow{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;margin-top:22px}
-.statrow a.stat:nth-child(-n+4){grid-column:span 3;--ttlfs:clamp(12px,calc(3.05vw - 7.4px),22px);grid-template-rows:auto calc(var(--ttlfs) * 2.5) auto;row-gap:5px;align-content:center}
-.statrow a.stat:nth-child(n+5){grid-column:span 4;grid-template-rows:auto auto 1fr}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.statrow a.stat{grid-column:auto;--ttlfs:clamp(12px,calc(3.05vw - 7.4px),22px);grid-template-rows:auto calc(var(--ttlfs) * 2.5) auto;row-gap:5px;align-content:center}
 .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;
   padding:13px 26px 13px 12px;text-align:center;display:grid;align-items:stretch;justify-items:center;min-height:128px;
   font-size:clamp(15px,1.4vw,19px)}
 .stat .stag{display:block;font-size:clamp(11px,.69em,13px);line-height:1.2;font-weight:800;color:rgba(255,255,255,.82);letter-spacing:.06em}
 .stat .sttl{display:block;font-size:1em;line-height:1.3;font-weight:800;color:#F8DB86;letter-spacing:-.03em;word-break:keep-all}
-.statrow a.stat:nth-child(-n+4) .sttl{font-size:var(--ttlfs);line-height:1.25;align-self:end}
+.statrow a.stat .sttl{font-size:var(--ttlfs);line-height:1.25;align-self:end}
 .stat .snum{display:block;font-size:max(12.5px,.82em);line-height:1.15;font-weight:800;color:#FFFFFF;letter-spacing:-.01em}
 .stat .snum small{font-size:max(10px,.74em);font-weight:800;margin-left:1px;letter-spacing:0;color:inherit}
 .stat .snum em{font-size:max(10px,.74em);font-style:normal;font-weight:700;color:rgba(255,255,255,.82);margin-left:4px;letter-spacing:0}
@@ -129,7 +128,7 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 
 /* ── 네 관 카드 ──────────────────────────────────────────── */
 .halls{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
-@media (min-width:1100px){.halls{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1000px){.halls{grid-template-columns:repeat(5,1fr)}}
 .hcard{position:relative;display:flex;flex-direction:column;
   background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
   padding:16px 16px 15px;box-shadow:var(--shadow);color:inherit;
@@ -364,11 +363,8 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   .hero h1{font-size:1.5em}
   .hero .lede{font-size:.9em}
   .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
-  .statrow a.stat:nth-child(n){grid-column:auto}
-  .statrow a.stat:last-child{grid-column:1 / -1}
   .stat{padding:11px 26px 11px 10px;min-height:118px;font-size:14.5px}
-  .statrow a.stat:nth-child(-n+4){--ttlfs:clamp(14px,4.3vw,17px)}
-  .stat .ssub{font-size:10px;line-height:1.4}
+  .statrow a.stat{--ttlfs:clamp(14px,4.3vw,17px)}
   .panel,.hallblock{padding:18px 16px}
   .makerbox{width:100%}
   .docitem{flex-wrap:wrap}
@@ -379,7 +375,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   #goMain .ticon{width:16px;height:16px}
 }
 @media (max-width:350px){
-  .statrow a.stat:nth-child(-n+4){--ttlfs:13px}
+  .statrow a.stat{--ttlfs:13px}
 }
 @media (prefers-reduced-motion:reduce){
   .hcard,.gobtn{transition:none}
@@ -411,15 +407,16 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <span class="kick">REFORMED FAITH LIBRARY</span>
     <h1>교부시대서고<span class="hanja">(書庫)</span></h1>
     <p class="sub">2~5세기 핵심 · 중세 이슬람 대화 · <b>개혁주의 시각</b>으로 읽는 고대 교부 1차 원전</p>
-    <p class="lede">2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 1차 원전으로 읽는 서고입니다. 네 관에 걸쳐 61편(59문헌) · 총 816,907단어(원전 분량의 70% 이상)를 한글·영문 대역으로 실었으며, 각 문헌의 <strong>‘원전 전문 보기 ↗’</strong> 버튼을 누르면 원전 전문으로 바로 연결됩니다.</p>
+    <p class="lede">2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 1차 원전으로 읽는 서고입니다. <b>제1~4관</b>에 걸쳐 61편(59문헌) · 총 816,907단어(원전 분량의 70% 이상)를 한글·영문 대역으로 실었으며, 각 문헌의 <strong>‘원전 전문 보기 ↗’</strong> 버튼을 누르면 원전 전문으로 바로 연결됩니다. <b>제5관 파수관(把守館)</b>은 이 가운데 교회 안의 거짓 가르침을 실제 본문에서 분별·반박한 핵심 15편을 이단·쟁점별로 따로 모은 전용관입니다.</p>
     <div class="statrow">
       <a class="stat" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" title="제1관 변증관 — 새 창으로 열기"><span class="stag">제1관</span><span class="sttl">변증관</span><span class="snum">18<small>편</small></span></a>
       <a class="stat" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" title="제2관 크리소스토무스관 — 새 창으로 열기"><span class="stag">제2관</span><span class="sttl">크리소스토무스관</span><span class="snum">19<small>편</small><em>(17문헌)</em></span></a>
       <a class="stat" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" title="제3관 카파도키아·서방 교부관 — 새 창으로 열기"><span class="stag">제3관</span><span class="sttl">카파도키아<br>서방 교부관</span><span class="snum">11<small>편</small></span></a>
       <a class="stat" href="./교부시대서고_제4관_동방_시리아교부관.html" target="_blank" rel="noopener noreferrer" title="제4관 동방·시리아 교부관 — 새 창으로 열기"><span class="stag">제4관</span><span class="sttl">동방·시리아 교부관</span><span class="snum">13<small>편</small></span></a>
-      <a class="stat" href="https://www.tertullian.org/fathers/index.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 교부 문헌 색인 — 새 창으로 열기"><span class="sttl">원전</span><span class="snum">30<small>편</small></span><span class="ssub">tertullian.org</span></a>
-      <a class="stat" href="https://www.newadvent.org/fathers/" target="_blank" rel="noopener noreferrer" title="New Advent 교부 문헌 (ANF·NPNF) — 새 창으로 열기"><span class="sttl">외부 문헌</span><span class="snum">30<small>문헌</small></span><span class="ssub">ANF/NPNF · CCEL<br>New Advent · Internet Archive</span></a>
-      <a class="stat" href="#listsTitle" title="관별 수록 문헌 목록으로 이동"><span class="sttl">핵심 단락</span><span class="snum">171<small>단락</small></span><span class="ssub">한글·영문 대역</span></a>
+      <a class="stat" href="./교부시대서고_제5관_파수관.html" target="_blank" rel="noopener noreferrer" title="제5관 파수관 — 새 창으로 열기"><span class="stag">제5관</span><span class="sttl">파수관</span><span class="snum">15<small>편</small></span></a>
+      <a class="stat" href="https://www.tertullian.org/fathers/index.htm" target="_blank" rel="noopener noreferrer" title="tertullian.org 교부 문헌 색인 — 새 창으로 열기"><span class="stag">tertullian.org</span><span class="sttl">원전</span><span class="snum">30<small>편</small></span></a>
+      <a class="stat" href="https://www.newadvent.org/fathers/" target="_blank" rel="noopener noreferrer" title="New Advent 교부 문헌 (ANF·NPNF) — 새 창으로 열기"><span class="stag">ANF/NPNF · CCEL</span><span class="sttl">외부 문헌</span><span class="snum">30<small>문헌</small></span></a>
+      <a class="stat" href="#listsTitle" title="관별 수록 문헌 목록으로 이동"><span class="stag">한글·영문 대역</span><span class="sttl">핵심 단락</span><span class="snum">171<small>단락</small></span></a>
     </div>
   </div>
 </header>
@@ -428,7 +425,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
   <!-- 네 관 카드 -->
   <section class="sect" aria-labelledby="gateTitle" style="margin-top:34px">
-    <h2 id="gateTitle">전체 서고 체계 — 네 관</h2>
+    <h2 id="gateTitle">전체 서고 체계 — 다섯 관</h2>
     <p class="hnote">관 카드를 누르면 그 관의 서고가 새 창으로 열립니다.</p>
     <div class="halls">
       <div class="hcard live">
@@ -462,6 +459,14 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
         <p class="hline">에메사의 에우세비우스 · 가발라의 세베리아노스 · 세루그의 야곱 · 시리아의 에프렘(천국·니시비스·성탄·주현절 찬가) · 아프라하트 『증명서』 · [비교 참고] 필록세누스 · 세베루스</p>
         <p class="pdtag">외부 문헌 — 시리아의 에프렘 『천국 찬가』·『니시비스 찬가』·『성탄 찬가』·『주현절 찬가』 · 아프라하트 『증명서』(1·2·7·21편)</p>
         <div class="chips"><span>핵심 대조 6판</span><span>13문헌</span><span>13편</span></div>
+      </div>
+      <div class="hcard live">
+        <div class="hcard-top"><span class="hno">제5관</span><a class="hopend" href="./교부시대서고_제5관_파수관.html" target="_blank" rel="noopener noreferrer" aria-label="제5관 파수관 — 새 창으로 열기">파수관 열기</a></div>
+        <h3>파수관<span class="subname">성벽 위 파수꾼처럼 복음을 지킨 교부들의 방어선 — 이단·쟁점별 전용관</span></h3>
+        <p class="hsrc">15편(14문헌) — 제1~4관 61편 가운데 실제 본문에서 이단을 논박·경계한 핵심 문헌</p>
+        <p class="hline">삼위일체·성령(아리우스·마케도니우스·사벨리우스) · 마르키온·마니교·영지(마니·발렌티누스·바르다이산) · 유다이저·유대화 · 이단 분별·사복음</p>
+        <p class="pdtag">전용관 — 쟁점별 거르개 · 문헌 카드 · 핵심 본문 발췌 · 한글·영문 전문·원전 직결</p>
+        <div class="chips"><span>선별 15편</span><span>4쟁점</span><span>전용관</span></div>
       </div>
     </div>
     <p class="hall-ext-lb">다른 서고로 이어 보기</p>
@@ -573,19 +578,26 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
       <div class="pdsubs"><div class="pdsub"><h5>구속사적 시·찬가</h5><p>시리아의 에프렘 『천국 찬가』 <a class="docalt doc-70" href="./교부시대서고_제4관_에프렘_천국찬가_70번역.html" target="_blank" rel="noopener noreferrer">전문 보기 ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제4관_에프렘_니시비스찬가_70번역.html" target="_blank" rel="noopener noreferrer">전문 보기 ↗</a><span class="pdlinks"><a class="docalt" href="https://www.newadvent.org/fathers/3702a.htm" target="_blank" rel="noopener noreferrer">니시비스 찬가: Nisibene Hymns ↗</a></span></p></div><div class="pdsub"><h5>페르시아 박해·유대교 대화</h5><p>아프라하트 『증명서』<span class="pdsrc pdxref">tertullian.org #27 교차 · 『증거집 (데몬스트라티오네스)』</span> <a class="docalt doc-70" href="./교부시대서고_제4관_아프라하트_증명서2_사랑_70번역.html" target="_blank" rel="noopener noreferrer">전문 보기 ↗</a> <a class="docalt doc-70" href="./교부시대서고_제4관_아프라하트_증명서7_회개_70번역.html" target="_blank" rel="noopener noreferrer">전문 보기 ↗</a> <a class="docalt doc-70" href="./교부시대서고_제4관_아프라하트_증명서1_믿음_70번역.html" target="_blank" rel="noopener noreferrer">전문 보기 ↗</a> <a class="docalt doc-70" href="./교부시대서고_제4관_아프라하트_증명서21_박해_70번역.html" target="_blank" rel="noopener noreferrer">전문 보기 ↗</a><span class="pdlinks"><a class="docalt" href="https://www.newadvent.org/fathers/370101.htm" target="_blank" rel="noopener noreferrer">증거집 1: 믿음에 관하여 ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/aphrahat_dem2.htm" target="_blank" rel="noopener noreferrer">증거집 2: 사랑에 관하여 ↗</a><a class="docalt" href="https://www.tertullian.org/fathers/aphrahat_dem7.htm" target="_blank" rel="noopener noreferrer">증거집 7: 회개하는 자들에 관하여 ↗</a><a class="docalt" href="https://www.newadvent.org/fathers/370121.htm" target="_blank" rel="noopener noreferrer">증거집 21: 박해에 관하여 ↗</a></span></p></div><div class="pdsub"><h5>동방 교회 절기 설교</h5><p>성탄·주현·부활·성령강림 강해 모음 <a class="docalt doc-70" href="./교부시대서고_제4관_에프렘_성탄찬가_70번역.html" target="_blank" rel="noopener noreferrer">전문 보기 ↗</a> <a class="docalt doc-70" href="./교부시대서고_제4관_에프렘_주현절찬가_70번역.html" target="_blank" rel="noopener noreferrer">전문 보기 ↗</a> <span class="pdlinks"><a class="docalt" href="https://www.newadvent.org/fathers/3703.htm" target="_blank" rel="noopener noreferrer">성탄 찬가: Hymns on the Nativity ↗</a><a class="docalt" href="https://www.newadvent.org/fathers/3704.htm" target="_blank" rel="noopener noreferrer">주현절 찬가: Hymns for the Feast of Epiphany ↗</a></span></p></div></div>
     </div>
   </div>
+
+  <div class="hallblock" id="hall5">
+    <div class="hb-head"><span class="hno">제5관</span><h3>파수관<span class="hb-sub">교회 안의 거짓 가르침을 논박·경계한 15편 — 이단·쟁점별 전용관</span></h3></div>
+    <p class="hb-note">제1~4관 61편 가운데 실제 번역 본문에서 이단·거짓 가르침을 논쟁·반박·경계한 15편을 <b>삼위일체·성령(5)</b> · <b>마르키온·마니교·영지(4)</b> · <b>유다이저·유대화(3)</b> · <b>이단 분별·사복음(3)</b>으로 나눠 모은 전용관입니다. 문헌별 카드·핵심 본문 발췌·쟁점 거르개는 전용관에서 엽니다.</p>
+    <p class="hb-foot"><a class="doclink" href="./교부시대서고_제5관_파수관.html" target="_blank" rel="noopener noreferrer">제5관 파수관 열기 ↗</a> — 아리우스·마케도니우스·사벨리우스, 마니·마르키온·발렌티누스·몬타누스, 유다이저·유대화, 사복음·동정녀 탄생 변증.</p>
+  </div>
   </section>
 
   <!-- 어느 관부터 -->
   <section class="sect" aria-labelledby="guideTitle">
     <h2 id="guideTitle">어느 관부터 여시면 좋을까</h2>
-    <p class="hnote">네 관의 이름과 원전을 보고 여실 자리를 고르십시오. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다.</p>
+    <p class="hnote">다섯 관의 이름과 원전을 보고 여실 자리를 고르십시오. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다.</p>
     <div class="panel">
       <ol class="steps">
         <li><span class="n">1</span><span class="tx"><b>반대 진영의 공격과 교부의 반박을 맞대어 보시려면</b> — <span class="go">제1관 변증관</span>. 포르피리오스·율리아누스의 공격에 키릴로스·에우세비우스가 맞서고, 티모테오스 1세·마누엘 2세의 이슬람 대화가 함께 있습니다 — 18편(18문헌).</span></li>
         <li><span class="n">2</span><span class="tx"><b>‘황금의 입’ 요한 크리소스토무스의 설교만 모아 보시려면</b> — <span class="go">제2관 요한 크리소스토무스관</span>. 『부자와 나사로』·『유대인 반박』 1·2부·『첫 설교』·『칼렌다이』·『극장과 서커스』·『탄생 설교 2』·『지진 후에』·성경 강해(마태·요한·로마·고린도전서·에베소·빌립보서)·『구제와 위선』·『성도를 위한 연보』·『동상 사건 설교』·『사제직에 관하여』 전 6권 — 19편(17문헌).</span></li>
         <li><span class="n">3</span><span class="tx"><b>카파도키아와 서방 교부의 설교를 보시려면</b> — <span class="go">제3관 카파도키아·서방 교부 설교관</span>. 대 바실리오스·나지안주스의 그레고리오스·기적자 그레고리오스·아마세아의 아스테리오스·아퀼레이아의 크로마티우스, 그리고 아우구스티누스·대 레오의 설교까지 — 11편(11문헌).</span></li>
         <li><span class="n">4</span><span class="tx"><b>동방·시리아 교부의 설교를 보시려면</b> — <span class="go">제4관 동방·시리아 교부 설교관</span>. 에메사의 에우세비우스·가발라의 세베리아노스·세루그의 야곱, 시리아의 에프렘의 천국·니시비스·성탄·주현절 찬가, 아프라하트 『증명서』까지 — 13편(13문헌). #83 필록세누스·#89 세베루스(비칼케돈 계열)와 8~11번 아프라하트(칼케돈 이전)는 <b>[비교 참고]</b>로 표시했습니다.</span></li>
-        <li><span class="n">5</span><span class="tx"><b>문헌의 원문을 바로 확인하시려면</b> — 각 문헌 오른쪽 <b>원전 보기 ↗</b>를 누르면 tertullian.org 원문이 새 창으로 열립니다.</span></li>
+        <li><span class="n">5</span><span class="tx"><b>교회 안의 거짓 가르침에 맞선 교부들의 파수를 보시려면</b> — <span class="go">제5관 파수관</span>. 변증이 밖을 향한 방패라면 파수는 교회 안을 지키는 자리 — 제1~4관 61편 가운데 실제 본문에서 이단을 논박·경계한 15편을 삼위일체·성령 · 마르키온·마니교·영지 · 유다이저·유대화 · 이단 분별·사복음으로 나눠 모은 전용관입니다.</span></li>
+        <li><span class="n">6</span><span class="tx"><b>문헌의 원문을 바로 확인하시려면</b> — 각 문헌 오른쪽 <b>원전 보기 ↗</b>를 누르면 tertullian.org 원문이 새 창으로 열립니다.</span></li>
       </ol>
     </div>
   </section>
@@ -610,7 +622,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
       <div class="storybody">
         <p>『교부시대서고(書庫)』는 2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 <b>1차 원전</b>으로 읽기 위한 서고입니다. 교부들의 글은 성경 본문을 놓고 설교하고, 이교의 공격과 이단의 주장에 맞서 논박한 현장의 기록입니다. 이 서고는 그 기록을 오늘의 눈높이에서 <b>개혁주의 시각</b>으로 읽습니다.</p>
 
-        <p>서고는 네 관으로 나뉩니다. <b>제1관 변증관</b>(반-기독교 공격 ↔ 교부 반박 + 이슬람 대화), <b>제2관 요한 크리소스토무스관</b>(‘황금의 입’ 단독), <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>입니다.</p>
+        <p>서고는 다섯 관으로 나뉩니다. <b>제1관 변증관</b>(반-기독교 공격 ↔ 교부 반박 + 이슬람 대화), <b>제2관 요한 크리소스토무스관</b>(‘황금의 입’ 단독), <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>입니다. 변증이 밖을 향한 방패라면 파수는 교회 안을 지키는 자리라 하여, 제1~4관 61편 가운데 실제 본문에서 거짓 가르침을 논박·경계한 15편을 이단·쟁점별로 모아 <b>제5관 파수관(把守館)</b> 전용관으로 세웠습니다.</p>
 
         <blockquote class="verse">사랑하는 자들아 우리가 일반으로 받은 구원에 관하여 내가 너희에게 편지하려는 생각이 간절하던 차에 성도에게 단번에 주신 믿음의 도를 위하여 힘써 싸우라는 편지로 너희를 권하여야 할 필요를 느꼈노니<cite>유다서 1:3 (개역개정)</cite></blockquote>
 
