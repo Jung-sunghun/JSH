@@ -86,15 +86,6 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .hero .kick{display:inline-block;font-size:.72em;letter-spacing:.22em;font-weight:800;color:#F0D196}
 .hero h1{margin-top:8px;font-size:2.02em;line-height:1.22;letter-spacing:-.035em;font-weight:800}
 .hero h1 .hanja{font-size:.66em;font-weight:700;letter-spacing:0;color:#EBD9AE;margin-left:2px}
-/* ── 대문 「🚧 공사 중입니다」 표지 ───────────────────────── */
-.titleline{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:8px}
-.titleline h1{margin-top:0}
-.wipsign{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;
-  padding:.3em .86em .34em;border-radius:13px;text-align:center;line-height:1.16;color:#1E1403;
-  background:linear-gradient(180deg,#FFD75E 0%,#FFB000 100%);
-  border:3px solid #2A1C02;box-shadow:0 0 0 2px #FFE9A6,0 8px 22px rgba(0,0,0,.34)}
-.wipsign b{display:block;font-size:1.85em;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
-.wipsign small{display:block;margin-top:2px;font-size:.74em;font-weight:800;letter-spacing:.01em;color:#3A2504;white-space:nowrap}
 .hero .sub{margin-top:8px;color:#CBDCEC;font-size:.94em;font-weight:700;letter-spacing:.01em}
 .hero .sub b{color:#F6DFAE}
 .hero .lede{margin-top:16px;max-width:60em;color:#E6EEF7;font-size:.95em;line-height:1.85}
@@ -107,7 +98,7 @@ html[data-theme="dark"] .topbar{background:rgba(16,22,30,.94)}
 .firstcallout b{color:#fff}
 .firstcallout .fkw{color:#F6DFAE;border-bottom:2px solid rgba(246,223,174,.65)}
 @media (max-width:640px){.firstcallout{flex-direction:column;gap:6px}}
-.statrow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:22px}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
 .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:13px;
   padding:11px 13px;text-align:center}
 .stat b{display:block;font-size:1.26em;line-height:1.2;font-weight:800;color:#F6DFAE;letter-spacing:-.02em}
@@ -228,7 +219,7 @@ html[data-theme="dark"] .doclink:hover{background:#3B577E;color:#fff}
 .doc-70:hover{color:#9a3c06 !important}
 html[data-theme="dark"] .doc-70{color:#ffb071 !important}
 .hall-ext-lb{margin-top:18px; font-size:.85em; font-weight:800; color:var(--gold-d); letter-spacing:.01em}
-.hall-ext{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px}
+.hall-ext{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:8px}
 .extbtn{display:flex; align-items:center; gap:10px; text-decoration:none; color:#1c0e02 !important;
   background:linear-gradient(160deg,#ff8a1e 0%,#ee6608 100%); border:1px solid #ffc98a; border-radius:13px;
   padding:12px 14px; box-shadow:0 4px 12px rgba(8,18,32,.34), inset 0 1px 0 rgba(255,255,255,.5);
@@ -240,6 +231,9 @@ html[data-theme="dark"] .doc-70{color:#ffb071 !important}
 .exttxt b{font-size:.98em; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:#1c0e02}
 .exttxt small{font-size:.74em; font-weight:700; line-height:1.4; color:#2e1603}
 .extcar{margin-left:auto; flex:none; font-size:1.05em; font-weight:800; color:#3a1d05}
+@media (max-width:820px){
+  .hall-ext{grid-template-columns:repeat(2,1fr)}
+}
 @media (max-width:640px){
   .hall-ext{grid-template-columns:1fr}
   .extbtn{padding:10px 12px}
@@ -268,13 +262,6 @@ html[data-theme="dark"] .steps .n{color:#0F151D}
 .steps .tx{font-size:.92em;line-height:1.72}
 .steps .tx b{font-weight:800}
 .steps .tx .go{font-weight:800;color:var(--gold-d);border-bottom:1px solid #E4CB98}
-.feats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.feat{background:var(--bg);border:1px solid var(--line2);border-radius:13px;padding:13px 14px}
-.feat b{display:block;font-size:.86em;font-weight:800;line-height:1.35}
-.feat span{display:block;margin-top:4px;font-size:.78em;color:var(--muted);line-height:1.6}
-html[data-theme="dark"] .feat{background:#141C26}
-@media (max-width:940px){ .feats{grid-template-columns:repeat(3,1fr)} }
-@media (max-width:640px){ .feats{grid-template-columns:repeat(2,1fr)} }
 
 /* ── 만든 이야기 ─────────────────────────────────────────── */
 .storyhead{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
@@ -356,16 +343,12 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 /* ── 화면 크기별 ─────────────────────────────────────────── */
 @media (max-width:940px){
   .hero h1{font-size:1.72em}
-  .statrow{grid-template-columns:repeat(3,1fr)}
+  .statrow{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
   .wrap{padding:0 15px}
   .hero{padding:28px 0 26px}
   .hero h1{font-size:1.5em}
-  .titleline{gap:8px 14px}
-  .wipsign{padding:.26em .74em .3em}
-  .wipsign b{font-size:1.58em}
-  .wipsign small{font-size:.72em}
   .hero .lede{font-size:.9em}
   .statrow{grid-template-columns:repeat(2,1fr);gap:8px}
   .stat b{font-size:1.14em}
@@ -406,22 +389,19 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 <header class="hero">
   <div class="wrap">
     <span class="kick">REFORMED FAITH LIBRARY</span>
-    <div class="titleline">
-      <h1>교부시대서고<span class="hanja">(書庫)</span></h1>
-      <div class="wipsign" role="note" aria-label="공사 중 안내: 원전 70%+ 정밀 대역 보강 중"><b>🚧 공사 중입니다</b><small>원전 70%+ 정밀 대역 보강 중</small></div>
-    </div>
+    <h1>교부시대서고<span class="hanja">(書庫)</span></h1>
     <p class="sub">2~5세기 핵심 · 중세 이슬람 대화 · <b>개혁주의 시각</b>으로 읽는 고대 교부 1차 원전</p>
-    <p class="lede">2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 <b>1차 원전</b>으로 읽는 서고입니다. 전권을 통째로 옮기지 않고 ① 각 설교·논고의 제목과 직결된 핵심 단락, ② 이단·반대 진영을 비판·논박한 핵심 단락만 영문 원전과 1:1 한글 대역으로 옮겨, 제1관 변증관 · 제2관 요한 크리소스토무스관 · 제3관 카파도키아·서방 교부 설교관 · 제4관 동방·시리아 교부 설교관, 네 관에 모두 실었습니다.</p>
-    <div class="firstcallout" role="note"><span class="fstamp">번역 원칙</span><span><b>전권 통번역이 아닌 <span class="fkw">선별 대역</span></b> — ① 각 설교·논고의 제목과 직결된 핵심 단락 + ② 이단·반대 진영을 비판·논박한 핵심 단락만 <b>영문 원전과 1:1 한글 대역</b> + <b>원전 직결 링크</b>.</span></div>
+    <p class="lede">2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 <b>1차 원전</b>으로 읽는 서고입니다. 네 관에 걸쳐 <b>61편(59문헌) · 816,907단어</b>를 원문 70% 이상 1:1 대조한 <b>정밀 대역</b>으로 완결했습니다.</p>
+    <div class="firstcallout" role="note"><span class="fstamp">번역 원칙</span><span><b>선별 대역 + <span class="fkw">70%+ 정밀 대역</span></b> — ① 각 설교·논고의 제목과 직결되는 핵심 단락, ② 이단·반대 진영을 비판·논박한 핵심 단락을 <b>영문 원전과 1:1 한글 대역</b>으로 옮겼습니다. 이 가운데 61편(59문헌)은 원문 70% 이상을 1:1 대역한 <b>정밀 대역</b>으로 완결되어, 각 관 문헌 카드의 <b>「📖 정밀 대역 전문 보기」</b> 버튼으로 새 창에서 엽니다.</span></div>
     <div class="statrow">
-      <div class="stat"><b>4개 관</b><span>제1관 변증관 ~ 제4관 동방·시리아</span></div>
+      <div class="stat"><b>제1관 정밀 대역 18편 완결</b><span>18문헌 · 343,507단어 · 평균 91.3%</span></div>
+      <div class="stat"><b>제2관 정밀 대역 19편(17문헌) 완결</b><span>213,279단어 · 평균 95.7%</span></div>
+      <div class="stat"><b>제3관 정밀 대역 11편(11문헌) 완결</b><span>130,992단어 · 평균 94.63%</span></div>
+      <div class="stat"><b>제4관 정밀 대역 13편(13문헌) 완결</b><span>129,129단어 · 평균 96.86%</span></div>
+      <div class="stat"><b>전 4관 100% 완결</b><span>61편(59문헌) · 816,907단어</span></div>
       <div class="stat"><b>원전 30편</b><span>tertullian.org 확정 목록 (#27 교차 포함)</span></div>
       <div class="stat"><b>외부 PD 보강 30문헌</b><span>14소주제 · ANF/NPNF · CCEL · New Advent · Internet Archive</span></div>
       <div class="stat"><b>선별 대역 171단락</b><span>핵심 단락만 영문 원전과 1:1</span></div>
-      <div class="stat"><b>제1관 정밀 대역 18편 완결</b><span>1~18번 · 343,507단어 · 평균 91.3%</span></div>
-        <div class="stat"><b>제2관 정밀 대역 19편(17문헌) 완결</b><span>1번 부자와 나사로 · 2번 유대인 반박 1·2부 · 3번 첫 설교 · 4번 칼렌다이 · 5번 극장과 서커스 · 6번 탄생 설교 2 · 7번 지진 후에 · 8번 마태복음 설교 1 · 9번 요한 복음 설교 1 · 10번 로마서 설교 1 · 11번 고린도전서 설교 1 · 12번 에베소서 설교 1 · 13번 빌립보서 설교 1 · 14번 구제와 위선 19 · 15번 성도를 위한 연보 43 · 16번 동상 사건 설교 2·21편 · 17번 사제직에 관하여 1·2부(전 6권) · 213,279단어 · 평균 95.7%</span></div>
-        <div class="stat"><b>제3관 정밀 대역 11/11문헌 완결</b><span>1번 대 바실리오스 『설교 13: 거룩한 세례에 관하여』 · 2번 나지안주스의 그레고리오스 『율리아누스 황제 반박 1』 · 3번 기적자 그레고리오스 『성육신 설교』 · 4번 아마세아의 아스테리오스 『부자와 나사로』 · 5번 아퀼레이아의 크로마티우스 『마태오 복음 설교 — 서문』 · 6번 대 바실리오스 『헥사에메론 (창조 6일 강해)』 강해 1·2·3 · 7번 대 바실리오스 『성령론』 · 8번 나지안주스의 그레고리오스 『신학 연설 — 연설 29·30·31』 · 9번 아우구스티누스 『시편 강해 — 제85편』 · 10번 아우구스티누스 『요한복음 강해 — 제26편 (요한 6:41–59)』 · 11번 대 레오 『성탄 설교 — 설교 21·22』 · 130,992단어 · 평균 94.63%</span></div>
-        <div class="stat"><b>제4관 정밀 대역 13/13문헌 완결</b><span>1번 에메사의 에우세비우스 『설교집 — 주님의 고난과 죽음에 관하여』 · 2번 가발라의 세베리아노스 『창세기 설교 — 설교 1: 창조 첫째 날』 · 3번 세루그의 야곱 『설교집 (호밀리아) — 성찬 영접에 관하여』 · 4번 히에라폴리스의 필록세누스 『수도(금욕) 설교 13편 — 설교 1 (서론)』 [비교 참고] · 5번 안티오키아의 세베루스 『설교집 — 설교 52: 마카비 순교자들에 관하여』 [비교 참고] · 6번 시리아의 에프렘 『천국 찬가 (De Paradiso Eden, XI–XII)』 · 7번 시리아의 에프렘 『니시비스 찬가 (Nisibene Hymns)』 · 8번 아프라하트 『증명서 2 — 사랑에 관하여 (데몬스트라티오네스)』 [비교 참고] · 9번 아프라하트 『증명서 7 — 회개하는 자들에 관하여 (데몬스트라티오네스)』 [비교 참고] · 10번 아프라하트 『증명서 1 — 믿음에 관하여 (데몬스트라티오네스)』 [비교 참고] · 11번 아프라하트 『증명서 21 — 박해에 관하여 (데몬스트라티오네스)』 [비교 참고] · 12번 시리아의 에프렘 『성탄 찬가 (Hymns on the Nativity)』 · 13번 시리아의 에프렘 『주현절 찬가 (Hymns for the Feast of Epiphany)』 · 129,129단어 · 평균 96.86%</span></div>
     </div>
   </div>
 </header>
@@ -431,66 +411,67 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
   <!-- 네 관 카드 -->
   <section class="sect" aria-labelledby="gateTitle" style="margin-top:34px">
     <h2 id="gateTitle">전체 서고 체계 — 네 관</h2>
-    <p class="hnote">제1관~제4관입니다. <b>네 관이 모두 완성</b>되어 열려 있습니다 — <b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다. <b>제1관 변증관</b>은 1~18번 문헌 70%+ 정밀 대역 18편(평균 91.3%, 343,507단어)으로 완결되었고, <b>제2관 요한 크리소스토무스관</b>은 1번 『부자와 나사로』(92.81%, 31,837단어), 2번 『유대인 반박』 1부(94.00%, 29,957단어)·2부(98.38%, 38,230단어), 3번 『첫 설교』(94.55%, 3,592단어), 4번 『칼렌다이』(97.91%, 5,850단어), 5번 『극장과 서커스』(96.89%, 3,207단어), 6번 『탄생 설교 2』(89.65%, 4,211단어), 7번 『지진 후에』(95.85%, 2,194단어), 8번 『마태복음 설교 1』(96.18%, 5,594단어), 9번 『요한 복음 설교』 제1편(93.00%, 2,908단어), 10번 『로마서 설교』 제1편(95.04%, 4,079단어), 11번 『고린도전서 설교』 제1편(92.92%, 2,820단어), 12번 『에베소서 설교』 제1편(95.21%, 4,099단어), 13번 『빌립보서 설교』 제1편(95.36%, 4,171단어), 14번 『구제와 위선』(97.40%, 8,292단어), 15번 『성도를 위한 연보』(94.34%, 3,987단어), 16번 『동상 사건 설교』 제2편·제21편(97.14%, 15,473단어), 17번 『사제직에 관하여』 1부(제1–3권)(97.20%, 22,591단어), 17번 『사제직에 관하여』 2부(제4–6권)(96.89%, 20,187단어)의 70%+ 정밀 대역 19편(17문헌, 213,279단어)으로 이어집니다. 이로써 제2관 17문헌 모두가 70%+ 정밀 대역으로 완결되었습니다. <b>제3관 카파도키아·서방 교부 설교관</b>은 1번 대 바실리오스 『설교 13: 거룩한 세례에 관하여』(98.44%, 5,417단어), 2번 나지안주스의 그레고리오스 『연설 4: 율리아누스 황제 반박 1』(89.07%, 26,905단어), 3번 기적자 그레고리오스 『성육신 설교』(96.64%, 4,223단어), 4번 아마세아의 아스테리오스 『설교 1: 부자와 나사로』(96.06%, 4,052단어), 5번 아퀼레이아의 크로마티우스 『마태오 복음 설교 — 서문』(93.44%, 2,648단어), 6번 대 바실리오스 『헥사에메론 (창조 6일 강해)』 강해 1·2·3(95.85%, 15,030단어), 7번 대 바실리오스 『성령론』(97.47%, 35,406단어), 8번 나지안주스의 그레고리오스 『신학 연설 — 연설 29·30·31』(96.99%, 23,819단어), 9번 아우구스티누스 『시편 강해 — 제85편』(95.48%, 4,567단어), 10번 아우구스티누스 『요한복음 강해 — 제26편 (요한 6:41–59)』(96.24%, 5,816단어), 11번 대 레오 『성탄 설교 — 설교 21·22』(85.29%, 3,109단어)의 70%+ 정밀 대역이 완료되어 제3관 11문헌 모두가 70%+ 정밀 대역으로 완결되었습니다(11/11문헌, 130,992단어, 평균 94.63%). <b>제4관 동방·시리아 교부 설교관</b>은 1번 에메사의 에우세비우스 『설교집 — 주님의 고난과 죽음에 관하여』(90.33%, 2,971단어), 2번 가발라의 세베리아노스 『창세기 설교 — 설교 1: 창조 첫째 날』(95.57%, 5,655단어), 3번 세루그의 야곱 『설교집 (호밀리아) — 성찬 영접에 관하여』(98.24%, 4,691단어), 4번 히에라폴리스의 필록세누스 『수도(금욕) 설교 13편 — 설교 1 (서론)』(97.26%, 6,768단어 · [비교 참고]), 5번 안티오키아의 세베루스 『설교집 — 설교 52: 마카비 순교자들에 관하여』(97.95%, 3,926단어 · [비교 참고]), 6번 시리아의 에프렘 『천국 찬가 (De Paradiso Eden, XI–XII)』(95.26%, 2,309단어), 7번 시리아의 에프렘 『니시비스 찬가 (Nisibene Hymns)』(96.85%, 37,246단어), 8번 아프라하트 『증명서 2 — 사랑에 관하여 (데몬스트라티오네스)』(98.78%, 6,081단어 · [비교 참고]), 9번 아프라하트 『증명서 7 — 회개하는 자들에 관하여 (데몬스트라티오네스)』(97.62%, 6,236단어 · [비교 참고]), 10번 아프라하트 『증명서 1 — 믿음에 관하여 (데몬스트라티오네스)』(96.23%, 5,306단어 · [비교 참고]), 11번 아프라하트 『증명서 21 — 박해에 관하여 (데몬스트라티오네스)』(97.15%, 6,845단어 · [비교 참고]), 12번 시리아의 에프렘 『성탄 찬가 (Hymns on the Nativity)』(99.17%, 25,382단어), 13번 시리아의 에프렘 『주현절 찬가 (Hymns for the Feast of Epiphany)』(98.72%, 15,713단어)의 70%+ 정밀 대역이 완료되어 제4관 13문헌 모두가 70%+ 정밀 대역으로 완결되었습니다(13/13문헌, 129,129단어, 평균 96.86%). 이로써 교부시대서고 제1~4관 전 관(61편 · 59문헌, 816,907단어)이 70%+ 정밀 대역으로 100% 완결되었습니다.</p>
+    <p class="hnote">제1관~제4관 모두 완결되어 열려 있습니다 — <b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>. 70%+ 정밀 대역 <b>61편(59문헌) · 816,907단어</b> 100% 완결. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다.</p>
     <div class="halls">
       <div class="hcard live">
         <div class="hcard-top"><span class="hno">제1관</span><a class="hopend" href="./교부시대서고_제1관_변증관.html" target="_blank" rel="noopener noreferrer" aria-label="제1관 변증관 — 새 창으로 열기">변증관 열기</a></div>
         <h3>변증관<span class="subname">반-기독교 공격 ↔ 교부 반박 + 이슬람 대화</span></h3>
-        <p class="hsrc">tertullian.org 원전 12편 · 외부 PD 보강 6문헌 · 선별 대역 37단락 · 1~18번 70%+ 정밀 대역 18편 완결(평균 91.3%)</p>
-        <p class="hline">포르피리오스·율리아누스의 공격 ↔ 키릴로스·에우세비우스의 반박, 그리고 칼리프와의 대화 — 1~18번 문헌은 70%+ 정밀 대역 완결(343,507단어, 평균 91.3%)</p>
+        <p class="hsrc">tertullian.org 원전 12편 · 외부 PD 보강 6문헌 · 선별 대역 37단락 · 70%+ 정밀 대역 18편(18문헌) 완결 · 343,507단어 · 평균 91.3%</p>
+        <p class="hline">포르피리오스·율리아누스의 공격 ↔ 키릴로스·에우세비우스의 반박, 그리고 칼리프와의 대화</p>
         <p class="pdtag">외부 PD — 로마 오해·박해 변호 · 유대교·헬라 철학 대화 · 역사와 섭리 변증 · 순교자 유스틴 『제1변증서』</p>
-        <div class="chips"><span>맞대결 10판</span><span>원전 12편</span><span>외부 PD 6문헌</span><span>정밀 대역 18편 완결 91.3%</span></div>
+        <div class="chips"><span>맞대결 10판</span><span>원전 12편</span><span>외부 PD 6문헌</span><span>정밀 대역 18편 완결 · 343,507단어</span></div>
       </div>
       <div class="hcard live">
         <div class="hcard-top"><span class="hno">제2관</span><a class="hopend" href="./교부시대서고_제2관_크리소스토무스관.html" target="_blank" rel="noopener noreferrer" aria-label="제2관 요한 크리소스토무스관 — 새 창으로 열기">크리소스토무스관 열기</a></div>
         <h3>요한 크리소스토무스관<span class="subname">‘황금의 입’ 단독</span></h3>
-        <p class="hsrc">tertullian.org 원전 7편 · 외부 PD 보강 10문헌 · 선별 대역 39단락 · 1번 『부자와 나사로』·2번 『유대인 반박』 1·2부·3번 『첫 설교』·4번 『칼렌다이』·5번 『극장과 서커스』·6번 『탄생 설교 2』·7번 『지진 후에』·8번 『마태복음 설교 1』·9번 『요한 복음 설교』 제1편·10번 『로마서 설교』 제1편·11번 『고린도전서 설교』 제1편·12번 『에베소서 설교』 제1편·13번 『빌립보서 설교』 제1편·14번 『구제와 위선』·15번 『성도를 위한 연보』·16번 『동상 사건 설교』·17번 『사제직에 관하여』 1부(제1–3권)·2부(제4–6권) 70%+ 정밀 대역 19편(17문헌, 92.8%·94.0%·98.4%·94.6%·97.9%·96.9%·89.7%·95.9%·96.2%·93.0%·95.0%·92.9%·95.2%·95.4%·97.4%·94.3%·97.1%·97.2%·96.9%, 213,279단어)</p>
-        <p class="hline">1번 부자와 나사로 설교 4편(본문 전체, 92.8% 정밀 대역) · 유대인 반박(1–8편) 중 2번 1부 1–4편+결손 보완(94.0% 정밀 대역)·2부 5–8편(98.4% 정밀 대역) · 3번 첫 설교(94.6% 정밀 대역) · 4번 칼렌다이(97.9% 정밀 대역) · 5번 극장과 서커스(96.9% 정밀 대역) · 6번 탄생 설교 2(89.7% 정밀 대역) · 7번 지진 후에(95.9% 정밀 대역) · 8번 마태복음 설교 1(96.2% 정밀 대역) · 9번 요한 복음 설교 1(93.0% 정밀 대역) · 10번 로마서 설교 1(95.0% 정밀 대역) · 11번 고린도전서 설교 1(92.9% 정밀 대역) · 12번 에베소서 설교 1(95.2% 정밀 대역) · 13번 빌립보서 설교 1(95.4% 정밀 대역) · 14번 구제와 위선(97.4% 정밀 대역) · 15번 성도를 위한 연보(94.3% 정밀 대역) · 16번 동상 사건 설교(97.1% 정밀 대역) · 17번 사제직에 관하여 1부(제1–3권)(97.2% 정밀 대역) · 17번 사제직에 관하여 2부(제4–6권)(96.9% 정밀 대역)</p>
+        <p class="hsrc">tertullian.org 원전 7편 · 외부 PD 보강 10문헌 · 선별 대역 39단락 · 70%+ 정밀 대역 19편(17문헌) 완결 · 213,279단어 · 평균 95.7%</p>
+        <p class="hline">『부자와 나사로』·『유대인 반박』 1·2부·『첫 설교』·『칼렌다이』·『극장과 서커스』·『탄생 설교 2』·『지진 후에』·성경 강해(마태·요한·로마·고린도전서·에베소·빌립보서)·『구제와 위선』·『성도를 위한 연보』·『동상 사건 설교』·『사제직에 관하여』 전 6권</p>
         <p class="pdtag">외부 PD — 성경 강해 설교 · 재물·구제 윤리 · 동상 사건 위로 · 사제직에 관하여</p>
-        <div class="chips"><span>설교 대조 6판</span><span>원전 17문헌</span><span>선별 대역 39단락</span><span>정밀 대역 19편 완결 92.8%·94.0%·98.4%·94.6%·97.9%·96.9%·89.7%·95.9%·96.2%·93.0%·95.0%·92.9%·95.2%·95.4%·97.4%·94.3%·97.1%·97.2%·96.9%</span></div>
+        <div class="chips"><span>설교 대조 6판</span><span>원전 17문헌</span><span>선별 대역 39단락</span><span>정밀 대역 19편 완결 · 213,279단어</span></div>
       </div>
       <div class="hcard live">
         <div class="hcard-top"><span class="hno">제3관</span><a class="hopend" href="./교부시대서고_제3관_카파도키아_서방교부관.html" target="_blank" rel="noopener noreferrer" aria-label="제3관 카파도키아·서방 교부 설교관 — 새 창으로 열기">카파도키아·서방관 열기</a></div>
         <h3>카파도키아·서방 교부 설교관<span class="subname">삼위일체·창조·성탄 — 카파도키아 교부와 서방 교부의 설교</span></h3>
-        <p class="hsrc">tertullian.org 원전 5편 · 외부 PD 보강 6문헌 · 선별 대역 44단락 · 1번 『설교 13: 거룩한 세례에 관하여』(98.4%, 5,417단어)·2번 『연설 4: 율리아누스 황제 반박 1』(89.1%, 26,905단어)·3번 『성육신 설교』(96.6%, 4,223단어)·4번 『설교 1: 부자와 나사로』(96.1%, 4,052단어)·5번 『마태오 복음 설교 — 서문』(93.4%, 2,648단어)·6번 『헥사에메론 (창조 6일 강해)』 강해 1·2·3(95.9%, 15,030단어)·7번 『성령론』(97.5%, 35,406단어)·8번 『신학 연설 — 연설 29·30·31』(97.0%, 23,819단어)·9번 『시편 강해 — 제85편』(95.5%, 4,567단어)·10번 『요한복음 강해 — 제26편』(96.2%, 5,816단어)·11번 『성탄 설교 — 설교 21·22』(85.3%, 3,109단어) 70%+ 정밀 대역 11편(11/11문헌, 130,992단어 · 평균 94.63%)</p>
-        <p class="hline">대 바실리오스 · 나지안주스의 그레고리오스 · 기적자 그레고리오스 · 아마세아의 아스테리오스 · 아퀼레이아의 크로마티우스 · 1번 대 바실리오스 『거룩한 세례』(98.4% 정밀 대역) · 2번 나지안주스의 그레고리오스 『율리아누스 황제 반박 1』(89.1% 정밀 대역) · 4번 아마세아의 아스테리오스 『부자와 나사로』(96.1% 정밀 대역) · 3번 기적자 그레고리오스 『성육신 설교』(96.6% 정밀 대역) · 5번 아퀼레이아의 크로마티우스 『마태오 복음 설교 — 서문』(93.4% 정밀 대역) · 6번 대 바실리오스 『헥사에메론』 강해 1·2·3(95.9% 정밀 대역) · 7번 대 바실리오스 『성령론』(97.5% 정밀 대역) · 8번 나지안주스의 그레고리오스 『신학 연설 — 연설 29·30·31』(97.0% 정밀 대역) · 9번 아우구스티누스 『시편 강해 — 제85편』(95.5% 정밀 대역) · 10번 아우구스티누스 『요한복음 강해 — 제26편』(96.2% 정밀 대역) · 11번 대 레오 『성탄 설교 — 설교 21·22』(85.3% 정밀 대역)</p>
+        <p class="hsrc">tertullian.org 원전 5편 · 외부 PD 보강 6문헌 · 선별 대역 44단락 · 70%+ 정밀 대역 11편(11문헌) 완결 · 130,992단어 · 평균 94.63%</p>
+        <p class="hline">대 바실리오스 · 나지안주스의 그레고리오스 · 기적자 그레고리오스 · 아마세아의 아스테리오스 · 아퀼레이아의 크로마티우스 · 아우구스티누스 · 대 레오 — 삼위일체·창조·성탄 설교</p>
         <p class="pdtag">외부 PD — 헥사에메론 · 성령론 · 신학 연설 29–31 · 시편 강해 85편 · 요한복음 강해 26편 · 대 레오 성탄 설교 21·22</p>
-        <div class="chips"><span>이단 논박 대조 6판</span><span>원전 11문헌</span><span>선별 대역 44단락</span><span>정밀 대역 11/11문헌 완결 98.4%·89.1%·96.6%·96.1%·93.4%·95.9%·97.5%·97.0%·95.5%·96.2%·85.3%</span></div>
+        <div class="chips"><span>이단 논박 대조 6판</span><span>원전 11문헌</span><span>선별 대역 44단락</span><span>정밀 대역 11편 완결 · 130,992단어</span></div>
       </div>
       <div class="hcard live">
         <div class="hcard-top"><span class="hno">제4관</span><a class="hopend" href="./교부시대서고_제4관_동방_시리아교부관.html" target="_blank" rel="noopener noreferrer" aria-label="제4관 동방·시리아 교부 설교관 — 새 창으로 열기">동방·시리아관 열기</a></div>
         <h3>동방·시리아 교부 설교관<span class="subname">에데사·니시비스·세루그 — 에메사·세베리아노스·세루그의 야곱 등</span></h3>
-        <p class="hsrc">tertullian.org 원전 5편 + 교차 #27 · 외부 PD 보강 8문헌 · 선별 대역 51단락 · 1번 에메사의 에우세비우스 『주님의 고난과 죽음에 관하여』(90.3%, 2,971단어)·2번 가발라의 세베리아노스 『창세기 설교 — 설교 1』(95.6%, 5,655단어)·3번 세루그의 야곱 『성찬 영접에 관하여』(98.2%, 4,691단어)·4번 히에라폴리스의 필록세누스 『수도 설교 1 (서론)』(97.3%, 6,768단어 · [비교 참고])·5번 안티오키아의 세베루스 『마카비 설교 52』(98.0%, 3,926단어 · [비교 참고])·6번 시리아의 에프렘 『천국 찬가』(95.3%, 2,309단어)·7번 시리아의 에프렘 『니시비스 찬가』(96.9%, 37,246단어)·8번 아프라하트 『증명서 2 — 사랑에 관하여』(98.8%, 6,081단어 · [비교 참고])·9번 아프라하트 『증명서 7 — 회개하는 자들에 관하여』(97.6%, 6,236단어 · [비교 참고])·10번 아프라하트 『증명서 1 — 믿음에 관하여』(96.2%, 5,306단어 · [비교 참고])·11번 아프라하트 『증명서 21 — 박해에 관하여』(97.2%, 6,845단어 · [비교 참고])·12번 시리아의 에프렘 『성탄 찬가』(99.2%, 25,382단어)·13번 시리아의 에프렘 『주현절 찬가』(98.7%, 15,713단어) 70%+ 정밀 대역 13편(129,129단어 · 평균 96.86% · 완결)</p>
-        <p class="hline">에메사의 에우세비우스 · 가발라의 세베리아노스 · 세루그의 야곱 · [비교 참고] 필록세누스 · 안티오키아의 세베루스 · 1번 에메사의 에우세비우스 『주님의 고난과 죽음에 관하여』(90.3% 정밀 대역) · 2번 가발라의 세베리아노스 『창세기 설교 — 설교 1: 창조 첫째 날』(95.6% 정밀 대역) · 3번 세루그의 야곱 『설교집 (호밀리아) — 성찬 영접에 관하여』(98.2% 정밀 대역) · 4번 히에라폴리스의 필록세누스 『수도(금욕) 설교 13편 — 설교 1 (서론)』(97.3% 정밀 대역 · [비교 참고]) · 5번 안티오키아의 세베루스 『설교집 — 설교 52: 마카비 순교자들에 관하여』(98.0% 정밀 대역 · [비교 참고]) · 6번 시리아의 에프렘 『천국 찬가 (De Paradiso Eden, XI–XII)』(95.3% 정밀 대역) · 7번 시리아의 에프렘 『니시비스 찬가 (Nisibene Hymns)』(96.9% 정밀 대역) · 8번 아프라하트 『증명서 2 — 사랑에 관하여 (데몬스트라티오네스)』(98.8% 정밀 대역 · [비교 참고]) · 9번 아프라하트 『증명서 7 — 회개하는 자들에 관하여 (데몬스트라티오네스)』(97.6% 정밀 대역 · [비교 참고]) · 10번 아프라하트 『증명서 1 — 믿음에 관하여 (데몬스트라티오네스)』(96.2% 정밀 대역 · [비교 참고]) · 11번 아프라하트 『증명서 21 — 박해에 관하여 (데몬스트라티오네스)』(97.2% 정밀 대역 · [비교 참고]) · 12번 시리아의 에프렘 『성탄 찬가 (Hymns on the Nativity)』(99.2% 정밀 대역) · 13번 시리아의 에프렘 『주현절 찬가 (Hymns for the Feast of Epiphany)』(98.7% 정밀 대역)</p>
+        <p class="hsrc">tertullian.org 원전 5편 + 교차 #27 · 외부 PD 보강 8문헌 · 선별 대역 51단락 · 70%+ 정밀 대역 13편(13문헌) 완결 · 129,129단어 · 평균 96.86%</p>
+        <p class="hline">에메사의 에우세비우스 · 가발라의 세베리아노스 · 세루그의 야곱 · 시리아의 에프렘(천국·니시비스·성탄·주현절 찬가) · 아프라하트 『증명서』 · [비교 참고] 필록세누스 · 세베루스</p>
         <p class="pdtag">외부 PD — 시리아의 에프렘 『천국 찬가』·『니시비스 찬가』·『성탄 찬가』·『주현절 찬가』 · 아프라하트 『증명서』(1·2·7·21편)</p>
-        <div class="chips"><span>핵심 대조 6판</span><span>원전 13문헌</span><span>선별 대역 51단락</span><span>정밀 대역 13/13문헌 96.9% · 완결</span></div>
+        <div class="chips"><span>핵심 대조 6판</span><span>원전 13문헌</span><span>선별 대역 51단락</span><span>정밀 대역 13편 완결 · 129,129단어</span></div>
       </div>
     </div>
     <p class="hall-ext-lb">다른 서고로 이어 보기</p>
     <div class="hall-ext" aria-label="다른 서고로 이동">
-      <a class="extbtn" href="./구약역사서고.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">📜</span><span class="exttxt"><b>구약역사서고</b><small>舊約歷史書庫</small></span><span class="extcar" aria-hidden="true">↗</span></a>
-      <a class="extbtn" href="./신약역사서고.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">🕊️</span><span class="exttxt"><b>신약역사서고</b><small>新約歷史書庫</small></span><span class="extcar" aria-hidden="true">↗</span></a>
-      <a class="extbtn" href="./index.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">🏛️</span><span class="exttxt"><b>목회서고</b><small>牧會書庫 대문</small></span><span class="extcar" aria-hidden="true">↗</span></a>
+      <a class="extbtn" data-tone="ext" href="./구약역사서고.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">📜</span><span class="exttxt"><b>구약역사서고</b><small>舊約歷史書庫</small></span><span class="extcar" aria-hidden="true">↗</span></a>
+      <a class="extbtn" data-tone="ext" href="./신약역사서고.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">🕊️</span><span class="exttxt"><b>신약역사서고</b><small>新約歷史書庫</small></span><span class="extcar" aria-hidden="true">↗</span></a>
+      <a class="extbtn" data-tone="ext" href="./성경지도서고.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">🗺️</span><span class="exttxt"><b>성경지도서고</b><small>聖經地圖書庫</small></span><span class="extcar" aria-hidden="true">↗</span></a>
+      <a class="extbtn" data-tone="ext" href="./index.html" target="_blank" rel="noopener noreferrer"><span class="extico" aria-hidden="true">🏛️</span><span class="exttxt"><b>목회서고</b><small>牧會書庫 대문</small></span><span class="extcar" aria-hidden="true">↗</span></a>
     </div>
   </section>
 
   <!-- 번역·수록 원칙 -->
   <section class="sect" aria-labelledby="principleTitle">
-    <h2 id="principleTitle">번역·수록 원칙 — 선별 대역</h2>
-    <p class="hnote">전권 통번역이 아닙니다. 아래 두 갈래의 핵심 단락만 골라 영문 원전과 1:1 한글 대역으로 옮기고, 원전 직결 링크를 함께 답니다.</p>
+    <h2 id="principleTitle">번역·수록 원칙 — 선별 대역 · 70%+ 정밀 대역</h2>
+    <p class="hnote">두 갈래의 핵심 단락을 영문 원전과 1:1 한글 대역으로 옮기고, 그 가운데 61편(59문헌)은 원문 70% 이상을 <b>정밀 대역</b>으로 완결했습니다.</p>
     <div class="panel">
       <div class="principles" id="coreFeature">
         <div class="prin"><span class="pn">①</span><b>제목과 직결된 핵심 단락</b><p>각 설교·논고의 제목이 가리키는 핵심 내용 — 그 글에서 꼭 읽어야 할 대목을 영문 원전과 1:1 한글 대역으로 옮깁니다.</p></div>
         <div class="prin"><span class="pn">②</span><b>이단·반대 진영 비판·논박 단락</b><p>이단이나 반대 진영을 비판·논박한 내용 — 공격과 반박이 맞서는 대목을 그대로 대역에 담습니다.</p></div>
       </div>
-      <p class="prinenote">모든 대역은 영문 원전과 1:1 대조합니다. 문헌마다 tertullian.org 원전으로 바로 가는 <b>새 창 링크(원전 보기 ↗)</b>를 답니다. 각 관에는 외부 퍼블릭 도메인 판본에서 보강할 <b>외부 PD 보강 소주제</b>를 따로 묶어 두었습니다.</p>
+      <p class="prinenote">모든 대역은 영문 원전과 1:1 대조했습니다. 정밀 대역은 각 관 문헌 카드의 <b>📖 정밀 대역 전문 보기</b> 버튼으로 새 창에서 열리고, 문헌마다 tertullian.org 원전으로 바로 가는 <b>원전 보기 ↗</b> 링크를 달았습니다. 각 관에는 외부 퍼블릭 도메인 판본에서 보강한 <b>외부 PD 보강 소주제</b>를 따로 묶었습니다.</p>
     </div>
   </section>
 
   <!-- 관별 수록 문헌 목록 -->
   <section class="sect" aria-labelledby="listsTitle">
     <h2 id="listsTitle">관별 수록 문헌 목록</h2>
-    <p class="hnote">tertullian.org 색인의 번호·제목·저자를 그대로 옮겼고, 각 관마다 <b>외부 PD 보강 소주제</b>를 따로 묶어 두었습니다. <b>원전 보기 ↗</b>는 새 창에서 열립니다.</p>
+    <p class="hnote">tertullian.org 색인의 번호·제목·저자를 그대로 옮겼고, 각 관마다 <b>외부 PD 보강 소주제</b>를 따로 묶었습니다. <b>원전 보기 ↗</b>와 <b>정밀 대역 ↗</b>은 새 창에서 열립니다.</p>
     <div class="hallblock" id="hall1">
     <div class="hb-head"><span class="hno">제1관</span><h3>변증관<span class="hb-sub">반-기독교 공격 ↔ 교부 반박 + 이슬람 대화</span></h3></div>
     <p class="hb-note">tertullian.org 원전 12편입니다. 반-기독교 공격 2편(#145·#158), 교부의 맞대결 반박·변증 8편(#67·#14·#15·#21·#22·#3·#26·#36), 이슬람 대화 2편(#117·#182)입니다. 번호·저자·제목은 tertullian.org 색인 표기를 그대로 따랐습니다.</p>
@@ -530,7 +511,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
   <div class="hallblock" id="hall2">
     <div class="hb-head"><span class="hno">제2관</span><h3>요한 크리소스토무스관<span class="hb-sub">‘황금의 입’ 단독</span></h3></div>
-    <p class="hb-note">tertullian.org 색인에 실제로 있는 요한 크리소스토무스 저작 7편(#44·#175·#176·#177·#178·#179·#180)을 모두 실었습니다. 그중 1번 #44 『부자와 나사로』와 2번 #175 『유대인 반박』 1부(설교 1–4편 + 결손 보완)·2부(설교 5–8편), 3번 #176 『첫 설교』·4번 #177 『칼렌다이』·5번 #178 『극장과 서커스』·6번 #179 『탄생 설교 2』·7번 #180 『지진 후에』·8번 『마태복음 설교 1』·9번 『요한 복음 설교』 제1편·10번 『로마서 설교』 제1편·11번 『고린도전서 설교』 제1편·12번 『에베소서 설교』 제1편·13번 『빌립보서 설교』 제1편·14번 『구제와 위선』 제19편·15번 『성도를 위한 연보』 제43편·16번 『동상 사건 설교』 제2편·제21편·17번 『사제직에 관하여』 1부(제1–3권)·2부(제4–6권)는 <b>70%+ 정밀 대역 19편(17문헌, 92.81%·94.00%·98.38%·94.55%·97.91%·96.89%·89.65%·95.85%·96.18%·93.00%·95.04%·92.92%·95.21%·95.36%·97.40%·94.34%·97.14%·97.20%·96.89%, 213,279단어)</b> 완료(제2관 17문헌 완결) — <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_부자와나사로_70번역.html" target="_blank" rel="noopener noreferrer">1번 『부자와 나사로』 정밀 대역 92.8% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_유대인반박_1부_70번역.html" target="_blank" rel="noopener noreferrer">2번 『유대인 반박』 1부(1–4편) 정밀 대역 94.0% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_유대인반박_2부_70번역.html" target="_blank" rel="noopener noreferrer">2번 『유대인 반박』 2부(5–8편) 정밀 대역 98.4% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_첫설교_70번역.html" target="_blank" rel="noopener noreferrer">3번 『첫 설교』 정밀 대역 94.6% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_칼렌다이_70번역.html" target="_blank" rel="noopener noreferrer">4번 『칼렌다이』 정밀 대역 97.9% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_극장과서커스_70번역.html" target="_blank" rel="noopener noreferrer">5번 『극장과 서커스』 정밀 대역 96.9% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_성탄설교2_70번역.html" target="_blank" rel="noopener noreferrer">6번 『탄생 설교 2』 정밀 대역 89.7% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_지진후에_70번역.html" target="_blank" rel="noopener noreferrer">7번 『지진 후에』 정밀 대역 95.9% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_마태복음설교1_70번역.html" target="_blank" rel="noopener noreferrer">8번 『마태복음 설교 1』 정밀 대역 96.2% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_요한복음설교1_70번역.html" target="_blank" rel="noopener noreferrer">9번 『요한 복음 설교』 제1편 정밀 대역 93.0% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_로마서설교1_70번역.html" target="_blank" rel="noopener noreferrer">10번 『로마서 설교』 제1편 정밀 대역 95.0% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_고린도전서설교1_70번역.html" target="_blank" rel="noopener noreferrer">11번 『고린도전서 설교』 제1편 정밀 대역 92.9% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_에베소서설교1_70번역.html" target="_blank" rel="noopener noreferrer">12번 『에베소서 설교』 제1편 정밀 대역 95.2% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_빌립보서설교1_70번역.html" target="_blank" rel="noopener noreferrer">13번 『빌립보서 설교』 제1편 정밀 대역 95.4% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_구제와위선19_70번역.html" target="_blank" rel="noopener noreferrer">14번 『구제와 위선』 정밀 대역 97.4% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_성도를위한연보43_70번역.html" target="_blank" rel="noopener noreferrer">15번 『성도를 위한 연보』 정밀 대역 94.3% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_동상사건설교_70번역.html" target="_blank" rel="noopener noreferrer">16번 『동상 사건 설교』 정밀 대역 97.1% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_사제직에관하여_1부_70번역.html" target="_blank" rel="noopener noreferrer">17번 『사제직에 관하여』 1부(1–3권) 정밀 대역 97.2% ↗</a> · <a class="docalt doc-70" href="./교부시대서고_제2관_크리소스토무스_사제직에관하여_2부_70번역.html" target="_blank" rel="noopener noreferrer">17번 『사제직에 관하여』 2부(4–6권) 정밀 대역 96.9% ↗</a></p>
+    <p class="hb-note">tertullian.org 색인에 있는 요한 크리소스토무스 저작 7편(#44·#175·#176·#177·#178·#179·#180)을 모두 실었고, 외부 PD 보강 10문헌을 더했습니다. 1~17번 19편(17문헌) 모두 70%+ 정밀 대역(213,279단어 · 평균 95.7%)으로 완결 — 각 문헌 카드의 「📖 정밀 대역 전문 보기」 버튼으로 새 창에서 엽니다.</p>
     <div class="docgroup">
       <h4 class="dgt">크리소스토무스 설교 · 논박 <span class="dgn">7편</span></h4>
       <ul class="doclist">
@@ -551,7 +532,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
   <div class="hallblock" id="hall3">
     <div class="hb-head"><span class="hno">제3관</span><h3>카파도키아·서방 교부 설교관<span class="hb-sub">카파도키아 교부와 서방 교부의 설교</span></h3></div>
-    <p class="hb-note">tertullian.org 색인에서 확정한 5편(#30·#32·#33·#37·#38)입니다. 그중 1번 #30 대 바실리오스 『설교 13: 거룩한 세례에 관하여』는 16섹션·56단락(역주 1섹션·11단락)을 원본 5,503단어 중 5,417단어(98.44%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다. 그중 4번 #37 『설교집 — 설교 1: 부자와 나사로』(아마세아의 아스테리오스)는 15섹션·31단락을 원본 4,218단어 중 4,052단어(96.06%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다. 그중 3번 #33 기적자 그레고리오스 『성육신 설교』는 <b>70%+ 정밀 대역(96.64%, 4,223단어)</b> 완료 — <a class="docalt doc-70" href="./교부시대서고_제3관_기적자그레고리오스_성육신설교_70번역.html" target="_blank" rel="noopener noreferrer">3번 『성육신 설교』 정밀 대역 96.6% ↗</a> — <a class="docalt doc-70" href="./교부시대서고_제3관_대바실리오스_거룩한세례_70번역.html" target="_blank" rel="noopener noreferrer">1번 『거룩한 세례』 정밀 대역 98.4% ↗</a>. 그중 2번 #32 나지안주스의 그레고리오스 『연설집 — 연설 4: 율리아누스 황제 반박 1』은 123섹션·149단락을 원본 30,208단어 중 26,905단어(89.07%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제3관_그레고리오스_율리아누스반박1_70번역.html" target="_blank" rel="noopener noreferrer">2번 『율리아누스 황제 반박 1』 정밀 대역 89.1% ↗</a>. 그중 5번 #38 아퀼레이아의 크로마티우스 『마태오 복음 설교 — 서문』은 원문 §1–§12 전체를 12섹션·26단락으로 옮겨 원본 2,834단어 중 2,648단어(93.44%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제3관_크로마티우스_마태오서문_70번역.html" target="_blank" rel="noopener noreferrer">5번 『마태오 복음 설교 — 서문』 정밀 대역 93.4% ↗</a>. 외부 PD 보강 <b>6번 대 바실리오스 『헥사에메론 (창조 6일 강해)』 강해 1·2·3</b>(New Advent 32011·32012·32013 · Blomfield Jackson 영역, NPNF II-8 1895)은 원문 번호 문단 29개(강해 1 §1–§11 · 강해 2 §1–§8 · 강해 3 §1–§10)의 본문 전체를 원문의 흐름 그대로 44섹션·204단락으로 옮겨 원본 15,681단어 중 15,030단어(95.85%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제3관_대바실리오스_헥사에메론_70번역.html" target="_blank" rel="noopener noreferrer">6번 『헥사에메론』 정밀 대역 95.9% ↗</a>. 외부 PD 보강 <b>7번 대 바실리오스 『성령론』</b>(New Advent 3203 · Blomfield Jackson 영역, NPNF II-8 1895)은 원문 번호 문단 79개(제1장~제30장)의 본문 전체를 원문의 흐름 그대로 30섹션·424단락으로 옮겨 원본 36,324단어 중 35,406단어(97.47%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제3관_대바실리오스_성령론_70번역.html" target="_blank" rel="noopener noreferrer">7번 『성령론』 정밀 대역 97.5% ↗</a>. 외부 PD 보강 <b>8번 나지안주스의 그레고리오스 『신학 연설 — 연설 29·30·31』</b>(New Advent 310229·310230·310231 · Charles Gordon Browne·James Edward Swallow 영역, NPNF II-7 1894)은 원문 번호 문단 21·21·33개(연설 29 §I–§XXI · 연설 30 §I–§XXI · 연설 31 §I–§XXXIII)의 본문 전체를 원문의 흐름 그대로 69섹션·261단락으로 옮겨 원본 24,558단어 중 23,819단어(96.99%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제3관_그레고리오스_신학연설_70번역.html" target="_blank" rel="noopener noreferrer">8번 『신학 연설 — 연설 29·30·31』 정밀 대역 97.0% ↗</a>. 외부 PD 보강 <b>9번 아우구스티누스 『시편 강해 — 제85편』</b>(New Advent 1801085 · J. E. Tweed 영역, NPNF I-8 1888)은 원문 번호 문단 13개(§1–§13)의 본문 전체를 원문의 흐름 그대로 13섹션·52단락으로 옮겨 원본 4,783단어 중 4,567단어(95.48%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제3관_아우구스티누스_시편85편_70번역.html" target="_blank" rel="noopener noreferrer">9번 『시편 강해 — 제85편』 정밀 대역 95.5% ↗</a>. 외부 PD 보강 <b>10번 아우구스티누스 『요한복음 강해 — 제26편 (요한 6:41–59)』</b>(New Advent 1701026 · John Gibb 영역, NPNF I-7 1888)은 원문 번호 문단 20개(§1–§20)의 본문 전체를 원문의 흐름 그대로 20섹션·31단락으로 옮겨 원본 6,043단어 중 5,816단어(96.24%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제3관_아우구스티누스_요한복음강해26편_70번역.html" target="_blank" rel="noopener noreferrer">10번 『요한복음 강해 — 제26편』 정밀 대역 96.2% ↗</a>. 외부 PD 보강 <b>11번 대 레오 『성탄 설교 — 설교 21·22』</b>(New Advent 360321·360322 · Charles Lett Feltoe 영역, NPNF II-12 1895)은 설교 21(§I–§III)·설교 22(§I–§VI) 본문 9개 절 전체를 원문의 흐름 그대로 9섹션·41단락으로 옮겨 원본 3,645단어 중 3,109단어(85.29%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제3관_대레오_성탄설교_70번역.html" target="_blank" rel="noopener noreferrer">11번 『성탄 설교 — 설교 21·22』 정밀 대역 85.3% ↗</a>. 제3관 11문헌이 모두 70%+ 정밀 대역으로 완결되었습니다.</p>
+    <p class="hb-note">tertullian.org 색인에서 확정한 5편(#30·#32·#33·#37·#38)과 외부 PD 보강 6문헌입니다. 1~11번 11편(11문헌) 모두 70%+ 정밀 대역(130,992단어 · 평균 94.63%)으로 완결 — 각 문헌 카드의 「📖 정밀 대역 전문 보기」 버튼으로 새 창에서 엽니다.</p>
     <div class="docgroup">
       <h4 class="dgt">교부 설교 선별 <span class="dgn">5편</span></h4>
       <ul class="doclist">
@@ -570,7 +551,7 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
 
   <div class="hallblock" id="hall4">
     <div class="hb-head"><span class="hno">제4관</span><h3>동방·시리아 교부 설교관<span class="hb-sub">에메사·세베리아노스·세루그의 야곱 등</span></h3></div>
-    <p class="hb-note">tertullian.org 원전 5편(#25·#45·#77·#83·#89)입니다. 그중 1번 #25 에메사의 에우세비우스 『설교집 — 주님의 고난과 죽음에 관하여』는 원문 설교 본문 16개 단락 전체를 원문의 흐름 그대로 16섹션·17단락으로 옮겨 원본 3,289단어 중 2,971단어(90.33%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_에메사_주님의고난과죽음_70번역.html" target="_blank" rel="noopener noreferrer">1번 『주님의 고난과 죽음에 관하여』 정밀 대역 90.3% ↗</a>. 그중 2번 #45 가발라의 세베리아노스 『창세기 설교 — 설교 1: 창조 첫째 날』은 원문 설교 본문 §1–§7 전체와 편집자 역주 1을 원문의 흐름 그대로 8섹션·52단락으로 옮겨 원본 5,917단어 중 5,655단어(95.57%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_세베리아노스_창세기설교1_70번역.html" target="_blank" rel="noopener noreferrer">2번 『창세기 설교 — 설교 1』 정밀 대역 95.6% ↗</a>. 그중 3번 #77 세루그의 야곱 『설교집 (호밀리아) — 성찬 영접에 관하여』은 영역자 서문과 호밀리아 두 편, 편집자 각주 1–20을 원문의 흐름 그대로 42섹션·44단락으로 옮겨 원본 4,775단어 중 4,691단어(98.24%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_세루그야곱_성찬설교_70번역.html" target="_blank" rel="noopener noreferrer">3번 『성찬 영접에 관하여』 정밀 대역 98.2% ↗</a>. 그중 4번 #83 히에라폴리스의 필록세누스 『수도(금욕) 설교 13편 — 설교 1 (서론)』은 설교 본문 15개 단락을 논증의 흐름대로 23섹션·45단락으로 나누고 원문 각주 1–17을 역주 1섹션·17단락으로 묶어 원본 6,959단어 중 6,768단어(97.26%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_필록세누스_수도설교1_70번역.html" target="_blank" rel="noopener noreferrer">4번 [비교 참고] 『수도 설교 1 (서론)』 정밀 대역 97.3% ↗</a>. 그중 5번 #89 안티오키아의 세베루스 『설교집 — 설교 52: 마카비 순교자들에 관하여』은 편집자 서론 8단락과 설교 본문 40단락, 원문 각주 1–2를 14섹션·50단락으로 옮겨 원본 4,008단어 중 3,926단어(97.95%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_세베루스_마카비설교52_70번역.html" target="_blank" rel="noopener noreferrer">5번 [비교 참고] 『마카비 설교 52』 정밀 대역 98.0% ↗</a>. 그 밖에 외부 PD 보강의 6번 시리아의 에프렘 『천국 찬가 (De Paradiso Eden, XI–XII)』은 찬가 XI 11연과 찬가 XII 7연·편집자 해설, 원문 역주 1–22·1–9를 원문의 흐름 그대로 10섹션·50단락으로 옮겨 원본 2,424단어 중 2,309단어(95.26%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_에프렘_천국찬가_70번역.html" target="_blank" rel="noopener noreferrer">6번 『천국 찬가』 정밀 대역 95.3% ↗</a>. 그 밖에 외부 PD 보강의 7번 시리아의 에프렘 『니시비스 찬가 (Nisibene Hymns)』은 찬가 45편(찬가 1–21·35–42·52–68, 찬가 8 결손)을 한 편에 한 섹션으로 하여 45섹션·166단락으로 옮겨 원본 38,458단어 중 37,246단어(96.85%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_에프렘_니시비스찬가_70번역.html" target="_blank" rel="noopener noreferrer">7번 『니시비스 찬가』 정밀 대역 96.9% ↗</a>. 그 밖에 외부 PD 보강의 8번 아프라하트 『증명서 2 — 사랑에 관하여 (데몬스트라티오네스)』은 증명서 본문 문단 1–20 전체를 원문의 흐름 그대로 20섹션·53단락으로 옮겨 원본 6,156단어 중 6,081단어(98.78%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_아프라하트_증명서2_사랑_70번역.html" target="_blank" rel="noopener noreferrer">8번 [비교 참고] 『증명서 2 — 사랑에 관하여』 정밀 대역 98.8% ↗</a>. 그 밖에 외부 PD 보강의 9번 아프라하트 『증명서 7 — 회개하는 자들에 관하여 (데몬스트라티오네스)』은 증명서 본문 문단 1–27 전체를 원문의 흐름 그대로 27섹션·39단락으로 옮겨 원본 6,388단어 중 6,236단어(97.62%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_아프라하트_증명서7_회개_70번역.html" target="_blank" rel="noopener noreferrer">9번 [비교 참고] 『증명서 7 — 회개』 정밀 대역 97.6% ↗</a>. 그 밖에 외부 PD 보강의 10번 아프라하트 『증명서 1 — 믿음에 관하여 (데몬스트라티오네스)』은 문의자의 편지 문단 1–2와 증명서 본문 문단 1–20 전체를 원문의 흐름 그대로 21섹션·50단락으로 옮겨 원본 5,514단어 중 5,306단어(96.23%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_아프라하트_증명서1_믿음_70번역.html" target="_blank" rel="noopener noreferrer">10번 [비교 참고] 『증명서 1 — 믿음에 관하여』 정밀 대역 96.2% ↗</a>. 그 밖에 외부 PD 보강의 11번 아프라하트 『증명서 21 — 박해에 관하여 (데몬스트라티오네스)』은 증명서 본문 문단 1–23 전체를 원문의 흐름 그대로 23섹션·38단락으로 옮겨 원본 7,046단어 중 6,845단어(97.15%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_아프라하트_증명서21_박해_70번역.html" target="_blank" rel="noopener noreferrer">11번 [비교 참고] 『증명서 21 — 박해』 정밀 대역 97.2% ↗</a>. 그 밖에 외부 PD 보강의 12번 시리아의 에프렘 『성탄 찬가 (Hymns on the Nativity)』은 찬가 1–19 본문 전체를 원문의 흐름 그대로 19섹션·366단락으로 옮겨 원본 25,595단어 중 25,382단어(99.17%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_에프렘_성탄찬가_70번역.html" target="_blank" rel="noopener noreferrer">12번 『성탄 찬가』 정밀 대역 99.2% ↗</a>. 그 밖에 외부 PD 보강의 13번 시리아의 에프렘 『주현절 찬가 (Hymns for the Feast of Epiphany)』은 찬가 1–15 본문 전체를 원문의 흐름 그대로 15섹션·97단락으로 옮겨 원본 15,917단어 중 15,713단어(98.72%)까지 1:1 대역한 70%+ 정밀 대역 전문을 따로 실었습니다 — <a class="docalt doc-70" href="./교부시대서고_제4관_에프렘_주현절찬가_70번역.html" target="_blank" rel="noopener noreferrer">13번 『주현절 찬가』 정밀 대역 98.7% ↗</a>. 이로써 제4관 13문헌 모두가 70%+ 정밀 대역으로 완결되었습니다. #83 히에라폴리스의 필록세누스와 #89 안티오키아의 세베루스는 비칼케돈(단성론) 계열이므로, 8번·9번·10번·11번 아프라하트는 칼케돈 공의회(451년) 이전의 동방 교회 스승이므로 [비교 참고]로 표시했습니다.</p>
+    <p class="hb-note">tertullian.org 원전 5편(#25·#45·#77·#83·#89)과 외부 PD 보강 8문헌입니다. 1~13번 13편(13문헌) 모두 70%+ 정밀 대역(129,129단어 · 평균 96.86%)으로 완결 — 각 문헌 카드의 「📖 정밀 대역 전문 보기」 버튼으로 새 창에서 엽니다. #83 필록세누스와 #89 세베루스는 비칼케돈(단성론) 계열, 8~11번 아프라하트는 칼케돈 공의회(451년) 이전의 동방 교회 스승이므로 [비교 참고]로 표시했습니다.</p>
     <div class="docgroup">
       <h4 class="dgt">동방·시리아 교부 설교 <span class="dgn">5편</span></h4>
       <ul class="doclist">
@@ -594,26 +575,12 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
     <p class="hnote">네 관의 이름과 원전을 보고 여실 자리를 고르십시오. 관 카드를 누르면 그 관의 서고가 새 창으로 열립니다.</p>
     <div class="panel">
       <ol class="steps">
-        <li><span class="n">1</span><span class="tx"><b>반대 진영의 공격과 교부의 반박을 맞대어 보시려면</b> — <span class="go">제1관 변증관</span>. #145 포르피리오스 『그리스도교도 반박』, #158 배교자 율리아누스 『갈릴리인들 반박』의 공격에 #67 알렉산드리아의 키릴로스, #14·15·21·22 카이사레아의 에우세비우스가 맞섭니다. #117 티모테오스 1세와 #182 마누엘 2세 팔레올로고스의 이슬람 대화도 이 관에 있습니다.</span></li>
-        <li><span class="n">2</span><span class="tx"><b>‘황금의 입’ 요한 크리소스토무스의 설교만 모아 보시려면</b> — <span class="go">제2관 요한 크리소스토무스관</span>. 네 편의 설교(부자와 나사로) · 유대인 반박(설교 1–8편) · 첫 설교 · 1월의 칼렌다이에 관하여 · 극장과 서커스를 반대하여 · 탄생 설교 2 · 지진 후에, 7편입니다. 이 가운데 1번 『부자와 나사로』는 설교 1~4편 본문 전체를 <b>70%+ 정밀 대역(92.81%)</b>으로, 2번 『유대인 반박』 1부(설교 1–4편 + 결손 보완)는 28섹션·233단락을 <b>70%+ 정밀 대역(94.00%)</b>으로, 2번 『유대인 반박』 2부(설교 5–8편)는 34섹션·309단락을 <b>70%+ 정밀 대역(98.38%)</b>으로, 3번 『첫 설교』는 4섹션·13단락을 <b>70%+ 정밀 대역(94.55%)</b>으로, 4번 『칼렌다이』는 34섹션·146단락을 <b>70%+ 정밀 대역(97.91%)</b>으로, 5번 『극장과 서커스』는 10섹션·17단락을 <b>70%+ 정밀 대역(96.89%)</b>으로, 6번 『탄생 설교 2』는 14섹션·40단락을 <b>70%+ 정밀 대역(89.65%)</b>으로, 7번 『지진 후에』는 15섹션·53단락을 <b>70%+ 정밀 대역(95.85%)</b>으로, 8번 『마태복음 설교 1』은 48섹션·83단락을 <b>70%+ 정밀 대역(96.18%)</b>으로, 9번 『요한 복음 설교』 제1편은 30섹션·53단락을 <b>70%+ 정밀 대역(93.00%)</b>으로, 10번 『로마서 설교』 제1편은 32섹션·56단락을 <b>70%+ 정밀 대역(95.04%)</b>으로, 11번 『고린도전서 설교』 제1편은 34섹션·40단락을 <b>70%+ 정밀 대역(92.92%)</b>으로, 12번 『에베소서 설교』 제1편은 39섹션·61단락을 <b>70%+ 정밀 대역(95.21%)</b>으로, 13번 『빌립보서 설교』 제1편은 37섹션·63단락을 <b>70%+ 정밀 대역(95.36%)</b>으로, 14번 『구제와 위선』은 69섹션·121단락을 <b>70%+ 정밀 대역(97.40%)</b>으로, 15번 『성도를 위한 연보』는 42섹션·58단락을 <b>70%+ 정밀 대역(94.34%)</b>으로, 16번 『동상 사건 설교』 제2편·제21편은 155섹션·234단락을 <b>70%+ 정밀 대역(97.14%)</b>으로, 17번 『사제직에 관하여』 1부(제1–3권)는 87섹션·139단락을 <b>70%+ 정밀 대역(97.20%)</b>으로, 17번 『사제직에 관하여』 2부(제4–6권)는 99섹션·271단락을 <b>70%+ 정밀 대역(96.89%)</b>으로 옮긴 전문이 연결돼 있습니다. 이로써 제2관 17문헌 모두가 70%+ 정밀 대역(19편, 213,279단어)으로 완결되었습니다.</span></li>
-        <li><span class="n">3</span><span class="tx"><b>카파도키아와 서방 교부의 설교를 보시려면</b> — <span class="go">제3관 카파도키아·서방 교부 설교관</span>. 대 바실리오스 · 나지안주스의 그레고리오스 · 기적자 그레고리오스 · 아마세아의 아스테리오스 · 아퀼레이아의 크로마티우스의 설교 5편입니다. 외부 PD 보강으로 『헥사에메론』 · 『성령론』 · 『신학 연설 29–31』 · 아우구스티누스 『시편 강해 85편』·『요한복음 강해 26편』 · 대 레오 『성탄 설교 21·22』 6문헌이 함께 있습니다. 그중 4번 아마세아의 아스테리오스 『설교 1: 부자와 나사로』는 70%+ 정밀 대역(96.06%, 4,052단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (96.1%)</b> 버튼으로 새 창에서 엽니다. 3번 기적자 그레고리오스 『성육신 설교』는 37섹션·79단락을 <b>70%+ 정밀 대역(96.64%)</b>으로 옮긴 전문이 연결돼 있습니다. 1번 대 바실리오스 『설교 13: 거룩한 세례에 관하여』는 17섹션·67단락(본문 16섹션·56단락 + 역주 1섹션·11단락)을 <b>70%+ 정밀 대역(98.44%, 5,417단어)</b>으로 옮긴 전문이 문헌 카드의 <b>📖 정밀 대역 전문 보기 (98.4%)</b> 버튼으로 열립니다. 2번 나지안주스의 그레고리오스 『연설 4: 율리아누스 황제 반박 1』은 123섹션·149단락(원문 1–123 번호 단락 전체)을 <b>70%+ 정밀 대역(89.07%, 26,905단어)</b>으로 옮긴 전문이 문헌 카드의 <b>📖 정밀 대역 전문 보기 (89.1%)</b> 버튼으로 열립니다. 5번 아퀼레이아의 크로마티우스 『마태오 복음 설교 — 서문』은 원문 §1–§12 전체를 12섹션·26단락으로 옮긴 <b>70%+ 정밀 대역(93.44%, 2,648단어)</b> 전문이 문헌 카드의 <b>📖 정밀 대역 전문 보기 (93.4%)</b> 버튼으로 열립니다. 6번 대 바실리오스 『헥사에메론 (창조 6일 강해)』 강해 1·2·3은 원문 번호 문단 29개(강해 1 §1–§11 · 강해 2 §1–§8 · 강해 3 §1–§10)의 본문 전체를 44섹션·204단락으로 옮긴 <b>70%+ 정밀 대역(95.85%, 15,030단어)</b> 전문이 문헌 카드의 <b>📖 정밀 대역 전문 보기 (95.9%)</b> 버튼으로 열립니다. 10번 아우구스티누스 『요한복음 강해 — 제26편 (요한 6:41–59)』은 원문 번호 문단 20개(§1–§20) 전체를 20섹션·31단락으로 옮긴 <b>70%+ 정밀 대역(96.24%, 5,816단어)</b> 전문이 문헌 카드의 <b>📖 정밀 대역 전문 보기 (96.2%)</b> 버튼으로 열립니다. 9번 아우구스티누스 『시편 강해 — 제85편』은 원문 번호 문단 13개(§1–§13) 전체를 13섹션·52단락으로 옮긴 <b>70%+ 정밀 대역(95.48%, 4,567단어)</b> 전문이 문헌 카드의 <b>📖 정밀 대역 전문 보기 (95.5%)</b> 버튼으로 열립니다. 8번 나지안주스의 그레고리오스 『신학 연설 — 연설 29·30·31』은 원문 번호 문단 21·21·33개 전체를 69섹션·261단락으로 옮긴 <b>70%+ 정밀 대역(96.99%, 23,819단어)</b> 전문이 문헌 카드의 <b>📖 정밀 대역 전문 보기 (97.0%)</b> 버튼으로 열립니다. 7번 대 바실리오스 『성령론』은 원문 번호 문단 79개(제1장~제30장) 전체를 30섹션·424단락으로 옮긴 <b>70%+ 정밀 대역(97.47%, 35,406단어)</b> 전문이 문헌 카드의 <b>📖 정밀 대역 전문 보기 (97.5%)</b> 버튼으로 열립니다. 11번 대 레오 『성탄 설교 — 설교 21·22』는 설교 21(§I–§III)·설교 22(§I–§VI) 본문 9개 절 전체를 9섹션·41단락으로 옮긴 <b>70%+ 정밀 대역(85.29%, 3,109단어)</b> 전문이 문헌 카드의 <b>📖 정밀 대역 전문 보기 (85.3%)</b> 버튼으로 열립니다.</span></li>
-        <li><span class="n">4</span><span class="tx"><b>동방·시리아 교부의 설교를 보시려면</b> — <span class="go">제4관 동방·시리아 교부 설교관</span>. 에메사의 에우세비우스 · 가발라의 세베리아노스 · 세루그의 야곱이며, 히에라폴리스의 필록세누스(#83)와 안티오키아의 세베루스(#89)는 <b>[비교 참고]</b>로 표시했습니다. 외부 PD 보강으로 시리아의 에프렘의 『천국 찬가』·『니시비스 찬가』·『성탄 찬가』·『주현절 찬가』와 아프라하트 『증명서』(1·2·7·21편) 8문헌이 함께 있습니다. 그중 1번 에메사의 에우세비우스 『설교집 — 주님의 고난과 죽음에 관하여』는 70%+ 정밀 대역(90.33%, 2,971단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (90.3%)</b> 버튼으로 새 창에서 엽니다. 2번 가발라의 세베리아노스 『창세기 설교 — 설교 1: 창조 첫째 날』도 70%+ 정밀 대역(95.57%, 5,655단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (95.6%)</b> 버튼으로 새 창에서 엽니다. 3번 세루그의 야곱 『설교집 (호밀리아) — 성찬 영접에 관하여』도 70%+ 정밀 대역(98.24%, 4,691단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (98.2%)</b> 버튼으로 새 창에서 엽니다. 4번 히에라폴리스의 필록세누스 『수도(금욕) 설교 13편 — 설교 1 (서론)』([비교 참고])도 70%+ 정밀 대역(97.26%, 6,768단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (97.3%)</b> 버튼으로 새 창에서 엽니다. 5번 안티오키아의 세베루스 『설교집 — 설교 52: 마카비 순교자들에 관하여』([비교 참고])도 70%+ 정밀 대역(97.95%, 3,926단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (98.0%)</b> 버튼으로 새 창에서 엽니다. 6번 시리아의 에프렘 『천국 찬가 (De Paradiso Eden, XI–XII)』도 70%+ 정밀 대역(95.26%, 2,309단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (95.3%)</b> 버튼으로 새 창에서 엽니다. 7번 시리아의 에프렘 『니시비스 찬가 (Nisibene Hymns)』도 70%+ 정밀 대역(96.85%, 37,246단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (96.9%)</b> 버튼으로 새 창에서 엽니다. 8번 아프라하트 『증명서 2 — 사랑에 관하여 (데몬스트라티오네스)』([비교 참고])도 70%+ 정밀 대역(98.78%, 6,081단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (98.8%)</b> 버튼으로 새 창에서 엽니다. 9번 아프라하트 『증명서 7 — 회개하는 자들에 관하여 (데몬스트라티오네스)』([비교 참고])도 70%+ 정밀 대역(97.62%, 6,236단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (97.6%)</b> 버튼으로 새 창에서 엽니다. 10번 아프라하트 『증명서 1 — 믿음에 관하여 (데몬스트라티오네스)』([비교 참고])도 70%+ 정밀 대역(96.23%, 5,306단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (96.2%)</b> 버튼으로 새 창에서 엽니다. 11번 아프라하트 『증명서 21 — 박해에 관하여 (데몬스트라티오네스)』([비교 참고])도 70%+ 정밀 대역(97.15%, 6,845단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (97.2%)</b> 버튼으로 새 창에서 엽니다. 12번 시리아의 에프렘 『성탄 찬가 (Hymns on the Nativity)』도 70%+ 정밀 대역(99.17%, 25,382단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (99.2%)</b> 버튼으로 새 창에서 엽니다. 13번 시리아의 에프렘 『주현절 찬가 (Hymns for the Feast of Epiphany)』도 70%+ 정밀 대역(98.72%, 15,713단어)을 문헌 카드의 <b>📖 정밀 대역 전문 보기 (98.7%)</b> 버튼으로 새 창에서 엽니다. 이로써 제4관 13문헌 모두가 70%+ 정밀 대역으로 완결되었습니다(129,129단어 · 평균 96.86%).</span></li>
+        <li><span class="n">1</span><span class="tx"><b>반대 진영의 공격과 교부의 반박을 맞대어 보시려면</b> — <span class="go">제1관 변증관</span>. 포르피리오스·율리아누스의 공격에 키릴로스·에우세비우스가 맞서고, 티모테오스 1세·마누엘 2세의 이슬람 대화가 함께 있습니다 — 18편(18문헌) · 343,507단어 · 평균 91.3%.</span></li>
+        <li><span class="n">2</span><span class="tx"><b>‘황금의 입’ 요한 크리소스토무스의 설교만 모아 보시려면</b> — <span class="go">제2관 요한 크리소스토무스관</span>. 『부자와 나사로』·『유대인 반박』 1·2부·『첫 설교』·『칼렌다이』·『극장과 서커스』·『탄생 설교 2』·『지진 후에』·성경 강해(마태·요한·로마·고린도전서·에베소·빌립보서)·『구제와 위선』·『성도를 위한 연보』·『동상 사건 설교』·『사제직에 관하여』 전 6권 — 19편(17문헌) · 213,279단어 · 평균 95.7% 완결.</span></li>
+        <li><span class="n">3</span><span class="tx"><b>카파도키아와 서방 교부의 설교를 보시려면</b> — <span class="go">제3관 카파도키아·서방 교부 설교관</span>. 대 바실리오스·나지안주스의 그레고리오스·기적자 그레고리오스·아마세아의 아스테리오스·아퀼레이아의 크로마티우스, 그리고 아우구스티누스·대 레오의 설교까지 — 11편(11문헌) · 130,992단어 · 평균 94.63% 완결.</span></li>
+        <li><span class="n">4</span><span class="tx"><b>동방·시리아 교부의 설교를 보시려면</b> — <span class="go">제4관 동방·시리아 교부 설교관</span>. 에메사의 에우세비우스·가발라의 세베리아노스·세루그의 야곱, 시리아의 에프렘의 천국·니시비스·성탄·주현절 찬가, 아프라하트 『증명서』까지 — 13편(13문헌) · 129,129단어 · 평균 96.86%. #83 필록세누스·#89 세베루스(비칼케돈 계열)와 8~11번 아프라하트(칼케돈 이전)는 <b>[비교 참고]</b>로 표시했습니다.</span></li>
         <li><span class="n">5</span><span class="tx"><b>문헌의 원문을 바로 확인하시려면</b> — 각 문헌 오른쪽 <b>원전 보기 ↗</b>를 누르면 tertullian.org 원문이 새 창으로 열립니다. 본문 대역은 이 원문과 1:1로 대조해 실었습니다.</span></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- 함께 갖춘 것 -->
-  <section class="sect" aria-labelledby="featTitle">
-    <h2 id="featTitle">이 대문에 함께 갖춘 것</h2>
-    <div class="panel">
-      <div class="feats">
-        <div class="feat"><b>🏛️ 네 관 안내</b><span>제1관 변증관 ~ 제4관 동방·시리아 교부 설교관의 이름과 원전, tertullian.org 원전 30편(#27 교차 포함)을 한눈에.</span></div>
-        <div class="feat"><b>📖 선별 대역 원칙</b><span>전권 통번역이 아닌 제목 직결 단락·이단 논박 단락만 1:1 대역.</span></div>
-        <div class="feat"><b>🔗 원전 직결 링크</b><span>문헌마다 tertullian.org 원문이 새 창으로 열립니다.</span></div>
-        <div class="feat"><b>A− A+ · ◐ 다크</b><span>글자를 키우고 줄입니다. 고른 크기와 밝게·어둡게는 다음에 열 때도 남습니다.</span></div>
-        <div class="feat"><b>↑↓ 캡슐 · ↑ UP</b><span>오른쪽 아래 캡슐로 본문 위아래를, 위쪽 <b>↑ UP</b>으로 맨 위를 오갑니다.</span></div>
-      </div>
     </div>
   </section>
 
@@ -638,12 +605,12 @@ html[data-theme="dark"] .hpguide-ok{color:#0F151D}
         <p>『교부시대서고(書庫)』는 2~5세기 교부들의 설교와 변증, 그리고 중세 이슬람과의 대화를 <b>1차 원전</b>으로 읽기 위한 서고입니다. 교부들의 글은 성경 본문을 놓고 설교하고, 이교의 공격과 이단의 주장에 맞서 논박한 현장의 기록입니다. 이 서고는 그 기록을 오늘의 눈높이에서 <b>개혁주의 시각</b>으로 읽습니다.</p>
 
         <div class="firstbox">
-          <p><b>번역은 <span class="fkw">선별 대역</span>입니다.</b> 전권을 통째로 옮기는 대신 <b>① 각 설교·논고의 제목과 직결된 핵심 단락</b>, <b>② 이단·반대 진영을 비판·논박한 핵심 단락</b>만 골라 <b>영문 원전과 1:1 한글 대역</b>으로 옮기고, 원전 직결 링크를 함께 답니다. 네 관 모두 영문 원전과 1:1 대조해 실었습니다.</p>
+          <p><b>번역은 <span class="fkw">선별 대역 + 70%+ 정밀 대역</span>입니다.</b> 전권을 통째로 옮기는 대신 <b>① 각 설교·논고의 제목과 직결된 핵심 단락</b>, <b>② 이단·반대 진영을 비판·논박한 핵심 단락</b>만 골라 <b>영문 원전과 1:1 한글 대역</b>으로 옮겼고, 그 가운데 61편(59문헌)은 원문의 70% 이상을 1:1 대역한 정밀 대역으로 완결했습니다.</p>
         </div>
 
         <p>서고는 네 관으로 나뉩니다. <b>제1관 변증관</b>(반-기독교 공격 ↔ 교부 반박 + 이슬람 대화), <b>제2관 요한 크리소스토무스관</b>(‘황금의 입’ 단독), <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b>입니다. 각 관에는 tertullian.org 색인에서 확정한 1차 원전과 함께, ANF/NPNF · CCEL · New Advent · Internet Archive의 만료 저작에서 보강할 <b>외부 PD 보강 소주제</b>를 따로 묶어 두었습니다.</p>
 
-        <p><b>제1관 변증관</b>, <b>제2관 요한 크리소스토무스관</b>, <b>제3관 카파도키아·서방 교부 설교관</b>, <b>제4관 동방·시리아 교부 설교관</b> — 네 관이 모두 완성되어 열려 있습니다. 각 관에는 tertullian.org 원전과 외부 PD 보강 문헌의 선별 대역, 원전 직결 링크와 원전 검증 결과를 함께 실었습니다. 그 가운데 <b>제1관</b>은 1~18번 문헌 18편이 모두 70%+ 정밀 대역으로 완결되었고, <b>제2관</b>은 1번 『부자와 나사로』와 2번 『유대인 반박』 1부(1–4편)·2부(5–8편), 3번 『첫 설교』, 4번 『칼렌다이』, 5번 『극장과 서커스』, 6번 『탄생 설교 2』, 7번 『지진 후에』, 8번 『마태복음 설교 1』, 9번 『요한 복음 설교』 제1편, 10번 『로마서 설교』 제1편, 11번 『고린도전서 설교』 제1편, 12번 『에베소서 설교』 제1편, 13번 『빌립보서 설교』 제1편, 14번 『구제와 위선』, 15번 『성도를 위한 연보』, 16번 『동상 사건 설교』 제2편·제21편, 17번 『사제직에 관하여』 1부(제1–3권), 17번 『사제직에 관하여』 2부(제4–6권) 19편(17문헌)이 70%+ 정밀 대역으로 완결되었습니다. 이로써 제2관 17문헌 모두가 70%+ 정밀 대역(213,279단어)으로 완결되었습니다. <b>제3관</b>은 1번 대 바실리오스 『설교 13: 거룩한 세례에 관하여』(98.44%, 5,417단어), 2번 나지안주스의 그레고리오스 『연설 4: 율리아누스 황제 반박 1』(89.07%, 26,905단어), 3번 기적자 그레고리오스 『성육신 설교』(96.64%, 4,223단어), 4번 아마세아의 아스테리오스 『설교 1: 부자와 나사로』(96.06%, 4,052단어), 5번 아퀼레이아의 크로마티우스 『마태오 복음 설교 — 서문』(93.44%, 2,648단어), 6번 대 바실리오스 『헥사에메론 (창조 6일 강해)』 강해 1·2·3(95.85%, 15,030단어), 7번 대 바실리오스 『성령론』(97.47%, 35,406단어), 8번 나지안주스의 그레고리오스 『신학 연설 — 연설 29·30·31』(96.99%, 23,819단어), 9번 아우구스티누스 『시편 강해 — 제85편』(95.48%, 4,567단어), 10번 아우구스티누스 『요한복음 강해 — 제26편 (요한 6:41–59)』(96.24%, 5,816단어), 11번 대 레오 『성탄 설교 — 설교 21·22』(85.29%, 3,109단어)가 70%+ 정밀 대역으로 완료되어 제3관 11문헌 모두가 70%+ 정밀 대역으로 완결되었습니다(11/11문헌, 130,992단어 · 평균 94.63%). <b>제4관</b>은 1번 에메사의 에우세비우스 『설교집 — 주님의 고난과 죽음에 관하여』(90.33%, 2,971단어), 2번 가발라의 세베리아노스 『창세기 설교 — 설교 1: 창조 첫째 날』(95.57%, 5,655단어), 3번 세루그의 야곱 『설교집 (호밀리아) — 성찬 영접에 관하여』(98.24%, 4,691단어), 4번 히에라폴리스의 필록세누스 『수도(금욕) 설교 13편 — 설교 1 (서론)』(97.26%, 6,768단어 · [비교 참고]), 5번 안티오키아의 세베루스 『설교집 — 설교 52: 마카비 순교자들에 관하여』(97.95%, 3,926단어 · [비교 참고]), 6번 시리아의 에프렘 『천국 찬가 (De Paradiso Eden, XI–XII)』(95.26%, 2,309단어), 7번 시리아의 에프렘 『니시비스 찬가 (Nisibene Hymns)』(96.85%, 37,246단어), 8번 아프라하트 『증명서 2 — 사랑에 관하여 (데몬스트라티오네스)』(98.78%, 6,081단어 · [비교 참고]), 9번 아프라하트 『증명서 7 — 회개하는 자들에 관하여 (데몬스트라티오네스)』(97.62%, 6,236단어 · [비교 참고]), 10번 아프라하트 『증명서 1 — 믿음에 관하여 (데몬스트라티오네스)』(96.23%, 5,306단어 · [비교 참고]), 11번 아프라하트 『증명서 21 — 박해에 관하여 (데몬스트라티오네스)』(97.15%, 6,845단어 · [비교 참고]), 12번 시리아의 에프렘 『성탄 찬가 (Hymns on the Nativity)』(99.17%, 25,382단어), 13번 시리아의 에프렘 『주현절 찬가 (Hymns for the Feast of Epiphany)』(98.72%, 15,713단어)가 70%+ 정밀 대역으로 완료되어 제4관 13문헌 모두가 70%+ 정밀 대역으로 완결되었습니다(13/13문헌, 129,129단어 · 평균 96.86%). 이로써 교부시대서고 제1~4관 전 관(61편 · 59문헌, 816,907단어)이 70%+ 정밀 대역으로 100% 완결되었습니다.</p>
+        <p>네 관이 모두 <b>70%+ 정밀 대역</b>으로 완결되었습니다 — <b>제1관 변증관</b> 18편(18문헌) · 343,507단어(평균 91.3%), <b>제2관 요한 크리소스토무스관</b> 19편(17문헌) · 213,279단어(평균 95.7%), <b>제3관 카파도키아·서방 교부 설교관</b> 11편(11문헌) · 130,992단어(평균 94.63%), <b>제4관 동방·시리아 교부 설교관</b> 13편(13문헌) · 129,129단어(평균 96.86%). 합계 <b>61편(59문헌) · 816,907단어</b>입니다. 각 관에는 tertullian.org 원전과 외부 PD 보강 문헌의 선별 대역, 원전 직결 링크와 원전 검증 결과를 함께 실었습니다.</p>
 
         <blockquote class="verse">사랑하는 자들아 우리가 일반으로 받은 구원에 관하여 내가 너희에게 편지하려는 생각이 간절하던 차에 성도에게 단번에 주신 믿음의 도를 위하여 힘써 싸우라는 편지로 너희를 권하여야 할 필요를 느꼈노니<cite>유다서 1:3 (개역개정)</cite></blockquote>
 
