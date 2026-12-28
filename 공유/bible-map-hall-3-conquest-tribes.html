@@ -1384,7 +1384,7 @@ svg.timeline{width:100%;min-width:0;max-width:100%;height:auto}
           </div>
           
         </div>
-      <nav class="bm-cats" aria-label="카테고리"><button type="button" data-gotab="entries">들어가기</button><button type="button" data-gotab="__story">이야기</button><button type="button" data-gotab="map">만남</button><button type="button" data-gotab="map">표와 지도</button><button type="button" data-gotab="sources">출처와 검증</button></nav><div class="bm-halls">다른 관: <a href="./bible-map-hall-1-chronicon.html" target="_blank" rel="noopener">제1관</a> · <a href="./bible-map-hall-2-patriarchs-exodus.html" target="_blank" rel="noopener">제2관</a> · <a href="./bible-map-hall-4-kingdom-prophets.html" target="_blank" rel="noopener">제4관</a> · <a href="./bible-map-hall-5-gospel-land.html" target="_blank" rel="noopener">제5관</a> · <a href="./bible-map-hall-6-early-church-martyrs.html" target="_blank" rel="noopener">제6관</a> · <a href="./bible-map-annex-1-gospel-canon.html" target="_blank" rel="noopener">별관1</a> · <a href="./bible-map-annex-2-old-maps.html" target="_blank" rel="noopener">별관2</a> · <a href="./bible-map-annex-3-later-chronicles.html" target="_blank" rel="noopener">별관3</a> · <a href="./bible-map-annex-4-east-rome-chronicles.html" target="_blank" rel="noopener">별관4</a></div></div></div>
+      <nav class="bm-cats" aria-label="카테고리"><button type="button" data-gotab="__top">들어가기</button><button type="button" data-gotab="__story">이야기</button><button type="button" data-gotab="entries">만남</button><button type="button" data-gotab="map">표와 지도</button><button type="button" data-gotab="sources">출처와 검증</button></nav><div class="bm-halls">다른 관: <a href="./bible-map-hall-1-chronicon.html" target="_blank" rel="noopener">제1관</a> · <a href="./bible-map-hall-2-patriarchs-exodus.html" target="_blank" rel="noopener">제2관</a> · <a href="./bible-map-hall-4-kingdom-prophets.html" target="_blank" rel="noopener">제4관</a> · <a href="./bible-map-hall-5-gospel-land.html" target="_blank" rel="noopener">제5관</a> · <a href="./bible-map-hall-6-early-church-martyrs.html" target="_blank" rel="noopener">제6관</a> · <a href="./bible-map-annex-1-gospel-canon.html" target="_blank" rel="noopener">별관1</a> · <a href="./bible-map-annex-2-old-maps.html" target="_blank" rel="noopener">별관2</a> · <a href="./bible-map-annex-3-later-chronicles.html" target="_blank" rel="noopener">별관3</a> · <a href="./bible-map-annex-4-east-rome-chronicles.html" target="_blank" rel="noopener">별관4</a></div></div></div>
 
 
   <!-- ================= 지명 항목 ================= -->
@@ -2465,7 +2465,7 @@ window.__MAP_GALLERY__ = {"_note":"PD/CC0 고지도·사본 도판 미리보기 
  document.querySelectorAll('.bm-cats button[data-gotab]').forEach(function(b){
   b.addEventListener('click',function(){
    var t=b.getAttribute('data-gotab');
-   if(t==='__story'){var el=document.getElementById('makerStory')||document.getElementById('storyTitle');if(el){el.scrollIntoView({behavior:'smooth'});return;}}
+   if(t==='__story'){var el=document.getElementById('makerStory')||document.getElementById('storyTitle');if(el){el.scrollIntoView({behavior:'smooth'});return;}}if(t==='__top'){window.scrollTo({top:0,behavior:'smooth'});return;}if(t.indexOf('__id:')===0){var el2=document.getElementById(t.slice(5));if(el2){el2.scrollIntoView({behavior:'smooth'});return;}}
    var btn=document.querySelector('.tab-btn[data-tab="'+t+'"]');
    if(btn){btn.click();window.scrollTo({top:0,behavior:'smooth'});}
   });
