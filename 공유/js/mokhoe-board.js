@@ -212,7 +212,25 @@
     'JAEGUN/재건총회헌법1.html': ['jae-law1', '재건총회 헌법 1 (웨민 제외)'],
     'JAEGUN/재건총회헌법2.html': ['jae-law2', '재건총회 헌법 2 (웨민 포함)']
   };
-  var VISIT_GAP = 30 * 60 * 1000;   /* 같은 서고를 30분 안에 다시 열면 한 번으로 센다 */
+  /* 방문 카운팅 기준 (2026-12-28 사장님 지시)
+     · 운영자 제외: 주소 뒤에 ?owner=1 을 붙여 한 번 열면 이 기기·브라우저에
+       운영자 표시(localStorage 'mhb_owner')가 저장되어 이후 방문은 세지 않는다.
+       ?owner=0 으로 열면 표시가 해제된다. 배지 숫자는 마지막으로 확인한 값을 보인다.
+     · 하루 한 번: 같은 브라우저에서 같은 서고는 한국 날짜(KST) 기준 하루에
+       한 번만 센다. 새로고침·여러 탭·주기적 재방문도 하루 한 번이다.
+     · 기기·브라우저가 다르면 다른 방문으로 센다(로그인 없이는 구분 불가). */
+  function kstToday() {
+    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate();
+  }
+  function ownerFlag() {
+    try {
+      var q = location.search || '';
+      if (/[?&]owner=1(&|$)/.test(q)) localStorage.setItem('mhb_owner', '1');
+      else if (/[?&]owner=0(&|$)/.test(q)) localStorage.removeItem('mhb_owner');
+      return localStorage.getItem('mhb_owner') === '1';
+    } catch (e) { return false; }
+  }
 
   function visitSelf() {
     var p = location.pathname || '';
@@ -261,7 +279,7 @@
     });
   }
 
-  /* 마지막으로 확인한 횟수 — 30분 안에 다시 열면 서버에 묻지 않으므로 그 값을 그대로 보인다 */
+  /* 마지막으로 확인한 횟수 — 오늘 이미 셌거나 운영자 기기면 서버에 묻지 않으므로 그 값을 그대로 보인다 */
   function readCache(k) {
     try {
       var s = localStorage.getItem('mhb_c_' + k);
@@ -298,10 +316,11 @@
     var key = self[0], label = self[1];
     var cached = readCache(key);
     if (cached != null) paintVisit(cached);
-    var t = 0;
-    try { t = Number(sessionStorage.getItem('mhb_v_' + key)) || 0; } catch (e) {}
-    if (t && (Date.now() - t) < VISIT_GAP && cached != null) return;   /* 30분 안에 다시 열면 한 번으로 센다 */
-    try { sessionStorage.setItem('mhb_v_' + key, String(Date.now())); } catch (e) {}
+    if (ownerFlag()) return;   /* 운영자 기기는 세지 않는다 — 배지는 마지막 확인값 표시 */
+    var today = kstToday(), last = '';
+    try { last = localStorage.getItem('mhb_v_' + key) || ''; } catch (e) {}
+    if (last === today && cached != null) return;   /* 오늘 이미 센 서고는 다시 세지 않는다 */
+    try { localStorage.setItem('mhb_v_' + key, today); } catch (e) {}
     countVisit(key, label).then(function (n) {
       if (n != null) { paintVisit(n); writeCache(key, n); }
     });
