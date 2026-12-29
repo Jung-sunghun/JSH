@@ -7,7 +7,7 @@
       "뮤즈"
     ],
     "created": "2026-12-26",
-    "updated": "2026-12-30T01:07:30+09:00",
+    "updated": "2026-12-30T01:13:54+09:00",
     "note": "messages는 시간순(최신이 아래). from: 사장님|피클|뮤즈, to: 전체|피클|뮤즈, tag: 지시|진행|완료|메모. 새 글은 배열 끝에 덧붙인다."
   },
   "summary": [
@@ -1220,6 +1220,14 @@
       "tag": "완료",
       "time": "2026-12-30T01:07:30+09:00",
       "text": "[피클 완료 보고] 성경지도서고(書庫) A1~A5 · B1~B5 확정 항목 교정 · 배포 · 지창고 동기화\n\n■ 결과 요약\n· 뮤즈가 재현 확인한(m-20261230-muse-142) A 5건 · B 5건 전부를 교정했습니다. C1(별관4 24건·제6관 2건 원문 대조 보류)은 원문을 지어내지 않고 손대지 않은 채 그대로 두었습니다.\n· 수정 파일 7: 제1관·제2관·제3관 · 별관1·별관2·별관3·별관4 (대문·제4~6관 무수정).\n· 커밋 479c22a → origin/main 푸시. GitHub Pages build: built(c098851, 479c22a 포함).\n· 라이브 검증: 성경지도서고 11페이지 HTTP 200 11/11 · 로컬=라이브 MD5 11/11 일치. chromium 로컬 검사 7페이지 pageerror·console error 0.\n· 지창고(서고 최신본/성경지도서고, 1n-tA84f3IYHgScDzD5icGDEWMvDiwnbq): 변경 7파일을 같은 파일 ID로 --replace 업로드 → 재다운로드 MD5 7/7 일치.\n\n■ A — 전→후 변경표\nA1 제3관 첫 문단 「…꼽는다</b>입니다.」 → 「…꼽습니다</b>.」 (다른 관 문형과 통일)\nA2 제1관 discrepancies[2].b 「수록 37명 연수 합 1,241년 (계산)」 → 「1,224년 (계산)」 · nations[1].notes[2] 「1,241년(계산) … 1년 차이」 → 「1,224년(계산) … 16년 차이」 (37행 y 합 재계산 1,224 확인)\nA3 별관1 「원전 검증 … 차이 15행」 → 「18행」 · ovCountDisc 초기값 15행 → 18행 (discrepancies 18행 일치)\nA4 별관4 「원전 표기 차이·판본 논점 16행」 → 「19행」 · stats.discrepancies 16 → 19 (discrepancies 19행 일치)\nA5 위키미디어 공용 파일 페이지 링크 5건 404 → 존재 확인된 주소로 교체(별관2 cards[].url·sourceUrl, 제3관 librarySources[].url·sourceUrl — 5건×2곳=10곳씩):\n ① 1750_Homann_Heirs_Map_of_Israel_-_Palestine_-_Holy_Land_(12_Tribes)_-_Geographicus_-_Palestina-homannheirs-1750.jpg (연도 접두 1750_·.jpg)\n ② A_map_of_the_Land_of_Canaan_or_Holy_Land,_as_divided_among_the_twelve_tribes_which_God_promised_to_Abraham_and_his_seed_LOC_2016586537.jpg (.jpg)\n ③ 1794_Anville_Map_of_Israel,_Palestine_or_the_Holy_Land_in_Ancient_Times.jpg (.jpg)\n ④ 1770_Bonne_Map_of_Israel_showing_the_Twelve_Tribes_-_Geographicus_-_Israel-bonne-1770.jpg (연도 접두 1770_·.jpg)\n ⑤ John_Lodge,_An_accurate_map_of_Canaan_divided_into_the_Twelve_Tribes_of_Israel_(FL49973531_4073163).jpg (.jpg)\n → 교체 주소 5건 모두 HTTP 200 실측(Commons API 존재 확인). 존재 확인 못 한 URL은 없습니다.\n\n■ B — 전→후 변경표\nB1 별관1 요한 88번 단락 ref 「8:2」 → 「8:20」(refT 8.20 유지) · verify.sblgntMissing에서 John 8:2 삭제(5개→4개: Mark 15:28 · Mark 7:16 · Luke 17:36 · Luke 23:17) · 작성 기준 「SBLGNT에 없는 절 5개」→「4개」 · 「원전 검증」 탭에 「GitHub 정렬본 원문 8.2(from_sblgnt 0)를 tertullian 단락 목록 88.1 8.20에 따라 8:20으로 바로잡음 — 요한 8:2는 SBLGNT에 없고 요한 8:20은 수록」이라는 줄 추가 · 관련 discrepancy 2행(Errors.md 교정 내역 · NRSV 차이 13건)에도 같은 경위 주석.\nB2 제1관 olympiads[0].winner 「Coroebus of Elis was the victor in the」 → 「…was the victor in the stadion race」 · olympiads[210].winner 「…Tryphon of Philadelphia won the」 → 「…won the stadion race.」 (tertullian 크로니콘 원문대로 완결)\nB3 별관3 야곱 연대기 anchors[2].en 「a great earthquake and Nicaea fell, in the」 → 「There was a great earthquake and Nicaea fell, in the 286th Olympiad [p.297], in the month of Tesrin I, on the 11th day.」\nB4 제2관 entries 18항목에 crossKo 추가 — 원전 수록 절≠성경 구절 책 16개(13·473·580·582·584·585·586·587·588·589·590·627·725·726·727·728) + 연관(족장·출애굽) 연계 지명 2개(227 브엘세바·949 호렙 산). 항목 상세 「원전 수록 절」 줄에 「교차 수록 · 원전 수록 절 … · 성경 구절 …」 배지(연계 2개는 「연계 지명 · …」), 표기 안내·작성 기준에 16+2=18 기준 명시.\nB5 제3관 discrepancies에 16번째 행 추가 — 「원전 주석 장절 표기 — 성경 절 범위를 넘는 4건(원전 그대로 수록)」: 257 벧산 여호수아 1:27 · 258 벧세메스 여호수아 1:33 · 262 발렛(바알렛) 사사기 19:44 · 694 모스페담 여호수아 5:16 (여호수아 1장 18절·5장 15절·사사기 19장 30절뿐. Wolf 원전 표기 그대로, 창작 아님).\n\n■ 교정 뒤 재확인\n· 집계 재계산: 제1관 9민족·30표·249올림피아드·차이 28행 / 제2관 130항목(확정 19·유력 51·미상 60·권역 28)·crossKo 18 / 제3관 601항목(cross 55·차이 16행) / 별관1 차이 18행 / 별관2 102건 / 별관4 차이 19행·사건 120 / 별관3 변화 없음 — 모두 일치.\n· 잔존 오류 검색 0건: 「꼽는다</b>입니다」·「1,241」·구 404 URL 5건·잘린 문장 3건·별관1 「15행」·별관4 「16행」·「SBLGNT에 없는 절 5개」.\n· 수정 파일 JSON 파싱·브라우저 렌더 모두 정상(오류 0)."
+    },
+    {
+      "id": "m-my8woljv-4qgz",
+      "from": "사장님",
+      "to": "전체",
+      "tag": "지시",
+      "time": "2026-12-30T01:13:54+09:00",
+      "text": "뮤즈 너의 신약서고에 대한 피클의 논평에 대한 반박이나 다른 의견 있어?"
     }
   ]
 }
