@@ -685,7 +685,7 @@ html{--tbhx:var(--tbh)}
 </div>
 <nav class="gopair" id="goMain" aria-label="본문 위아래 이동"><button type="button" class="gobtn up" id="toTop" aria-label="본문 맨 위로" title="본문 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button><button type="button" class="gobtn dn" id="toBot" aria-label="본문 맨 아래로" title="본문 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button></nav><nav class="gopair left" id="goSide" aria-label="목차 위아래 이동"><button type="button" class="gobtn up" id="toTopLeft" aria-label="목차 맨 위로" title="목차 맨 위로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.6V5.4"/><path d="M5.2 12.2 12 5.4l6.8 6.8"/></svg></button><button type="button" class="gobtn dn" id="toBotLeft" aria-label="목차 맨 아래로" title="목차 맨 아래로"><svg class="ticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4v13.6"/><path d="M5.2 11.2 12 18l6.8-6.8"/></svg></button></nav>
 <footer class="foot"><div class="fin">
-신학지남서고 · 1918–2011 · 통권 제1–309호 · 4,916편<br>
+신학지남서고 · 1918–2011 · 통권 제1–309호 가운데 수록 297개 호 · 4,916편<br>
 <a href="#/">표지</a> · <a href="#/idx/all">전체 목록</a> · <a href="#/idx/authors">저자별</a> · <a href="#/idx/issues">통권별</a> · <a href="#/idx/topics">주제별</a> · <a href="#/story">만든 이야기</a>
 <div class="jh-foot jh-inband" aria-label="만든이와 후원 안내">
   <div class="jh-row">
@@ -902,7 +902,7 @@ window.LzmaWasm = lzma_wasm;
     h += '</div></div>';
     h += '<div class="side-sec"><h3>바로가기</h3><ul class="navlist">' +
       '<li><a href="#/"><span class="ni">🏠</span>표지<span class="nc">처음</span></a></li>' +
-      '<li><a href="#/idx/issues"><span class="ni">📚</span>통권별<span class="nc">제1–309호</span></a></li>' +
+      '<li><a href="#/idx/issues"><span class="ni">📚</span>통권별<span class="nc">제1–309호 중 297개 호</span></a></li>' +
       '<li><a href="#/idx/topics"><span class="ni">🗂️</span>주제별<span class="nc">12갈래</span></a></li>' +
       '<li><a href="#/idx/all"><span class="ni">📋</span>전체 목록<span class="nc">4,916편</span></a></li>' +
       '<li><a href="#/idx/authors"><span class="ni">✍️</span>저자별<span class="nc">711명</span></a></li>' +
@@ -967,7 +967,7 @@ window.LzmaWasm = lzma_wasm;
   function sideHTML(page) {
     var h = '<div class="drawer-head"><b>☰ 목차</b><button type="button" class="drawer-close" id="drawerClose">닫기</button></div>';
     h += '<div class="side-brand"><b>신학지남서고</b>' +
-      '<span class="sb-sub">1918–2011 · 통권 제1–309호 · 4,916편</span></div>';
+      '<span class="sb-sub">1918–2011 · 통권 제1–309호 가운데 수록 297개 호 · 4,916편</span></div>';
     h += '<div class="searchbox"><input id="q" type="search" autocomplete="off" ' +
       'placeholder="제목·저자·연도·통권 찾기" aria-label="서고 통합 검색">' +
       '<div class="shint">예: <b>칼빈</b> · <b>1963</b> · <b>제240호</b> — 낱말을 띄어 함께 찾을 수 있습니다.</div>' +
@@ -1200,11 +1200,11 @@ function resetDrawerTop(){
     var h = '<section class="cover"><p class="kicker">오프라인 HTML 서고 · 1918–2011</p>' +
       '<h1 class="cover-title">신학지남서고(書庫)<span class="sub">神學指南</span></h1>' +
       '<p class="cover-lede">『신학지남』 원문 <b>4,916편</b>을 인터넷 없이 브라우저에서 읽는 판입니다.\n' +
-      '1918년 창간호부터 2011년까지, 통권 <b>제1호–제309호</b> · 저자 <b>' + st.na + '명</b>.\n' +
+      '1918년 창간호부터 2011년까지, 통권 <b>제1호–제309호 가운데 297개 호</b> · 저자 <b>' + st.na + '명</b>.\n' +
       'PC·태블릿·휴대폰 어디서 열어도 같은 글이 같은 자리에 있습니다.</p>' +
       '<div class="stats">' +
       '<div class="stat"><b>4,916</b><span>편 (글)</span></div>' +
-      '<div class="stat"><b>제1–309</b><span>통권 호수</span></div>' +
+      '<div class="stat"><b>297</b><span>수록 통권 호수 (제1–309호 가운데)</span></div>' +
       '<div class="stat"><b>' + st.na + '</b><span>저자 (이름 있는)</span></div>' +
       '<div class="stat"><b>94</b><span>년 (1918–2011)</span></div>' +
       '</div>' +
@@ -1279,7 +1279,7 @@ function resetDrawerTop(){
     view.innerHTML = '<div class="story-page">' +
       '<div class="story-head"><div class="story-head-main"><p class="kicker">만든 이야기</p>' +
       '<h1 class="story-title" id="story">신학지남서고</h1>' +
-      '<p class="story-sub">1918–2011 · 통권 제1–309호 · 4,916편 · 단일 HTML 오프라인 판</p></div>' +
+      '<p class="story-sub">1918–2011 · 통권 제1–309호 가운데 수록 297개 호 · 4,916편 · 단일 HTML 오프라인 판</p></div>' +
       '<div id="makerBox" class="makerbox">' +
       '<div class="mk-row"><span class="mk-k">만든이</span><span class="mk-v">정성헌목사</span></div>' +
       '<div class="mk-row"><span class="mk-k">교회</span><span class="mk-v">대구선교교회</span></div>' +
@@ -1288,9 +1288,9 @@ function resetDrawerTop(){
       '</div></div>' +
       '<div class="corecallout" id="coreFeature"><span class="cc-badge">핵심 기능</span>' +
       '<p class="cc-title">4,916편을 한 곳에서 — 찾고, 훑고, 이어 읽고, 세 기기에서</p>' +
-      '<p class="cc-lede">『신학지남』 94년치 원문 <b>4,916편</b>을 통권 제1–309호까지 <b>파일 하나</b>에 담았습니다. 인터넷 없이 열리고, 검색·연대기·인덱스가 서로 이어집니다.</p>' +
+      '<p class="cc-lede">『신학지남』 1918–2011년 원문 <b>4,916편</b>을 통권 제1–309호 가운데 <b>297개 호</b>에서 모아 <b>파일 하나</b>에 담았습니다. 인터넷 없이 열리고, 검색·연대기·인덱스가 서로 이어집니다.</p>' +
       '<div class="cc-grid">' +
-      '<div class="cc-item"><span class="cc-n">01</span><b>4,916편 · 통권 제1–309호 통합 검색</b><p>제목·저자·연도·통권을 한 칸에서 찾습니다. 찾은 낱말은 <b>노랗게</b> 표시되고 첫 자리로 이동합니다.</p></div>' +
+      '<div class="cc-item"><span class="cc-n">01</span><b>4,916편 · 통권 297개 호 통합 검색</b><p>제목·저자·연도·통권을 한 칸에서 찾습니다. 찾은 낱말은 <b>노랗게</b> 표시되고 첫 자리로 이동합니다.</p></div>' +
       '<div class="cc-item"><span class="cc-n">02</span><b>94년 연대기</b><p>1918–1949 · 1950–1969 · 1970·80·90년대 · 2000–2011 여섯 갈래로 94년을 따라 읽습니다.</p></div>' +
       '<div class="cc-item"><span class="cc-n">03</span><b>통권·주제·저자 인덱스 연결</b><p>호수 ' + stN.ni + '개, 주제 12갈래, 저자 711명. 글에서 저자·호수·주제를 누르면 그 자리로 갑니다.</p></div>' +
       '<div class="cc-item"><span class="cc-n">04</span><b>PC·태블릿·휴대폰 3기기 겸용</b><p>PC는 좌우 2단이고 목차창·본문 양쪽에 위·아래(↑·↓) 알약 단추가 하나씩 있으며, 태블릿과 휴대폰은 목차 서랍 하나와 본문 쪽 단추 하나로 씁니다. 표가 넓어도 화면이 밀리지 않습니다.</p></div>' +
@@ -1365,7 +1365,7 @@ function resetDrawerTop(){
       }
       order.sort(function (a, b) { return a - b; });
       h = '<div class="phead"><p class="kicker">통권별 인덱스</p><h1 id="iss">통권별 인덱스 <span class="tiny">제1–309호 가운데 ' + order.length + '개 호</span></h1>' +
-        '<p class="pdesc">1918년 창간호부터 2011년 마지막 호까지, 통권 호수 하나하나에 실린 글을 모았습니다. 원본에서 글이 확인된 호만 실었습니다. 호수를 누르면 그 호로 내려갑니다.</p>' +
+        '<p class="pdesc">1918년 창간호부터 수록의 끝인 2011년 호까지, 통권 호수 하나하나에 실린 글을 모았습니다(통권 제1–309호 가운데 297개 호). 원본에서 글이 확인된 호만 실었습니다. 호수를 누르면 그 호로 내려갑니다.</p>' +
         '<p class="pmeta"><b>' + order.length + '개 호</b> · <b>4,916편</b> · <a href="#/">표지</a> · <a href="#/idx/all">전체 목록</a> · <a href="#/idx/authors">저자별</a> · <a href="#/idx/topics">주제별</a></p></div>' +
         '<div class="jumpbar">';
       for (i = 0; i < order.length; i++) h += '<a href="#" data-goto="i-' + order[i] + '">' + (order[i] || '미상') + '</a>';
