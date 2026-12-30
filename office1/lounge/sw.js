@@ -1,7 +1,8 @@
 /* 사무실1 회의실 — Service Worker
  * 네트워크 우선(network-first): 항상 최신 messages.json · index.html 을 받아오고,
  * 오프라인일 때만 캐시로 대신한다. GitHub API(api.github.com) 요청은 건드리지 않는다. */
-var CACHE = 'office1-lounge-v1';
+/* v2 2026-12-30: 우클릭 메뉴(댓글·삭제) · 인라인 버튼 · reply_to 표시 — 캐시 이름 판올림 */
+var CACHE = 'office1-lounge-v2';
 var CORE = [
   './',
   './index.html',

@@ -211,6 +211,51 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   padding:10px 16px;border-radius:12px;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ── 댓글(reply_to) 인용 · 말풍선 인라인 버튼 · 우클릭 메뉴 ── */
+.bubble{transition:box-shadow .15s ease}
+@media (hover:hover){
+  .msg .bubble{cursor:context-menu}
+  .msg:hover .bubble{box-shadow:0 0 0 2px rgba(28,69,68,.28), 0 3px 10px rgba(70,60,20,.22)}
+  .msg.me:hover .bubble{box-shadow:0 0 0 2px rgba(176,135,0,.55), 0 3px 10px rgba(70,60,20,.22)}
+}
+.msg.flash .bubble{animation:msflash 1.5s ease}
+@keyframes msflash{0%,55%{box-shadow:0 0 0 3px #E0A93B,0 0 0 9px rgba(224,169,59,.30)}100%{box-shadow:0 0 0 3px rgba(224,169,59,0)}}
+.msg.deleting{opacity:.45;pointer-events:none}
+.delnote{font-size:.76em;font-weight:800;color:#A3261E;margin-top:5px}
+.replyref{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:.82em;line-height:1.5;font-weight:800;
+  color:#1F5A55;background:rgba(28,69,68,.09);border-left:3px solid #3F837B;border-radius:6px;padding:3px 8px;margin:0 0 6px;cursor:pointer}
+.msg.me .replyref{color:#5A4600;background:rgba(120,90,0,.10);border-left-color:#B08900}
+.replyref.gone{color:#7C7A68;background:rgba(90,90,80,.08);border-left-color:#B9B5A0;cursor:default;font-weight:700}
+.replyref b{font-weight:900}
+.iacts{display:flex;align-items:center;gap:3px;margin:3px 4px 0;flex-wrap:wrap}
+.msg.me .iacts{justify-content:flex-end}
+.iact{appearance:none;-webkit-appearance:none;cursor:pointer;border:1px solid transparent;background:transparent;
+  color:#6C6A55;font-weight:800;font-size:.72em;line-height:1.2;padding:2px 8px;border-radius:999px;min-height:28px;white-space:nowrap;
+  opacity:.35;transition:opacity .15s ease,background .15s ease,border-color .15s ease}
+.iact.del{color:#A3261E}
+.iact:active{background:#EFE8CB}
+.iact:focus-visible{outline:2px solid #1C4544;outline-offset:1px;opacity:1}
+@media (hover:none){
+  .iact{opacity:.78;border-color:#E3DAB8;background:rgba(255,255,255,.55)}
+  .iact.del{color:#B2423B}
+}
+.msg:hover .iact,.msg:focus-within .iact,.iact:focus-visible{opacity:1}
+.iact:hover{background:#EFE8CB;border-color:#D6CCA8}
+.iact.del:hover{background:#FBE9E6;border-color:#E0B4AE}
+.replybar{display:flex;align-items:center;gap:8px;background:#EAF3F1;border:1px solid #B9D3CE;border-radius:10px;padding:4px 6px 4px 11px;font-size:.82em;font-weight:800;color:#184642}
+.replybar .rbt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.replybar .rbx{flex:0 0 auto;cursor:pointer;border:1px solid #B9D3CE;background:#fff;color:#184642;border-radius:8px;min-width:34px;min-height:32px;font-weight:800;font-size:.95em;padding:2px 6px;line-height:1}
+.ctxmenu{position:fixed;z-index:95;min-width:200px;max-width:min(300px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow-y:auto;
+  background:#FFFDF3;border:1px solid #D6CCA8;border-radius:14px;box-shadow:0 14px 36px rgba(20,20,10,.30);padding:6px;display:flex;flex-direction:column;gap:2px}
+.ctxhead{padding:5px 10px 7px;font-size:.78em;font-weight:800;color:#5B6152;border-bottom:1px solid var(--line2);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctxitem{appearance:none;-webkit-appearance:none;border:0;background:transparent;text-align:left;cursor:pointer;font-weight:800;font-size:.95em;
+  min-height:44px;padding:8px 12px;border-radius:10px;color:#2A2E28;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ctxitem:hover,.ctxitem:focus-visible{background:#EFE8CB;outline:none}
+.ctxitem.danger{color:#A3261E}
+.ctxitem.danger:hover,.ctxitem.danger:focus-visible{background:#FBE9E6}
+.ctxitem:disabled{color:#9C9A88;cursor:not-allowed;background:transparent}
+.ctxnote{padding:0 10px 6px;font-size:.74em;font-weight:700;color:#7A7460;line-height:1.45}
+
 /* ── 휴대폰(≤640px): 머리말·입력창 압축, 필터 칩 한 줄 ── */
 @media (max-width:640px){
   body{font-size:16px}
@@ -240,6 +285,9 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   .send{min-height:40px;padding:6px 14px;border-radius:11px;font-size:.95em}
   .sendnote{font-size:.7em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .toast{top:calc(84px + var(--safe-top))}
+  .replybar{font-size:.74em;padding:3px 5px 3px 9px;gap:6px}
+  .replybar .rbx{min-height:30px;min-width:32px}
+  .iact{font-size:.7em;min-height:30px;padding:2px 8px}
   /* 대화 말풍선 */
   .msg .col{max-width:calc(100% - 50px)}
   .avatar{width:38px;height:38px;font-size:1.02em}
@@ -316,6 +364,10 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
         </select>
       </label>
     </div>
+    <div class="replybar" id="replyBar" hidden>
+      <span class="rbt" id="replyBarTxt"></span>
+      <button type="button" class="rbx" id="replyBarCancel" aria-label="댓글 대상 취소" title="댓글 대상 취소">✕</button>
+    </div>
     <div class="crow2">
       <textarea id="text" rows="1" placeholder="하실 말씀을 여기에 적으세요" aria-label="메시지 입력"></textarea>
       <button type="submit" class="send" id="btnSend">보내기</button>
@@ -374,6 +426,13 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="ctxmenu" id="ctxMenu" role="menu" aria-label="메시지 메뉴" hidden>
+  <div class="ctxhead" id="ctxHead"></div>
+  <button type="button" class="ctxitem" id="ctxReply" role="menuitem">💬 댓글 달기</button>
+  <button type="button" class="ctxitem danger" id="ctxDel" role="menuitem">🗑 글 삭제</button>
+  <div class="ctxnote" id="ctxNote" hidden></div>
+</div>
+
 <noscript><p style="padding:20px">이 화면을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
 
 <script>
@@ -431,6 +490,8 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   var shareBar = $('shareBar'), shareTxt = $('shareTxt'), shareCopy = $('shareCopy'), shareNative = $('shareNative'), shareGear = $('shareGear'), shareClose = $('shareClose');
   var settingsDlg = $('settingsDlg'), tokInput = $('tokInput'), tokState = $('tokState'), tokMsg = $('tokMsg'), tokSave = $('tokSave'), tokDel = $('tokDel');
   var toastEl = $('toast');
+  var replyBar = $('replyBar'), replyBarTxt = $('replyBarTxt'), replyBarCancel = $('replyBarCancel');
+  var ctxMenu = $('ctxMenu'), ctxHead = $('ctxHead'), ctxReply = $('ctxReply'), ctxDel = $('ctxDel'), ctxNote = $('ctxNote');
 
   var state = {
     data: JSON.parse(JSON.stringify(FALLBACK)),
@@ -445,7 +506,11 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     drawerOpen: false,
     atBottom: true,
     newCount: 0,
-    lastLocalMsg: null
+    lastLocalMsg: null,
+    replyTo: null,
+    deletingId: null,
+    ctxId: null,
+    ctxScroll: null
   };
 
   /* ── 작은 도구들 ───────────────────────── */
@@ -543,6 +608,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
       time: m.time || '',
       ts: t,
       text: String(m.text),
+      reply_to: m.reply_to ? String(m.reply_to) : '',
       local: !!(m.local || forceLocal)
     };
   }
@@ -554,12 +620,12 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     return list;
   }
 
-  function msgHtml(m) {
+  function msgHtml(m, byId) {
     var cls = FROM_CLASS[m.from];
     var isMe = cls === 'me';
     var avChar = isMe ? '정' : (cls === 'pk' ? 'P' : (cls === 'mu' ? 'M' : 'B'));
     var avCls = isMe ? 'av-me' : (cls === 'pk' ? 'av-pk' : (cls === 'mu' ? 'av-mu' : 'av-bd'));
-    var h = '<div class="msg ' + cls + (m.local ? ' is-local' : '') + '">';
+    var h = '<div class="msg ' + cls + (m.local ? ' is-local' : '') + (state.deletingId === m.id ? ' deleting' : '') + '" data-mid="' + esc(m.id) + '">';
     h += '<div class="avatar ' + avCls + '" aria-hidden="true">' + avChar + '</div>';
     h += '<div class="col">';
     h += '<div class="meta"><span class="nm">' + esc(m.from) + '</span>'
@@ -567,7 +633,17 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
       + '<span class="to">' + (m.to === '전체' ? '@전체' : '@' + esc(m.to)) + '</span>'
       + (m.local ? '<span class="to loc">📍 이 기기에만 · 아직 안 올라감</span>' : '')
       + '</div>';
-    h += '<div class="row"><div class="bubble">' + linkify(m.text);
+    h += '<div class="row"><div class="bubble">';
+    if (m.reply_to) {
+      var tgt = byId ? byId[m.reply_to] : null;
+      if (tgt) {
+        h += '<div class="replyref" data-goto="' + esc(tgt.id) + '" role="link" tabindex="0" title="댓글 단 원문 — 누르면 원문 자리로 갑니다">↳ <b>' + esc(tgt.from) + '</b> · ' + esc(replySummary(tgt.text, 40)) + '</div>';
+      } else {
+        h += '<div class="replyref gone">↳ <b>삭제된 메시지</b>에 단 댓글</div>';
+      }
+    }
+    h += linkify(m.text);
+    if (state.deletingId === m.id) h += '<div class="delnote">삭제하는 중…</div>';
     if (m.local) {
       h += '<div class="acts">'
         + (getToken() ? '<button type="button" class="mini" data-upload="' + esc(m.id) + '">↥ GitHub에 올리기</button>' : '')
@@ -575,6 +651,10 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
         + '</div>';
     }
     h += '</div><span class="time">' + esc(fmtTime(m.time)) + '</span></div>';
+    h += '<div class="iacts">'
+      + '<button type="button" class="iact reply" data-act="reply" data-mid="' + esc(m.id) + '" aria-label="이 글에 댓글 달기">↩ 댓글</button>'
+      + (isOwn(m) ? '<button type="button" class="iact del" data-act="del" data-mid="' + esc(m.id) + '" aria-label="이 글 삭제">삭제</button>' : '')
+      + '</div>';
     return h + '</div></div>';
   }
 
@@ -587,13 +667,15 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
       if (el) el.textContent = counts[k];
     });
 
+    var byId = {};
+    list.forEach(function (m) { byId[m.id] = m; });
     var shown = list.filter(function (m) { return state.filter === '전체' || m.from === state.filter; });
     var html = '', lastDay = '';
     shown.forEach(function (m) {
       var d = new Date(m.ts);
       var day = isNaN(d.getTime()) ? '' : (d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate());
       if (day && day !== lastDay) { html += '<div class="daysep"><span>' + esc(fmtDay(m.time)) + '</span></div>'; lastDay = day; }
-      html += msgHtml(m);
+      html += msgHtml(m, byId);
     });
     if (!shown.length) {
       html = '<div class="empty">' + (state.filter === '전체'
@@ -601,8 +683,171 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
         : '「' + esc(state.filter) + '」의 말이 아직 없습니다.') + '</div>';
     }
     msgList.innerHTML = html;
+    updateReplyBar();
     if (forceBottom) scrollToBottom(false);
   }
+
+  /* ── 댓글(reply_to) · 삭제 · 우클릭 메뉴 ─── */
+  function isOwn(m) { return !!m && m.from === '사장님'; }
+  function findMsg(id) {
+    var list = allMessages();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function replySummary(text, max) {
+    var s = String(text == null ? '' : text).replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    var n = max || 40;
+    return s.length > n ? s.slice(0, n) + '…' : s;
+  }
+  function updateReplyBar() {
+    var t = state.replyTo ? findMsg(state.replyTo) : null;
+    if (!t) {
+      if (state.replyTo) state.replyTo = null;
+      replyBar.hidden = true;
+      textEl.placeholder = '하실 말씀을 여기에 적으세요';
+      return;
+    }
+    replyBarTxt.textContent = '↩ 댓글 대상 · ' + t.from + ' · "' + replySummary(t.text, 44) + '"';
+    replyBar.hidden = false;
+    textEl.placeholder = '댓글을 적으세요';
+  }
+  function clearReply() {
+    state.replyTo = null;
+    updateReplyBar();
+  }
+  function startReply(id) {
+    var m = findMsg(id);
+    if (!m) { toast('그 글을 찾지 못했습니다.'); return; }
+    state.replyTo = id;
+    updateReplyBar();
+    try { textEl.focus(); } catch (e) {}
+  }
+  replyBarCancel.addEventListener('click', function () { clearReply(); try { textEl.focus(); } catch (e) {} });
+
+  function gotoMessage(id) {
+    function findEl() {
+      var nodes = msgList.querySelectorAll('.msg');
+      for (var i = 0; i < nodes.length; i++) { if (nodes[i].getAttribute('data-mid') === id) return nodes[i]; }
+      return null;
+    }
+    var el = findEl();
+    if (!el && state.filter !== '전체') {
+      state.filter = '전체';
+      Array.prototype.forEach.call(filtersEl.querySelectorAll('.fchip'), function (x) { x.classList.toggle('on', x.getAttribute('data-f') === '전체'); });
+      renderMessages(false);
+      el = findEl();
+    }
+    if (!el) { toast('원문을 찾지 못했습니다.'); return; }
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { el.scrollIntoView(); }
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 1600);
+  }
+
+  /* 우클릭(롱프레스) 메뉴 */
+  function closeCtxMenu() {
+    if (ctxMenu.hidden) { state.ctxId = null; return; }
+    ctxMenu.hidden = true;
+    state.ctxId = null;
+    state.ctxScroll = null;
+  }
+  function openCtxMenu(id, x, y) {
+    var m = findMsg(id);
+    if (!m) return;
+    state.ctxId = id;
+    ctxHead.textContent = m.from + ' · ' + m.tag + ' · ' + fmtTime(m.time);
+    var own = isOwn(m);
+    ctxDel.disabled = !own;
+    ctxDel.setAttribute('aria-disabled', own ? 'false' : 'true');
+    if (!own) {
+      ctxNote.textContent = '내가 쓴 글만 삭제할 수 있습니다.';
+      ctxNote.hidden = false;
+    } else if (!m.local && !getToken()) {
+      ctxNote.textContent = '삭제하려면 ⚙ 설정에서 GitHub 토큰이 필요합니다.';
+      ctxNote.hidden = false;
+    } else {
+      ctxNote.textContent = '';
+      ctxNote.hidden = true;
+    }
+    ctxMenu.hidden = false;
+    state.ctxScroll = { top: msgsEl.scrollTop, y: window.scrollY || 0 };
+    ctxMenu.style.left = '0px';
+    ctxMenu.style.top = '0px';
+    var w = ctxMenu.offsetWidth, h = ctxMenu.offsetHeight;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+    var left = Math.min(Math.max(8, x), Math.max(8, vw - w - 8));
+    var top = Math.min(Math.max(8, y), Math.max(8, vh - h - 8));
+    ctxMenu.style.left = Math.round(left) + 'px';
+    ctxMenu.style.top = Math.round(top) + 'px';
+  }
+  ctxReply.addEventListener('click', function () {
+    var id = state.ctxId; closeCtxMenu();
+    if (id) startReply(id);
+  });
+  ctxDel.addEventListener('click', function () {
+    var id = state.ctxId; closeCtxMenu();
+    if (id) requestDelete(id);
+  });
+  msgList.addEventListener('contextmenu', function (e) {
+    var el = e.target.closest ? e.target.closest('.msg') : null;
+    if (!el) { closeCtxMenu(); return; }
+    e.preventDefault();
+    var x = e.clientX, y = e.clientY;
+    if (!x && !y) { var r = el.getBoundingClientRect(); x = r.left + 24; y = Math.min(r.bottom, (window.innerHeight || 640) - 8); }
+    openCtxMenu(el.getAttribute('data-mid'), x, y);
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (ctxMenu.hidden) return;
+    if (ctxMenu.contains(e.target)) return;
+    closeCtxMenu();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !ctxMenu.hidden) { e.preventDefault(); e.stopPropagation(); closeCtxMenu(); }
+  }, true);
+  window.addEventListener('scroll', function (e) {
+    if (ctxMenu.hidden || ctxMenu.contains(e.target)) return;
+    /* 메뉴를 연 직전에 생긴 스크롤 이벤트(늦게 도착)는 무시 — 스크롤 위치가 실제로 바뀐 경우에만 닫는다 */
+    if (state.ctxScroll && msgsEl.scrollTop === state.ctxScroll.top && (window.scrollY || 0) === state.ctxScroll.y) return;
+    closeCtxMenu();
+  }, true);
+  window.addEventListener('resize', function () { closeCtxMenu(); });
+  window.addEventListener('blur', function () { closeCtxMenu(); });
+
+  /* 터치 기기: 길게 누르기로 같은 메뉴 */
+  var lpTimer = null, lpX = 0, lpY = 0, lpId = null, lpFiredAt = 0;
+  function cancelLongPress() {
+    if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+    lpId = null;
+  }
+  msgList.addEventListener('touchstart', function (e) {
+    cancelLongPress();
+    if (e.touches.length !== 1) return;
+    var el = e.target.closest ? e.target.closest('.msg') : null;
+    if (!el) return;
+    var t = e.touches[0];
+    lpX = t.clientX; lpY = t.clientY;
+    var id = el.getAttribute('data-mid');
+    lpId = id;
+    lpTimer = setTimeout(function () {
+      lpTimer = null;
+      if (lpId !== id) return;
+      lpId = null;
+      lpFiredAt = Date.now();
+      openCtxMenu(id, lpX, lpY);
+    }, 520);
+  }, { passive: true });
+  msgList.addEventListener('touchmove', function (e) {
+    if (!lpTimer) return;
+    var t = e.touches[0]; if (!t) return;
+    if (Math.abs(t.clientX - lpX) > 12 || Math.abs(t.clientY - lpY) > 12) cancelLongPress();
+  }, { passive: true });
+  msgList.addEventListener('touchend', cancelLongPress, { passive: true });
+  msgList.addEventListener('touchcancel', cancelLongPress, { passive: true });
+  msgList.addEventListener('click', function (e) {
+    if (lpFiredAt && Date.now() - lpFiredAt < 700) { e.preventDefault(); e.stopPropagation(); lpFiredAt = 0; }
+  }, true);
 
   function renderSummary() {
     var sum = (state.data && Array.isArray(state.data.summary)) ? state.data.summary : [];
@@ -852,6 +1097,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   function commitMessage(msg) {
     var token = getToken();
     var clean = { id: msg.id, from: msg.from, to: msg.to, tag: msg.tag, time: msg.time, text: msg.text };
+    if (msg.reply_to) clean.reply_to = msg.reply_to;
     var attempt = 0;
     function once() {
       attempt++;
@@ -888,6 +1134,95 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     return once();
   }
 
+  /* ── 내 글 삭제(GitHub Contents API) ────── */
+  function commitDelete(id) {
+    var token = getToken();
+    var attempt = 0;
+    function once() {
+      attempt++;
+      return fetch(API_URL + '?ref=main&t=' + Date.now(), {
+        headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' },
+        cache: 'no-store'
+      }).then(function (r) {
+        if (r.status === 401) throw new Error('토큰이 만료되었거나 올바르지 않습니다(401). ⚙ 설정에서 다시 넣어 주세요.');
+        if (r.status === 403) throw new Error('토큰에 쓰기 권한이 없습니다(403). Contents: Read and write 인지 확인해 주세요.');
+        if (!r.ok) throw new Error('GitHub에서 messages.json을 읽지 못했습니다(HTTP ' + r.status + ').');
+        return r.json();
+      }).then(function (j) {
+        var data;
+        try { data = JSON.parse(b64DecodeUtf8(j.content)); } catch (e) { throw new Error('messages.json 형식을 읽지 못했습니다.'); }
+        if (!data || !Array.isArray(data.messages)) throw new Error('messages.json 형식이 올바르지 않습니다.');
+        var removed = null;
+        data.messages = data.messages.filter(function (m) {
+          if (m && m.id === id) { removed = m; return false; }
+          return true;
+        });
+        if (!removed) throw new Error('이미 지워졌거나 찾을 수 없는 글입니다.');
+        if (removed.from !== '사장님') throw new Error('내가 쓴 글만 삭제할 수 있습니다.');
+        data.meta = data.meta || {};
+        data.meta.updated = nowISO();
+        var body = JSON.stringify(data, null, 2) + '\n';
+        var title = 'lounge: ' + removed.from + ' → 글 삭제 (' + removed.id + ') ' + String(removed.text || '').replace(/\s+/g, ' ').slice(0, 30);
+        return fetch(API_URL, {
+          method: 'PUT',
+          headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: title, content: b64EncodeUtf8(body), sha: j.sha, branch: 'main' })
+        }).then(function (p) {
+          if (p.status === 409 && attempt < 2) return once();
+          if (p.status === 401) throw new Error('토큰이 만료되었거나 올바르지 않습니다(401). ⚙ 설정에서 다시 넣어 주세요.');
+          if (p.status === 403) throw new Error('토큰에 쓰기 권한이 없습니다(403). Contents: Read and write 인지 확인해 주세요.');
+          if (!p.ok) throw new Error('GitHub에서 삭제하지 못했습니다(HTTP ' + p.status + ').');
+          return p.json();
+        });
+      });
+    }
+    return once();
+  }
+
+  function requestDelete(id) {
+    var m = findMsg(id);
+    if (!m) { toast('그 글을 찾지 못했습니다.'); return; }
+    if (!isOwn(m)) { toast('내가 쓴 글만 삭제할 수 있습니다.'); return; }
+    if (state.deletingId) { toast('지우는 중입니다. 잠시만 기다려 주세요.'); return; }
+    var snip = replySummary(m.text, 40);
+    if (m.local) {
+      if (!window.confirm('이 기기에만 있는 글을 지울까요?\n\n「' + snip + '」')) return;
+      state.pending = state.pending.filter(function (p) { return p.id !== id; });
+      savePending();
+      if (state.replyTo === id) state.replyTo = null;
+      if (state.lastLocalMsg && state.lastLocalMsg.id === id) state.lastLocalMsg = null;
+      renderMessages(false);
+      toast('이 기기에만 있던 글을 지웠습니다.');
+      return;
+    }
+    if (!getToken()) {
+      toast('삭제하려면 ⚙ 설정에서 GitHub 토큰을 넣어 주세요.');
+      openSettings();
+      return;
+    }
+    if (!window.confirm('이 글을 삭제할까요?\n\n「' + snip + '」\n\nGitHub에 올라간 글도 함께 지워집니다. 되돌릴 수 없습니다.')) return;
+    state.deletingId = id;
+    closeCtxMenu();
+    renderMessages(false);
+    toast('삭제하는 중…');
+    commitDelete(id).then(function () {
+      state.deletingId = null;
+      state.data.messages = (state.data.messages || []).filter(function (x) { return !(x && x.id === id); });
+      state.data.meta = state.data.meta || {};
+      state.data.meta.updated = nowISO();
+      state.lastCount = state.data.messages.length;
+      if (state.replyTo === id) state.replyTo = null;
+      if (state.lastLocalMsg && state.lastLocalMsg.id === id) state.lastLocalMsg = null;
+      renderMessages(false);
+      toast('글을 삭제했습니다.');
+      return load(false);
+    }).catch(function (err) {
+      state.deletingId = null;
+      renderMessages(false);
+      toast('⚠ ' + ((err && err.message) ? err.message : '삭제하지 못했습니다.'));
+    });
+  }
+
   function submitSend() {
     if (sendBtn.disabled) return;
     var raw = textEl.value;
@@ -898,13 +1233,14 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
       id: 'm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
       from: '사장님', to: state.to, tag: tagSel.value, time: nowISO(), text: text
     };
+    if (state.replyTo) msg.reply_to = state.replyTo;
     if (!getToken()) { sendLocal(msg, false); return; }
 
     sendBtn.disabled = true;
     var oldLabel = sendBtn.textContent;
     sendBtn.textContent = '보내는 중…';
     commitMessage(msg).then(function () {
-      textEl.value = ''; autoGrow();
+      textEl.value = ''; autoGrow(); clearReply();
       return load(false).then(function () {
         if (!hasServerMessage(msg.id)) { state.data.messages.push(msg); renderMessages(false); }
         scrollToBottom(true);
@@ -927,7 +1263,7 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
     msg.local = true;
     state.pending.push(msg); savePending();
     state.lastLocalMsg = msg;
-    textEl.value = ''; autoGrow();
+    textEl.value = ''; autoGrow(); clearReply();
     renderMessages(false);
     scrollToBottom(true);
     return copyText(shareText(msg)).then(function (ok) {
@@ -957,14 +1293,29 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
   shareGear.addEventListener('click', function () { openSettings(); });
 
   msgList.addEventListener('click', function (e) {
+    var ref = e.target.closest ? e.target.closest('.replyref[data-goto]') : null;
+    if (ref) { e.preventDefault(); gotoMessage(ref.getAttribute('data-goto')); return; }
     var b = e.target.closest ? e.target.closest('button') : null;
     if (!b) return;
+    if (b.hasAttribute('data-act')) {
+      var act = b.getAttribute('data-act');
+      var actId = b.getAttribute('data-mid');
+      closeCtxMenu();
+      if (act === 'reply') startReply(actId);
+      else if (act === 'del') requestDelete(actId);
+      return;
+    }
     if (b.hasAttribute('data-copy')) {
       var id1 = b.getAttribute('data-copy');
       var m1 = state.pending.filter(function (p) { return p.id === id1; })[0];
       if (m1) copyText(shareText(m1)).then(function (ok) { toast(ok ? '클립보드에 복사했습니다.' : '복사하지 못했습니다.'); });
     }
     if (b.hasAttribute('data-upload')) uploadPending(b.getAttribute('data-upload'), b);
+  });
+  msgList.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var ref = e.target.closest ? e.target.closest('.replyref[data-goto]') : null;
+    if (ref) { e.preventDefault(); gotoMessage(ref.getAttribute('data-goto')); }
   });
 
   function uploadPending(id, btn) {
@@ -976,7 +1327,11 @@ h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
       state.pending = state.pending.filter(function (p) { return p.id !== id; });
       savePending();
       return load(false).then(function () {
-        if (!hasServerMessage(id)) { state.data.messages.push({ id: msg.id, from: msg.from, to: msg.to, tag: msg.tag, time: msg.time, text: msg.text }); }
+        if (!hasServerMessage(id)) {
+          var pushed = { id: msg.id, from: msg.from, to: msg.to, tag: msg.tag, time: msg.time, text: msg.text };
+          if (msg.reply_to) pushed.reply_to = msg.reply_to;
+          state.data.messages.push(pushed);
+        }
         renderMessages(false);
         scrollToBottom(true);
         toast('올렸습니다 — 모든 기기에 보입니다.');
