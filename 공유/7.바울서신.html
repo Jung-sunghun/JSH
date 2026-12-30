@@ -1434,7 +1434,7 @@ html[data-theme="dark"] .tmodal .tjump{background:#20263c;border-color:#4a5f9e;c
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   15차 ②: 표지 — 「신약2. 바울서신」 아래 다섯 책 이름 알약(캡슐) 단추
+   15차 ②: 표지 — 「신약2. 바울서신」 아래 열세 책 이름 알약(캡슐) 단추
    누르면 그 책 1장이 오른쪽 본문에 열리고 왼쪽 목차도 그 책으로 바뀐다.
    ══════════════════════════════════════════════════════════════════ */
 .cover-books{display:flex;flex-wrap:wrap;gap:9px;margin:.46em 0 .18em;padding:0;border:0}
@@ -1868,7 +1868,7 @@ a.homefab,a.homebtn{text-decoration:none;border-bottom:none;cursor:pointer}
     <div class="bstmt">개혁주의 신학에 바탕을 둔 구속사적 성경해석을 지향합니다.</div>
   </div>
   <div class="searchbox">
-    <input id="searchInput" type="search" lang="ko" style="ime-mode:active" placeholder="검색 — 창 1:1 또는 창 1;1, 출 3:14, 십계명, 유월절…" autocomplete="off" autocapitalize="off" spellcheck="false" title="한글 또는 한글 성경 구절로 검색 (창 1:1 또는 창 1;1, 마 1:21, 팔복…) — 쌍점(:) 자리에 세미콜론(;)을 써도 됩니다">
+    <input id="searchInput" type="search" lang="ko" style="ime-mode:active" placeholder="검색 — 롬 3:28 또는 롬 3;28, 롬 8:1, 칭의, 은혜…" autocomplete="off" autocapitalize="off" spellcheck="false" title="한글 또는 한글 성경 구절로 검색 (롬 3:28 또는 롬 3;28, 롬 8:1, 칭의…) — 쌍점(:) 자리에 세미콜론(;)을 써도 됩니다">
     <div id="searchResults" class="results"></div>
   </div>
   <div class="toolrow">
@@ -1892,7 +1892,7 @@ a.homefab,a.homebtn{text-decoration:none;border-bottom:none;cursor:pointer}
     <button data-book="tit">딛</button>
     <button data-book="phm">몬</button>
   </div>
-  <select id="book66" class="bookselect" title="66권 확장 보기"><option value="" disabled>신약2. 바울서신 — 13권 수록</option><option value="rom">로마서 (수록)</option><option value="1co">고린도전서 (수록)</option><option value="2co">고린도후서 (수록)</option><option value="gal">갈라디아서 (수록)</option><option value="eph">에베소서 (수록)</option><option value="php">빌립보서 (수록)</option><option value="col">골로새서 (수록)</option><option value="1th">데살로니가전서 (수록)</option><option value="2th">데살로니가후서 (수록)</option><option value="1ti">디모데전서 (수록)</option><option value="2ti">디모데후서 (수록)</option><option value="tit">디도서 (수록)</option><option value="phm">빌레몬서 (수록)</option><option value="" disabled>──────────</option><option value="" disabled>구약1~5 · 신약1 사복음서 · 신약3 일반서신 · 신약4 계시록</option><option value="" disabled>※ 8권 분류로 차례로 확장</option></select>
+  <select id="book66" class="bookselect" title="66권 확장 보기"><option value="" disabled>신약2. 바울서신 — 13권 수록</option><option value="rom">로마서 (수록)</option><option value="1co">고린도전서 (수록)</option><option value="2co">고린도후서 (수록)</option><option value="gal">갈라디아서 (수록)</option><option value="eph">에베소서 (수록)</option><option value="php">빌립보서 (수록)</option><option value="col">골로새서 (수록)</option><option value="1th">데살로니가전서 (수록)</option><option value="2th">데살로니가후서 (수록)</option><option value="1ti">디모데전서 (수록)</option><option value="2ti">디모데후서 (수록)</option><option value="tit">디도서 (수록)</option><option value="phm">빌레몬서 (수록)</option><option value="" disabled>──────────</option><option value="" disabled>구약1~5 · 신약1. 복음서·사도행전 · 신약3. 일반서신·계시록</option><option value="" disabled>※ 8권 분류로 차례로 확장</option></select>
   <p class="taghint">책을 고르면 그 책의 <b>인명·지명·사건</b>만 나옵니다. 태그를 누르면 해당 단락만 목차에 남습니다. (한 번 더 누르면 해제)</p>
   <div id="tagBox"></div>
   <div class="section-label chips-label">목차</div>
@@ -2115,8 +2115,8 @@ a.homefab,a.homebtn{text-decoration:none;border-bottom:none;cursor:pointer}
           <p>맨 위 검색창에 성구나 낱말을 넣으면 그 자리로 바로 갑니다. 책 단추와 <code>66권 확장 보기</code>로 책을 고르면
           오른쪽 본문이 그 책 1장으로 바로 열리고, 그 책의 인명·지명·사건 태그만 남습니다. 태블릿과 휴대폰에서는 이 창이 서랍으로 숨고, 위쪽 <b>☰ 목차</b> 단추로 엽니다. 단락을 고르면 서랍은 저절로 닫힙니다.</p>
           <ul>
-            <li>검색 예 — <code>창 1:1</code>, <code>창 1;1</code>, <code>마 1:21</code>, <code>팔복</code>, <code>아브라함</code>, <code>언약</code>, <code>키아즘</code>, <code>원시복음</code> — 쌍점(<code>:</code>) 자리에 세미콜론(<code>;</code>)을 써도 같은 결과가 나옵니다.</li>
-            <li>책 고르기 — <code>창세기</code>·<code>출애굽기</code>·<code>레위기</code>·<code>민수기</code>·<code>신명기</code> 단추. <code>66권 확장 보기</code>는 수록된 다섯 권을 먼저 보여 주고 나머지 권역은 8권 분류로 차례로 확장합니다. 책을 고르면 <b>그 책 1장이 오른쪽 본문에 바로 열립니다</b>.</li>
+            <li>검색 예 — <code>롬 3:28</code>, <code>롬 3;28</code>, <code>롬 8:1</code>, <code>고전 13</code>, <code>칭의</code>, <code>믿음</code>, <code>은혜</code>, <code>키아즘</code> — 쌍점(<code>:</code>) 자리에 세미콜론(<code>;</code>)을 써도 같은 결과가 나옵니다.</li>
+            <li>책 고르기 — <code>로마서</code>·<code>고린도전서</code>·<code>고린도후서</code>·<code>갈라디아서</code>·<code>에베소서</code>·<code>빌립보서</code>·<code>골로새서</code>·<code>데살로니가전서</code>·<code>데살로니가후서</code>·<code>디모데전서</code>·<code>디모데후서</code>·<code>디도서</code>·<code>빌레몬서</code> 단추. <code>66권 확장 보기</code>는 수록된 열세 권을 먼저 보여 주고 나머지 권역은 8권 분류로 차례로 확장합니다. 책을 고르면 <b>그 책 1장이 오른쪽 본문에 바로 열립니다</b>.</li>
             <li>태그 — 누르면 그 태그가 붙은 단락만 목차에 남고, 한 번 더 누르면 풀립니다.</li>
             <li>검색 결과를 누르면 그 낱말이 단락 본문 전체에 노란 블록으로 표시되고, 첫 번째 자리로 화면이 이동합니다. 목차로 열 때는 표시 없이 맨 위에서 시작합니다.</li>
             <li>목차 — 단락을 누르면 본문이 열립니다. 키보드 <code>←</code> <code>→</code> 로 이전·다음 단락을 넘깁니다.</li>
@@ -2177,7 +2177,7 @@ a.homefab,a.homebtn{text-decoration:none;border-bottom:none;cursor:pointer}
           <b>단축키와 위·아래 ↑·↓ 단추, 그리고 이 페이지</b>
           <p>화면 아래 왼쪽·오른쪽에 <b>↑·↓</b>가 위아래로 붙은 <b>알약(캡슐) 단추</b>가 하나씩 떠 있습니다 — 너비 50px, 위 절반이 <b>↑</b>, 가운데 얇은 금, 아래 절반이 <b>↓</b>인 한 덩어리입니다(휴대폰·태블릿에서는 2/3 크기로 줄어듭니다). 왼쪽 캡슐은 왼쪽 탐색창만, 오른쪽 캡슐은 본문만 맨 위·맨 아래로 부드럽게 올리고 내립니다. 위나 아래 끝에 있어도 단추는 그대로 보입니다 — 맨 위에서도 <b>↓</b>가, 맨 아래에서도 <b>↑</b>가 있습니다.</p>
           <ul>
-            <li><code>UP</code> — 맨 오른쪽 금색 단추를 누르면 이 서고 첫 화면인 로마서 1장으로 옵니다. 왼쪽 <code>Home</code> 단추, 왼쪽 위 제목 박스, 또는 <code>Esc</code> 키도 같은 곳으로 갑니다. 왼쪽 목차도 <b>창세기</b>로 돌아가 맨 위부터 보입니다.</li>
+            <li><code>UP</code> — 맨 오른쪽 금색 단추를 누르면 이 서고 첫 화면인 로마서 1장으로 옵니다. 왼쪽 <code>Home</code> 단추, 왼쪽 위 제목 박스, 또는 <code>Esc</code> 키도 같은 곳으로 갑니다. 왼쪽 목차도 <b>로마서</b>로 돌아가 맨 위부터 보입니다.</li>
             <li><code>◀ 전 · 후 ▶</code> — 오른쪽 위 두 단추는 이 서고 안에서 옮겨 다닌 자리를 기억합니다. <b>◀ 전</b>을 누르면 직전 장(단락)·사용안내·만든 이야기 화면과 그 스크롤 자리로 돌아가고, <b>후 ▶</b>를 누르면 되돌아온 길을 다시 앞으로 갑니다. 이 서고 안에서만 오가며, 맨 처음 화면에서는 갈 곳이 없어 흐리게 꺼집니다(서고 밖으로 나가지 않습니다).</li>
             <li><code>사용안내</code> — 화면 맨 위 보라색 띠에 청록색 네모 단추로 있습니다(휴대폰에서도 늘 보입니다). 누르면 <b>이 가이드 화면</b>(표지 · 만든 이야기 · 여섯 갈래 바로가기)이 열립니다.</li>
             <li><code>만든 이야기</code> — 오른쪽 위 빨간 테두리 단추로 이 페이지를 열고, <code>Esc</code> 키를 누르거나 아래 <code>Home — 로마서 1장으로</code> 단추를 누르면 로마서 1장으로 나옵니다.</li>
@@ -2192,7 +2192,7 @@ a.homefab,a.homebtn{text-decoration:none;border-bottom:none;cursor:pointer}
           <p>화면 아래 오른쪽에 <b>↑</b>와 <b>↓</b>가 <b>한 알약(캡슐)</b>로 붙어 있습니다. PC에서는 <b>왼쪽 목차창</b>에도 같은 캡슐이 있어 그 창만 맨 위·맨 아래로 움직이고, 오른쪽 캡슐은 본문만 움직입니다. 태블릿·휴대폰에서는 본문 쪽 캡슐 하나만 남습니다. PC에서 캡슐 너비는 50px, 위·아래 칸 높이도 각각 50px입니다. 휴대폰·태블릿에서는 2/3 크기(너비 34px · 칸 높이 34px · 모서리 18px · 아이콘 16px)로 작아집니다. 다음(Daum) 앱처럼 화면 오른쪽 맨 아래에 앱 자체 <b>↑</b> 단추를 띄우는 앱 안에서도 겹치지 않도록, 휴대폰·태블릿에서는 캡슐을 그 단추가 있는 자리에서 넉넉히 위로 비켜 띄워 둡니다.</p>
           <ul>
             <li>↑·↓는 스크롤 위치와 상관없이 <b>늘</b> 보입니다 — 맨 위에서도 <b>↓</b>, 맨 아래에서도 <b>↑</b>가 그대로 있습니다.</li>
-            <li>위쪽 <b>롬·고전·고후</b> 단추를 누르면 <b>오른쪽 본문이 그 책 1장으로 바로 열리고</b>, 왼쪽 목차도 그 책 첫 장으로 따라 내려갑니다. 사용안내 화면의 다섯 책 이름 <b>알약 단추</b>도 똑같이 그 책 1장을 엽니다. 휴대폰에서는 <b>☰ 목차</b>를 열어 같은 방식으로 보시면 됩니다. 목차 서랍은 위·아래 두 곳의 빨간 <b>닫기</b> 단추로 닫습니다.</li>
+            <li>위쪽 <b>롬·고전·고후</b> 단추를 누르면 <b>오른쪽 본문이 그 책 1장으로 바로 열리고</b>, 왼쪽 목차도 그 책 첫 장으로 따라 내려갑니다. 사용안내 화면의 열세 책 이름 <b>알약 단추</b>도 똑같이 그 책 1장을 엽니다. 휴대폰에서는 <b>☰ 목차</b>를 열어 같은 방식으로 보시면 됩니다. 목차 서랍은 위·아래 두 곳의 빨간 <b>닫기</b> 단추로 닫습니다.</li>
             <li>단락을 열면 목차에서 그 장이 자동으로 보이게 표시됩니다.</li>
           </ul>
         </div>
@@ -2390,8 +2390,8 @@ function renderResults(host, q){
   q = (q||'').replace(/;/g, ':').replace(/；/g, ':').replace(/：/g, ':');
   const hits = search(q);
   if(!hits.length){
-    host.innerHTML = '<div class="empty">‘'+esc(q)+'’에 대한 결과가 없습니다. 성구(<b>창1:1</b> 또는 <b>창1;1</b>), 책 이름(<b>창세기</b>), 장(<b>마5</b>), 단어, 인명, 지명, 사건으로 다시 찾아보세요.<br>'
-      + '<span class="small muted">수록 범위는 신약2. 바울서신 — 창세기 50장 · 출애굽기 40장 · 레위기 27장 · 민수기 36장 · 신명기 34장(87장 · 2,032절)입니다.</span></div>';
+    host.innerHTML = '<div class="empty">‘'+esc(q)+'’에 대한 결과가 없습니다. 성구(<b>롬1:1</b> 또는 <b>롬1;1</b>), 책 이름(<b>로마서</b>), 장(<b>롬8</b>), 단어, 인명, 지명, 사건으로 다시 찾아보세요.<br>'
+      + '<span class="small muted">수록 범위는 신약2. 바울서신 — 로마서 16장 · 고린도전서 16장 · 고린도후서 13장 · 갈라디아서 6장 · 에베소서 6장 · 빌립보서 4장 · 골로새서 4장 · 데살로니가전서 5장 · 데살로니가후서 3장 · 디모데전서 6장 · 디모데후서 4장 · 디도서 3장 · 빌레몬서 1장(87장 · 2,032절)입니다.</span></div>';
     return;
   }
   host.innerHTML = hits.map(h => `
@@ -2756,15 +2756,15 @@ function sideScroller(){
 
 /* ══ 15차 ⑯: Home — 이 서고 첫 화면(로마서 1장) · 사용안내 — 가이드 화면(#coverWrap) ══ */
 function homeGen1(){
-  /* 어느 화면에 있든 로마서 1장 본문으로 — 왼쪽 목차는 창세기 · 맨 위 */
+  /* 어느 화면에 있든 로마서 1장 본문으로 — 왼쪽 목차는 로마서 · 맨 위 */
   if(typeof hideStory === 'function') hideStory();
   if(typeof closeXAll === 'function') closeXAll();
   if(typeof closeTagSheet === 'function') closeTagSheet();
   if(typeof closeDrawer === 'function') closeDrawer();
   BOOT_TOP = false;
   const id = (typeof firstChapter === 'function' && firstChapter('rom')) || 'rom1';
-  showEntry(id);            /* 오른쪽 본문 = 로마서 1장, 주소도 #gen1 */
-  setBook('rom', true);     /* 왼쪽 창: 「창세기」 선택 + 목차 다시 그리기 */
+  showEntry(id);            /* 오른쪽 본문 = 로마서 1장, 주소도 #rom1 */
+  setBook('rom', true);     /* 왼쪽 창: 「로마서」 선택 + 목차 다시 그리기 */
   const sc = sideScroller(); if(sc) sc.scrollTop = 0;
   window.scrollTo(0, 0);
 }

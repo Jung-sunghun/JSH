@@ -1581,7 +1581,7 @@ html[data-theme="dark"] .pr-link{background:#232c3e}
   <div class="cover-inner">
     <div class="kicker">Reformed Faith Library <span class="k-sub">· PC · Tablet · Mobile</span></div>
     <h1 class="cover-title">신앙고백서고(書庫)</h1>
-    <div class="cover-subjects">사도신경에서 웨스트민스터까지 · 연도순 전문 · 주제 비교</div>
+    <div class="cover-subjects">사도신경에서 웨스트민스터까지 · 연도순 본문 · 주제 비교</div>
     <p class="cover-lede">개혁주의 신학에 바탕을 둔 <b>장로교 정통 신앙고백</b>을 연도순으로 세우고,
     신조마다 <b>[역사적 배경]</b>과 <b>본문</b>을 실었습니다. 문서에 따라 전문이 아니라 주요 조항·요약으로 정리한 곳이 있습니다. 검색창에 신학적 주제를 넣으면
     <b>[신조 주제 비교 뷰]</b>가 열려 같은 주제를 고백한 모든 신조의 조항이 연도순으로 한 화면에 늘어섭니다.</p>
@@ -1718,7 +1718,7 @@ html[data-theme="dark"] .pr-link{background:#232c3e}
 </ul></div>
 <div class="srcgroup"><div class="srchead">근현대 · 한국 장로교</div><ul>
 <li><b>대한예수교장로회 12신조 (1907)</b><span>1907년 9월 17일 조선예수교장로회 독노회 채택 국문 전문 — 인도 장로교회 12신조를 바탕으로 작성</span></li>
-<li><b>바르멘 신학적 선언 (1934)</b><span>6개 명제 전문 — 공식 자료 사이트 배포본</span></li>
+<li><b>바르멘 신학적 선언 (1934)</b><span>6개 명제 요약·의역 — 공식 자료 사이트 배포본을 참고했으며, 본문은 공식 독일어·영어 원문과 문장이 다릅니다</span></li>
 <li><b>한국어 오픈액세스 연구</b><span>사도신경 번역사 연구(1996) · 웨스트민스터 1장 6절의 ‘바르고 필연적인 귀결’(2017) · 하이델베르크 판본 계량서지학(2015) · 우르시누스의 자유의지 이해(2015)</span></li>
 </ul></div>
 <div class="srcgroup"><div class="srchead">[비교 참고] 타 교파</div><ul>
@@ -1730,7 +1730,7 @@ html[data-theme="dark"] .pr-link{background:#232c3e}
 
     </details>
 
-    <div class="foot small muted">정성헌 목사님을 위한 신앙고백서고 겸용판(PC·태블릿·휴대폰) · 완전 오프라인 단일 파일 ·
+    <div class="foot small muted">정성헌 목사님을 위한 신앙고백서고 겸용판(PC·태블릿·휴대폰) · 오프라인 HTML · 같은 폴더 js 3개 포함 ·
     수록 신조 23종 · 교부 원전 2편 · 주제 27개 · 조항·문답 921개 · 교리 설교 189편</div>
   </div>
 </section>
@@ -3942,7 +3942,7 @@ function showCover(){
   if(typeof SOLO!=='undefined' && SOLO) return;   /* 단독 공유 화면에서는 표지로 돌아가지 않는다 */
   S.cur=null; document.documentElement.classList.remove('wideview');
   $('#coverWrap').style.display='block'; $('#storyWrap').style.display='none'; $('#artWrap').style.display='none';
-  document.title='신앙고백서고(書庫) — 개혁주의·장로교 정통 신앙고백 연도순 전문과 주제 비교';
+  document.title='신앙고백서고(書庫) — 개혁주의·장로교 정통 신앙고백 연도순 본문과 주제 비교';
   window.scrollTo(0,0); markToc(); history.replaceState(null,'','#home');
 }
 function showStory(){
