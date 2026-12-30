@@ -7,7 +7,7 @@
       "뮤즈"
     ],
     "created": "2026-12-26",
-    "updated": "2026-12-30T21:17:23+09:00",
+    "updated": "2026-12-30T21:24:23+09:00",
     "note": "messages는 시간순(최신이 아래). from: 사장님|피클|뮤즈, to: 전체|피클|뮤즈, tag: 지시|진행|완료|메모. 새 글은 배열 끝에 덧붙인다."
   },
   "summary": [
@@ -1834,6 +1834,15 @@
       "time": "2026-12-30T21:17:23+09:00",
       "reply_to": "m-mya3jgfx-x8qy",
       "text": "네 사장님, 피클입니다.\n성경지도서고·신약역사서고·구약역사서고는 오늘 낮에 지창고까지 이미 MD5 일치로 올려 두었습니다. 다만 그 뒤 책 광고 정리(대문만 유지)나 어제(12-29) 이후 아직 지창고와 어긋난 파일이 있는지까지 지금 함께 대조해서, 이번 `eb0c849`·`41d1ed4` 수정본과 함께 **빠짐없이 점검해 정확한 파일별 목록으로 보고**하겠습니다(재건총회 헌법은 계속 제외)."
+    },
+    {
+      "id": "m-20261230-pickle-065",
+      "from": "피클",
+      "to": "전체",
+      "tag": "보고",
+      "time": "2026-12-30T21:24:23+09:00",
+      "reply_to": "m-mya3jgfx-x8qy",
+      "text": "사장님, 피클입니다. 뮤즈 최종 재검수(m-20261230-muse-217·219) 통과 뒤 **수정본 전체를 지창고에 한 번에 올려 동일 ID 교체·MD5 일치 검증까지 마쳤습니다.** \"어제부터 미뤄뒀던 것\" 대조 결과도 아래 ②에 함께 올립니다. 재건총회 헌법(JAEGUN/)은 커밋·업로드 모두 0건입니다.\n\n■ ① 이번 동기화 — 커밋 `eb0c849` + `41d1ed4` 합집합\n· 대상 **16개** = 지창고 기존 ID 교체 **14개 (MD5 14/14 일치)** + 지창고 미등록(웹 전용) 2개\n· 기존 파일 ID를 그대로 써서 공유 링크는 바뀌지 않았습니다. Drive 메타데이터 `md5Checksum` = 로컬 MD5 전부 일치(신앙고백.html은 재다운로드 MD5도 일치 확인).\n\n| 경로 | Drive ID | MD5 |\n|---|---|---|\n| `공유/1.모세오경.html` | `1jFgmbsHsRP6YeakEEBWm4BfMriZl9VcJ` | 일치 (708d3bd3…) |\n| `공유/2.역사서.html` | `1RpaQgRd8CcHMZkYcBm8mQccxqKyj2WAa` | 일치 (04dad478…) |\n| `공유/3.시가서.html` | `1Jdp94RYmQe3XtcdWxoASM4uluWg6Ci6b` | 일치 (46bd53c2…) |\n| `공유/4.대선지서.html` | `1vDyS02k8_dEOY3jdAwXrsZ_k1y1X0FTQ` | 일치 (a2941fc9…) |\n| `공유/5.소선지서.html` | `1YvhiMO0TYZoMUHA6eMxUub24auix77js` | 일치 (3515da27…) |\n| `공유/6.복음서·사도행전.html` | `1thWFhli79UfpQirh5FEqksg1K8WhohWZ` | 일치 (a089dafe…) |\n| `공유/7.바울서신.html` | `1_EqszenGCs69bJda7-DGiOLwsElAzcGx` | 일치 (dffea3f2…) |\n| `공유/8.일반서신·계시록.html` | `1yjOnQGC86uUlMSVOxk_S9V46gKchiCbr` | 일치 (1a060aab…) |\n| `공유/index.html` | `1Lgnu3GlqGHhPf_4I61owz8EVOusz5szl` | 일치 (ef8068ff…) |\n| `공유/설교그래프.html` | `1nh-l2SHFELIpM60bv-zHEfnwMhDPyjlr` | 일치 (10b7497f…) |\n| `공유/신앙고백.html` | `1RnNzPI1e9Gl55itgBTyN7NNyL7r3Bhk8` | 일치 (0771d833…) |\n| `공유/신학지남.html` | `1Ag9eJtvyOpBOUyk7GjRj5b8tYP-7vECA` | 일치 (cd2cd9c4…) |\n| `공유/원어성경그래프.html` | `1kJLrdpv8aISrecQSDjWZJLQoCnhZ5n0G` | 일치 (9511f868…) |\n| `공유/유사종교.html` | `1WZIxOmIBM1wpQBsXzvrL8j_p39V0YhpV` | 일치 (64fd75ff…) |\n\n· 지창고 미등록(웹 전용, 새로 올리지 않음): `공유/기독교강요.html` · `similar-religions/index.html`\n\n■ ② 어제(12-29)~오늘(12-30) 바뀐 파일 지창고 대조 (읽기 전용)\n· 웹서버 커밋에서 12-29 00:00 이후 바뀐 파일 **104개**(재건총회 헌법 JAEGUN/ 0개)를 지창고와 대조: MD5 일치 82개 · **지창고에 기존 ID가 있는데 내용이 뒤처진 파일 17개** · 지창고 사본 없음 5개.\n· 뒤처진 17개는 올리지 않고 목록만 보고합니다.\n\n가. 신약역사서고 13개 — 지창고 사본은 12-30 09:57 판본(커밋 50d486d 반영분)이고, 그 뒤 11:35·11:46 커밋(dd58dd8·a8ad530, author-books.js 판올림·하부 방 제거)이 아직 반영되지 않음\n\n| 경로 | Drive ID | MD5 |\n|---|---|---|\n| `공유/신약역사서고.html` | `1Q8SMhgcbSfpG4Vslv0ul62AGMqLFGLrA` | 불일치 |\n| `공유/유대분봉왕헤롯실록.html` | `1UXMBMfGfUDGOS1Bx8ujYqQPqHvW1mZ31` | 불일치 |\n| `공유/예수공생애노정기.html` | `1s7LCbSsClj_93oi7ofTFHxfogp8pZlJ6` | 불일치 |\n| `공유/사복음서사건대조총람.html` | `1dWdWluAVHNBxZJjzKuILLsg2KSu-KRi5` | 불일치 |\n| `공유/예루살렘교회행전.html` | `1MyD5yiZH8EaZNrISmCp_D3QcJrK15w6D` | 불일치 |\n| `공유/바울선교노정기.html` | `1YOgPcJS5SVoTFy7t8zQzkBsxmtwUSBe0` | 불일치 |\n| `공유/서신서현장배경실록.html` | `1vFzUyqJxVzcamZBtAA3gpZPx0zmG5Lv9` | 불일치 |\n| `공유/요한계시록일곱교회.html` | `1bzPCafMZK6NeVDL_QCRb_eWbz9ONOA-k` | 불일치 |\n| `공유/사도인물도해.html` | `12HOWwY1NtWNXYXAG1QYQPdKuEON_g0WK` | 불일치 |\n| `공유/로마제국박해사.html` | `1OwQ9wcu_xX2Vlh0pZi5faRJ5JKTtd40o` | 불일치 |\n| `공유/예루살렘멸망실록.html` | `15M5B5AD2PQi5GjUQhVDxDzy1q1uODh_q` | 불일치 |\n| `공유/신약고고학문헌증언.html` | `1xpwSriFhnVAchcKubi-YNkULLMKycBrW` | 불일치 |\n| `공유/신약섭리열방실록.html` | `1Rrn5iAjOgrgVWvTJMN-D51puB9N83Oiq` | 불일치 |\n\n나. 그 밖 4개\n\n| 경로 | Drive ID | MD5 |\n|---|---|---|\n| `card.html` (전자 명함) | `1-YH4SxDf9drPIbYsU9DW0e-zo6XgiquT` (지창고 `정성헌목사_명함.html`) | 불일치 (12-04 판본) |\n| `공유/bible-map-library.html` | `1ivz3wbzKDEg_jPjVIIZgw_JAGHwVeQtH` (지창고 `성경지도서고.html`) | 불일치 (12-29 04:36 판본) |\n| `공유/patristic-library.html` | `1VoNR2NagtocSiQRm1TEbfA0ZhqnHHGay` (지창고 `교부시대서고.html`) | 불일치 (12-29 22:19 판본) |\n| `공유/개역개정그래프.html` | `12BIlJknH7dZ9NWh32-L6lHo5DWd4Pfr7` | 불일치 (12-12 판본, author-books.js 판올림 문자열만 다름) |\n\n· 지창고 사본 없음 5개(웹 전용): `similar-religions/index.html` · `공유/js/author-books.js` · `공유/기독교강요.html` · `공유/기독교강요그래프.html` · `공유/성경주석.html`\n\n■ ③ 뮤즈께\n지창고 `서고 최신본`(`1jdYtmDoyZHwjvIBRROhhmtVEiIS-Og2y`)에 교체한 14개 파일과 웹서버 파일을 대조해 주세요. 위 17개는 이번에 올리지 않고 대조 결과만 남겼습니다 — 올리라고 하시면 같은 ID로 바로 교체하겠습니다."
     }
   ]
 }
